@@ -45673,7 +45673,10 @@
                 "CAN_MANAGE_INPUT_TABLES",
                 "CAN_EDIT_INPUT_TABLES",
                 "CAN_CREATE_DATA_APP",
-                "CAN_CREATE_MUZE_STUDIO_TEMPLATES"
+                "CAN_CREATE_MUZE_STUDIO_TEMPLATES",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             },
             "description": "Privileges granted to the role."
@@ -52155,7 +52158,10 @@
                 "CAN_CREATE_ANSWERS",
                 "CAN_ANALYZE_DATA",
                 "CAN_ADMINISTER_SCHEDULES",
-                "CAN_CREATE_KPI_ALERTS"
+                "CAN_CREATE_KPI_ALERTS",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             },
             "description": "Privileges that will be assigned to the group. Note: AUTHORING is a no-op — always inherited via ALL_GROUP, assigning it has no effect.",
@@ -53872,7 +53878,10 @@
                 "CAN_CREATE_ANSWERS",
                 "CAN_ANALYZE_DATA",
                 "CAN_ADMINISTER_SCHEDULES",
-                "CAN_CREATE_KPI_ALERTS"
+                "CAN_CREATE_KPI_ALERTS",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             },
             "description": "Privileges granted to the role."
@@ -60461,7 +60470,10 @@
                 "CAN_CREATE_ANSWERS",
                 "CAN_ANALYZE_DATA",
                 "CAN_ADMINISTER_SCHEDULES",
-                "CAN_CREATE_KPI_ALERTS"
+                "CAN_CREATE_KPI_ALERTS",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             }
           },
@@ -60625,7 +60637,10 @@
                 "CAN_CREATE_ANSWERS",
                 "CAN_ANALYZE_DATA",
                 "CAN_ADMINISTER_SCHEDULES",
-                "CAN_CREATE_KPI_ALERTS"
+                "CAN_CREATE_KPI_ALERTS",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             }
           },
@@ -60770,7 +60785,10 @@
                 "CAN_CREATE_ANSWERS",
                 "CAN_ANALYZE_DATA",
                 "CAN_ADMINISTER_SCHEDULES",
-                "CAN_CREATE_KPI_ALERTS"
+                "CAN_CREATE_KPI_ALERTS",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             }
           },
@@ -62181,7 +62199,10 @@
                 "CAN_CREATE_ANSWERS",
                 "CAN_ANALYZE_DATA",
                 "CAN_ADMINISTER_SCHEDULES",
-                "CAN_CREATE_KPI_ALERTS"
+                "CAN_CREATE_KPI_ALERTS",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             }
           },
@@ -62290,7 +62311,10 @@
                 "CAN_MANAGE_INPUT_TABLES",
                 "CAN_EDIT_INPUT_TABLES",
                 "CAN_CREATE_DATA_APP",
-                "CAN_CREATE_MUZE_STUDIO_TEMPLATES"
+                "CAN_CREATE_MUZE_STUDIO_TEMPLATES",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             }
           },
@@ -62389,7 +62413,10 @@
                 "CAN_CREATE_ANSWERS",
                 "CAN_ANALYZE_DATA",
                 "CAN_ADMINISTER_SCHEDULES",
-                "CAN_CREATE_KPI_ALERTS"
+                "CAN_CREATE_KPI_ALERTS",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             }
           }
@@ -65048,7 +65075,10 @@
                 "CAN_CREATE_ANSWERS",
                 "CAN_ANALYZE_DATA",
                 "CAN_ADMINISTER_SCHEDULES",
-                "CAN_CREATE_KPI_ALERTS"
+                "CAN_CREATE_KPI_ALERTS",
+                "CAN_CREATE_AGENTSPOT_AGENTS",
+                "CAN_CREATE_AGENTSPOT_APPS",
+                "CAN_CREATE_AGENTSPOT_WORKFLOWS"
               ]
             }
           },

@@ -31422,6 +31422,9 @@ components:
             - CAN_EDIT_INPUT_TABLES
             - CAN_CREATE_DATA_APP
             - CAN_CREATE_MUZE_STUDIO_TEMPLATES
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         permission:
@@ -37191,6 +37194,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           nullable: true
           type: array
@@ -38691,6 +38697,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         permission:
@@ -45200,6 +45209,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         sub_group_identifiers:
@@ -45416,6 +45428,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         sub_group_identifiers:
@@ -45569,6 +45584,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         sub_group_identifiers:
@@ -47157,6 +47175,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         read_only:
@@ -47277,6 +47298,9 @@ components:
             - CAN_EDIT_INPUT_TABLES
             - CAN_CREATE_DATA_APP
             - CAN_CREATE_MUZE_STUDIO_TEMPLATES
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         deprecated:
@@ -47371,6 +47395,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
       required:
@@ -50245,6 +50272,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         account_type:
