@@ -25133,19 +25133,25 @@ paths:
         \ can see.\n\nRequires ADMINISTRATION role.\nThe CAN_MANAGE_VARIABLES permission\
         \ allows you to manage Formula Variables in the current organization scope.\n\
         \nThe API endpoint allows:\n* Adding new values to the variable\n* Replacing\
-        \ existing values\n* Deleting values from the variable\n* Resetting all values\n\
-        \nWhen updating variable values, you need to specify:\n* The variable identifier\
-        \ (ID or name)\n* The values to add/replace/remove\n* The operation to perform\
-        \ (ADD, REPLACE, REMOVE, RESET)\n\nBehaviour based on operation type:\n* ADD\
-        \ - Adds values to the variable if this is a list type variable, else same\
-        \ as replace.\n* REPLACE - Replaces all values of a given set of constraints\
-        \ with the current set of values.\n* REMOVE - Removes any values which match\
-        \ the set of conditions of the variables if this is a list type variable,\
-        \ else clears value.\n* RESET - Removes all constraints for the given variable,\
-        \ scope is ignored\n\nRe-sending values that already match the stored values\
-        \ for the targeted scope is a no-op: the request succeeds without modifying\
-        \ any data. This does not apply to the RESET operation or to sensitive variables,\
-        \ which are always written.\n\n\n\n\n\n"
+        \ existing values\n* Deleting values from the variable\n* Resetting the values\
+        \ in a scope\n\nWhen updating variable values, you need to specify:\n* The\
+        \ variable identifier (ID or name)\n* The values to add/replace/remove\n*\
+        \ The operation to perform (ADD, REPLACE, REMOVE, RESET)\n\nBehaviour based\
+        \ on operation type:\n* ADD - Adds values to the variable if this is a list\
+        \ type variable, else same as replace.\n* REPLACE - Replaces all values of\
+        \ a given set of constraints with the current set of values.\n* REMOVE - Removes\
+        \ any values which match the set of conditions of the variables if this is\
+        \ a list type variable, else clears value.\n* RESET - Deletes every value\
+        \ in the scope the assignment names: all of that org's values, narrowed to\
+        \ the principal, the model, or both, when given. An assignment naming no org\
+        \ applies to the caller's org; in the all-orgs context, specify org_identifier.\
+        \ The values sent do not change what is deleted, but they are still required\
+        \ and validated against the variable type. From 27.2.0.cl, RESET applies only\
+        \ to the named scope; earlier releases cleared every value of the variable.\n\
+        \nRe-sending values that already match the stored values for the targeted\
+        \ scope is a no-op: the request succeeds without modifying any data. This\
+        \ does not apply to the RESET operation or to sensitive variables, which are\
+        \ always written.\n\n\n\n\n\n"
       operationId: putVariableValues
       parameters:
       - description: Unique ID or name of the variable
@@ -25358,11 +25364,16 @@ paths:
         \ if this is a list type variable, else same as replace.\n* REPLACE - Replaces\
         \ all values of a given set of constraints with the current set of values.\n\
         * REMOVE - Removes any values which match the set of conditions of the variables\
-        \ if this is a list type variable, else clears value.\n* RESET - Removes all\
-        \ constrains for a given variable, scope is ignored\n\nRe-sending values that\
-        \ already match the stored values for the targeted scope is a no-op: the request\
-        \ succeeds without modifying any data. This does not apply to the RESET operation\
-        \ or to sensitive variables, which are always written.\n\n\n\n\n\n"
+        \ if this is a list type variable, else clears value.\n* RESET - Deletes every\
+        \ value in the scope each entry of variable_value_scope names: all of that\
+        \ org's values, narrowed to the principal, the model, or both, when given.\
+        \ The values sent do not change what is deleted, but they are still required\
+        \ and validated against the variable type. From 27.2.0.cl, RESET applies only\
+        \ to the named scope; earlier releases cleared every value of the variable.\n\
+        \nRe-sending values that already match the stored values for the targeted\
+        \ scope is a no-op: the request succeeds without modifying any data. This\
+        \ does not apply to the RESET operation or to sensitive variables, which are\
+        \ always written.\n\n\n\n\n\n"
       operationId: updateVariableValues
       parameters: []
       requestBody:
