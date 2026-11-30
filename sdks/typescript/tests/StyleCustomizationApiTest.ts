@@ -174,6 +174,8 @@ describe('StyleCustomizationApi', function() {
                         , 
                     // navigationPanel navigation_panel
                         , 
+                    // appColorTheme app_color_theme
+                        , 
                     // chartColorPalette chart_color_palette
                         , 
                     // embeddedFooterText embedded_footer_text
@@ -199,6 +201,8 @@ describe('StyleCustomizationApi', function() {
                     // resetOptions reset_options
                         , 
                     // navigationPanel navigation_panel
+                        , 
+                    // appColorTheme app_color_theme
                         , 
                     // chartColorPalette chart_color_palette
                         , 

@@ -446,7 +446,7 @@ catch (ApiException e)
 
 <a id="deleteconversation"></a>
 # **DeleteConversation**
-> void DeleteConversation (string conversationIdentifier)
+> void DeleteConversation (string conversationIdentifier, string? spotterExperienceVersion = null)
 
 
 
@@ -477,10 +477,11 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AIApi(httpClient, config, httpClientHandler);
             var conversationIdentifier = "conversationIdentifier_example";  // string | Unique identifier of the conversation to delete.
+            var spotterExperienceVersion = "V1";  // string? | Version of the Spotter experience the conversation runs on. A conversation stays on the version that created it, so pass the value used when it was created. - `V1` (default): the Spotter conversation API available before   26.12.0.cl. Used when the parameter is omitted. - `V2`: the new Spotter experience, the same one behind the Liveboard side   panel (New); new Spotter capabilities ship here. Requires a cluster admin   to set Spotter 3 Liveboard experience to Liveboard side panel (New);   otherwise the request returns a 400.    Version: 26.12.0.cl or later  (optional)  (default to V1)
 
             try
             {
-                apiInstance.DeleteConversation(conversationIdentifier);
+                apiInstance.DeleteConversation(conversationIdentifier, spotterExperienceVersion);
             }
             catch (ApiException  e)
             {
@@ -499,7 +500,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    apiInstance.DeleteConversationWithHttpInfo(conversationIdentifier);
+    apiInstance.DeleteConversationWithHttpInfo(conversationIdentifier, spotterExperienceVersion);
 }
 catch (ApiException e)
 {
@@ -514,6 +515,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **conversationIdentifier** | **string** | Unique identifier of the conversation to delete. |  |
+| **spotterExperienceVersion** | **string?** | Version of the Spotter experience the conversation runs on. A conversation stays on the version that created it, so pass the value used when it was created. - &#x60;V1&#x60; (default): the Spotter conversation API available before   26.12.0.cl. Used when the parameter is omitted. - &#x60;V2&#x60;: the new Spotter experience, the same one behind the Liveboard side   panel (New); new Spotter capabilities ship here. Requires a cluster admin   to set Spotter 3 Liveboard experience to Liveboard side panel (New);   otherwise the request returns a 400.    Version: 26.12.0.cl or later  | [optional] [default to V1] |
 
 ### Return type
 
@@ -941,7 +943,7 @@ catch (ApiException e)
 
 <a id="getconversationlist"></a>
 # **GetConversationList**
-> AgentConversationHistoryResponse GetConversationList (int? limit = null, int? offset = null, bool? skipEmpty = null)
+> AgentConversationHistoryResponse GetConversationList (int? limit = null, int? offset = null, bool? skipEmpty = null, string? spotterExperienceVersion = null)
 
 
 
@@ -974,10 +976,11 @@ namespace Example
             var limit = 30;  // int? | Maximum number of conversations to return. Used for pagination. (optional)  (default to 30)
             var offset = 0;  // int? | Number of conversations to skip before returning results. Used for pagination. (optional)  (default to 0)
             var skipEmpty = true;  // bool? | When true, excludes conversations with no messages. Defaults to true. (optional)  (default to true)
+            var spotterExperienceVersion = "V1";  // string? | Version of the Spotter experience whose conversations to list. Each version lists only the conversations created on it. - `V1` (default): the Spotter conversation API available before   26.12.0.cl. Used when the parameter is omitted. - `V2`: the new Spotter experience, the same one behind the Liveboard side   panel (New); new Spotter capabilities ship here. Requires a cluster admin   to set Spotter 3 Liveboard experience to Liveboard side panel (New);   otherwise the request returns a 400.    Version: 26.12.0.cl or later  (optional)  (default to V1)
 
             try
             {
-                AgentConversationHistoryResponse result = apiInstance.GetConversationList(limit, offset, skipEmpty);
+                AgentConversationHistoryResponse result = apiInstance.GetConversationList(limit, offset, skipEmpty, spotterExperienceVersion);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -997,7 +1000,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    ApiResponse<AgentConversationHistoryResponse> response = apiInstance.GetConversationListWithHttpInfo(limit, offset, skipEmpty);
+    ApiResponse<AgentConversationHistoryResponse> response = apiInstance.GetConversationListWithHttpInfo(limit, offset, skipEmpty, spotterExperienceVersion);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1017,6 +1020,7 @@ catch (ApiException e)
 | **limit** | **int?** | Maximum number of conversations to return. Used for pagination. | [optional] [default to 30] |
 | **offset** | **int?** | Number of conversations to skip before returning results. Used for pagination. | [optional] [default to 0] |
 | **skipEmpty** | **bool?** | When true, excludes conversations with no messages. Defaults to true. | [optional] [default to true] |
+| **spotterExperienceVersion** | **string?** | Version of the Spotter experience whose conversations to list. Each version lists only the conversations created on it. - &#x60;V1&#x60; (default): the Spotter conversation API available before   26.12.0.cl. Used when the parameter is omitted. - &#x60;V2&#x60;: the new Spotter experience, the same one behind the Liveboard side   panel (New); new Spotter capabilities ship here. Requires a cluster admin   to set Spotter 3 Liveboard experience to Liveboard side panel (New);   otherwise the request returns a 400.    Version: 26.12.0.cl or later  | [optional] [default to V1] |
 
 ### Return type
 
@@ -2189,7 +2193,7 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AIApi(httpClient, config, httpClientHandler);
-            var conversationIdentifier = "conversationIdentifier_example";  // string | Unique identifier for the conversation (used to track context)
+            var conversationIdentifier = "conversationIdentifier_example";  // string | Unique identifier of the conversation. Optional: on V2, omit this path segment to start a new conversation; its identifier is returned in the response and the `x-conversation-identifier` header.
             var sendAgentConversationMessageRequest = new SendAgentConversationMessageRequest(); // SendAgentConversationMessageRequest | 
 
             try
@@ -2231,7 +2235,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **conversationIdentifier** | **string** | Unique identifier for the conversation (used to track context) |  |
+| **conversationIdentifier** | **string** | Unique identifier of the conversation. Optional: on V2, omit this path segment to start a new conversation; its identifier is returned in the response and the &#x60;x-conversation-identifier&#x60; header. |  |
 | **sendAgentConversationMessageRequest** | [**SendAgentConversationMessageRequest**](SendAgentConversationMessageRequest.md) |  |  |
 
 ### Return type
@@ -2262,7 +2266,7 @@ catch (ApiException e)
 
 <a id="sendagentconversationmessagestreaming"></a>
 # **SendAgentConversationMessageStreaming**
-> SendAgentMessageResponse SendAgentConversationMessageStreaming (string conversationIdentifier, SendAgentConversationMessageStreamingRequest sendAgentConversationMessageStreamingRequest)
+> SendAgentConversationMessageStreaming200Response SendAgentConversationMessageStreaming (string conversationIdentifier, SendAgentConversationMessageStreamingRequest sendAgentConversationMessageStreamingRequest)
 
 
 
@@ -2292,12 +2296,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AIApi(httpClient, config, httpClientHandler);
-            var conversationIdentifier = "conversationIdentifier_example";  // string | Unique identifier for the conversation (used to track context)
+            var conversationIdentifier = "conversationIdentifier_example";  // string | Unique identifier of the conversation. Optional: on V2, omit this path segment to start a new conversation; its identifier is returned in the response and the `x-conversation-identifier` header.
             var sendAgentConversationMessageStreamingRequest = new SendAgentConversationMessageStreamingRequest(); // SendAgentConversationMessageStreamingRequest | 
 
             try
             {
-                SendAgentMessageResponse result = apiInstance.SendAgentConversationMessageStreaming(conversationIdentifier, sendAgentConversationMessageStreamingRequest);
+                SendAgentConversationMessageStreaming200Response result = apiInstance.SendAgentConversationMessageStreaming(conversationIdentifier, sendAgentConversationMessageStreamingRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -2317,7 +2321,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    ApiResponse<SendAgentMessageResponse> response = apiInstance.SendAgentConversationMessageStreamingWithHttpInfo(conversationIdentifier, sendAgentConversationMessageStreamingRequest);
+    ApiResponse<SendAgentConversationMessageStreaming200Response> response = apiInstance.SendAgentConversationMessageStreamingWithHttpInfo(conversationIdentifier, sendAgentConversationMessageStreamingRequest);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -2334,12 +2338,12 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **conversationIdentifier** | **string** | Unique identifier for the conversation (used to track context) |  |
+| **conversationIdentifier** | **string** | Unique identifier of the conversation. Optional: on V2, omit this path segment to start a new conversation; its identifier is returned in the response and the &#x60;x-conversation-identifier&#x60; header. |  |
 | **sendAgentConversationMessageStreamingRequest** | [**SendAgentConversationMessageStreamingRequest**](SendAgentConversationMessageStreamingRequest.md) |  |  |
 
 ### Return type
 
-[**SendAgentMessageResponse**](SendAgentMessageResponse.md)
+[**SendAgentConversationMessageStreaming200Response**](SendAgentConversationMessageStreaming200Response.md)
 
 ### Authorization
 
@@ -3174,7 +3178,7 @@ catch (ApiException e)
 
 <a id="stopconversation"></a>
 # **StopConversation**
-> void StopConversation (string conversationIdentifier)
+> void StopConversation (string conversationIdentifier, StopConversationRequest? stopConversationRequest = null)
 
 
 
@@ -3205,10 +3209,11 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AIApi(httpClient, config, httpClientHandler);
             var conversationIdentifier = "conversationIdentifier_example";  // string | Unique identifier of the conversation to stop.
+            var stopConversationRequest = new StopConversationRequest?(); // StopConversationRequest? |  (optional) 
 
             try
             {
-                apiInstance.StopConversation(conversationIdentifier);
+                apiInstance.StopConversation(conversationIdentifier, stopConversationRequest);
             }
             catch (ApiException  e)
             {
@@ -3227,7 +3232,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    apiInstance.StopConversationWithHttpInfo(conversationIdentifier);
+    apiInstance.StopConversationWithHttpInfo(conversationIdentifier, stopConversationRequest);
 }
 catch (ApiException e)
 {
@@ -3242,6 +3247,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **conversationIdentifier** | **string** | Unique identifier of the conversation to stop. |  |
+| **stopConversationRequest** | [**StopConversationRequest?**](StopConversationRequest?.md) |  | [optional]  |
 
 ### Return type
 
@@ -3253,7 +3259,7 @@ void (empty response body)
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

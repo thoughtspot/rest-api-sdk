@@ -396,7 +396,25 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum CANCREATEKPIALERTS for value: CAN_CREATE_KPI_ALERTS
             /// </summary>
             [EnumMember(Value = "CAN_CREATE_KPI_ALERTS")]
-            CANCREATEKPIALERTS = 60
+            CANCREATEKPIALERTS = 60,
+
+            /// <summary>
+            /// Enum CANCREATEAGENTSPOTAGENTS for value: CAN_CREATE_AGENTSPOT_AGENTS
+            /// </summary>
+            [EnumMember(Value = "CAN_CREATE_AGENTSPOT_AGENTS")]
+            CANCREATEAGENTSPOTAGENTS = 61,
+
+            /// <summary>
+            /// Enum CANCREATEAGENTSPOTAPPS for value: CAN_CREATE_AGENTSPOT_APPS
+            /// </summary>
+            [EnumMember(Value = "CAN_CREATE_AGENTSPOT_APPS")]
+            CANCREATEAGENTSPOTAPPS = 62,
+
+            /// <summary>
+            /// Enum CANCREATEAGENTSPOTWORKFLOWS for value: CAN_CREATE_AGENTSPOT_WORKFLOWS
+            /// </summary>
+            [EnumMember(Value = "CAN_CREATE_AGENTSPOT_WORKFLOWS")]
+            CANCREATEAGENTSPOTWORKFLOWS = 63
         }
 
         /// <summary>

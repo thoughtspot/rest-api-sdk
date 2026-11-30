@@ -502,6 +502,38 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('createCommit', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "createCommit"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.createCommit(
+                    // createCommitRequest CreateCommitRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.createCommit(
+                    // createCommitRequest CreateCommitRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('createConfig', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -1018,6 +1050,38 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('createVersionControlConfig', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "createVersionControlConfig"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.createVersionControlConfig(
+                    // createVersionControlConfigRequest CreateVersionControlConfigRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.createVersionControlConfig(
+                    // createVersionControlConfigRequest CreateVersionControlConfigRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('createWebhookConfiguration', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -1507,7 +1571,9 @@ describe('ThoughtSpotRestApi', function() {
               try {
                 data = await instance.deleteConversation(
                     // conversationIdentifier conversation_identifier
-                    test.Path_Variables.conversation_identifier    
+                    test.Path_Variables.conversation_identifier     , 
+                    // spotterExperienceVersion spotter_experience_version
+                       
                 )
               } catch (er) {
                 console.error(er, "Response", data)
@@ -1517,7 +1583,9 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.deleteConversation(
                     // conversationIdentifier conversation_identifier
-                    test.Path_Variables.conversation_identifier    
+                    test.Path_Variables.conversation_identifier     , 
+                    // spotterExperienceVersion spotter_experience_version
+                       
                   )
                 ).to.be.rejectedWith(Error);
             }
@@ -2138,6 +2206,34 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('deleteVersionControlConfig', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "deleteVersionControlConfig"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.deleteVersionControlConfig(
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.deleteVersionControlConfig(
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('deleteWebhookConfigurations', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -2193,6 +2289,38 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.deployCommit(
                     // deployCommitRequest DeployCommitRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('deployRevision', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "deployRevision"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.deployRevision(
+                    // deployRevisionRequest DeployRevisionRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.deployRevision(
+                    // deployRevisionRequest DeployRevisionRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);
@@ -2955,6 +3083,8 @@ describe('ThoughtSpotRestApi', function() {
                     // offset offset
                         , 
                     // skipEmpty skip_empty
+                        , 
+                    // spotterExperienceVersion spotter_experience_version
                        
                 )
               } catch (er) {
@@ -2969,6 +3099,8 @@ describe('ThoughtSpotRestApi', function() {
                     // offset offset
                         , 
                     // skipEmpty skip_empty
+                        , 
+                    // spotterExperienceVersion spotter_experience_version
                        
                   )
                 ).to.be.rejectedWith(Error);
@@ -3886,6 +4018,38 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('promoteBranch', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "promoteBranch"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.promoteBranch(
+                    // promoteBranchRequest PromoteBranchRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.promoteBranch(
+                    // promoteBranchRequest PromoteBranchRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('publishMetadata', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -4009,6 +4173,38 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.resetUserPassword(
                     // resetUserPasswordRequest ResetUserPasswordRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('restoreRevision', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "restoreRevision"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.restoreRevision(
+                    // restoreRevisionRequest RestoreRevisionRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.restoreRevision(
+                    // restoreRevisionRequest RestoreRevisionRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);
@@ -4986,6 +5182,66 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('searchVersionControlConfigs', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "searchVersionControlConfigs"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.searchVersionControlConfigs(
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.searchVersionControlConfigs(
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('searchVersionControlRuns', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "searchVersionControlRuns"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.searchVersionControlRuns(
+                    // searchVersionControlRunsRequest SearchVersionControlRunsRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.searchVersionControlRuns(
+                    // searchVersionControlRunsRequest SearchVersionControlRunsRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('searchWebhookConfigurations', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -5407,7 +5663,9 @@ describe('ThoughtSpotRestApi', function() {
               try {
                 data = await instance.stopConversation(
                     // conversationIdentifier conversation_identifier
-                    test.Path_Variables.conversation_identifier    
+                    test.Path_Variables.conversation_identifier     , 
+                    // stopConversationRequest StopConversationRequest
+                     test.Body   
                 )
               } catch (er) {
                 console.error(er, "Response", data)
@@ -5417,7 +5675,9 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.stopConversation(
                     // conversationIdentifier conversation_identifier
-                    test.Path_Variables.conversation_identifier    
+                    test.Path_Variables.conversation_identifier     , 
+                    // stopConversationRequest StopConversationRequest
+                     test.Body   
                   )
                 ).to.be.rejectedWith(Error);
             }
@@ -6370,6 +6630,8 @@ describe('ThoughtSpotRestApi', function() {
                         , 
                     // navigationPanel navigation_panel
                         , 
+                    // appColorTheme app_color_theme
+                        , 
                     // chartColorPalette chart_color_palette
                         , 
                     // embeddedFooterText embedded_footer_text
@@ -6395,6 +6657,8 @@ describe('ThoughtSpotRestApi', function() {
                     // resetOptions reset_options
                         , 
                     // navigationPanel navigation_panel
+                        , 
+                    // appColorTheme app_color_theme
                         , 
                     // chartColorPalette chart_color_palette
                         , 
@@ -6681,6 +6945,38 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.updateVariableValues(
                     // updateVariableValuesRequest UpdateVariableValuesRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('updateVersionControlConfig', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "updateVersionControlConfig"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.updateVersionControlConfig(
+                    // updateVersionControlConfigRequest UpdateVersionControlConfigRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.updateVersionControlConfig(
+                    // updateVersionControlConfigRequest UpdateVersionControlConfigRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);

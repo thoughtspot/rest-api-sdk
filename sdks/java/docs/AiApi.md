@@ -191,7 +191,7 @@ All URIs are relative to *CLUSTER_URL*
 
 <a id="deleteConversation"></a>
 # **deleteConversation**
-> deleteConversation(conversationIdentifier)
+> deleteConversation(conversationIdentifier, spotterExperienceVersion)
 
 
 
@@ -202,6 +202,7 @@ All URIs are relative to *CLUSTER_URL*
 | Name | Type |
 |------------- | ------------- |
 | **conversationIdentifier** | **String**
+| **spotterExperienceVersion** | **String**
 
 ### Return type
 
@@ -372,7 +373,7 @@ This endpoint does not need any parameter.
 
 <a id="getConversationList"></a>
 # **getConversationList**
-> AgentConversationHistoryResponse getConversationList(limit, offset, skipEmpty)
+> AgentConversationHistoryResponse getConversationList(limit, offset, skipEmpty, spotterExperienceVersion)
 
 
 
@@ -385,6 +386,7 @@ This endpoint does not need any parameter.
 | **limit** | **Integer**
 | **offset** | **Integer**
 | **skipEmpty** | **Boolean**
+| **spotterExperienceVersion** | **String**
 
 ### Return type
 
@@ -857,7 +859,7 @@ This endpoint does not need any parameter.
 
 <a id="sendAgentConversationMessageStreaming"></a>
 # **sendAgentConversationMessageStreaming**
-> SendAgentMessageResponse sendAgentConversationMessageStreaming(conversationIdentifier, sendAgentConversationMessageStreamingRequest)
+> SendAgentConversationMessageStreaming200Response sendAgentConversationMessageStreaming(conversationIdentifier, sendAgentConversationMessageStreamingRequest)
 
 
 
@@ -872,7 +874,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**SendAgentMessageResponse**](SendAgentMessageResponse.md)
+[**SendAgentConversationMessageStreaming200Response**](SendAgentConversationMessageStreaming200Response.md)
 
 ### Authorization
 
@@ -1192,7 +1194,7 @@ null (empty response body)
 
 <a id="stopConversation"></a>
 # **stopConversation**
-> stopConversation(conversationIdentifier)
+> stopConversation(conversationIdentifier, stopConversationRequest)
 
 
 
@@ -1203,6 +1205,7 @@ null (empty response body)
 | Name | Type |
 |------------- | ------------- |
 | **conversationIdentifier** | **String**
+| **stopConversationRequest** | [**StopConversationRequest**](StopConversationRequest.md)
 
 ### Return type
 
@@ -1214,7 +1217,7 @@ null (empty response body)
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

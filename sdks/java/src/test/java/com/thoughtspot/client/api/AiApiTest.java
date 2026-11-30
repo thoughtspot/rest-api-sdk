@@ -38,6 +38,7 @@ import com.thoughtspot.client.model.ResponseMessage;
 import com.thoughtspot.client.model.SearchAnalystsRequest;
 import com.thoughtspot.client.model.SearchUsageDataRequest;
 import com.thoughtspot.client.model.SendAgentConversationMessageRequest;
+import com.thoughtspot.client.model.SendAgentConversationMessageStreaming200Response;
 import com.thoughtspot.client.model.SendAgentConversationMessageStreamingRequest;
 import com.thoughtspot.client.model.SendAgentMessageRequest;
 import com.thoughtspot.client.model.SendAgentMessageResponse;
@@ -49,6 +50,7 @@ import com.thoughtspot.client.model.ShareAnalystRequest;
 import com.thoughtspot.client.model.ShareConversationRequest;
 import com.thoughtspot.client.model.SharedConversationResponse;
 import com.thoughtspot.client.model.SingleAnswerRequest;
+import com.thoughtspot.client.model.StopConversationRequest;
 import com.thoughtspot.client.model.UpdateAnalystRequest;
 import com.thoughtspot.client.model.UpdateConversationRequest;
 import com.thoughtspot.client.model.UpdateUsageDataRequest;
@@ -127,7 +129,8 @@ public class AiApiTest {
     @Test
     public void deleteConversationTest() throws ApiException {
         String conversationIdentifier = null;
-        api.deleteConversation(conversationIdentifier);
+        String spotterExperienceVersion = null;
+        api.deleteConversation(conversationIdentifier, spotterExperienceVersion);
         // TODO: test validations
     }
 
@@ -188,7 +191,8 @@ public class AiApiTest {
         Integer limit = null;
         Integer offset = null;
         Boolean skipEmpty = null;
-        AgentConversationHistoryResponse response = api.getConversationList(limit, offset, skipEmpty);
+        String spotterExperienceVersion = null;
+        AgentConversationHistoryResponse response = api.getConversationList(limit, offset, skipEmpty, spotterExperienceVersion);
         // TODO: test validations
     }
 
@@ -459,7 +463,8 @@ public class AiApiTest {
     @Test
     public void stopConversationTest() throws ApiException {
         String conversationIdentifier = null;
-        api.stopConversation(conversationIdentifier);
+        StopConversationRequest stopConversationRequest = null;
+        api.stopConversation(conversationIdentifier, stopConversationRequest);
         // TODO: test validations
     }
 

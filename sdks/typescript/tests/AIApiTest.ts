@@ -163,7 +163,9 @@ describe('AIApi', function() {
               try {
                 data = await instance.deleteConversation(
                     // conversationIdentifier conversation_identifier
-                    test.Path_Variables.conversation_identifier    
+                    test.Path_Variables.conversation_identifier     , 
+                    // spotterExperienceVersion spotter_experience_version
+                       
                 )
               } catch (er) {
                 console.error(er, "Response", data)
@@ -173,7 +175,9 @@ describe('AIApi', function() {
                 await expect(
                   instance.deleteConversation(
                     // conversationIdentifier conversation_identifier
-                    test.Path_Variables.conversation_identifier    
+                    test.Path_Variables.conversation_identifier     , 
+                    // spotterExperienceVersion spotter_experience_version
+                       
                   )
                 ).to.be.rejectedWith(Error);
             }
@@ -323,6 +327,8 @@ describe('AIApi', function() {
                     // offset offset
                         , 
                     // skipEmpty skip_empty
+                        , 
+                    // spotterExperienceVersion spotter_experience_version
                        
                 )
               } catch (er) {
@@ -337,6 +343,8 @@ describe('AIApi', function() {
                     // offset offset
                         , 
                     // skipEmpty skip_empty
+                        , 
+                    // spotterExperienceVersion spotter_experience_version
                        
                   )
                 ).to.be.rejectedWith(Error);
@@ -1059,7 +1067,9 @@ describe('AIApi', function() {
               try {
                 data = await instance.stopConversation(
                     // conversationIdentifier conversation_identifier
-                    test.Path_Variables.conversation_identifier    
+                    test.Path_Variables.conversation_identifier     , 
+                    // stopConversationRequest StopConversationRequest
+                     test.Body   
                 )
               } catch (er) {
                 console.error(er, "Response", data)
@@ -1069,7 +1079,9 @@ describe('AIApi', function() {
                 await expect(
                   instance.stopConversation(
                     // conversationIdentifier conversation_identifier
-                    test.Path_Variables.conversation_identifier    
+                    test.Path_Variables.conversation_identifier     , 
+                    // stopConversationRequest StopConversationRequest
+                     test.Body   
                   )
                 ).to.be.rejectedWith(Error);
             }

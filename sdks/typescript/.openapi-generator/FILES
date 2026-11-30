@@ -11,7 +11,7 @@ apis/CustomCalendarsApi.ts
 apis/DBTApi.ts
 apis/DataApi.ts
 apis/EmailCustomizationApi.ts
-apis/FeatureManagementApi.ts
+apis/FeatureDelegationApi.ts
 apis/GroupsApi.ts
 apis/InputTablesApi.ts
 apis/JobsApi.ts
@@ -32,6 +32,7 @@ apis/ThoughtSpotRestApi.ts
 apis/UsersApi.ts
 apis/VariableApi.ts
 apis/VersionControlApi.ts
+apis/VersionControlV2Api.ts
 apis/WebhooksApi.ts
 apis/baseapi.ts
 apis/exception.ts
@@ -48,7 +49,7 @@ docs/CustomCalendarsApi.md
 docs/DBTApi.md
 docs/DataApi.md
 docs/EmailCustomizationApi.md
-docs/FeatureManagementApi.md
+docs/FeatureDelegationApi.md
 docs/GroupsApi.md
 docs/InputTablesApi.md
 docs/JobsApi.md
@@ -69,6 +70,7 @@ docs/ThoughtSpotRestApi.md
 docs/UsersApi.md
 docs/VariableApi.md
 docs/VersionControlApi.md
+docs/VersionControlV2Api.md
 docs/WebhooksApi.md
 git_push.sh
 http/http.ts
@@ -94,7 +96,18 @@ models/AdvancedChartVisualizationFontRecord.ts
 models/AgentConversation.ts
 models/AgentConversationHistoryResponse.ts
 models/AgentConversationList.ts
+models/AgentEvent.ts
+models/AgentEventContent.ts
+models/AgentEventPart.ts
 models/AgentInstructions.ts
+models/AgentMessagesResponse.ts
+models/AgentProgress.ts
+models/AgentStreamDone.ts
+models/AgentStreamError.ts
+models/AgentStreamFrame.ts
+models/AgentToolCall.ts
+models/AgentToolResult.ts
+models/AgentTurnResponse.ts
 models/Analyst.ts
 models/AnalystDeleteResponse.ts
 models/AnalystItem.ts
@@ -111,6 +124,7 @@ models/AnswerDataResponse.ts
 models/AnswerDetails.ts
 models/AnswerPngOptionsInput.ts
 models/AnswerResponseItem.ts
+models/AppColorThemeInput.ts
 models/AssignChangeAuthorRequest.ts
 models/AssignTagRequest.ts
 models/AssociateMetadataInput.ts
@@ -188,6 +202,7 @@ models/CreateAgentConversationRequest.ts
 models/CreateAnalystRequest.ts
 models/CreateCalendarRequest.ts
 models/CreateCollectionRequest.ts
+models/CreateCommitRequest.ts
 models/CreateConfigRequest.ts
 models/CreateConnectionConfigurationRequest.ts
 models/CreateConnectionRequest.ts
@@ -206,6 +221,7 @@ models/CreateTagRequest.ts
 models/CreateUserGroupRequest.ts
 models/CreateUserRequest.ts
 models/CreateVariableRequest.ts
+models/CreateVersionControlConfigRequest.ts
 models/CreateWebhookConfigurationRequest.ts
 models/CronExpression.ts
 models/CronExpressionInput.ts
@@ -243,6 +259,7 @@ models/DeleteVariablesRequest.ts
 models/DeleteWebhookConfigurationsRequest.ts
 models/DeployCommitRequest.ts
 models/DeployResponse.ts
+models/DeployRevisionRequest.ts
 models/EntityHeader.ts
 models/ErrorResponse.ts
 models/EurekaDataSourceSuggestionResponse.ts
@@ -395,6 +412,7 @@ models/PrincipalRefInput.ts
 models/PrincipalsInput.ts
 models/PrincipalsListItem.ts
 models/PrincipalsListItemInput.ts
+models/PromoteBranchRequest.ts
 models/PublicFileInfo.ts
 models/PublishMetadataListItem.ts
 models/PublishMetadataRequest.ts
@@ -422,6 +440,7 @@ models/ResponseScheduleRun.ts
 models/ResponseSuccessfulEntities.ts
 models/ResponseSuccessfulEntity.ts
 models/ResponseWorksheetToModelConversion.ts
+models/RestoreRevisionRequest.ts
 models/RevertCommitRequest.ts
 models/RevertResponse.ts
 models/RevertedMetadata.ts
@@ -477,6 +496,7 @@ models/SearchUsageDataRequest.ts
 models/SearchUserGroupsRequest.ts
 models/SearchUsersRequest.ts
 models/SearchVariablesRequest.ts
+models/SearchVersionControlRunsRequest.ts
 models/SearchWebhookConfigurationsRequest.ts
 models/SecuritySettingsClusterPreferences.ts
 models/SecuritySettingsClusterPreferencesInput.ts
@@ -492,6 +512,8 @@ models/SemanticIntegrationSearchResponse.ts
 models/SemanticIntegrationSortOptions.ts
 models/SemanticIntegrationTagReference.ts
 models/SendAgentConversationMessageRequest.ts
+models/SendAgentConversationMessageResponse.ts
+models/SendAgentConversationMessageStreaming200Response.ts
 models/SendAgentConversationMessageStreamingRequest.ts
 models/SendAgentMessageRequest.ts
 models/SendAgentMessageResponse.ts
@@ -512,10 +534,12 @@ models/SortOptions.ts
 models/SortingOptions.ts
 models/SqlQuery.ts
 models/SqlQueryResponse.ts
+models/StopConversationRequest.ts
 models/StorageConfig.ts
 models/StorageConfigInput.ts
 models/StorageDestination.ts
 models/StorageDestinationInput.ts
+models/StyleAppColorTheme.ts
 models/StyleChartColorPalette.ts
 models/StyleColorEntry.ts
 models/StyleColorEntryInput.ts
@@ -587,6 +611,7 @@ models/UpdateUserGroupRequest.ts
 models/UpdateUserRequest.ts
 models/UpdateVariableRequest.ts
 models/UpdateVariableValuesRequest.ts
+models/UpdateVersionControlConfigRequest.ts
 models/UpdateWebhookConfigurationRequest.ts
 models/UsageData.ts
 models/UsageDataForUserResponse.ts
@@ -616,6 +641,26 @@ models/VariableUpdateAssignmentInput.ts
 models/VariableUpdateScopeInput.ts
 models/VariableValue.ts
 models/VariableValues.ts
+models/VersionControlBranchDivergence.ts
+models/VersionControlCommitObjectInput.ts
+models/VersionControlCommitResponse.ts
+models/VersionControlConfig.ts
+models/VersionControlConfigList.ts
+models/VersionControlCredentialInput.ts
+models/VersionControlCredentialStatus.ts
+models/VersionControlDeployResponse.ts
+models/VersionControlFileChanges.ts
+models/VersionControlObjectInput.ts
+models/VersionControlObjectResult.ts
+models/VersionControlOrgBranch.ts
+models/VersionControlPrincipal.ts
+models/VersionControlPromoteSourceInput.ts
+models/VersionControlPromoteStrategyInput.ts
+models/VersionControlPromotionResponse.ts
+models/VersionControlRestoreResponse.ts
+models/VersionControlRevisionDetails.ts
+models/VersionControlRunList.ts
+models/VersionControlRunStatus.ts
 models/VisualizationFontsInput.ts
 models/WebhookAuthApiKey.ts
 models/WebhookAuthApiKeyInput.ts
@@ -653,7 +698,7 @@ tests/CustomCalendarsApiTest.ts
 tests/DBTApiTest.ts
 tests/DataApiTest.ts
 tests/EmailCustomizationApiTest.ts
-tests/FeatureManagementApiTest.ts
+tests/FeatureDelegationApiTest.ts
 tests/GroupsApiTest.ts
 tests/InputTablesApiTest.ts
 tests/JobsApiTest.ts
@@ -674,6 +719,7 @@ tests/ThoughtSpotRestApiTest.ts
 tests/UsersApiTest.ts
 tests/VariableApiTest.ts
 tests/VersionControlApiTest.ts
+tests/VersionControlV2ApiTest.ts
 tests/WebhooksApiTest.ts
 tsconfig.json
 types/ObjectParamAPI.ts

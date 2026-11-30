@@ -546,6 +546,25 @@ paths:
         \ ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n\n"
       operationId: deleteConversation
       parameters:
+      - description: "Version of the Spotter experience the conversation runs on.\
+          \ A\nconversation stays on the version that created it, so pass the value\
+          \ used\nwhen it was created.\n- `V1` (default): the Spotter conversation\
+          \ API available before\n  26.12.0.cl. Used when the parameter is omitted.\n\
+          - `V2`: the new Spotter experience, the same one behind the Liveboard side\n\
+          \  panel (New); new Spotter capabilities ship here. Requires a cluster admin\n\
+          \  to set Spotter 3 Liveboard experience to Liveboard side panel (New);\n\
+          \  otherwise the request returns a 400. \n  Version: 26.12.0.cl or later\n"
+        explode: true
+        in: query
+        name: spotter_experience_version
+        required: false
+        schema:
+          default: V1
+          enum:
+          - V1
+          - V2
+          type: string
+        style: form
       - description: Unique identifier of the conversation to delete.
         explode: false
         in: path
@@ -1522,6 +1541,25 @@ paths:
         schema:
           default: true
           type: boolean
+        style: form
+      - description: "Version of the Spotter experience whose conversations to list.\
+          \ Each version\nlists only the conversations created on it.\n- `V1` (default):\
+          \ the Spotter conversation API available before\n  26.12.0.cl. Used when\
+          \ the parameter is omitted.\n- `V2`: the new Spotter experience, the same\
+          \ one behind the Liveboard side\n  panel (New); new Spotter capabilities\
+          \ ship here. Requires a cluster admin\n  to set Spotter 3 Liveboard experience\
+          \ to Liveboard side panel (New);\n  otherwise the request returns a 400.\
+          \ \n  Version: 26.12.0.cl or later\n"
+        explode: true
+        in: query
+        name: spotter_experience_version
+        required: false
+        schema:
+          default: V1
+          enum:
+          - V1
+          - V2
+          type: string
         style: form
       responses:
         "200":
@@ -3060,7 +3098,10 @@ paths:
 
       operationId: sendAgentConversationMessage
       parameters:
-      - description: Unique identifier for the conversation (used to track context)
+      - description: |-
+          Unique identifier of the conversation. Optional: on V2, omit
+          this path segment to start a new conversation; its identifier is returned
+          in the response and the `x-conversation-identifier` header.
         explode: false
         in: path
         name: conversation_identifier
@@ -3518,7 +3559,10 @@ paths:
 
       operationId: sendAgentConversationMessageStreaming
       parameters:
-      - description: Unique identifier for the conversation (used to track context)
+      - description: |-
+          Unique identifier of the conversation. Optional: on V2, omit
+          this path segment to start a new conversation; its identifier is returned
+          in the response and the `x-conversation-identifier` header.
         explode: false
         in: path
         name: conversation_identifier
@@ -3652,13 +3696,12 @@ paths:
                   - done:
                       conversation_identifier: "5612260428840173568"
               schema:
-                $ref: '#/components/schemas/SendAgentMessageResponse'
+                $ref: '#/components/schemas/sendAgentConversationMessageStreaming_200_response'
           description: Common successful response
         "201":
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/SendAgentMessageResponse'
+              schema: {}
           description: Common error response
         "400":
           content:
@@ -4486,6 +4529,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StopConversationRequest'
+        required: false
       responses:
         "204":
           description: Successfully stopped the in-progress agent conversation response
@@ -4517,6 +4566,7 @@ paths:
       tags:
       - AI
       - ThoughtSpotRest
+      x-content-type: application/json
       x-accepts:
       - application/json
   /api/rest/2.0/ai/agent/analysts/{analyst_identifier}/update:
@@ -5920,7 +5970,25 @@ paths:
         required: true
       responses:
         "204":
-          description: User login successful.
+          description: User login successful. Carries the location header when redirect_url
+            was supplied with no_url_redirection
+          headers:
+            Location:
+              description: Resolved redirect URL. Present only when redirect_url was
+                supplied with no_url_redirection
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "302":
+          description: Redirect to the specified redirect_url
+          headers:
+            Location:
+              description: Resolved redirect URL
+              explode: false
+              schema:
+                type: string
+              style: simple
         "400":
           content:
             application/json:
@@ -8247,6 +8315,7 @@ paths:
       - application/json
   /api/rest/2.0/customization/custom-actions:
     post:
+      deprecated: true
       description: "\n Version: 9.6.0.cl or later\n\n\n**Note:** This API endpoint\
         \ is deprecated from 26.12.0.cl and will be removed from ThoughtSpot in 27.6.0.cl.\
         \ Use [code-based custom actions](https://developers.thoughtspot.com/docs/code-based-custom-action)\
@@ -8368,6 +8437,7 @@ paths:
       - application/json
   /api/rest/2.0/customization/custom-actions/{custom_action_identifier}/delete:
     post:
+      deprecated: true
       description: |2+
 
          Version: 9.6.0.cl or later
@@ -8469,6 +8539,7 @@ paths:
       - application/json
   /api/rest/2.0/customization/custom-actions/search:
     post:
+      deprecated: true
       description: |2+
 
          Version: 9.6.0.cl or later
@@ -8574,6 +8645,7 @@ paths:
       - application/json
   /api/rest/2.0/customization/custom-actions/{custom_action_identifier}/update:
     post:
+      deprecated: true
       description: |2+
 
          Version: 9.6.0.cl or later
@@ -10449,7 +10521,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: Feature management not enabled.
+          description: Feature delegation not enabled.
         "500":
           content:
             application/json:
@@ -10457,7 +10529,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
       tags:
-      - Feature Management
+      - Feature Delegation
       - ThoughtSpotRest
       x-content-type: application/json
       x-accepts:
@@ -10595,7 +10667,7 @@ paths:
                         debug: Feature 'orion.__does_not_exist__' not found in config.
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: Feature not found or feature management not enabled.
+          description: Feature not found or feature delegation not enabled.
         "500":
           content:
             application/json:
@@ -10603,7 +10675,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
       tags:
-      - Feature Management
+      - Feature Delegation
       - ThoughtSpotRest
       x-content-type: application/json
       x-accepts:
@@ -10752,7 +10824,7 @@ paths:
                         debug: Feature 'orion.__does_not_exist__' not found in config.
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-          description: Feature not found or feature management not enabled.
+          description: Feature not found or feature delegation not enabled.
         "500":
           content:
             application/json:
@@ -10760,7 +10832,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
       tags:
-      - Feature Management
+      - Feature Delegation
       - ThoughtSpotRest
       x-content-type: application/json
       x-accepts:
@@ -20817,6 +20889,9 @@ paths:
               navigation_panel:
                 contentType: application/json
                 style: form
+              app_color_theme:
+                contentType: application/json
+                style: form
               chart_color_palette:
                 contentType: application/json
                 style: form
@@ -24665,6 +24740,799 @@ paths:
           description: Unexpected error
       tags:
       - Version Control
+      - ThoughtSpotRest
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/commit:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Starts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.
+
+        Admission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: createCommit
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommitRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  description: Commit run admitted; read per-object outcomes from
+                    run search
+                  value:
+                    run_id: 7c5d0b22-9a48-4de3-b0c1-2f8ab6119d07
+                    accepted_time_in_millis: 1783500062000
+                    author:
+                      id: 8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b
+                      name: svc-version-control
+              schema:
+                $ref: '#/components/schemas/VersionControlCommitResponse'
+          description: "The request was admitted and the versioning run has started.\
+            \ The body is a receipt, not a result: nothing is committed or pushed\
+            \ yet."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Invalid request, and nothing was admitted. Covers a malformed\
+            \ body, object ids not enabled, an object that does not resolve or has\
+            \ no object id, a name given without its type, a type that does not match\
+            \ the object, a paused repository, and an org whose disabled_operations\
+            \ holds COMMIT. error.message names the reason."
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The caller's org has no version control configuration.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict. A name matches more than one object of the given
+            type; name the object by GUID or object id instead.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unexpected error
+      tags:
+      - Version Control V2
+      - ThoughtSpotRest
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/config/create:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Configures version control for your Org, connecting it to a Git repository and the branch that versioning runs commit to.
+
+        Use this once per Org before any commit, deploy or restore. To stop versioning without discarding the settings, send `disabled_operations` on the update endpoint instead of deleting the configuration.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: createVersionControlConfig
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVersionControlConfigRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  description: "Org connected to a GitHub repository, with both operations\
+                    \ enabled"
+                  value:
+                    org:
+                      id: 823630514
+                      name: dev-org
+                    provider: GITHUB
+                    repository_url: https://github.com/example-org/example-repo.git
+                    commit_branch: dev
+                    root_dir: analytics/dev
+                    credential:
+                      type: ACCESS_TOKEN
+                      username: svc-version-control
+                    disabled_operations: []
+                    created_by:
+                      id: 8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b
+                      name: svc-version-control
+                    creation_time_in_millis: 1785495800000
+                    last_modified_by:
+                      id: 8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b
+                      name: svc-version-control
+                    modification_time_in_millis: 1786612365000
+              schema:
+                $ref: '#/components/schemas/VersionControlConfig'
+          description: The stored configuration.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Invalid request.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Conflict. The org is already configured, another org already\
+            \ commits to this repository and branch, or the org is still served by\
+            \ the legacy Callosum VCS surface."
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unexpected error
+      tags:
+      - Version Control V2
+      - ThoughtSpotRest
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/config/delete:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Revokes version control for your Org. The configuration is deleted, the stored credential is destroyed, and any versioning run in flight for the Org fails.
+
+        Use this to disconnect an Org from its repository for good. To stop versioning but keep the settings and credential, set `disabled_operations` on the update endpoint instead.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: deleteVersionControlConfig
+      parameters: []
+      responses:
+        "204":
+          description: Successfully revoked version control for the Org.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Operation failed
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Operation failed
+      tags:
+      - Version Control V2
+      - ThoughtSpotRest
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/deploy:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Starts a run that imports repository content from the branch your Org versions to into the Org itself. The run is asynchronous: the response is an admission receipt carrying a `run_id` and the pinned revision.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: deployRevision
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeployRevisionRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  description: Delta deploy admitted against the head of the configured
+                    branch
+                  value:
+                    run_id: 7c5d0b22-9a48-4de3-b0c1-2f8ab6119d07
+                    target_deployment_revision: 4f9e2b7c1d3a5e8f0b2c4d6a8e0f1b3c5d7e9a1b
+                    last_deployed_revision: a1b2c3d4e5f60718293a4b5c6d7e8f9012345678
+                    accepted_time_in_millis: 1783500062000
+              schema:
+                $ref: '#/components/schemas/VersionControlDeployResponse'
+          description: "The request was admitted and the deploy run has started. The\
+            \ body is a receipt, not a result: nothing is imported yet."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Invalid request, and nothing was admitted. Covers a malformed\
+            \ body, an unknown, ambiguous or unreachable target_revision, a paused\
+            \ repository, and an org whose disabled_operations holds DEPLOY. error.message\
+            \ names the reason."
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The caller's org has no version control configuration.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Conflict. Another deploy, restore or versioning run is already\
+            \ in flight for the caller's org. Nothing was started; retry once it finishes."
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unexpected error
+      tags:
+      - Version Control V2
+      - ThoughtSpotRest
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/branch/promote:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Merges content from another Org's branch, or from a branch named directly, into the branch your Org versions to, and pushes the result. This is a repository-only operation: no Org's live content changes until a deploy.
+
+        `dry_run` defaults to true, so a request that omits it reports what would change and writes nothing. Name the source by Org or by branch; a branch must be the one some Org in your repository versions to, and the source Org must use the same repository as yours. Promoting from any Org other than your own also requires tenant administration privilege, or `ADMINISTRATION` privilege in the source Org.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: promoteBranch
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromoteBranchRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  description: Dry run reporting what a merge from dev into prod would
+                    change
+                  value:
+                    source:
+                      org:
+                        id: 823630514
+                        name: dev-org
+                      branch: dev
+                    target:
+                      org:
+                        id: 912847563
+                        name: prod-org
+                      branch: prod
+                    branch_divergence:
+                      ahead_by: 3
+                      behind_by: 1
+                    file_changes:
+                      total_count: 3
+                      added:
+                      - liveboards/revenue_dashboard_q3.liveboard.tml
+                      modified:
+                      - answers/top_accounts.answer.tml
+                      deleted:
+                      - answers/retired_metric.answer.tml
+                      conflicts: []
+                example_2:
+                  description: "Real promotion (dry_run false) merging dev into prod,\
+                    \ with the resulting revision"
+                  value:
+                    source:
+                      org:
+                        id: 823630514
+                        name: dev-org
+                      branch: dev
+                    target:
+                      org:
+                        id: 912847563
+                        name: prod-org
+                      branch: prod
+                    branch_divergence:
+                      ahead_by: 3
+                      behind_by: 1
+                    revision_details:
+                      revision: 9c1d4e7a2b8f0c3d5e6a1b4f7c9e2d0a8b3f5c71
+                      message: Promote dev into prod
+                      committed_time_in_millis: 1783500062000
+                      author:
+                        id: 8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b
+                        name: svc-version-control
+                    file_changes:
+                      total_count: 3
+                      added:
+                      - liveboards/revenue_dashboard_q3.liveboard.tml
+                      modified:
+                      - answers/top_accounts.answer.tml
+                      deleted:
+                      - answers/retired_metric.answer.tml
+                      conflicts: []
+              schema:
+                $ref: '#/components/schemas/VersionControlPromotionResponse'
+          description: "The promotion was carried out, or with dry_run true would\
+            \ have been. Conflicting content appears here only when conflict_policy\
+            \ resolved it."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "The promotion could not be carried out, and nothing was written.\
+            \ Covers a source that names both or neither of an org and a branch, a\
+            \ cherry-pick with no source_revision, a source org that versions to a\
+            \ different repository, a source_branch that no org in the caller's repository\
+            \ versions to, an unknown branch or commit, content that conflicts while\
+            \ conflict_policy is FAIL_REQUEST, which is equally a 400 on a dry run\
+            \ because the real promotion could not have completed either, branches\
+            \ with unrelated histories, and a target branch the provider protects.\
+            \ error.message names the reason."
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access. Also returned when the caller is neither
+            a tenant administrator nor an administrator of the source org.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "An org involved has no version control configuration: the\
+            \ caller's org, which then has no branch to promote into, or the org named\
+            \ by source.org_identifier, which then has none to promote from."
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unexpected error
+      tags:
+      - Version Control V2
+      - ThoughtSpotRest
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/commit/restore:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Starts a run that restores the branch your Org versions to, and the Org itself, to an earlier revision. The revision must be reachable from the configured branch and must not be its head. The run is asynchronous and returns an admission receipt carrying a `run_id`.
+
+        Use this to roll an Org back to a known-good revision. It both commits and deploys, so it carries the same consequences as a deploy: the Org is overwritten, and objects whose files are not present at the target revision are deleted.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: restoreRevision
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RestoreRevisionRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  description: Restore admitted; the restore commit appears in run
+                    search once pushed
+                  value:
+                    run_id: 7c5d0b22-9a48-4de3-b0c1-2f8ab6119d07
+                    target_revision: 4f9e2b7c1d3a5e8f0b2c4d6a8e0f1b3c5d7e9a1b
+                    accepted_time_in_millis: 1783500062000
+              schema:
+                $ref: '#/components/schemas/VersionControlRestoreResponse'
+          description: "The request was admitted and the restore run has started.\
+            \ The body is a receipt, not a result: nothing is committed or imported\
+            \ yet."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Invalid request, and nothing was admitted. Covers a malformed\
+            \ body, a target_revision that is unknown, ambiguous, unreachable from\
+            \ the branch or is its head, a paused repository, and an org whose disabled_operations\
+            \ holds COMMIT or DEPLOY. error.message names the reason."
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: The caller's org has no version control configuration.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Conflict. Another restore, deploy or versioning run is already\
+            \ in flight for the caller's org. Nothing was started; retry once it finishes."
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unexpected error
+      tags:
+      - Version Control V2
+      - ThoughtSpotRest
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/config/search:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Returns your Org's version control configuration, or an empty list when the Org is not configured. The stored credential is never included; only its type and username are reported.
+
+        Use this to confirm which repository and branch an Org versions to before starting a run. The response is a list because the scope will widen to several Orgs in a later release.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: searchVersionControlConfigs
+      parameters: []
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  description: The caller's Org configuration
+                  value:
+                    configs:
+                    - org:
+                        id: 823630514
+                        name: dev-org
+                      provider: GITHUB
+                      repository_url: https://github.com/example-org/example-repo.git
+                      commit_branch: dev
+                      root_dir: analytics/dev
+                      credential:
+                        type: ACCESS_TOKEN
+                        username: svc-version-control
+                      disabled_operations: []
+                      created_by:
+                        id: 8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b
+                        name: svc-version-control
+                      creation_time_in_millis: 1785495800000
+                      last_modified_by:
+                        id: 8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b
+                        name: svc-version-control
+                      modification_time_in_millis: 1786612365000
+              schema:
+                $ref: '#/components/schemas/VersionControlConfigList'
+          description: Zero or one configuration.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Invalid request.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unexpected error
+      tags:
+      - Version Control V2
+      - ThoughtSpotRest
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/runs/search:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Returns the commit, deploy and restore runs for your Org, newest first, each with its current state and its per-object outcomes. This is the only place per-object results are reported: a commit, deploy or restore receipt carries only a `run_id`.
+
+        Use this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org's commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: searchVersionControlRuns
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchVersionControlRunsRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  description: "A commit run that partially succeeded, with its per-object\
+                    \ outcomes"
+                  value:
+                    runs:
+                    - id: 7c5d0b22-9a48-4de3-b0c1-2f8ab6119d07
+                      type: COMMIT
+                      state: PARTIAL_SUCCESS
+                      message: 1 of 2 requested objects committed
+                      accepted_time_in_millis: 1783500062000
+                      end_time_in_millis: 1783500064500
+                      author:
+                        id: 8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b
+                        name: svc-version-control
+                      branch: dev
+                      revision: 4f9e2b7c1d3a5e8f0b2c4d6a8e0f1b3c5d7e9a1b
+                      objects:
+                      - obj_id: Revenue-Dashboard-d7f3a1c8
+                        type: LIVEBOARD
+                        file_name: liveboard/Revenue-Dashboard-d7f3a1c8.liveboard.tml
+                        action: UPDATE
+                        status: SUCCESS
+                        is_dependency: false
+                      - obj_id: Q3-Pipeline-b2c4d6a8
+                        type: ANSWER
+                        status: FAILED
+                        message: Cannot download TML due to lack of access to objects.
+                        is_dependency: false
+                      - obj_id: Sales-Model-a4e6c8d0
+                        type: LOGICAL_TABLE
+                        file_name: model/Sales-Model-a4e6c8d0.model.tml
+                        action: UPDATE
+                        status: SUCCESS
+                        is_dependency: true
+                    last_batch: true
+              schema:
+                $ref: '#/components/schemas/VersionControlRunList'
+          description: "The runs' current outcomes. A run identifier that does not\
+            \ exist in the caller's org is left out, not reported as an error."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Invalid request. Covers a malformed body, a run identifier\
+            \ that is not a UUID, more than 100 run_identifiers, more than 50 objects,\
+            \ an object identifier that is not a well-formed object id, an object\
+            \ type other than LIVEBOARD, ANSWER, LOGICAL_TABLE, LOGICAL_COLUMN or\
+            \ TEMPLATE_VARIABLE, an unknown run_type, and a record_offset or record_size\
+            \ out of range."
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unexpected error
+      tags:
+      - Version Control V2
+      - ThoughtSpotRest
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/rest/2.0/version-control/config/update:
+    post:
+      description: |2+
+
+        Version: 26.12.0.cl or later
+
+
+        Changes your Org's version control configuration. Every field is optional and an omitted field keeps its stored value, so nothing is reset by leaving it out.
+
+        Use this to rotate a credential, move to a different branch, or turn individual operations off through `disabled_operations`. Changing the provider, repository, branch, directory or credential fails any versioning run already in flight.
+
+        Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
+
+
+
+
+
+      operationId: updateVersionControlConfig
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVersionControlConfigRequest'
+        required: true
+      responses:
+        "204":
+          description: Successfully updated the version control configuration for
+            the Org.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Operation failed
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Operation failed
+      tags:
+      - Version Control V2
       - ThoughtSpotRest
       x-content-type: application/json
       x-accepts:
@@ -28815,6 +29683,439 @@ components:
           nullable: true
           type: string
       type: object
+    VersionControlConfigList:
+      description: The configurations you can read. Zero or one while the scope is
+        your own Org.
+      example:
+        configs:
+        - root_dir: root_dir
+          credential:
+            type: ACCESS_TOKEN
+            username: username
+          disabled_operations:
+          - COMMIT
+          - COMMIT
+          creation_time_in_millis: 0.8008282
+          org:
+            name: name
+            id: 6
+          provider: GITHUB
+          commit_branch: commit_branch
+          modification_time_in_millis: 6.0274563
+          repository_url: repository_url
+          last_modified_by:
+            name: name
+            id: id
+          created_by:
+            name: name
+            id: id
+        - root_dir: root_dir
+          credential:
+            type: ACCESS_TOKEN
+            username: username
+          disabled_operations:
+          - COMMIT
+          - COMMIT
+          creation_time_in_millis: 0.8008282
+          org:
+            name: name
+            id: 6
+          provider: GITHUB
+          commit_branch: commit_branch
+          modification_time_in_millis: 6.0274563
+          repository_url: repository_url
+          last_modified_by:
+            name: name
+            id: id
+          created_by:
+            name: name
+            id: id
+      properties:
+        configs:
+          description: The configurations.
+          items:
+            $ref: '#/components/schemas/VersionControlConfig'
+          type: array
+      required:
+      - configs
+      type: object
+    VersionControlConfig:
+      description: An Org's stored version control configuration.
+      example:
+        root_dir: root_dir
+        credential:
+          type: ACCESS_TOKEN
+          username: username
+        disabled_operations:
+        - COMMIT
+        - COMMIT
+        creation_time_in_millis: 0.8008282
+        org:
+          name: name
+          id: 6
+        provider: GITHUB
+        commit_branch: commit_branch
+        modification_time_in_millis: 6.0274563
+        repository_url: repository_url
+        last_modified_by:
+          name: name
+          id: id
+        created_by:
+          name: name
+          id: id
+      properties:
+        org:
+          $ref: '#/components/schemas/Org'
+        provider:
+          description: Version control provider hosting the repository.
+          enum:
+          - GITHUB
+          - GITLAB
+          - BITBUCKET
+          - AZURE_DEVOPS
+          type: string
+        repository_url:
+          description: HTTPS URL of the repository this Org versions to.
+          type: string
+        commit_branch:
+          description: Branch that versioning runs commit to.
+          type: string
+        root_dir:
+          description: |-
+            Repository-relative directory that every write resolves under. Empty when
+            writes go to the repository root.
+          nullable: true
+          type: string
+        credential:
+          $ref: '#/components/schemas/VersionControlCredentialStatus'
+        disabled_operations:
+          description: Operations turned off for this Org. Empty when none are.
+          items:
+            enum:
+            - COMMIT
+            - DEPLOY
+            type: string
+          type: array
+        created_by:
+          $ref: '#/components/schemas/VersionControlPrincipal'
+        creation_time_in_millis:
+          description: "Creation time, in milliseconds since the Unix epoch."
+          format: float
+          type: number
+        last_modified_by:
+          $ref: '#/components/schemas/VersionControlPrincipal'
+        modification_time_in_millis:
+          description: "Last write time, in milliseconds since the Unix epoch."
+          format: float
+          type: number
+      required:
+      - commit_branch
+      - created_by
+      - creation_time_in_millis
+      - credential
+      - disabled_operations
+      - last_modified_by
+      - modification_time_in_millis
+      - org
+      - provider
+      - repository_url
+      type: object
+    VersionControlCredentialStatus:
+      description: |-
+        What is reported about a stored credential: its type and username. The
+        credential itself is never returned.
+      example:
+        type: ACCESS_TOKEN
+        username: username
+      properties:
+        type:
+          description: How the credential is held.
+          enum:
+          - ACCESS_TOKEN
+          type: string
+        username:
+          description: Username presented with the token over HTTPS.
+          nullable: true
+          type: string
+      required:
+      - type
+      type: object
+    VersionControlPrincipal:
+      description: |-
+        A user. Only the GUID is always carried; a display name is reported when one can
+        be resolved without an extra lookup.
+      example:
+        name: name
+        id: id
+      properties:
+        id:
+          description: GUID of the user.
+          type: string
+        name:
+          description: Name of the user.
+          nullable: true
+          type: string
+      required:
+      - id
+      type: object
+    VersionControlObjectInput:
+      description: "One object a versioning run can report, used to filter run search."
+      example:
+        identifier: identifier
+        type: LIVEBOARD
+      properties:
+        identifier:
+          description: |-
+            Object ID of the metadata object, such as a Liveboard, an Answer or a Model.
+            This is the cross-Org object ID, not the Org-local GUID and not the object
+            name.
+          type: string
+        type:
+          description: Type of the metadata object. Runs are matched by object ID
+            alone.
+          enum:
+          - LIVEBOARD
+          - ANSWER
+          - LOGICAL_TABLE
+          - LOGICAL_COLUMN
+          - TEMPLATE_VARIABLE
+          nullable: true
+          type: string
+      required:
+      - identifier
+      type: object
+    VersionControlRunList:
+      description: "A page of runs in your Org, newest first."
+      example:
+        last_batch: true
+        runs:
+        - author:
+            name: name
+            id: id
+          objects:
+          - obj_id: obj_id
+            file_name: file_name
+            is_dependency: true
+            action: CREATE
+            type: LIVEBOARD
+            message: message
+            status: PENDING
+          - obj_id: obj_id
+            file_name: file_name
+            is_dependency: true
+            action: CREATE
+            type: LIVEBOARD
+            message: message
+            status: PENDING
+          id: id
+          state: RUNNING
+          accepted_time_in_millis: 0.8008282
+          type: COMMIT
+          message: message
+          branch: branch
+          end_time_in_millis: 6.0274563
+          revision: revision
+        - author:
+            name: name
+            id: id
+          objects:
+          - obj_id: obj_id
+            file_name: file_name
+            is_dependency: true
+            action: CREATE
+            type: LIVEBOARD
+            message: message
+            status: PENDING
+          - obj_id: obj_id
+            file_name: file_name
+            is_dependency: true
+            action: CREATE
+            type: LIVEBOARD
+            message: message
+            status: PENDING
+          id: id
+          state: RUNNING
+          accepted_time_in_millis: 0.8008282
+          type: COMMIT
+          message: message
+          branch: branch
+          end_time_in_millis: 6.0274563
+          revision: revision
+      properties:
+        runs:
+          description: "Current outcome of each matching run, newest first."
+          items:
+            $ref: '#/components/schemas/VersionControlRunStatus'
+          type: array
+        last_batch:
+          description: |-
+            True when no runs follow this page, so a caller that receives a full page
+            knows whether to ask for the next one.
+          nullable: true
+          type: boolean
+      required:
+      - runs
+      type: object
+    VersionControlRunStatus:
+      description: Current outcome of one run.
+      example:
+        author:
+          name: name
+          id: id
+        objects:
+        - obj_id: obj_id
+          file_name: file_name
+          is_dependency: true
+          action: CREATE
+          type: LIVEBOARD
+          message: message
+          status: PENDING
+        - obj_id: obj_id
+          file_name: file_name
+          is_dependency: true
+          action: CREATE
+          type: LIVEBOARD
+          message: message
+          status: PENDING
+        id: id
+        state: RUNNING
+        accepted_time_in_millis: 0.8008282
+        type: COMMIT
+        message: message
+        branch: branch
+        end_time_in_millis: 6.0274563
+        revision: revision
+      properties:
+        id:
+          description: "ID of the run, as returned when it was admitted."
+          type: string
+        type:
+          description: Which operation admitted the run.
+          enum:
+          - COMMIT
+          - DEPLOY
+          - RESTORE
+          type: string
+        state:
+          description: Where the run stands.
+          enum:
+          - RUNNING
+          - SUCCESS
+          - PARTIAL_SUCCESS
+          - FAILED
+          type: string
+        message:
+          description: "What happened, in prose. Always present when state is FAILED."
+          nullable: true
+          type: string
+        accepted_time_in_millis:
+          description: "Admission time, in milliseconds since the Unix epoch."
+          format: float
+          type: number
+        end_time_in_millis:
+          description: |-
+            Time the run reached a terminal state, in milliseconds since the Unix epoch.
+            Absent while state is RUNNING.
+          format: float
+          nullable: true
+          type: number
+        author:
+          $ref: '#/components/schemas/VersionControlPrincipal'
+        branch:
+          description: |-
+            Branch the run used, which is the Org's configured branch at admission. A
+            later edit to the Org's configuration does not change it.
+          type: string
+        revision:
+          description: |-
+            On a commit, the commit this run produced. On a deploy, the revision being
+            deployed. On a restore, the restore commit. Absent until the commit is pushed,
+            and on a run that failed before pushing.
+          nullable: true
+          type: string
+        objects:
+          description: |-
+            Per-object outcomes. While state is RUNNING, an object the run has not reached
+            yet is PENDING, and the list can still grow as a COMMIT run exports
+            dependencies; once the run is terminal, it is complete and no object is
+            PENDING.
+          items:
+            $ref: '#/components/schemas/VersionControlObjectResult'
+          type: array
+      required:
+      - accepted_time_in_millis
+      - author
+      - branch
+      - id
+      - objects
+      - state
+      - type
+      type: object
+    VersionControlObjectResult:
+      description: Outcome for one object in a run.
+      example:
+        obj_id: obj_id
+        file_name: file_name
+        is_dependency: true
+        action: CREATE
+        type: LIVEBOARD
+        message: message
+        status: PENDING
+      properties:
+        obj_id:
+          description: |-
+            Object ID of the object. The same object carries the same ID in every Org, so
+            this is not the Org-local GUID. On a commit this is the resolved object ID even
+            when the request named the object by name or GUID.
+          type: string
+        type:
+          description: Type of the object.
+          enum:
+          - LIVEBOARD
+          - ANSWER
+          - LOGICAL_TABLE
+          - LOGICAL_COLUMN
+          - TEMPLATE_VARIABLE
+          nullable: true
+          type: string
+        file_name:
+          description: Repository path of the object's file.
+          nullable: true
+          type: string
+        action:
+          description: What the run did to the object.
+          enum:
+          - CREATE
+          - UPDATE
+          - UPSERT
+          - DELETE
+          nullable: true
+          type: string
+        status:
+          description: Outcome for the object.
+          enum:
+          - PENDING
+          - SUCCESS
+          - VALIDATED
+          - FAILED
+          - SKIPPED
+          type: string
+        message:
+          description: |-
+            Why the object is FAILED or SKIPPED, always present then. It may also carry a
+            warning on SUCCESS or VALIDATED.
+          nullable: true
+          type: string
+        is_dependency:
+          description: |-
+            True for an object the request did not name, exported because a requested
+            object depends on it. Commit runs only.
+          nullable: true
+          type: boolean
+      required:
+      - obj_id
+      - status
+      type: object
     ConnectionInput:
       example:
         identifier: identifier
@@ -29733,6 +31034,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         permission:
@@ -33124,6 +34428,10 @@ components:
     StylePreference:
       description: Style preferences for a single scope entry.
       example:
+        app_color_theme:
+          is_overridden: true
+          brand_color: brand_color
+          apply_as_top_nav_color: true
         embedded_footer_text:
           is_overridden: true
           value: value
@@ -33194,6 +34502,8 @@ components:
           $ref: '#/components/schemas/StyleOrgInfo'
         navigation_panel:
           $ref: '#/components/schemas/StyleNavigationPanel'
+        app_color_theme:
+          $ref: '#/components/schemas/StyleAppColorTheme'
         chart_color_palette:
           $ref: '#/components/schemas/StyleChartColorPalette'
         embedded_footer_text:
@@ -33242,6 +34552,38 @@ components:
         is_overridden:
           description: "True if explicitly set at this scope, overriding any inherited\
             \ value."
+          nullable: true
+          type: boolean
+      type: object
+    StyleAppColorTheme:
+      description: |-
+        App color theme configuration for a specific scope -- the same stored
+        color StyleNavigationPanel expresses, as a brand color plus how it is
+        applied. Returned alongside navigation_panel when the app color theme is
+        enabled on the cluster; omitted otherwise.
+      example:
+        is_overridden: true
+        brand_color: brand_color
+        apply_as_top_nav_color: true
+      properties:
+        brand_color:
+          description: |-
+            Brand color as a 6-digit hex string. Null when no brand color is set at
+            this scope.
+          nullable: true
+          type: string
+        apply_as_top_nav_color:
+          description: |-
+            The effective setting: whether the brand color is painted on the top
+            navigation bar literally, instead of the surface shade derived from it.
+            Always the resolved value -- true iff a brand color is set, unless
+            explicitly overridden.
+          nullable: true
+          type: boolean
+        is_overridden:
+          description: |-
+            True if explicitly set at this scope (either the brand color or the
+            apply_as_top_nav_color choice), overriding any inherited value.
           nullable: true
           type: boolean
       type: object
@@ -35311,6 +36653,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           nullable: true
           type: array
@@ -36217,6 +37562,369 @@ components:
           nullable: true
           type: string
       type: object
+    VersionControlCredentialInput:
+      description: Credential ThoughtSpot uses to reach an Org's repository.
+      properties:
+        type:
+          description: How the credential is held.
+          enum:
+          - ACCESS_TOKEN
+          type: string
+        username:
+          description: "Username presented with the token over HTTPS, for example\
+            \ svc-version-control."
+          nullable: true
+          type: string
+        access_token:
+          description: |-
+            Access token granting repository contents read and write, and metadata read.
+            Add the provider's repository-rules read permission for rule-aware validation.
+            Required when type is ACCESS_TOKEN.
+          nullable: true
+          type: string
+      required:
+      - type
+      type: object
+    VersionControlCommitObjectInput:
+      description: One object to version on the commit endpoint.
+      example:
+        identifier: identifier
+        type: LIVEBOARD
+      properties:
+        identifier:
+          description: |-
+            GUID, object ID, or name of the metadata object, such as a Liveboard or an
+            Answer. It is resolved in your Org and sent to version control by its
+            cross-Org object ID, so object IDs must be enabled on the cluster.
+          type: string
+        type:
+          description: |-
+            Type of the metadata object. Required when the identifier is a name, since a
+            name can belong to more than one type.
+          enum:
+          - LIVEBOARD
+          - ANSWER
+          nullable: true
+          type: string
+      required:
+      - identifier
+      type: object
+    VersionControlCommitResponse:
+      description: |-
+        Admission receipt for a versioning run. It confirms the request was accepted and
+        identifies the run; it says nothing about what was committed.
+      example:
+        run_id: run_id
+        author:
+          name: name
+          id: id
+        accepted_time_in_millis: 0.8008282
+      properties:
+        run_id:
+          description: |-
+            ID of this run, and the trace key across the API, the worker, the Git commit
+            and the logs. Pass it to run search to read per-object outcomes.
+          type: string
+        accepted_time_in_millis:
+          description: "Admission time, in milliseconds since the Unix epoch."
+          format: float
+          type: number
+        author:
+          $ref: '#/components/schemas/VersionControlPrincipal'
+      required:
+      - accepted_time_in_millis
+      - author
+      - run_id
+      type: object
+    VersionControlPromoteSourceInput:
+      description: |-
+        Where a promotion takes content from. Name the source by exactly one of Org or
+        branch, for every strategy including CHERRY_PICK: an Org and the branch it
+        versions to determine each other, and the response reports both. The source Org
+        must version to the same repository as your Org.
+      properties:
+        org_identifier:
+          description: |-
+            Unique ID or name of the Org to promote from. Promoting from any Org other
+            than your own requires tenant administration privilege, or ADMINISTRATION
+            privilege in the source Org.
+          nullable: true
+          type: string
+        source_branch:
+          description: |-
+            Branch to promote from, when naming it directly rather than by Org. It must
+            be the branch some Org in your repository versions to, and that Org is the
+            source Org for the privilege check.
+          nullable: true
+          type: string
+        source_revision:
+          description: |-
+            Revision to promote, for example a Git commit SHA. Required when the strategy
+            type is CHERRY_PICK, together with org_identifier or source_branch, and
+            ignored otherwise.
+          nullable: true
+          type: string
+      type: object
+    VersionControlPromoteStrategyInput:
+      description: How a promotion is applied.
+      properties:
+        type:
+          description: How the source is applied to the target branch.
+          enum:
+          - MERGE
+          - SQUASH
+          - FAST_FORWARD
+          - CHERRY_PICK
+          type: string
+        conflict_policy:
+          default: FAIL_REQUEST
+          description: What to do when files conflict.
+          enum:
+          - FAIL_REQUEST
+          - USE_SOURCE
+          - USE_TARGET
+          nullable: true
+          type: string
+      required:
+      - type
+      type: object
+    VersionControlPromotionResponse:
+      description: "What a promotion did, or on a dry run what one would do."
+      example:
+        branch_divergence:
+          behind_by: 6
+          ahead_by: 0
+        source:
+          org:
+            name: name
+            id: 6
+          branch: branch
+        file_changes:
+          deleted:
+          - deleted
+          - deleted
+          added:
+          - added
+          - added
+          total_count: 5
+          modified:
+          - modified
+          - modified
+          conflicts:
+          - conflicts
+          - conflicts
+        target:
+          org:
+            name: name
+            id: 6
+          branch: branch
+        revision_details:
+          committed_time_in_millis: 1.4658129
+          author:
+            name: name
+            id: id
+          message: message
+          revision: revision
+      properties:
+        source:
+          $ref: '#/components/schemas/VersionControlOrgBranch'
+        target:
+          $ref: '#/components/schemas/VersionControlOrgBranch'
+        branch_divergence:
+          $ref: '#/components/schemas/VersionControlBranchDivergence'
+        revision_details:
+          $ref: '#/components/schemas/VersionControlRevisionDetails'
+        file_changes:
+          $ref: '#/components/schemas/VersionControlFileChanges'
+      required:
+      - file_changes
+      - source
+      - target
+      type: object
+    VersionControlOrgBranch:
+      description: "An Org and the branch it versions to, as resolved by ThoughtSpot."
+      example:
+        org:
+          name: name
+          id: 6
+        branch: branch
+      properties:
+        org:
+          $ref: '#/components/schemas/Org'
+        branch:
+          description: Branch that Org versions to.
+          type: string
+      required:
+      - branch
+      - org
+      type: object
+    VersionControlBranchDivergence:
+      description: How far apart two branches are.
+      example:
+        behind_by: 6
+        ahead_by: 0
+      properties:
+        ahead_by:
+          description: Commits on the source that are not yet on the target.
+          format: int32
+          nullable: true
+          type: integer
+        behind_by:
+          description: Commits on the target that are not on the source.
+          format: int32
+          nullable: true
+          type: integer
+      type: object
+    VersionControlRevisionDetails:
+      description: |-
+        The revision the target branch points at after a promotion. Absent on a dry run,
+        since nothing was written.
+      example:
+        committed_time_in_millis: 1.4658129
+        author:
+          name: name
+          id: id
+        message: message
+        revision: revision
+      properties:
+        revision:
+          description: |-
+            Identifier of the revision. For a Git-backed repository this is the commit
+            SHA.
+          type: string
+        message:
+          description: Commit message used.
+          nullable: true
+          type: string
+        committed_time_in_millis:
+          description: "Commit time, in milliseconds since the Unix epoch."
+          format: float
+          type: number
+        author:
+          $ref: '#/components/schemas/VersionControlPrincipal'
+      required:
+      - author
+      - committed_time_in_millis
+      - revision
+      type: object
+    VersionControlFileChanges:
+      description: |-
+        Files a promotion changed, or would change on a dry run, one list per kind of
+        change. Every list is present and empty when that kind has none, so total_count
+        is the sum of their lengths.
+      example:
+        deleted:
+        - deleted
+        - deleted
+        added:
+        - added
+        - added
+        total_count: 5
+        modified:
+        - modified
+        - modified
+        conflicts:
+        - conflicts
+        - conflicts
+      properties:
+        total_count:
+          description: "Total files changed, across all kinds of change."
+          format: int32
+          type: integer
+        added:
+          description: Repository paths of files added.
+          items:
+            type: string
+          type: array
+        modified:
+          description: Repository paths of files modified.
+          items:
+            type: string
+          type: array
+        deleted:
+          description: Repository paths of files deleted.
+          items:
+            type: string
+          type: array
+        conflicts:
+          description: |-
+            Repository paths of files that conflicted and were resolved in favor of the
+            side named by conflict_policy. Empty under FAIL_REQUEST, which fails the
+            request rather than returning a body whenever anything conflicts.
+          items:
+            type: string
+          type: array
+      required:
+      - added
+      - conflicts
+      - deleted
+      - modified
+      - total_count
+      type: object
+    VersionControlDeployResponse:
+      description: |-
+        Admission receipt for a deploy run. It identifies the run and the revisions it
+        was admitted against; it says nothing about what was imported.
+      example:
+        run_id: run_id
+        target_deployment_revision: target_deployment_revision
+        last_deployed_revision: last_deployed_revision
+        accepted_time_in_millis: 0.8008282
+      properties:
+        run_id:
+          description: |-
+            ID of this run, and the trace key across the API, the worker and the logs.
+            Pass it to run search to read per-object outcomes.
+          type: string
+        target_deployment_revision:
+          description: |-
+            Revision this run was admitted against, pinned at admission. Resolved from the
+            head of the configured branch when target_revision was omitted.
+          type: string
+        last_deployed_revision:
+          description: |-
+            Revision the Org last received, which this run compared against. Absent when
+            there was none: the Org's first deploy, or deploy_type FULL.
+          nullable: true
+          type: string
+        accepted_time_in_millis:
+          description: "Admission time, in milliseconds since the Unix epoch."
+          format: float
+          type: number
+      required:
+      - accepted_time_in_millis
+      - run_id
+      - target_deployment_revision
+      type: object
+    VersionControlRestoreResponse:
+      description: |-
+        Admission receipt for a restore run. The revision was resolved and the run has
+        started; it says nothing about what was restored. The restore commit is not here
+        because it does not exist until the run pushes it: read it from run search as
+        the run's revision, along with the per-object outcomes.
+      example:
+        run_id: run_id
+        target_revision: target_revision
+        accepted_time_in_millis: 0.8008282
+      properties:
+        run_id:
+          description: |-
+            ID of this run, and the trace key across the API, the worker, the Git commit
+            and the logs.
+          type: string
+        target_revision:
+          description: "Revision whose content is restored, in full form. Pinned at\
+            \ admission."
+          type: string
+        accepted_time_in_millis:
+          description: "Admission time, in milliseconds since the Unix epoch."
+          format: float
+          type: number
+      required:
+      - accepted_time_in_millis
+      - run_id
+      - target_revision
+      type: object
     CreateConnectionResponse:
       example:
         name: name
@@ -36447,6 +38155,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         permission:
@@ -39227,12 +40938,14 @@ components:
         style:
           description: |-
             Style fields to reset. Supported values: CHART_COLOR_PALETTE,
-            EMBEDDED_FOOTER_TEXT, NAV_PANEL_COLOR, DEFAULT_LOGO, WIDE_LOGO.
+            EMBEDDED_FOOTER_TEXT, NAV_PANEL_COLOR, APP_COLOR_THEME, DEFAULT_LOGO,
+            WIDE_LOGO.
           items:
             enum:
             - CHART_COLOR_PALETTE
             - EMBEDDED_FOOTER_TEXT
             - NAV_PANEL_COLOR
+            - APP_COLOR_THEME
             - DEFAULT_LOGO
             - WIDE_LOGO
             type: string
@@ -39281,6 +40994,25 @@ components:
             is CUSTOM.
           nullable: true
           type: string
+      type: object
+    AppColorThemeInput:
+      description: |-
+        App color theme configuration -- the same stored color navigation_panel
+        writes, expressed as a brand color plus how it is applied.
+      properties:
+        brand_color:
+          description: "Brand color as a 6-digit hex string (e.g. \"#2359B6\"). Omit\
+            \ to leave the\nstored color unchanged. To clear it, use operation RESET\
+            \ with\nreset_options.style: [\"APP_COLOR_THEME\"]. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          nullable: true
+          type: string
+        apply_as_top_nav_color:
+          description: "Whether the brand color is painted on the top navigation bar\
+            \ literally,\ninstead of the surface shade derived from it. Omit to leave\
+            \ the stored\nchoice unchanged. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: boolean
       type: object
     StyleColorPaletteInput:
       description: Chart color palette configuration.
@@ -39719,6 +41451,240 @@ components:
       - feature_id
       - feature_value
       type: object
+    AgentStreamFrame:
+      description: |-
+        One frame of an agent response. On the streaming endpoint each SSE `data:` line
+        is one frame, and a turn streams many over a single connection. Exactly one
+        field is set on any given frame: route on which one is present. New frame
+        types are added as new fields, so a frame where none of the fields you know is
+        set is a frame of a type you do not recognize: skip it.
+      properties:
+        event:
+          $ref: '#/components/schemas/AgentEvent'
+        tool_call:
+          $ref: '#/components/schemas/AgentToolCall'
+        progress:
+          $ref: '#/components/schemas/AgentProgress'
+        tool_result:
+          $ref: '#/components/schemas/AgentToolResult'
+        error:
+          $ref: '#/components/schemas/AgentStreamError'
+        done:
+          $ref: '#/components/schemas/AgentStreamDone'
+      type: object
+    AgentEvent:
+      description: Text from Spotter — its reasoning or its answer.
+      properties:
+        id:
+          description: "Identifies a single event. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        invocation_id:
+          description: "Stable for one turn; every event of the same turn shares it.\
+            \ \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        partial:
+          description: "`true` for an incremental chunk, `false` for a frame restating\
+            \ a completed\nsegment; absent on a complete event. Restated text is not\
+            \ republished, and\nframes arrive in order over a single response, so\
+            \ appending every part is\nsafe. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: boolean
+        error_code:
+          description: "Set when the turn failed while producing this event. \n  Version:\
+            \ 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        content:
+          $ref: '#/components/schemas/AgentEventContent'
+      required:
+      - content
+      type: object
+    AgentEventContent:
+      description: The content of one agent event.
+      properties:
+        role:
+          description: "Always `model`: the events a caller sees are Spotter speaking.\
+            \ Mirrors the\nagent wire format, and is reserved for conversations with\
+            \ more than one\nspeaker. \n  Version: 26.12.0.cl or later\n"
+          type: string
+        parts:
+          description: "The text this event carries. Empty when `error_code` is set.\
+            \ \n  Version: 26.12.0.cl or later\n"
+          items:
+            $ref: '#/components/schemas/AgentEventPart'
+          type: array
+      required:
+      - parts
+      - role
+      type: object
+    AgentEventPart:
+      description: |-
+        One piece of text from Spotter, with a flag marking reasoning apart from the
+        answer itself.
+      properties:
+        text:
+          description: "The text to render. Text arrives incrementally, so concatenate\
+            \ parts in the\norder received. \n  Version: 26.12.0.cl or later\n"
+          type: string
+        thought:
+          description: "`true` when this text is Spotter's reasoning rather than its\
+            \ answer. Use it\nto render reasoning separately, or to hide it. Absent\
+            \ otherwise; treat\nabsence as `false`. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: boolean
+      required:
+      - text
+      type: object
+    AgentToolCall:
+      description: "A step Spotter started, such as querying a data source."
+      properties:
+        id:
+          description: "Correlates this call with its `progress` and `tool_result`\
+            \ frames. Absent\nwhen the backend did not assign one; a step's frames\
+            \ then arrive in order, so\nmatch them by position. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          nullable: true
+          type: string
+        name:
+          description: "Name of the step that ran. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        args:
+          description: "The arguments the step ran with, forwarded as the backend\
+            \ produced them. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+      type: object
+    AgentProgress:
+      description: "A stage of a step in flight, so you can show what Spotter is doing."
+      properties:
+        code:
+          description: "Stage code. Treat an unfamiliar value as \"still working\"\
+            \ rather than an error. \n  Version: 26.12.0.cl or later\n"
+          type: string
+        message:
+          description: "Human-facing status text, when the backend supplies one. \n\
+            \  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        tool_call_id:
+          description: "The `tool_call` this stage belongs to. Absent when that call\
+            \ has no `id`. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+      required:
+      - code
+      type: object
+    AgentToolResult:
+      description: "What a step produced, including any answer."
+      properties:
+        id:
+          description: "Correlates with the `tool_call` and `progress` frames of the\
+            \ same step.\nAbsent when that call has no `id`. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          nullable: true
+          type: string
+        name:
+          description: "The step that produced this result. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          nullable: true
+          type: string
+        is_error:
+          description: "`true` when the step failed. Spotter usually explains the\
+            \ failure in the text\nthat follows, so this is a signal to read rather\
+            \ than a reason to stop.\nAbsent when the step did not report an outcome;\
+            \ treat absence as `false`. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: boolean
+        text:
+          description: "The step's own human-readable summary. For a data query it\
+            \ includes a sample\nof the rows — read `answer.table_data.total_rows`\
+            \ for the true count. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        answer:
+          description: "The ThoughtSpot answer the step produced, forwarded as the\
+            \ backend produced\nit. Use `session_id` with `gen_no` to fetch or deep-link\
+            \ it. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+      type: object
+    AgentStreamError:
+      description: A failure that ended the turn.
+      properties:
+        code:
+          description: "Machine-readable status, always a string. Quote it when reporting\
+            \ an issue. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        source:
+          description: "Which layer produced the failure. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          nullable: true
+          type: string
+        display_message:
+          description: "Text safe to show a user. \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        error_bucket:
+          description: "What the caller should do: `RETRY`, `REFRESH`, `NEW_CHAT`\
+            \ or `SUPPORT`. Treat\nan unrecognized value as `SUPPORT`. \n  Version:\
+            \ 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+      type: object
+    AgentStreamDone:
+      description: End of turn. Always last.
+      properties:
+        conversation_identifier:
+          description: "The conversation this turn belonged to, repeated so a client\
+            \ that cannot read\nresponse headers can still continue it. \n  Version:\
+            \ 26.12.0.cl or later\n"
+          type: string
+      required:
+      - conversation_identifier
+      type: object
+    AgentTurnResponse:
+      description: "A completed agent turn: every frame the streaming endpoint publishes,\
+        \ collected."
+      properties:
+        conversation_identifier:
+          description: "The conversation the turn belongs to. When the request named\
+            \ no\nconversation, this is the one it created. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          nullable: true
+          type: string
+        events:
+          description: "The frames of the turn, in the order Spotter produced them.\
+            \ The number of\nframes is not capped and the list is never truncated:\
+            \ a turn too large or too\nlong to return whole fails with an HTTP error\
+            \ instead. For long turns, use\nthe streaming endpoint. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          items:
+            $ref: '#/components/schemas/AgentStreamFrame'
+          type: array
+      required:
+      - events
+      type: object
+    AgentMessagesResponse:
+      description: A completed agent turn on V1.
+      properties:
+        messages:
+          description: "The agent's response messages, in order. Each has a `type`\
+            \ (`text`,\n`answer`, `error`, ...) and the fields of that type. \n  Version:\
+            \ 26.12.0.cl or later\n"
+          items: {}
+          type: array
+      required:
+      - messages
+      type: object
+    SendAgentConversationMessageResponse:
+      description: |-
+        Shape of the JSON a non-streaming send returns: `AgentMessagesResponse` on
+        V1, `AgentTurnResponse` on V2.
+      oneOf:
+      - $ref: '#/components/schemas/AgentMessagesResponse'
+      - $ref: '#/components/schemas/AgentTurnResponse'
     Runtime_Filter:
       description: List of runtime parameters need to set during the session.
       properties:
@@ -39739,9 +41705,11 @@ components:
       type: object
     CreateAgentConversationRequest:
       example:
+        additional_instructions: additional_instructions
         metadata_context: ""
         analyst_identifier: analyst_identifier
         conversation_settings: ""
+        spotter_experience_version: V1
       properties:
         metadata_context:
           allOf:
@@ -39752,15 +41720,35 @@ components:
         conversation_settings:
           allOf:
           - $ref: '#/components/schemas/ConversationSettingsInput'
-          description: Conversation settings.
+          description: Conversation settings. Applies to V1 only.
         analyst_identifier:
           description: "Unique identifier of the Spotter Analyst to start the conversation\
             \ from.\nWhen provided, the conversation uses the analyst's configuration\
             \ (data\nsources, agent instructions, and connectors), and `metadata_context`\n\
             must be omitted. \n  Version: 26.10.0.cl or later\n"
           type: string
-      required:
-      - conversation_settings
+        additional_instructions:
+          description: "Guidance appended to the agent's instructions on every message\
+            \ in this\nconversation, such as a persona, an output format or domain\
+            \ rules. Cannot\nbe changed after the conversation is created. V2 only,\
+            \ and not\nwith `analyst_identifier`. \n  Version: 26.12.0.cl or later\n"
+          type: string
+        spotter_experience_version:
+          default: V1
+          description: "Version of the Spotter experience the conversation runs on.\
+            \ The\nconversation stays on this version, so pass the same value on every\
+            \ later\nrequest for it.\n- `V1` (default): the Spotter conversation API\
+            \ available before\n  26.12.0.cl. Used when the parameter is omitted.\
+            \ Uses\n  `conversation_settings`.\n- `V2`: the new Spotter experience,\
+            \ the same one behind the Liveboard side\n  panel (New); new Spotter capabilities\
+            \ ship here. Accepts\n  `additional_instructions`. Requires a cluster\
+            \ admin to set Spotter 3\n  Liveboard experience to Liveboard side panel\
+            \ (New); otherwise the\n  request returns a 400. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          enum:
+          - V1
+          - V2
+          type: string
       type: object
     CreateAnalystRequest:
       example:
@@ -40071,12 +42059,30 @@ components:
         messages:
         - messages
         - messages
+        spotter_experience_version: V1
       properties:
         messages:
           description: messages to be sent to the agent
           items:
             type: string
           type: array
+        spotter_experience_version:
+          default: V1
+          description: "Version of the Spotter experience the conversation runs on.\
+            \ A\nconversation stays on the version that created it, so pass the value\
+            \ used\nwhen it was created.\n- `V1` (default): the Spotter conversation\
+            \ API available before\n  26.12.0.cl. Used when the parameter is omitted.\
+            \ Returns a list of\n  messages (`AgentMessagesResponse`).\n- `V2`: the\
+            \ new Spotter experience, the same one behind the Liveboard side\n  panel\
+            \ (New); new Spotter capabilities ship here. Returns the turn's\n  events\
+            \ (`AgentTurnResponse`) and can start a new conversation without\n  `conversation_identifier`.\
+            \ Requires a cluster admin to set Spotter 3\n  Liveboard experience to\
+            \ Liveboard side panel (New); otherwise the\n  request returns a 400.\
+            \ \n  Version: 26.12.0.cl or later\n"
+          enum:
+          - V1
+          - V2
+          type: string
       required:
       - messages
       type: object
@@ -40085,12 +42091,30 @@ components:
         messages:
         - messages
         - messages
+        spotter_experience_version: V1
       properties:
         messages:
           description: messages to be sent to the agent
           items:
             type: string
           type: array
+        spotter_experience_version:
+          default: V1
+          description: "Version of the Spotter experience the conversation runs on.\
+            \ A\nconversation stays on the version that created it, so pass the value\
+            \ used\nwhen it was created.\n- `V1` (default): the Spotter conversation\
+            \ API available before\n  26.12.0.cl. Used when the parameter is omitted.\
+            \ Streams message events.\n- `V2`: the new Spotter experience, the same\
+            \ one behind the Liveboard side\n  panel (New); new Spotter capabilities\
+            \ ship here. Streams\n  `AgentStreamFrame` events and can start a new\
+            \ conversation without\n  `conversation_identifier`. Requires a cluster\
+            \ admin to set Spotter 3\n  Liveboard experience to Liveboard side panel\
+            \ (New); otherwise the\n  request returns a 400. \n  Version: 26.12.0.cl\
+            \ or later\n"
+          enum:
+          - V1
+          - V2
+          type: string
       required:
       - messages
       type: object
@@ -40267,6 +42291,26 @@ components:
       required:
       - metadata_identifier
       - query
+      type: object
+    StopConversationRequest:
+      example:
+        spotter_experience_version: V1
+      properties:
+        spotter_experience_version:
+          default: V1
+          description: "Version of the Spotter experience the conversation runs on.\
+            \ A\nconversation stays on the version that created it, so pass the value\
+            \ used\nwhen it was created.\n- `V1` (default): the Spotter conversation\
+            \ API available before\n  26.12.0.cl. Used when the parameter is omitted.\n\
+            - `V2`: the new Spotter experience, the same one behind the Liveboard\
+            \ side\n  panel (New); new Spotter capabilities ship here. Requires a\
+            \ cluster admin\n  to set Spotter 3 Liveboard experience to Liveboard\
+            \ side panel (New);\n  otherwise the request returns a 400. \n  Version:\
+            \ 26.12.0.cl or later\n"
+          enum:
+          - V1
+          - V2
+          type: string
       type: object
     UpdateAnalystRequest:
       example:
@@ -40563,6 +42607,7 @@ components:
         - group_identifiers
         - group_identifiers
         org_id: 6
+        org_identifier: org_identifier
         scope: ""
         validity_time_in_sec: 0
         display_name: display_name
@@ -40590,12 +42635,21 @@ components:
           format: int32
           type: integer
         org_id:
+          deprecated: true
           description: "ID of the Org context to log in to. If the Org ID is not specified\
             \ and secret key is provided then user will be logged into the org corresponding\
             \ to the secret key, and if secret key is not provided then user will\
             \ be logged in to the Org context of their previous login session."
           format: int32
           type: integer
+        org_identifier:
+          description: "ID or name of the Org context to log in to. Takes precedence\
+            \ over org_id when both are provided. If neither is specified and a secret\
+            \ key is provided, the user will be logged into the org corresponding\
+            \ to the secret key; otherwise, the user will be logged in to the Org\
+            \ context of their previous login session. \n  Version: 26.12.0.cl or\
+            \ later\n"
+          type: string
         scope:
           allOf:
           - $ref: '#/components/schemas/TokenScopeInput'
@@ -40638,6 +42692,9 @@ components:
       type: object
     GetObjectAccessTokenRequest:
       example:
+        org_identifier: org_identifier
+        display_name: display_name
+        object_id: object_id
         secret_key: ""
         password: ""
         user_parameters: ""
@@ -40647,8 +42704,6 @@ components:
         org_id: 6
         scope: ""
         validity_time_in_sec: 0
-        display_name: display_name
-        object_id: object_id
         email: email
         auto_create: false
         username: username
@@ -40677,12 +42732,21 @@ components:
           format: int32
           type: integer
         org_id:
+          deprecated: true
           description: "ID of the Org context to log in to. If the Org ID is not specified\
             \ and secret key is provided then user will be logged into the org corresponding\
             \ to the secret key, and if secret key is not provided then user will\
             \ be logged in to the Org context of their previous login session."
           format: int32
           type: integer
+        org_identifier:
+          description: "ID or name of the Org context to log in to. Takes precedence\
+            \ over org_id when both are provided. If neither is specified and a secret\
+            \ key is provided, the user will be logged into the org corresponding\
+            \ to the secret key; otherwise, the user will be logged in to the Org\
+            \ context of their previous login session. \n  Version: 26.12.0.cl or\
+            \ later\n"
+          type: string
         scope:
           allOf:
           - $ref: '#/components/schemas/TokenScopeInput'
@@ -40728,7 +42792,9 @@ components:
       example:
         password: password
         org_identifier: org_identifier
+        no_url_redirection: false
         remember_me: false
+        redirect_url: redirect_url
         username: username
       properties:
         username:
@@ -40746,6 +42812,19 @@ components:
           default: false
           description: "A flag to remember the user session. When set to true, a session\
             \ cookie is created and used in subsequent API requests."
+          nullable: true
+          type: boolean
+        redirect_url:
+          description: "Path on this cluster to redirect to after a successful login,\
+            \ for example /pinboards. It must start with a single /, and an absolute\
+            \ URL is rejected. When omitted, no redirect is issued and the response\
+            \ is unchanged. \n  Version: 26.12.0.cl or later\n"
+          type: string
+        no_url_redirection:
+          default: false
+          description: "A flag to suppress the redirect. When set to true, the resolved\
+            \ URL is returned in the location header instead of a 302 redirect. Applies\
+            \ only when redirect_url is set. \n  Version: 26.12.0.cl or later\n"
           nullable: true
           type: boolean
       type: object
@@ -42360,6 +44439,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         sub_group_identifiers:
@@ -42576,6 +44658,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         sub_group_identifiers:
@@ -42729,6 +44814,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         sub_group_identifiers:
@@ -44220,6 +46308,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         read_only:
@@ -44335,6 +46426,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         deprecated:
@@ -44429,6 +46523,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
       required:
@@ -47303,6 +49400,9 @@ components:
             - CAN_ANALYZE_DATA
             - CAN_ADMINISTER_SCHEDULES
             - CAN_CREATE_KPI_ALERTS
+            - CAN_CREATE_AGENTSPOT_AGENTS
+            - CAN_CREATE_AGENTSPOT_APPS
+            - CAN_CREATE_AGENTSPOT_WORKFLOWS
             type: string
           type: array
         account_type:
@@ -48023,6 +50123,300 @@ components:
       - source_branch_name
       - target_branch_name
       type: object
+    CreateCommitRequest:
+      example:
+        objects:
+        - identifier: identifier
+          type: LIVEBOARD
+        - identifier: identifier
+          type: LIVEBOARD
+        commit_message: commit_message
+        prune_deleted_object_files: false
+      properties:
+        objects:
+          description: |-
+            Objects to version in this run, each named by GUID, object ID, or name with
+            its type. Every object must already exist in your Org, must have an object
+            ID, and must be a Liveboard or an Answer. An object named more than once is
+            versioned once. A run carries at most 50.
+          items:
+            $ref: '#/components/schemas/VersionControlCommitObjectInput'
+          type: array
+        commit_message:
+          description: |-
+            Message for the single Git commit this run produces. Omit this to let
+            ThoughtSpot generate one.
+          type: string
+        prune_deleted_object_files:
+          default: false
+          description: |-
+            Also check every file on the branch against the objects in your Org, and
+            remove the file of any object that no longer exists there, so the branch
+            stops carrying deleted content. This is not limited to the objects in this
+            request.
+          nullable: true
+          type: boolean
+      required:
+      - objects
+      type: object
+    CreateVersionControlConfigRequest:
+      example:
+        root_dir: root_dir
+        credential: ""
+        disabled_operations:
+        - COMMIT
+        - COMMIT
+        provider: GITHUB
+        commit_branch: commit_branch
+        repository_url: repository_url
+      properties:
+        provider:
+          description: |-
+            Version control provider hosting the repository. Only SaaS-hosted
+            ThoughtSpot instances can reach an external provider.
+          enum:
+          - GITHUB
+          - GITLAB
+          - BITBUCKET
+          - AZURE_DEVOPS
+          type: string
+        repository_url:
+          description: |-
+            HTTPS URL of the repository your Org versions to, for example
+            https://github.com/example-org/example-repo.git. Plain HTTP is rejected.
+          type: string
+        commit_branch:
+          description: |-
+            Branch that versioning runs commit to, for example main or prod. Every
+            commit, deploy and restore for this Org uses this branch.
+          type: string
+        root_dir:
+          description: |-
+            Repository-relative directory that every write must resolve under, for
+            example analytics/prod. The path must
+            be relative, and each segment must begin with a letter, digit, underscore or
+            hyphen, which keeps writes inside the directory.
+          type: string
+        credential:
+          allOf:
+          - $ref: '#/components/schemas/VersionControlCredentialInput'
+          description: Credential ThoughtSpot uses to reach the repository.
+        disabled_operations:
+          description: |-
+            Operations to turn off for this Org. COMMIT stops the commit endpoint and
+            DEPLOY stops the deploy endpoint; restore performs both, so disabling
+            either one also stops a restore. Send an empty array to disable nothing.
+          items:
+            enum:
+            - COMMIT
+            - DEPLOY
+            type: string
+          type: array
+      required:
+      - commit_branch
+      - credential
+      - provider
+      - repository_url
+      type: object
+    DeployRevisionRequest:
+      example:
+        target_revision: target_revision
+        deploy_type: DELTA
+        deploy_policy: ALL_OR_NONE
+      properties:
+        target_revision:
+          description: |-
+            Revision to deploy, for example a Git commit SHA. Omit this to resolve and
+            pin the head of your Org's configured branch. Either way the revision must
+            be reachable from that branch.
+          type: string
+        deploy_type:
+          default: DELTA
+          description: |-
+            What to compare the revision against. DELTA compares it with the revision
+            this Org last received, which is what makes the Org converge on the branch.
+            FULL ignores the deploy marker, treats every object at the revision as a
+            change, and observes no removals.
+          enum:
+          - DELTA
+          - FULL
+          type: string
+        deploy_policy:
+          default: ALL_OR_NONE
+          description: How far the run goes and how it settles per-object failures.
+          enum:
+          - ALL_OR_NONE
+          - PARTIAL
+          - VALIDATE_ONLY
+          type: string
+      type: object
+    PromoteBranchRequest:
+      example:
+        dry_run: true
+        source: ""
+        commit_message: commit_message
+        strategy: ""
+      properties:
+        source:
+          allOf:
+          - $ref: '#/components/schemas/VersionControlPromoteSourceInput'
+          description: "Where to promote content from, named either by Org or by branch."
+        strategy:
+          allOf:
+          - $ref: '#/components/schemas/VersionControlPromoteStrategyInput'
+          description: |-
+            How the source is applied to your Org's branch, and what to do when files
+            conflict.
+        commit_message:
+          description: Message for the promotion commit. Omit this to let Git generate
+            one.
+          type: string
+        dry_run:
+          default: true
+          description: |-
+            Report what the promotion would change without writing anything. Defaults to
+            true, so a request that omits this performs a dry run.
+          nullable: true
+          type: boolean
+      required:
+      - source
+      - strategy
+      type: object
+    RestoreRevisionRequest:
+      example:
+        target_revision: target_revision
+        restore_policy: ALL_OR_NONE
+      properties:
+        target_revision:
+          description: |-
+            Revision whose content the branch and the Org are restored to, for example a
+            Git commit SHA. It must be reachable from your Org's configured branch, and
+            must not be its head, since restoring the head changes nothing.
+          type: string
+        restore_policy:
+          default: ALL_OR_NONE
+          description: |-
+            How far the run goes and how it settles per-object failures. Same values and
+            meaning as deploy_policy on the deploy endpoint; under VALIDATE_ONLY nothing
+            is committed either.
+          enum:
+          - ALL_OR_NONE
+          - PARTIAL
+          - VALIDATE_ONLY
+          type: string
+      required:
+      - target_revision
+      type: object
+    SearchVersionControlRunsRequest:
+      example:
+        objects:
+        - identifier: identifier
+          type: LIVEBOARD
+        - identifier: identifier
+          type: LIVEBOARD
+        record_size: 6
+        run_type: COMMIT
+        run_identifiers:
+        - run_identifiers
+        - run_identifiers
+        record_offset: 0
+      properties:
+        run_identifiers:
+          description: |-
+            Runs to read, as run IDs returned when each run was admitted, at most 100.
+            Omit this to return your Org's runs, newest first. Paging applies either way.
+          items:
+            type: string
+          type: array
+        run_type:
+          description: |-
+            Return only runs admitted by this operation. COMMIT is your Org's commit
+            history, DEPLOY the content it received, RESTORE the rollbacks it ran.
+            Omit this to return every type.
+          enum:
+          - COMMIT
+          - DEPLOY
+          - RESTORE
+          type: string
+        objects:
+          description: |-
+            Return only runs that carry a result for at least one of these objects,
+            each named by object ID. An object that no longer exists can still be named,
+            so a deleted object's history stays searchable. Repeated objects are
+            collapsed. Omit this to return runs regardless of the objects they touched.
+          items:
+            $ref: '#/components/schemas/VersionControlObjectInput'
+          type: array
+        record_offset:
+          default: 0
+          description: |-
+            The starting record number from where the runs should be included, in
+            newest-first order.
+          format: int32
+          type: integer
+        record_size:
+          default: 10
+          description: |-
+            The number of runs that should be included, between 1 and 100. Applies to
+            run_identifiers too: naming more runs than this returns only the first page.
+          format: int32
+          type: integer
+      type: object
+    UpdateVersionControlConfigRequest:
+      example:
+        root_dir: root_dir
+        credential: ""
+        disabled_operations:
+        - COMMIT
+        - COMMIT
+        provider: GITHUB
+        commit_branch: commit_branch
+        repository_url: repository_url
+      properties:
+        provider:
+          description: |-
+            Version control provider hosting the repository. Omit this to leave the
+            stored provider unchanged.
+          enum:
+          - GITHUB
+          - GITLAB
+          - BITBUCKET
+          - AZURE_DEVOPS
+          type: string
+        repository_url:
+          description: |-
+            HTTPS URL of the repository your Org versions to. Omit this to leave the
+            stored repository unchanged.
+          type: string
+        commit_branch:
+          description: |-
+            Branch that versioning runs commit to. Omit this to leave the stored branch
+            unchanged.
+          type: string
+        root_dir:
+          description: |-
+            Repository-relative directory that every write must resolve under. Send an
+            empty string to use the repository root. Omit this to leave the stored
+            directory unchanged.
+          type: string
+        credential:
+          allOf:
+          - $ref: '#/components/schemas/VersionControlCredentialInput'
+          description: |-
+            Credential ThoughtSpot uses to reach the repository. Omit this to keep the
+            stored credential, unless the provider, host or repository owner changed, in
+            which case a new credential is required.
+        disabled_operations:
+          description: |-
+            Operations to turn off for this Org, replacing whatever is stored. Send an
+            empty array to disable nothing. Omit this to leave the stored set unchanged.
+          items:
+            enum:
+            - COMMIT
+            - DEPLOY
+            type: string
+          type: array
+      type: object
     CreateWebhookConfigurationRequest:
       example:
         url_params: ""
@@ -48255,6 +50649,10 @@ components:
             type: string
           type: array
       type: object
+    sendAgentConversationMessageStreaming_200_response:
+      oneOf:
+      - $ref: '#/components/schemas/SendAgentMessageResponse'
+      - $ref: '#/components/schemas/AgentStreamFrame'
     dbtConnection_request:
       properties:
         connection_name:
@@ -48459,7 +50857,18 @@ components:
           - $ref: '#/components/schemas/NavigationPanelInput'
           description: |-
             Navigation panel color. Provide theme and, when theme is CUSTOM, also
-            provide base_color.
+            provide base_color. Must not be provided together with app_color_theme --
+            both update the same underlying color.
+        app_color_theme:
+          allOf:
+          - $ref: '#/components/schemas/AppColorThemeInput'
+          description: "App color theme -- the same underlying color navigation_panel\
+            \ sets,\nexpressed as a brand color plus how it is applied. brand_color\
+            \ and\napply_as_top_nav_color may be set independently; each is left unchanged\n\
+            if omitted. To clear the brand color, use operation RESET with\nreset_options.style:\
+            \ [\"APP_COLOR_THEME\"]. Supported only when the app\ncolor theme is enabled\
+            \ on the cluster. Must not be provided together\nwith navigation_panel.\
+            \ \n  Version: 26.12.0.cl or later\n"
         chart_color_palette:
           allOf:
           - $ref: '#/components/schemas/StyleColorPaletteInput'
@@ -48698,4 +51107,9 @@ x-roles:
   tags:
   - 9.7.0.cl
   description: Roles for version 9.7.0.cl
+- name: 26.12.0.cl
+  id: 26.12.0.cl
+  tags:
+  - 26.12.0.cl
+  description: Roles for version 26.12.0.cl
 
