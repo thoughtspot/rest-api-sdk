@@ -6015,6 +6015,8 @@ paths:
 
         Generates an authentication token for creating a full session in ThoughtSpot for a given user. Recommended for use cases that do not require Attribute-based access control (ABAC) via Row Level Security (RLS).
 
+        For example, with trusted authentication you can sign in users who are already signed in to your app, without a second login.
+
         #### Usage guidelines
 
         You can generate a token for a user by providing a `username` and `password`, or by using the `secret_key` generated for your instance. To generate a `secret_key`, the administrator must enable [Trusted authentication](https://developers.thoughtspot.com/docs/trusted-auth-secret-key) in the **Develop** > **Customizations** > **Security Settings** page.
@@ -6523,6 +6525,8 @@ paths:
 
         Logs out a user from their current session.
 
+        Use this to sign the user out and end their ThoughtSpot session. To stop a bearer token from working, revoke it with the `POST /api/rest/2.0/auth/token/revoke` endpoint.
+
 
 
 
@@ -6590,6 +6594,8 @@ paths:
 
 
         Revokes the authentication token issued for current user session.
+
+        Use this to take away the access a token gives, for example when a user's or partner's access should end.
 
         The token of your current session expires when you make a call to the `/api/rest/2.0/auth/token/revoke` endpoint.
         the users will not be able to access ThoughtSpot objects until a new token is obtained.
@@ -6690,6 +6696,8 @@ paths:
 
 
         Returns the authentication configuration for the specified auth type at cluster and org level. Currently supports `TRUSTED_AUTH`.
+
+        Use this to see whether trusted authentication, which signs in embedded users without a password, is turned on for the instance or for each Org.
 
         #### Required privileges
 
@@ -6979,6 +6987,8 @@ paths:
 
         Creates a new collection in ThoughtSpot.
 
+        A collection works like a folder for Liveboards (dashboards), Answers, and other objects.
+
         Collections allow you to organize and group related metadata objects such as Liveboards, Answers, worksheets, and other data objects. You can also create nested collections (sub-collections) to build a hierarchical structure.
 
         #### Supported operations
@@ -7046,6 +7056,8 @@ paths:
 
 
         Deletes one or more collections from ThoughtSpot.
+
+        A collection works like a folder for Liveboards (dashboards), Answers, and other objects.
 
         #### Delete options
 
@@ -7122,6 +7134,8 @@ paths:
 
         Gets a list of collections available in ThoughtSpot.
 
+        A collection works like a folder for Liveboards (dashboards), Answers, and other objects.
+
         To get details of a specific collection, specify the collection GUID or name. You can also filter the API response based on the collection name pattern, author, and other criteria.
 
         #### Search options
@@ -7191,6 +7205,8 @@ paths:
 
 
         Updates an existing collection in ThoughtSpot.
+
+        A collection works like a folder for Liveboards (dashboards), Answers, and other objects. Use this to add Liveboards or Answers to a collection, or to remove them.
 
         #### Supported operations
 
@@ -7278,6 +7294,8 @@ paths:
 
         Gets connection configuration objects.
 
+        A connection configuration lets chosen users or groups use different warehouse credentials, such as their own login, role, or warehouse, on the same connection. Use this to list the configurations of a connection.
+
         Requires `DATAMANAGEMENT` (**Can manage data**) and edit permissions to the connection object, or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**) privilege is required.
@@ -7360,9 +7378,12 @@ paths:
   /api/rest/2.0/connection-configurations/create:
     post:
       description: "\n Version: 10.12.0.cl or later\n\n\nCreates an additional configuration\
-        \ to an existing connection to a data warehouse.  \n\nRequires `DATAMANAGEMENT`\
-        \ (**Can manage data**) or `ADMINISTRATION` (**Can administer ThoughtSpot**)\
-        \ privilege.\n\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ to an existing connection to a data warehouse.  \n\nA connection configuration\
+        \ lets chosen users or groups use different warehouse credentials, such as\
+        \ their own login, role, or warehouse, on the same connection. Use this to\
+        \ give a team its own warehouse login or service account on an existing connection.\n\
+        \nRequires `DATAMANAGEMENT` (**Can manage data**) or `ADMINISTRATION` (**Can\
+        \ administer ThoughtSpot**) privilege.\n\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
         \ is enabled on your instance, the `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can\
         \ create/edit Connections**) privilege is required.\n\n#### Usage guidelines\n\
         \n * A JSON map of configuration attributes in `configuration`. The following\
@@ -7450,6 +7471,8 @@ paths:
 
         Deletes connection configuration objects.
 
+        A connection configuration lets chosen users or groups use different warehouse credentials, such as their own login, role, or warehouse, on the same connection. Use this to remove a configuration, such as one team's separate login.
+
         Requires `DATAMANAGEMENT` (**Can manage data**) and edit permissions to the connection object, or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**) privilege is required.
@@ -7507,6 +7530,8 @@ paths:
 
 
         Updates a connection configuration object.
+
+        A connection configuration lets chosen users or groups use different warehouse credentials, such as their own login, role, or warehouse, on the same connection. Use this to change a configuration, for example to rotate its password or key.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) and edit permissions to the connection object, or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
@@ -7587,6 +7612,8 @@ paths:
 
 
         Creates a connection to a data warehouse for live query services.
+
+        Use this to connect ThoughtSpot to your cloud data warehouse, for example Snowflake.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**) privilege is required.
@@ -7867,6 +7894,8 @@ paths:
 
         Deletes a connection object.
 
+        Use this to remove a connection to a data warehouse you no longer use.
+
         **Note**: If a connection has dependent objects, make sure you remove its associations before the delete operation.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) and edit permissions to the connection object, or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
@@ -7921,8 +7950,10 @@ paths:
   /api/rest/2.0/connections/download-connection-metadata-changes/{connection_identifier}:
     post:
       description: "\n Version: 9.9.0.cl or later\n\n\nExports the difference in connection\
-        \ metadata between CDW and ThoughtSpot\n\nRequires `DATAMANAGEMENT` (**Can\
-        \ manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ metadata between CDW and ThoughtSpot\n\nUse this to download the list of\
+        \ schema changes, such as added or removed tables and columns, between your\
+        \ cloud data warehouse (CDW) and ThoughtSpot.\n\nRequires `DATAMANAGEMENT`\
+        \ (**Can manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
         \ is enabled on your instance, the following Data control privileges may be\
         \ required:  \n- `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**)\n\
         - `CAN_MANAGE_WORKSHEET_VIEWS_TABLES` (**Can manage data models**)\n\nTo download\
@@ -7985,6 +8016,8 @@ paths:
 
 
         Validates the difference in connection metadata between CDW and ThoughtSpot.
+
+        Use this to check whether the tables or columns in your cloud data warehouse (CDW) differ from what ThoughtSpot has for the connection, for example after a schema change.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the following Data control privileges may be required:
@@ -8055,6 +8088,8 @@ paths:
 
         Revokes OAuth refresh tokens for users who no longer require access to a data warehouse connection.
         When a token is revoked, the affected user's session for that connection is terminated, and they must re-authenticate to regain access.
+
+        Use this to end a user's saved sign-in to the warehouse, for example when they leave your company.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DATAMANAGEMENT` (**Can manage data**) privileges.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on the ThoughtSpot instance, users with `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**) privilege can also make API requests to revoke tokens for connection users.
@@ -8522,6 +8557,8 @@ paths:
 
 
         Activates or deactivates a connection. A deactivated connection cannot be used for queries or operations until it is activated again.
+
+        Use this to pause a connection, for example during warehouse maintenance, and turn it back on afterward.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**) privilege is required. Only the connection owner or an administrator can perform this operation.
 
@@ -10487,6 +10524,8 @@ paths:
         Version: 10.10.0.cl or later
 
 
+        **Note:** This API endpoint is deprecated from 10.12.0.cl. Use [POST /api/rest/2.0/customization/email/delete](/api/rest/2.0/customization/email/delete) instead.
+
         Deletes the configuration for the email customization.
 
         #### Pre-requisites
@@ -11298,6 +11337,8 @@ paths:
 
         Creates a group object in ThoughtSpot.
 
+        A group is a team of users, such as a department, who share the same access and privileges.
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `GROUP_ADMINISTRATION` (**Can manage groups**) privilege is required.
 
@@ -11469,6 +11510,8 @@ paths:
 
         Imports group objects from external databases into ThoughtSpot.
 
+        A group is a team of users, such as a department, who share the same access and privileges. Use this to keep ThoughtSpot groups in sync with an external system, such as your identity provider (IdP).
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `GROUP_ADMINISTRATION` (**Can manage groups**) privilege is required.
 
@@ -11537,6 +11580,8 @@ paths:
 
 
         Gets a list of user group objects from the ThoughtSpot system.
+
+        A group is a team of users, such as a department, who share the same access and privileges.
 
         To get details of a specific user group, specify the user group GUID or name. You can also filter the API response based on User ID, Org ID, Role ID, type of group, sharing visibility, privileges assigned to the group, and the Liveboard IDs assigned to the users in the group.
 
@@ -11683,6 +11728,8 @@ paths:
 
 
         Updates the properties of a group object in ThoughtSpot.
+
+        A group is a team of users, such as a department, who share the same access and privileges.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `GROUP_ADMINISTRATION` (**Can manage groups**) privilege is required.
@@ -12340,6 +12387,8 @@ paths:
 
 
         Searches delivery history for communication channels such as webhooks. Returns channel-level delivery status for each job execution record. Use this to monitor channel health and delivery success rates across events.
+
+        For example, use it to check whether webhook deliveries for Liveboard schedules succeeded.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, users with `CAN_MANAGE_WEBHOOKS` (**Can manage webhooks**) privilege are also authorized to perform this action.
 
@@ -13371,10 +13420,11 @@ paths:
   /api/rest/2.0/metadata/copyobject:
     post:
       description: "\nMakes a copy of an Answer or Liveboard \n  Version: 10.3.0.cl\
-        \ or later\n\n\nCreates a copy of a metadata object.\n\nRequires at least\
-        \ view access to the metadata object being copied.\n\nUpon successful execution,\
-        \ the API creates a copy of the metadata object specified in the API request\
-        \ and returns the ID of the new object.\n\n\n\n\n\n"
+        \ or later\n\n\nCreates a copy of a metadata object.\n\nUse this to duplicate\
+        \ a Liveboard (dashboard) or Answer.\n\nRequires at least view access to the\
+        \ metadata object being copied.\n\nUpon successful execution, the API creates\
+        \ a copy of the metadata object specified in the API request and returns the\
+        \ ID of the new object.\n\n\n\n\n\n"
       operationId: copyObject
       parameters: []
       requestBody:
@@ -13486,8 +13536,9 @@ paths:
   /api/rest/2.0/metadata/delete:
     post:
       description: "\n Version: 9.0.0.cl or later\n\n\nRemoves the specified metadata\
-        \ object from the ThoughtSpot system.\n\nRequires edit access to the metadata\
-        \ object. \n\n\n\n\n\n"
+        \ object from the ThoughtSpot system.\n\nUse this to delete a Liveboard (dashboard),\
+        \ Answer, or another object.\n\nRequires edit access to the metadata object.\
+        \ \n\n\n\n\n\n"
       operationId: deleteMetadata
       parameters: []
       requestBody:
@@ -13608,6 +13659,8 @@ paths:
 
 
         Exports the [TML](https://docs.thoughtspot.com/cloud/latest/tml) representation of metadata objects in JSON or YAML format.
+
+        TML is the text definition of an object, such as a Liveboard (dashboard), which you can edit and import elsewhere.
 
         Requires `DATADOWNLOADING` (**Can download Data**) and at least view access to the metadata object.
 
@@ -14872,6 +14925,8 @@ paths:
 
 
         Gets a list of metadata objects available on the ThoughtSpot system.
+
+        Metadata objects include Liveboards (dashboards), Answers, models, and tables. You can filter by tag, for example to list all Liveboards tagged Finance.
 
         This API endpoint is available to all users who have view access to the object. Users with `ADMINISTRATION` (**Can administer ThoughtSpot**) privileges can view data for all metadata objects, including users and groups.
 
@@ -18965,6 +19020,8 @@ paths:
 
         Creates an Org object.
 
+        An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
+
         To use this API, the [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview) feature must be enabled in your cluster.
 
         Requires cluster administration (**Can administer Org**) privileges.
@@ -19036,6 +19093,8 @@ paths:
 
         Deletes an Org object from the ThoughtSpot system.
 
+        An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
+
         Requires cluster administration (**Can administer Org**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `ORG_ADMINISTRATION` (**Can manage Orgs**) privilege is required.
 
@@ -19095,6 +19154,8 @@ paths:
 
 
         Gets a list of Orgs configured on the ThoughtSpot system. To get details of a specific Org, specify the Org ID or name. You can also pass parameters such as status, visibility, and user identifiers to get a specific list of Orgs.
+
+        An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
 
         Results are paginated: `record_size` (default `10`) sets the number of Orgs returned and `record_offset` (default `0`) sets the starting record. To retrieve all Orgs, increase `record_offset` by `record_size` until a page returns fewer than `record_size` Orgs.
 
@@ -19173,6 +19234,8 @@ paths:
 
 
         Updates an Org object. You can modify Org properties such as name, description, and user associations.
+
+        An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
 
         Requires cluster administration (**Can administer Org**) privileges.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `ORG_ADMINISTRATION` (**Can manage Orgs**) privilege is required.
@@ -19392,6 +19455,8 @@ paths:
 
         Creates a Role object in ThoughtSpot.
 
+        A Role is a named set of privileges that you assign to groups.
+
         Available only if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance. To create a Role, the `ROLE_ADMINISTRATION` (**Can manage roles**) privilege is required.
 
 
@@ -19509,6 +19574,8 @@ paths:
 
         Gets a list of Role objects from the ThoughtSpot system.
 
+        A Role is a named set of privileges that you assign to groups.
+
         Available if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance. To search for Roles, the `ROLE_ADMINISTRATION` (**Can manage roles**) privilege is required.
 
         To get details of a specific Role object, specify the GUID or name. You can also filter the API response based on user group and Org identifiers, privileges assigned to the Role, and deprecation status.
@@ -19575,6 +19642,8 @@ paths:
 
         Updates the properties of a Role object.
 
+        A Role is a named set of privileges that you assign to groups.
+
         Available only if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance. To update a Role, the `ROLE_ADMINISTRATION` (**Can manage roles**) privilege is required.
 
 
@@ -19637,34 +19706,36 @@ paths:
   /api/rest/2.0/schedules/create:
     post:
       description: "\nCreate schedule. \n  Version: 9.4.0.cl or later\n\n\nCreates\
-        \ a Liveboard schedule job.\n\nRequires at least edit access to Liveboards.\
-        \ To create a schedule on behalf of another user, you need  `ADMINISTRATION`\
-        \ (**Can administer Org**) or `JOBSCHEDULING` (**Can schedule for others**)\
-        \ privilege and edit access to the Liveboard.\nIf [Role-Based Access Control\
-        \ (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your\
-        \ instance, the `JOBSCHEDULING` (**Can schedule for others**) privilege is\
-        \ required.\n\nIf RBAC is enabled, creating a schedule also requires the download\
-        \ privilege that corresponds to the selected `file_format`: `CSV` and `XLSX`\
-        \ require the `CAN_DOWNLOAD_DETAILED_DATA` (**Can download detailed data**)\
-        \ privilege, and `PDF` requires the `CAN_DOWNLOAD_VISUALS` (**Can download\
-        \ visuals**) privilege.\n\n#### Usage guidelines\n\n* The description text\
-        \ is mandatory.  The description text appears as **Description: <your content>**\
-        \ in the Liveboard schedule email notifications.\n* For Liveboards with both\
-        \ charts and tables, schedule creation is only supported in PDF and XLS formats.\
-        \ Schedules created in CSV formats for such Liveboards will fail to run. If\
-        \ `PDF` is set as the `file_format`, enable `pdf_options` to get the correct\
-        \ attachment. Not doing so may cause the attachment to be rendered empty.\n\
-        * To include only specific visualizations, specify the visualization GUIDs\
-        \ in the `visualization_identifiers` array.\n* You can schedule a Liveboard\
-        \ job to run periodically by setting frequency parameters. You can set the\
-        \ schedule to run daily, weekly, monthly or every n minutes or hours. The\
-        \ scheduled job can also be configured to run at a specific time of the day\
-        \ or on specific days of the week or month. Please ensure that when setting\
-        \ the schedule frequency for _minute of the object_, only values that are\
-        \ multiples of 5 are included.\n* If the `frequency` parameters are defined,\
-        \ you can set the time zone to a value that matches your server's time zone.\
-        \ For example, `US/Central`, `Etc/UTC`, `CET`. The default time zone is `America/Los_Angeles`.\n\
-        \nFor more information about Liveboard jobs, see [ThoughtSpot Product Documentation](https://docs.thoughtspot.com/cloud/latest/liveboard-schedule).\n\
+        \ a Liveboard schedule job.\n\nA schedule emails a Liveboard (dashboard) to\
+        \ users, groups, or email addresses on a recurring basis, for example as a\
+        \ weekly PDF report.\n\nRequires at least edit access to Liveboards. To create\
+        \ a schedule on behalf of another user, you need  `ADMINISTRATION` (**Can\
+        \ administer Org**) or `JOBSCHEDULING` (**Can schedule for others**) privilege\
+        \ and edit access to the Liveboard.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ is enabled on your instance, the `JOBSCHEDULING` (**Can schedule for others**)\
+        \ privilege is required.\n\nIf RBAC is enabled, creating a schedule also requires\
+        \ the download privilege that corresponds to the selected `file_format`: `CSV`\
+        \ and `XLSX` require the `CAN_DOWNLOAD_DETAILED_DATA` (**Can download detailed\
+        \ data**) privilege, and `PDF` requires the `CAN_DOWNLOAD_VISUALS` (**Can\
+        \ download visuals**) privilege.\n\n#### Usage guidelines\n\n* The description\
+        \ text is mandatory.  The description text appears as **Description: <your\
+        \ content>** in the Liveboard schedule email notifications.\n* For Liveboards\
+        \ with both charts and tables, schedule creation is only supported in PDF\
+        \ and XLS formats. Schedules created in CSV formats for such Liveboards will\
+        \ fail to run. If `PDF` is set as the `file_format`, enable `pdf_options`\
+        \ to get the correct attachment. Not doing so may cause the attachment to\
+        \ be rendered empty.\n* To include only specific visualizations, specify the\
+        \ visualization GUIDs in the `visualization_identifiers` array.\n* You can\
+        \ schedule a Liveboard job to run periodically by setting frequency parameters.\
+        \ You can set the schedule to run daily, weekly, monthly or every n minutes\
+        \ or hours. The scheduled job can also be configured to run at a specific\
+        \ time of the day or on specific days of the week or month. Please ensure\
+        \ that when setting the schedule frequency for _minute of the object_, only\
+        \ values that are multiples of 5 are included.\n* If the `frequency` parameters\
+        \ are defined, you can set the time zone to a value that matches your server's\
+        \ time zone. For example, `US/Central`, `Etc/UTC`, `CET`. The default time\
+        \ zone is `America/Los_Angeles`.\n\nFor more information about Liveboard jobs,\
+        \ see [ThoughtSpot Product Documentation](https://docs.thoughtspot.com/cloud/latest/liveboard-schedule).\n\
         \n\n\n\n"
       operationId: createSchedule
       parameters: []
@@ -19714,10 +19785,11 @@ paths:
   /api/rest/2.0/schedules/{schedule_identifier}/delete:
     post:
       description: "\nDeletes a scheduled job. \n  Version: 9.4.0.cl or later\n\n\n\
-        Deletes a scheduled Liveboard job.\n\nRequires at least edit access to Liveboard\
-        \ or `ADMINISTRATION` (**Can administer Org**) privilege.   \nIf [Role-Based\
-        \ Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is\
-        \ enabled on your instance, the `JOBSCHEDULING` (**Can schedule for others**)\
+        Deletes a scheduled Liveboard job.\n\nUse this to remove a recurring email\
+        \ of a Liveboard (dashboard) that is no longer needed.\n\nRequires at least\
+        \ edit access to Liveboard or `ADMINISTRATION` (**Can administer Org**) privilege.\
+        \   \nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ is enabled on your instance, the `JOBSCHEDULING` (**Can schedule for others**)\
         \ privilege is required.\n\n\n\n\n\n"
       operationId: deleteSchedule
       parameters:
@@ -19764,7 +19836,8 @@ paths:
   /api/rest/2.0/schedules/search:
     post:
       description: "\nSearch Schedules \n  Version: 9.4.0.cl or later\n\n\nGets a\
-        \ list of scheduled jobs configured for a Liveboard.\n\nTo get details of\
+        \ list of scheduled jobs configured for a Liveboard.\n\nUse this to list the\
+        \ recurring emails set up for a Liveboard (dashboard).\n\nTo get details of\
         \ a specific scheduled job, specify the name or GUID of the scheduled job.\n\
         \nRequires at least view access to Liveboards.\n\n**NOTE**: When filtering\
         \ schedules by parameters other than `metadata`, set `record_size` to `-1`\
@@ -19819,14 +19892,15 @@ paths:
   /api/rest/2.0/schedules/{schedule_identifier}/update:
     post:
       description: "\nUpdate schedule. \n  Version: 9.4.0.cl or later\n\n\nUpdates\
-        \ a scheduled Liveboard job.\n\nRequires at least edit access to Liveboards.\
-        \ To update a schedule on behalf of another user, you need `ADMINISTRATION`\
-        \ (**Can administer Org**) or `JOBSCHEDULING` (**Can schedule for others**)\
-        \ privilege and edit access to the Liveboard.\nIf [Role-Based Access Control\
-        \ (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your\
-        \ instance, the `JOBSCHEDULING` (**Can schedule for others**) privilege is\
-        \ required.\n\nIf RBAC is enabled, changing a schedule's `file_format` also\
-        \ requires the download privilege that corresponds to the selected format:\
+        \ a scheduled Liveboard job.\n\nTo pause a schedule, set `status` to `PAUSE`.\
+        \ To resume it, set `status` to `ACTIVE`.\n\nRequires at least edit access\
+        \ to Liveboards. To update a schedule on behalf of another user, you need\
+        \ `ADMINISTRATION` (**Can administer Org**) or `JOBSCHEDULING` (**Can schedule\
+        \ for others**) privilege and edit access to the Liveboard.\nIf [Role-Based\
+        \ Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is\
+        \ enabled on your instance, the `JOBSCHEDULING` (**Can schedule for others**)\
+        \ privilege is required.\n\nIf RBAC is enabled, changing a schedule's `file_format`\
+        \ also requires the download privilege that corresponds to the selected format:\
         \ `CSV` and `XLSX` require the `CAN_DOWNLOAD_DETAILED_DATA` (**Can download\
         \ detailed data**) privilege, and `PDF` requires the `CAN_DOWNLOAD_VISUALS`\
         \ (**Can download visuals**) privilege.\n\nThe API endpoint allows you to\
@@ -20154,16 +20228,18 @@ paths:
   /api/rest/2.0/security/principals/fetch-permissions:
     post:
       description: "\n Version: 9.0.0.cl or later\n\n\nFetches object permission details\
-        \ for a given principal object such as a user and group.\n\nRequires view\
-        \ access to the metadata object. \n\n#### Usage guidelines\n\n* To get a list\
-        \ of all metadata objects that a user or group can access, specify the `type`\
-        \ and GUID or name of the principal.\n* To get permission details for a specific\
-        \ object, add the `type` and GUID or name of the metadata object to your API\
-        \ request.\n* To get permission details for a personalized view of a Liveboard,\
-        \ set `type` to `PERSONALISED_VIEW` and specify the view in `identifier`.\n\
-        \nUpon successful execution, the API returns a list of metadata objects and\
-        \ permission details for each object.  \n\n**Warning**: This API sets `record_size`\
-        \ to `-1` by default, which fetches all records in a single response. On ThoughtSpot\
+        \ for a given principal object such as a user and group.\n\nUse this to list\
+        \ everything a user or group can access, and whether they can view or edit\
+        \ it, for example for an access review.\n\nRequires view access to the metadata\
+        \ object. \n\n#### Usage guidelines\n\n* To get a list of all metadata objects\
+        \ that a user or group can access, specify the `type` and GUID or name of\
+        \ the principal.\n* To get permission details for a specific object, add the\
+        \ `type` and GUID or name of the metadata object to your API request.\n* To\
+        \ get permission details for a personalized view of a Liveboard, set `type`\
+        \ to `PERSONALISED_VIEW` and specify the view in `identifier`.\n\nUpon successful\
+        \ execution, the API returns a list of metadata objects and permission details\
+        \ for each object.  \n\n**Warning**: This API sets `record_size` to `-1` by\
+        \ default, which fetches all records in a single response. On ThoughtSpot\
         \ instances with a large number of objects or users, this can lead to slow\
         \ responses, excessive logging, and out-of-memory failures. If the object\
         \ or principal count is high, set `record_size` to a smaller value and iterate\
@@ -20265,6 +20341,8 @@ paths:
 
 
         Fetches permission details for a given metadata object.
+
+        Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.
 
         Requires view access to the metadata object.
 
@@ -22326,6 +22404,8 @@ paths:
 
 
         Configure communication channel preferences.
+
+        Communication channels decide how ThoughtSpot sends event notifications, such as Liveboard schedule notifications: by email or to a webhook. Use this to choose the channel for the whole instance or for one Org.
         - Use `cluster_preferences` to update the default preferences for your ThoughtSpot application instance.
         - If your instance has [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview), use `org_preferences` to specify Org-specific preferences that override the defaults.
 
@@ -22918,6 +22998,8 @@ paths:
 
 
         Fetch communication channel preferences.
+
+        Use this to see where event notifications, such as Liveboard schedule notifications, are sent (by email or to a webhook), for the whole instance or for each Org.
         - Use `cluster_preferences` to fetch the default preferences for your ThoughtSpot application instance.
         - If your instance has [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview), use `org_preferences` to fetch any Org-specific preferences that override the defaults.
 
@@ -23039,6 +23121,8 @@ paths:
 
 
         Fetch security settings for your ThoughtSpot application instance.
+
+        Use this to see which websites (domains) are allowed to embed ThoughtSpot, through the CORS and CSP allowlists.
         - Use `scope: CLUSTER` to retrieve cluster-level security settings, including CORS and CSP allowlists, SAML redirect URLs, and settings that control access to non-embedded pages.
         - Use `scope: ORG` to retrieve Org-level security settings. If your instance has [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview), this returns CORS and non-embed access settings specific to the Org.
         - If `scope` is not specified, returns both cluster and Org-specific settings based on user privileges.
@@ -23319,6 +23403,8 @@ paths:
 
 
         Validates a communication channel configuration to ensure it is properly set up and can receive events.
+
+        Use this to check that ThoughtSpot can reach your webhook and deliver Liveboard schedule notifications to it.
         - Use `channel_type` to specify the type of communication channel to validate (e.g., WEBHOOK).
         - Use `channel_identifier` to provide the unique identifier or name for the communication channel.
         - Use `event_type` to specify the event type to validate for this channel.
@@ -23512,6 +23598,8 @@ paths:
 
         Assigns tags to Liveboards, Answers, Tables, and Worksheets.
 
+        Use this to label objects, for example to mark the Liveboards (dashboards) that belong to Finance.
+
         Requires edit access to the metadata object.
 
 
@@ -23646,6 +23734,8 @@ paths:
 
         Deletes a tag object from the ThoughtSpot system
 
+        Tags are labels that identify a metadata object.
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `TAGMANAGEMENT` (**Can manage tags**) privilege is required to create, edit, and delete tags.
 
@@ -23703,6 +23793,8 @@ paths:
 
 
         Gets a list of tag objects available on the ThoughtSpot system. To get details of a specific tag object, specify the GUID or name.
+
+        Tags are labels, such as Finance or HR, that you apply to Liveboards (dashboards), Answers, and other objects.
 
         Any authenticated user can search for tag objects.
 
@@ -23793,6 +23885,8 @@ paths:
 
         Removes the tags applied to a Liveboard, Answer, Table, or Worksheet.
 
+        Use this to remove a label from an object.
+
         Requires edit access to the metadata object.
 
 
@@ -23842,11 +23936,11 @@ paths:
       - application/json
   /api/rest/2.0/tags/{tag_identifier}/update:
     post:
-      description: "\n Version: 9.0.0.cl or later\n\n\nUpdates a tag object.\n\nYou\
-        \ can modify the `name` and `color` properties of a tag object.  \n\nRequires\
-        \ `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\nIf [Role-Based\
-        \ Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is\
-        \ enabled on your instance, the `TAGMANAGEMENT` (**Can manage tags**) privilege\
+      description: "\n Version: 9.0.0.cl or later\n\n\nUpdates a tag object.\n\nTags\
+        \ are labels that identify a metadata object.\n\nYou can modify the `name`\
+        \ and `color` properties of a tag object.  \n\nRequires `ADMINISTRATION` (**Can\
+        \ administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ is enabled on your instance, the `TAGMANAGEMENT` (**Can manage tags**) privilege\
         \ is required to create, edit, and delete tags.\n\n\n\n\n\n"
       operationId: updateTag
       parameters:
@@ -24847,18 +24941,21 @@ paths:
       description: "\nCreate a variable which can be used for parameterizing metadata\
         \ objects \n  Version: 26.4.0.cl or later\n\n\nAllows creating a variable\
         \ which can be used for parameterizing metadata objects in ThoughtSpot.\n\n\
-        Requires ADMINISTRATION role and TENANT scope.\nThe CAN_MANAGE_VARIABLES permission\
-        \ allows you to manage Formula Variables in the current organization scope.\n\
-        \nThe API endpoint supports the following types of variables:\n* CONNECTION_PROPERTY\
-        \ - For connection properties\n* TABLE_MAPPING - For table mappings\n* CONNECTION_PROPERTY_PER_PRINCIPAL\
-        \ - For connection properties per principal. In order to use this please contact\
-        \ support to enable this.\n* FORMULA_VARIABLE - For Formula variables, introduced\
-        \ in 10.15.0.cl\n\nWhen creating a variable, you need to specify:\n* The variable\
-        \ type\n* A unique name for the variable\n* Whether the variable contains\
-        \ sensitive values (defaults to false)\n* The data type of the variable, only\
-        \ specify for formula variables (defaults to null)\n\nThe operation will fail\
-        \ if:\n* The user lacks required permissions\n* The variable name already\
-        \ exists\n* The variable type is invalid\n\n\n\n\n"
+        Variables hold values that can differ by user, group, Org, or model, such\
+        \ as each user's region, which row-level security (RLS) rules and formulas\
+        \ can use.\n\nRequires ADMINISTRATION role and TENANT scope.\nThe CAN_MANAGE_VARIABLES\
+        \ permission allows you to manage Formula Variables in the current organization\
+        \ scope.\n\nThe API endpoint supports the following types of variables:\n\
+        * CONNECTION_PROPERTY - For connection properties\n* TABLE_MAPPING - For table\
+        \ mappings\n* CONNECTION_PROPERTY_PER_PRINCIPAL - For connection properties\
+        \ per principal. In order to use this please contact support to enable this.\n\
+        * FORMULA_VARIABLE - For Formula variables, introduced in 10.15.0.cl\n\nWhen\
+        \ creating a variable, you need to specify:\n* The variable type\n* A unique\
+        \ name for the variable\n* Whether the variable contains sensitive values\
+        \ (defaults to false)\n* The data type of the variable, only specify for formula\
+        \ variables (defaults to null)\n\nThe operation will fail if:\n* The user\
+        \ lacks required permissions\n* The variable name already exists\n* The variable\
+        \ type is invalid\n\n\n\n\n"
       operationId: createVariable
       parameters: []
       requestBody:
@@ -24972,7 +25069,9 @@ paths:
   /api/rest/2.0/template/variables/delete:
     post:
       description: "\nDelete variable(s) \n  Version: 26.4.0.cl or later\n\n\nAllows\
-        \ deleting multiple variables from ThoughtSpot.\n\nRequires ADMINISTRATION\
+        \ deleting multiple variables from ThoughtSpot.\n\nVariables hold values that\
+        \ can differ by user, group, Org, or model, such as each user's region, which\
+        \ row-level security (RLS) rules and formulas can use.\n\nRequires ADMINISTRATION\
         \ role and TENANT scope.\nThe CAN_MANAGE_VARIABLES permission allows you to\
         \ manage Formula Variables in the current organization scope.\n\nThe API endpoint\
         \ requires:\n* The variable identifiers (IDs or names)\n\nThe operation will\
@@ -25027,23 +25126,26 @@ paths:
   /api/rest/2.0/template/variables/{identifier}/update-values:
     post:
       description: "\nUpdate values for a variable \n  Version: 26.4.0.cl or later\n\
-        \n\nAllows updating values for a specific variable in ThoughtSpot.\n\nRequires\
-        \ ADMINISTRATION role.\nThe CAN_MANAGE_VARIABLES permission allows you to\
-        \ manage Formula Variables in the current organization scope.\n\nThe API endpoint\
-        \ allows:\n* Adding new values to the variable\n* Replacing existing values\n\
-        * Deleting values from the variable\n* Resetting all values\n\nWhen updating\
-        \ variable values, you need to specify:\n* The variable identifier (ID or\
-        \ name)\n* The values to add/replace/remove\n* The operation to perform (ADD,\
-        \ REPLACE, REMOVE, RESET)\n\nBehaviour based on operation type:\n* ADD - Adds\
-        \ values to the variable if this is a list type variable, else same as replace.\n\
-        * REPLACE - Replaces all values of a given set of constraints with the current\
-        \ set of values.\n* REMOVE - Removes any values which match the set of conditions\
-        \ of the variables if this is a list type variable, else clears value.\n*\
-        \ RESET - Removes all constraints for the given variable, scope is ignored\n\
-        \nRe-sending values that already match the stored values for the targeted\
-        \ scope is a no-op: the request succeeds without modifying any data. This\
-        \ does not apply to the RESET operation or to sensitive variables, which are\
-        \ always written.\n\n\n\n\n\n"
+        \n\nAllows updating values for a specific variable in ThoughtSpot.\n\nVariables\
+        \ hold values that can differ by user, group, Org, or model, such as each\
+        \ user's region, which row-level security (RLS) rules and formulas can use.\
+        \ Use this to set or change a user's values, for example the regions they\
+        \ can see.\n\nRequires ADMINISTRATION role.\nThe CAN_MANAGE_VARIABLES permission\
+        \ allows you to manage Formula Variables in the current organization scope.\n\
+        \nThe API endpoint allows:\n* Adding new values to the variable\n* Replacing\
+        \ existing values\n* Deleting values from the variable\n* Resetting all values\n\
+        \nWhen updating variable values, you need to specify:\n* The variable identifier\
+        \ (ID or name)\n* The values to add/replace/remove\n* The operation to perform\
+        \ (ADD, REPLACE, REMOVE, RESET)\n\nBehaviour based on operation type:\n* ADD\
+        \ - Adds values to the variable if this is a list type variable, else same\
+        \ as replace.\n* REPLACE - Replaces all values of a given set of constraints\
+        \ with the current set of values.\n* REMOVE - Removes any values which match\
+        \ the set of conditions of the variables if this is a list type variable,\
+        \ else clears value.\n* RESET - Removes all constraints for the given variable,\
+        \ scope is ignored\n\nRe-sending values that already match the stored values\
+        \ for the targeted scope is a no-op: the request succeeds without modifying\
+        \ any data. This does not apply to the RESET operation or to sensitive variables,\
+        \ which are always written.\n\n\n\n\n\n"
       operationId: putVariableValues
       parameters:
       - description: Unique ID or name of the variable
@@ -25108,19 +25210,21 @@ paths:
   /api/rest/2.0/template/variables/search:
     post:
       description: "\nSearch variables \n  Version: 26.4.0.cl or later\n\n\nAllows\
-        \ searching for variables in ThoughtSpot.\n\nRequires ADMINISTRATION role.\n\
-        The CAN_MANAGE_VARIABLES permission allows you to manage Formula Variables\
-        \ in the current organization scope.\n\nThe API endpoint supports searching\
-        \ variables by:\n* Variable identifier (ID or name)\n* Variable type\n* Name\
-        \ pattern (case-insensitive, supports % for wildcard)\n\nThe search results\
-        \ can be formatted in three ways:\n* METADATA - Returns only variable metadata\
-        \ (default)\n* METADATA_AND_VALUES - Returns variable metadata and values\n\
-        \nThe values can be filtered by scope:\n* org_identifier\n* principal_identifier\n\
-        * model_identifier\n\n\n**Warning**: Do not set `record_size` to `-1`. On\
-        \ ThoughtSpot instances with a large number of objects or users, this can\
-        \ lead to slow responses, excessive logging, and out-of-memory failures. Specify\
-        \ an explicit `record_size` and iterate through pages programmatically.\n\n\
-        \n\n\n\n"
+        \ searching for variables in ThoughtSpot.\n\nVariables hold values that can\
+        \ differ by user, group, Org, or model, such as each user's region, which\
+        \ row-level security (RLS) rules and formulas can use.\n\nRequires ADMINISTRATION\
+        \ role.\nThe CAN_MANAGE_VARIABLES permission allows you to manage Formula\
+        \ Variables in the current organization scope.\n\nThe API endpoint supports\
+        \ searching variables by:\n* Variable identifier (ID or name)\n* Variable\
+        \ type\n* Name pattern (case-insensitive, supports % for wildcard)\n\nThe\
+        \ search results can be formatted in three ways:\n* METADATA - Returns only\
+        \ variable metadata (default)\n* METADATA_AND_VALUES - Returns variable metadata\
+        \ and values\n\nThe values can be filtered by scope:\n* org_identifier\n*\
+        \ principal_identifier\n* model_identifier\n\n\n**Warning**: Do not set `record_size`\
+        \ to `-1`. On ThoughtSpot instances with a large number of objects or users,\
+        \ this can lead to slow responses, excessive logging, and out-of-memory failures.\
+        \ Specify an explicit `record_size` and iterate through pages programmatically.\n\
+        \n\n\n\n\n"
       operationId: searchVariables
       parameters: []
       requestBody:
@@ -25171,7 +25275,9 @@ paths:
   /api/rest/2.0/template/variables/{identifier}/update:
     post:
       description: "\nUpdate a variable's name \n  Version: 26.4.0.cl or later\n\n\
-        \nAllows updating a variable's name in ThoughtSpot.\n\nRequires ADMINISTRATION\
+        \nAllows updating a variable's name in ThoughtSpot.\n\nVariables hold values\
+        \ that can differ by user, group, Org, or model, such as each user's region,\
+        \ which row-level security (RLS) rules and formulas can use.\n\nRequires ADMINISTRATION\
         \ role and TENANT scope.\nThe CAN_MANAGE_VARIABLES permission allows you to\
         \ manage Formula Variables in the current organization scope.\n\nThe API endpoint\
         \ allows updating:\n* The variable name\n\n\n\n\n"
@@ -25460,6 +25566,8 @@ paths:
 
         Deletes Git repository configuration from your ThoughtSpot instance.
 
+        Use this to disconnect a Git repository from ThoughtSpot.
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_SETUP_VERSION_CONTROL` (**Can set up version control**) privilege.
@@ -25517,6 +25625,8 @@ paths:
 
 
         Allows you to deploy a commit and publish TML content to your ThoughtSpot instance.
+
+        Use this to move changes between environments, for example from development to production.
 
         Requires at least edit access to the objects used in the deploy operation.
 
@@ -25583,6 +25693,8 @@ paths:
 
 
         Reverts TML objects to a previous commit specified in the API request.
+
+        Use this to roll back objects, such as a Liveboard (dashboard), to an earlier version.
 
         Requires at least edit access to objects.
 
@@ -25657,6 +25769,8 @@ paths:
 
 
         Gets a list of commits for a given metadata object.
+
+        Use this to see the change history of a Liveboard (dashboard) or another object.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) privilege.
 
@@ -25786,6 +25900,8 @@ paths:
 
         Updates Git repository configuration settings.
 
+        Use this to change the repository settings, for example to replace an expired access token.
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_SETUP_VERSION_CONTROL` (**Can set up version control**) privilege.
@@ -25847,6 +25963,8 @@ paths:
 
 
         Validates the content of your source branch against the objects in your destination environment.
+
+        Use this to check, before you merge, whether changes will work in the destination environment, for example when you move them from development to production.
 
         Before merging content from your source branch to the destination branch, run this API operation from your destination environment and ensure that the changes from the source branch function in the destination environment.
 
@@ -26151,6 +26269,8 @@ paths:
 
         Starts a run that imports repository content from the branch your Org versions to into the Org itself. The run is asynchronous: the response is an admission receipt carrying a `run_id` and the pinned revision.
 
+        Use this to publish changes to the Org, for example after you promote them from development to production.
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
 
@@ -26236,6 +26356,8 @@ paths:
 
 
         Merges content from another Org's branch, or from a branch named directly, into the branch your Org versions to, and pushes the result. This is a repository-only operation: no Org's live content changes until a deploy.
+
+        Use this to move changes from development to production: promote them into the production Org's branch, then deploy them.
 
         `dry_run` defaults to true, so a request that omits it reports what would change and writes nothing. Name the source by Org or by branch; a branch must be the one some Org in your repository versions to, and the source Org must use the same repository as yours. Promoting from any Org other than your own also requires tenant administration privilege, or `ADMINISTRATION` privilege in the source Org.
 
@@ -26708,6 +26830,8 @@ paths:
 
         Creates a new webhook configuration to receive notifications for specified events. The webhook will be triggered when the configured events occur in the system.
 
+        A webhook is a URL in your system that ThoughtSpot calls when an event occurs, such as a Liveboard (dashboard) schedule running. Use this to register that URL.
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, users with `CAN_MANAGE_WEBHOOKS` (**Can manage webhooks**) privilege are also authorized to perform this action.
 
 
@@ -26952,6 +27076,8 @@ paths:
 
 
         Deletes one or more webhook configurations by their unique id or name. Returns status of each deletion operation, including successfully deleted webhooks and any failures with error details.
+
+        A webhook is a URL in your system that ThoughtSpot calls when an event occurs, such as a Liveboard (dashboard) schedule running. Use this to remove webhooks you no longer need.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, users with `CAN_MANAGE_WEBHOOKS` (**Can manage webhooks**) privilege are also authorized to perform this action.
 
@@ -27351,6 +27477,8 @@ paths:
 
         Searches for webhook configurations based on various criteria such as Org, webhook identifier, event type, with support for pagination and sorting. Returns matching webhook configurations with their complete details.
 
+        A webhook is a URL in your system that ThoughtSpot calls when an event occurs, such as a Liveboard (dashboard) schedule running. Use this to list your webhooks and the events they receive.
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, users with `CAN_MANAGE_WEBHOOKS` (**Can manage webhooks**) privilege are also authorized to perform this action.
 
 
@@ -27621,6 +27749,8 @@ paths:
 
 
         Updates an existing webhook configuration by its unique id or name. With the default `REPLACE` operation, only the provided fields are updated.
+
+        A webhook is a URL in your system that ThoughtSpot calls when an event occurs, such as a Liveboard (dashboard) schedule running. Use this to change a webhook's URL, events, or authentication, for example when your endpoint moves.
 
         Use the `RESET` operation with `reset_options` to clear an optional configuration section, such as authentication or the storage destination. A `RESET` request cannot carry any other field.
 
