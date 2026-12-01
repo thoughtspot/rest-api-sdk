@@ -21717,6 +21717,16 @@
               }
             }
           },
+          "409": {
+            "description": "Conflict. Another publish or unpublish request is updating the same objects, or an object being published has an obj_id that another object already uses in a target org. Nothing is published to any of the orgs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected error",
             "content": {
@@ -31808,7 +31818,7 @@
             "items": {
               "$ref": "#/components/schemas/GroupInfo"
             },
-            "description": "Groups that have non-embed full app access.\nOnly applicable when orgs feature is disabled. Use org_preferences when org feature is enabled.",
+            "description": "Groups that have non-embed full app access.",
             "nullable": true
           }
         },
