@@ -22031,6 +22031,7 @@ paths:
         - Use `org_preferences` to configure Org-specific security settings. If your instance has [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview), this allows configuring CORS and non-embed access settings specific to the Org.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. Cluster-level SAML and script-src settings require `ADMINISTRATION` privilege.
+        The API is available only when ThoughtSpot Embedded is enabled on the instance, and returns `403` to non-administrators when embed settings are locked. `org_preferences` is accepted only when per-Org security settings are enabled and the **Develop** tab is available to Orgs; otherwise the request returns `403`.
         See [Security Settings](https://developers.thoughtspot.com/docs/security-settings) for more details.
 
         #### Usage guidelines
@@ -22636,6 +22637,7 @@ paths:
         - If `scope` is not specified, returns both cluster and Org-specific settings based on user privileges.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege.
+        The API is available only when ThoughtSpot Embedded is enabled on the instance, and returns `403` to non-administrators when embed settings are locked. `scope: ORG` returns `403` unless per-Org security settings are enabled and the **Develop** tab is available to Orgs. When they are not, a request without `scope` omits Org-specific settings, or returns `403` if Org-specific settings are all it could return.
         See [Security Settings](https://developers.thoughtspot.com/docs/security-settings) for more details.
 
 
