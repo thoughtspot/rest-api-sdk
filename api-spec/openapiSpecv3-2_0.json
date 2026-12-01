@@ -30545,7 +30545,7 @@
           },
           "current_org": {
             "$ref": "#/components/schemas/Org",
-            "description": "Current logged-in Org of the user.",
+            "description": "Org that the request runs in. If the request includes the `X-Org-Selector` header, this is the Org that the header selects. Otherwise, it is the Org that the user is currently logged in to.",
             "nullable": true
           },
           "deleted": {
