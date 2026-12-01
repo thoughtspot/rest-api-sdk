@@ -19689,6 +19689,7 @@ public class ThoughtSpotRestApi {
         <tr><td> 400 </td><td> Invalid request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Unauthorized access. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden access. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict. Another publish or unpublish request is updating the same objects, or an object being published has an obj_id that another object already uses in a target org. Nothing is published to any of the orgs. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
      */
@@ -19761,6 +19762,7 @@ public class ThoughtSpotRestApi {
         <tr><td> 400 </td><td> Invalid request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Unauthorized access. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden access. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict. Another publish or unpublish request is updating the same objects, or an object being published has an obj_id that another object already uses in a target org. Nothing is published to any of the orgs. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
      */
@@ -19782,6 +19784,7 @@ public class ThoughtSpotRestApi {
         <tr><td> 400 </td><td> Invalid request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Unauthorized access. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden access. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict. Another publish or unpublish request is updating the same objects, or an object being published has an obj_id that another object already uses in a target org. Nothing is published to any of the orgs. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
      */
@@ -19805,6 +19808,7 @@ public class ThoughtSpotRestApi {
         <tr><td> 400 </td><td> Invalid request. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Unauthorized access. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden access. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict. Another publish or unpublish request is updating the same objects, or an object being published has an obj_id that another object already uses in a target org. Nothing is published to any of the orgs. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
      */

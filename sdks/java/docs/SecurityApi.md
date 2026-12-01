@@ -266,6 +266,7 @@ null (empty response body)
 | **400** | Invalid request. |  -  |
 | **401** | Unauthorized access. |  -  |
 | **403** | Forbidden access. |  -  |
+| **409** | Conflict. Another publish or unpublish request is updating the same objects, or an object being published has an obj_id that another object already uses in a target org. Nothing is published to any of the orgs. |  -  |
 | **500** | Unexpected error |  -  |
 
 <a id="shareMetadata"></a>

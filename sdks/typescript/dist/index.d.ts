@@ -4387,7 +4387,7 @@ declare class ClusterNonEmbedAccess {
     */
     'block_full_app_access'?: boolean | null;
     /**
-    * Groups that have non-embed full app access. Only applicable when orgs feature is disabled. Use org_preferences when org feature is enabled.
+    * Groups that have non-embed full app access.
     */
     'groups_with_access'?: Array<GroupInfo> | null;
     static readonly discriminator: string | undefined;

@@ -37,6 +37,10 @@
 -  endpoint added
 
 
+### POST /api/rest/2.0/security/metadata/publish
+-  added the non-success response with the status `409`
+
+
 ### POST /api/rest/2.0/version-control/commit
 -  added the new `LOGICAL_TABLE` enum value to the request property `objects/items/type`
 

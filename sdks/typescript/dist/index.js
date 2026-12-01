@@ -43796,6 +43796,14 @@ var SecurityApiResponseProcessor = class {
       );
       throw new ApiException(response.httpStatusCode, "Forbidden access.", body, response.headers);
     }
+    if (isCodeInRange("409", response.httpStatusCode)) {
+      const body = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(await response.body.text(), contentType),
+        "ErrorResponse",
+        ""
+      );
+      throw new ApiException(response.httpStatusCode, "Conflict. Another publish or unpublish request is updating the same objects, or an object being published has an obj_id that another object already uses in a target org. Nothing is published to any of the orgs.", body, response.headers);
+    }
     if (isCodeInRange("500", response.httpStatusCode)) {
       const body = ObjectSerializer.deserialize(
         ObjectSerializer.parse(await response.body.text(), contentType),
@@ -62061,6 +62069,14 @@ var ThoughtSpotRestApiResponseProcessor = class {
         ""
       );
       throw new ApiException(response.httpStatusCode, "Forbidden access.", body, response.headers);
+    }
+    if (isCodeInRange("409", response.httpStatusCode)) {
+      const body = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(await response.body.text(), contentType),
+        "ErrorResponse",
+        ""
+      );
+      throw new ApiException(response.httpStatusCode, "Conflict. Another publish or unpublish request is updating the same objects, or an object being published has an obj_id that another object already uses in a target org. Nothing is published to any of the orgs.", body, response.headers);
     }
     if (isCodeInRange("500", response.httpStatusCode)) {
       const body = ObjectSerializer.deserialize(

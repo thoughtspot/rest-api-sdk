@@ -20589,6 +20589,15 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Forbidden access.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Conflict. Another publish or unpublish request is updating\
+            \ the same objects, or an object being published has an obj_id that another\
+            \ object already uses in a target org. Nothing is published to any of\
+            \ the orgs."
         "500":
           content:
             application/json:
@@ -29028,9 +29037,7 @@ components:
           nullable: true
           type: boolean
         groups_with_access:
-          description: |-
-            Groups that have non-embed full app access.
-            Only applicable when orgs feature is disabled. Use org_preferences when org feature is enabled.
+          description: Groups that have non-embed full app access.
           items:
             $ref: '#/components/schemas/GroupInfo'
           nullable: true
