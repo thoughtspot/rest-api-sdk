@@ -154,15 +154,6 @@ html[data-rest-api-playground-ready] body {
 
         #outsideClickWrapper > :first-child {
             display: flex !important;
-            height: 100% !important;
-            align-items: center !important;
-        }
-
-        #outsideClickWrapper [data-testid='menu-select'] {
-            display: flex !important;
-            align-items: center !important;
-            align-self: stretch !important;
-            height: 100% !important;
         }
 
         #outsideClickWrapper > :first-child ~ * {
