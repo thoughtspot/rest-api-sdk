@@ -78,6 +78,17 @@ const EMBED_CONFIG_EVENT = 'updateEmbedConfig';
 const parseBoolean = (value) => value === 'true';
 
 const EMBED_CONFIG_SCHEMA = {
+  isDarkMode: {
+    param: 'isDarkMode',
+    parse: parseBoolean,
+    defaultValue: null,
+    apply: (value) => {
+      if (value === null || !isApiMaticPortalReady) return;
+      if (window.APIMaticDevPortal && window.APIMaticDevPortal.setThemeMode) {
+        window.APIMaticDevPortal.setThemeMode(value ? 'dark' : 'light');
+      }
+    },
+  },
   isTopNavbar: {
     param: 'isTopNavbar',
     parse: parseBoolean,
@@ -104,6 +115,12 @@ const setEmbedConfig = (update) => {
   });
 };
 
+const applyEmbedConfig = () => {
+  EMBED_CONFIG_KEYS.forEach((key) =>
+    EMBED_CONFIG_SCHEMA[key].apply(embedConfig[key])
+  );
+};
+
 const getEmbedConfigFromUrl = () =>
   EMBED_CONFIG_KEYS.reduce((config, key) => {
     const { param, parse, defaultValue } = EMBED_CONFIG_SCHEMA[key];
@@ -112,20 +129,6 @@ const getEmbedConfigFromUrl = () =>
   }, {});
 
 setEmbedConfig(getEmbedConfigFromUrl());
-
-const getRequestedThemeMode = () => {
-  const isDarkMode = getQueryParam('isDarkMode');
-  if (isDarkMode === 'true') return 'dark';
-  if (isDarkMode === 'false') return 'light';
-  return null;
-};
-const applyRequestedThemeMode = () => {
-  const themeMode = getRequestedThemeMode();
-  if (!themeMode) return;
-  if (window.APIMaticDevPortal && window.APIMaticDevPortal.setThemeMode) {
-    window.APIMaticDevPortal.setThemeMode(themeMode);
-  }
-};
 
 document.addEventListener(
   'click',
@@ -151,7 +154,7 @@ const setAPIMaticPortalConfig = () => {
   APIMaticDevPortal.ready(({ setConfig }) => {
     isApiMaticPortalReady = true;
     _setConfig = setConfig;
-    applyRequestedThemeMode();
+    applyEmbedConfig();
     document.documentElement.dataset.restApiPlaygroundReady = '1';
     window.parent.postMessage({ type: 'api-playground-ready' }, '*', [
       channel.port2,
