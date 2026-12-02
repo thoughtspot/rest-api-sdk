@@ -38,22 +38,34 @@ class GetCustomAccessTokenRequest(BaseModel):
     org_identifier: Optional[StrictStr] = Field(default=None, description="ID or name of the Org context to log in to. If the Org ID or name is not specified but a secret key is provided, the user will be logged into the Org associated with the secret key. If neither the Org ID/name nor the secret key is provided, the user will be logged into the Org context from their previous login session.")
     scope: Optional[TokenScopeInput] = Field(default=None, description="The set of Orgs this token is authorized to operate in, recorded at issuance. Only applicable to a Tenant Administrator. Only SPECIFIC_ORGS is supported for a custom (ABAC) token -- it authorizes the token for the Orgs listed in org_identifiers. Each subsequent request selects one Org from this set using the `X-Org-Selector` header.   Version: 26.10.0.cl or later ")
     persist_option: StrictStr = Field(description="Indicates whether the specified attributes should be persisted or not. RESET and NONE are not applicable if you are setting variable_values.")
+    reset_option: Optional[List[StrictStr]] = Field(default=None, description="<div>Beta </div>  Attributes to clear when `persist_option` is `RESET`: `GROUPS`, `FILTER_RULES` or `PARAMETERS`. An empty list clears all three. `GROUPS` leaves the user only in the All group of the Org. `GROUPS` requires JWT RBAC.")
     filter_rules: Optional[List[FilterRules]] = Field(default=None, description="Filter rules.")
     parameter_values: Optional[List[ParameterValues]] = Field(default=None, description="Allows developers to assign parameter values for existing parameters to a user at login. Note: Using parameter values for row level security use cases will ultimately be deprecated. Developers can still pass data security values via the Custom Access token via the variable_values field and create RLS rules based on custom variables. Please refer to the [ABAC via RLS documentation](https://developers.thoughtspot.com/docs/abac-user-parameters) for more details.")
     variable_values: Optional[List[VariableValues]] = Field(default=None, description="List of variable values where `name` references an existing formula variable and `values` is any value from the corresponding column.    Version: 10.14.0.cl or later ")
     objects: Optional[List[TokenAccessScopeObject]] = Field(default=None, description="Objects on which the parameter and variable values should be applied to")
     email: Optional[StrictStr] = Field(default=None, description="(just-in-time (JIT) provisioning)Email address of the user. Specify this attribute when creating a new user.")
     display_name: Optional[StrictStr] = Field(default=None, description="(just-in-time (JIT) provisioning) Indicates display name of the user. Specify this attribute when creating a new user.")
-    groups: Optional[List[GroupObject]] = Field(default=None, description="(just-in-time (JIT) provisioning) ID or name of the groups to which the newly created user belongs. Specify this attribute when creating a new user.")
+    groups: Optional[List[GroupObject]] = Field(default=None, description="ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, `APPEND` adds the groups, `REPLACE` replaces them, and `NONE` and `RESET` ignore them. If `auto_create` is true, `APPEND` and `REPLACE` create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.")
     auto_create: Optional[StrictBool] = Field(default=True, description="   Creates a new user if the specified username does not exist in ThoughtSpot. To provision a user just-in-time (JIT), set this attribute to true.      Note: For JIT provisioning of a user, the secret_key is required. New formula variables won't be created.     Version: 10.5.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["username", "password", "secret_key", "validity_time_in_sec", "org_identifier", "scope", "persist_option", "filter_rules", "parameter_values", "variable_values", "objects", "email", "display_name", "groups", "auto_create"]
+    __properties: ClassVar[List[str]] = ["username", "password", "secret_key", "validity_time_in_sec", "org_identifier", "scope", "persist_option", "reset_option", "filter_rules", "parameter_values", "variable_values", "objects", "email", "display_name", "groups", "auto_create"]
 
     @field_validator('persist_option')
     def persist_option_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['REPLACE', 'APPEND', 'NONE', 'RESET']):
             raise ValueError("must be one of enum values ('REPLACE', 'APPEND', 'NONE', 'RESET')")
+        return value
+
+    @field_validator('reset_option')
+    def reset_option_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        for i in value:
+            if i not in set(['FILTER_RULES', 'PARAMETERS', 'GROUPS']):
+                raise ValueError("each list item must be one of ('FILTER_RULES', 'PARAMETERS', 'GROUPS')")
         return value
 
     model_config = ConfigDict(
@@ -164,6 +176,7 @@ class GetCustomAccessTokenRequest(BaseModel):
             "org_identifier": obj.get("org_identifier"),
             "scope": TokenScopeInput.from_dict(obj["scope"]) if obj.get("scope") is not None else None,
             "persist_option": obj.get("persist_option"),
+            "reset_option": obj.get("reset_option"),
             "filter_rules": [FilterRules.from_dict(_item) for _item in obj["filter_rules"]] if obj.get("filter_rules") is not None else None,
             "parameter_values": [ParameterValues.from_dict(_item) for _item in obj["parameter_values"]] if obj.get("parameter_values") is not None else None,
             "variable_values": [VariableValues.from_dict(_item) for _item in obj["variable_values"]] if obj.get("variable_values") is not None else None,

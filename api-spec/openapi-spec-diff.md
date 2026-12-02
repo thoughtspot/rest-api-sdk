@@ -3,6 +3,10 @@
 
 ## API Changes
 
+### POST /api/rest/2.0/auth/token/custom
+-  added the new optional request property `reset_option`
+
+
 ### POST /api/rest/2.0/auth/token/object
 -  endpoint deprecated
 

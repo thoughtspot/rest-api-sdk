@@ -143,6 +143,65 @@ public class GetCustomAccessTokenRequest implements Serializable {
   @javax.annotation.Nonnull
   private PersistOptionEnum persistOption;
 
+  /**
+   * Gets or Sets resetOption
+   */
+  @JsonAdapter(ResetOptionEnum.Adapter.class)
+  public enum ResetOptionEnum {
+    FILTER_RULES("FILTER_RULES"),
+    
+    PARAMETERS("PARAMETERS"),
+    
+    GROUPS("GROUPS");
+
+    private String value;
+
+    ResetOptionEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ResetOptionEnum fromValue(String value) {
+      for (ResetOptionEnum b : ResetOptionEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ResetOptionEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ResetOptionEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ResetOptionEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ResetOptionEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ResetOptionEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_RESET_OPTION = "reset_option";
+  @SerializedName(SERIALIZED_NAME_RESET_OPTION)
+  @javax.annotation.Nullable
+  private List<ResetOptionEnum> resetOption;
+
   public static final String SERIALIZED_NAME_FILTER_RULES = "filter_rules";
   @SerializedName(SERIALIZED_NAME_FILTER_RULES)
   @javax.annotation.Nullable
@@ -319,6 +378,33 @@ public class GetCustomAccessTokenRequest implements Serializable {
   }
 
 
+  public GetCustomAccessTokenRequest resetOption(@javax.annotation.Nullable List<ResetOptionEnum> resetOption) {
+    this.resetOption = resetOption;
+    return this;
+  }
+
+  public GetCustomAccessTokenRequest addResetOptionItem(ResetOptionEnum resetOptionItem) {
+    if (this.resetOption == null) {
+      this.resetOption = new ArrayList<>();
+    }
+    this.resetOption.add(resetOptionItem);
+    return this;
+  }
+
+  /**
+   * &lt;div&gt;Beta &lt;/div&gt;  Attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;: &#x60;GROUPS&#x60;, &#x60;FILTER_RULES&#x60; or &#x60;PARAMETERS&#x60;. An empty list clears all three. &#x60;GROUPS&#x60; leaves the user only in the All group of the Org. &#x60;GROUPS&#x60; requires JWT RBAC.
+   * @return resetOption
+   */
+  @javax.annotation.Nullable
+  public List<ResetOptionEnum> getResetOption() {
+    return resetOption;
+  }
+
+  public void setResetOption(@javax.annotation.Nullable List<ResetOptionEnum> resetOption) {
+    this.resetOption = resetOption;
+  }
+
+
   public GetCustomAccessTokenRequest filterRules(@javax.annotation.Nullable List<FilterRules> filterRules) {
     this.filterRules = filterRules;
     return this;
@@ -479,7 +565,7 @@ public class GetCustomAccessTokenRequest implements Serializable {
   }
 
   /**
-   * (just-in-time (JIT) provisioning) ID or name of the groups to which the newly created user belongs. Specify this attribute when creating a new user.
+   * ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.
    * @return groups
    */
   @javax.annotation.Nullable
@@ -572,6 +658,7 @@ public class GetCustomAccessTokenRequest implements Serializable {
         Objects.equals(this.orgIdentifier, getCustomAccessTokenRequest.orgIdentifier) &&
         Objects.equals(this.scope, getCustomAccessTokenRequest.scope) &&
         Objects.equals(this.persistOption, getCustomAccessTokenRequest.persistOption) &&
+        Objects.equals(this.resetOption, getCustomAccessTokenRequest.resetOption) &&
         Objects.equals(this.filterRules, getCustomAccessTokenRequest.filterRules) &&
         Objects.equals(this.parameterValues, getCustomAccessTokenRequest.parameterValues) &&
         Objects.equals(this.variableValues, getCustomAccessTokenRequest.variableValues) &&
@@ -585,7 +672,7 @@ public class GetCustomAccessTokenRequest implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(username, password, secretKey, validityTimeInSec, orgIdentifier, scope, persistOption, filterRules, parameterValues, variableValues, objects, email, displayName, groups, autoCreate, additionalProperties);
+    return Objects.hash(username, password, secretKey, validityTimeInSec, orgIdentifier, scope, persistOption, resetOption, filterRules, parameterValues, variableValues, objects, email, displayName, groups, autoCreate, additionalProperties);
   }
 
   @Override
@@ -599,6 +686,7 @@ public class GetCustomAccessTokenRequest implements Serializable {
     sb.append("    orgIdentifier: ").append(toIndentedString(orgIdentifier)).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
     sb.append("    persistOption: ").append(toIndentedString(persistOption)).append("\n");
+    sb.append("    resetOption: ").append(toIndentedString(resetOption)).append("\n");
     sb.append("    filterRules: ").append(toIndentedString(filterRules)).append("\n");
     sb.append("    parameterValues: ").append(toIndentedString(parameterValues)).append("\n");
     sb.append("    variableValues: ").append(toIndentedString(variableValues)).append("\n");
@@ -637,6 +725,7 @@ public class GetCustomAccessTokenRequest implements Serializable {
     openapiFields.add("org_identifier");
     openapiFields.add("scope");
     openapiFields.add("persist_option");
+    openapiFields.add("reset_option");
     openapiFields.add("filter_rules");
     openapiFields.add("parameter_values");
     openapiFields.add("variable_values");
@@ -693,6 +782,10 @@ public class GetCustomAccessTokenRequest implements Serializable {
       }
       // validate the required field `persist_option`
       PersistOptionEnum.validateJsonElement(jsonObj.get("persist_option"));
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("reset_option") != null && !jsonObj.get("reset_option").isJsonNull() && !jsonObj.get("reset_option").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `reset_option` to be an array in the JSON string but got `%s`", jsonObj.get("reset_option").toString()));
+      }
       if (jsonObj.get("filter_rules") != null && !jsonObj.get("filter_rules").isJsonNull()) {
         JsonArray jsonArrayfilterRules = jsonObj.getAsJsonArray("filter_rules");
         if (jsonArrayfilterRules != null) {
