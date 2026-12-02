@@ -156,6 +156,13 @@ html[data-rest-api-playground-ready] body {
             display: flex !important;
         }
 
+        #outsideClickWrapper [data-testid='menu-select'] {
+            display: flex !important;
+            align-items: center !important;
+            align-self: stretch !important;
+            height: 100% !important;
+        }
+
         #outsideClickWrapper > :first-child ~ * {
             display: none !important;
             position: absolute !important;
@@ -187,6 +194,10 @@ html[data-rest-api-playground-ready] body {
 
         #left-navbar-parent #outsideClickWrapper > :first-child ~ * > :first-child {
             width: 100% !important;
+            margin-top: 0 !important;
+        }
+
+        [data-testid='navbar-wrapper'] {
             margin-top: 0 !important;
         }
 
