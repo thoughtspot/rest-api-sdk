@@ -154,6 +154,15 @@ html[data-rest-api-playground-ready] body {
 
         #outsideClickWrapper > :first-child {
             display: flex !important;
+            height: 100% !important;
+            align-items: center !important;
+        }
+
+        #outsideClickWrapper [data-testid='menu-select'] {
+            display: flex !important;
+            align-items: center !important;
+            align-self: stretch !important;
+            height: 100% !important;
         }
 
         #outsideClickWrapper > :first-child ~ * {
@@ -178,8 +187,10 @@ html[data-rest-api-playground-ready] body {
             background-color: inherit !important;
         }
 
-        #outsideClickWrapper:hover > :first-child ~ *,
-        #outsideClickWrapper:focus-within > :first-child ~ * {
+        #outsideClickWrapper:has([data-testid='menu-select']:hover) > :first-child ~ *,
+        #outsideClickWrapper:has([data-testid='menu-select']:focus-within) > :first-child ~ *,
+        #outsideClickWrapper > :first-child ~ *:hover,
+        #outsideClickWrapper > :first-child ~ *:focus-within {
             display: block !important;
         }
 
