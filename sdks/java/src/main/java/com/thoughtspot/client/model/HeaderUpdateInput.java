@@ -84,7 +84,9 @@ public class HeaderUpdateInput implements Serializable {
     
     TEMPLATE_VARIABLE("TEMPLATE_VARIABLE"),
     
-    PERSONALISED_VIEW("PERSONALISED_VIEW");
+    PERSONALISED_VIEW("PERSONALISED_VIEW"),
+    
+    VISUALIZATION("VISUALIZATION");
 
     private String value;
 

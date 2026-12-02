@@ -25,7 +25,7 @@ class UpdateObjIdInput(BaseModel):
     """
     Input for updating object ID of a metadata object.
     """ # noqa: E501
-    metadata_identifier: Optional[StrictStr] = Field(default=None, description="GUID or name of the metadata object.")
+    metadata_identifier: Optional[StrictStr] = Field(default=None, description="GUID or name of the metadata object. A visualization must be identified by GUID.")
     type: Optional[StrictStr] = Field(default=None, description="Type of metadata. Required if metadata_identifier is name of the object.")
     current_obj_id: Optional[StrictStr] = Field(default=None, description="Current object ID value.")
     new_obj_id: StrictStr = Field(description="New object ID value to set.")
@@ -38,8 +38,8 @@ class UpdateObjIdInput(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['ANSWER', 'LOGICAL_TABLE', 'LOGICAL_COLUMN', 'LIVEBOARD', 'ACTION_OBJECT', 'DATA_SOURCE', 'USER', 'USER_GROUP', 'COLLECTION', 'ROLE', 'TEMPLATE_VARIABLE', 'PERSONALISED_VIEW']):
-            raise ValueError("must be one of enum values ('ANSWER', 'LOGICAL_TABLE', 'LOGICAL_COLUMN', 'LIVEBOARD', 'ACTION_OBJECT', 'DATA_SOURCE', 'USER', 'USER_GROUP', 'COLLECTION', 'ROLE', 'TEMPLATE_VARIABLE', 'PERSONALISED_VIEW')")
+        if value not in set(['ANSWER', 'LOGICAL_TABLE', 'LOGICAL_COLUMN', 'LIVEBOARD', 'ACTION_OBJECT', 'DATA_SOURCE', 'USER', 'USER_GROUP', 'COLLECTION', 'ROLE', 'TEMPLATE_VARIABLE', 'PERSONALISED_VIEW', 'VISUALIZATION']):
+            raise ValueError("must be one of enum values ('ANSWER', 'LOGICAL_TABLE', 'LOGICAL_COLUMN', 'LIVEBOARD', 'ACTION_OBJECT', 'DATA_SOURCE', 'USER', 'USER_GROUP', 'COLLECTION', 'ROLE', 'TEMPLATE_VARIABLE', 'PERSONALISED_VIEW', 'VISUALIZATION')")
         return value
 
     model_config = ConfigDict(

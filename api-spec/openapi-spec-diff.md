@@ -41,6 +41,14 @@
 -  endpoint added
 
 
+### POST /api/rest/2.0/metadata/headers/update
+-  added the new `VISUALIZATION` enum value to the request property `headers_update/items/type`
+
+
+### POST /api/rest/2.0/metadata/update-obj-id
+-  added the new `VISUALIZATION` enum value to the request property `metadata/items/type`
+
+
 ### POST /api/rest/2.0/security/metadata/publish
 -  added the non-success response with the status `409`
 

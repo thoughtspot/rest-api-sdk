@@ -17,7 +17,7 @@ import { HttpFile } from '../http/http';
 */
 export class UpdateObjIdInput {
     /**
-    * GUID or name of the metadata object.
+    * GUID or name of the metadata object. A visualization must be identified by GUID.
     */
     'metadata_identifier'?: string | null;
     /**
@@ -71,5 +71,5 @@ export class UpdateObjIdInput {
     }
 }
 
-    export type UpdateObjIdInputTypeEnum = "ANSWER" | "LOGICAL_TABLE" | "LOGICAL_COLUMN" | "LIVEBOARD" | "ACTION_OBJECT" | "DATA_SOURCE" | "USER" | "USER_GROUP" | "COLLECTION" | "ROLE" | "TEMPLATE_VARIABLE" | "PERSONALISED_VIEW" ;
+    export type UpdateObjIdInputTypeEnum = "ANSWER" | "LOGICAL_TABLE" | "LOGICAL_COLUMN" | "LIVEBOARD" | "ACTION_OBJECT" | "DATA_SOURCE" | "USER" | "USER_GROUP" | "COLLECTION" | "ROLE" | "TEMPLATE_VARIABLE" | "PERSONALISED_VIEW" | "VISUALIZATION" ;
 

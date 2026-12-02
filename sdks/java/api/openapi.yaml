@@ -18950,28 +18950,34 @@ paths:
         \ IDs.\n   - **Usage:**\n      - Use either `current_obj_id` alone OR use\
         \ `metadata_identifier` with `type` (when needed).\n      - When using `metadata_identifier`,\
         \ the `type` field is required if using a name instead of a GUID.\n      -\
-        \ The `new_obj_id` field is always required.\n\n---\n\n## Note\nThis API is\
-        \ specifically designed for updating object IDs of metadata objects. It internally\
-        \ uses the header update mechanism to perform the changes.\n\n## Best Practices\n\
-        \n1. **Backup Before Update:**  \n   Always export metadata as a backup before\
-        \ initiating the update process.\n\n2. **Validation:**\n   - When using `current_obj_id`,\
-        \ ensure it matches the existing object ID exactly.\n   - When using `metadata_identifier`\
-        \ with a name, ensure the `type` is specified correctly.\n   - Verify that\
-        \ the `new_obj_id` follows your naming conventions and is unique within your\
-        \ system.\n\n---\n\n## Examples\n\n### Using current_obj_id\n```json\n{\n\
-        \  \"metadata\": [\n    {\n      \"current_obj_id\": \"existing_object_id\"\
-        ,\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using\
-        \ metadata_identifier with GUID\n```json\n{\n  \"metadata\": [\n    {\n  \
-        \    \"metadata_identifier\": \"01234567-89ab-cdef-0123-456789abcdef\",\n\
-        \      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using\
-        \ metadata_identifier with name and type\n```json\n{\n  \"metadata\": [\n\
-        \    {\n      \"metadata_identifier\": \"My Answer\",\n      \"type\": \"\
-        ANSWER\",\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n\
-        ### Multiple objects update\n```json\n{\n  \"metadata\": [\n    {\n      \"\
-        current_obj_id\": \"existing_object_id_1\",\n      \"new_obj_id\": \"new_object_id_1\"\
-        \n    },\n    {\n      \"metadata_identifier\": \"My Worksheet\",\n      \"\
-        type\": \"LOGICAL_TABLE\",\n      \"new_obj_id\": \"new_object_id_2\"\n  \
-        \  }\n  ]\n}\n```\n\n\n\n\n\n"
+        \ The `new_obj_id` field is always required.\n      - For a Liveboard visualization\
+        \ (`type` `VISUALIZATION`), use its GUID as `metadata_identifier`, or its\
+        \ `current_obj_id`. Visualizations cannot be identified by name. Only users\
+        \ who can modify the Liveboard can update the object ID of its visualizations.\n\
+        \n---\n\n## Note\nThis API is specifically designed for updating object IDs\
+        \ of metadata objects. It internally uses the header update mechanism to perform\
+        \ the changes.\n\n## Best Practices\n\n1. **Backup Before Update:**  \n  \
+        \ Always export metadata as a backup before initiating the update process.\n\
+        \n2. **Validation:**\n   - When using `current_obj_id`, ensure it matches\
+        \ the existing object ID exactly.\n   - When using `metadata_identifier` with\
+        \ a name, ensure the `type` is specified correctly.\n   - Verify that the\
+        \ `new_obj_id` follows your naming conventions and is unique within your system.\n\
+        \n---\n\n## Examples\n\n### Using current_obj_id\n```json\n{\n  \"metadata\"\
+        : [\n    {\n      \"current_obj_id\": \"existing_object_id\",\n      \"new_obj_id\"\
+        : \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using metadata_identifier with\
+        \ GUID\n```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\"\
+        : \"01234567-89ab-cdef-0123-456789abcdef\",\n      \"new_obj_id\": \"new_object_id\"\
+        \n    }\n  ]\n}\n```\n\n### Using metadata_identifier with name and type\n\
+        ```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"My\
+        \ Answer\",\n      \"type\": \"ANSWER\",\n      \"new_obj_id\": \"new_object_id\"\
+        \n    }\n  ]\n}\n```\n\n### Updating a Liveboard visualization\n```json\n\
+        {\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"fedcba98-7654-3210-fedc-ba9876543210\"\
+        ,\n      \"type\": \"VISUALIZATION\",\n      \"new_obj_id\": \"revenue-by-region\"\
+        \n    }\n  ]\n}\n```\n\n### Multiple objects update\n```json\n{\n  \"metadata\"\
+        : [\n    {\n      \"current_obj_id\": \"existing_object_id_1\",\n      \"\
+        new_obj_id\": \"new_object_id_1\"\n    },\n    {\n      \"metadata_identifier\"\
+        : \"My Worksheet\",\n      \"type\": \"LOGICAL_TABLE\",\n      \"new_obj_id\"\
+        : \"new_object_id_2\"\n    }\n  ]\n}\n```\n\n\n\n\n\n"
       operationId: updateMetadataObjId
       parameters: []
       requestBody:
@@ -38640,6 +38646,7 @@ components:
           - ROLE
           - TEMPLATE_VARIABLE
           - PERSONALISED_VIEW
+          - VISUALIZATION
           nullable: true
           type: string
         attributes:
@@ -38675,7 +38682,8 @@ components:
         current_obj_id: current_obj_id
       properties:
         metadata_identifier:
-          description: GUID or name of the metadata object.
+          description: GUID or name of the metadata object. A visualization must be
+            identified by GUID.
           nullable: true
           type: string
         type:
@@ -38694,6 +38702,7 @@ components:
           - ROLE
           - TEMPLATE_VARIABLE
           - PERSONALISED_VIEW
+          - VISUALIZATION
           nullable: true
           type: string
         current_obj_id:

@@ -76,7 +76,9 @@ public class UpdateObjIdInput implements Serializable {
     
     TEMPLATE_VARIABLE("TEMPLATE_VARIABLE"),
     
-    PERSONALISED_VIEW("PERSONALISED_VIEW");
+    PERSONALISED_VIEW("PERSONALISED_VIEW"),
+    
+    VISUALIZATION("VISUALIZATION");
 
     private String value;
 
@@ -145,7 +147,7 @@ public class UpdateObjIdInput implements Serializable {
   }
 
   /**
-   * GUID or name of the metadata object.
+   * GUID or name of the metadata object. A visualization must be identified by GUID.
    * @return metadataIdentifier
    */
   @javax.annotation.Nullable

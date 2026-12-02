@@ -31,6 +31,7 @@ Favorite object options.
 | ROLE | &quot;ROLE&quot; |
 | TEMPLATE_VARIABLE | &quot;TEMPLATE_VARIABLE&quot; |
 | PERSONALISED_VIEW | &quot;PERSONALISED_VIEW&quot; |
+| VISUALIZATION | &quot;VISUALIZATION&quot; |
 
 
 ## Implemented Interfaces

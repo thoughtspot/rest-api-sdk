@@ -109,7 +109,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum PERSONALISEDVIEW for value: PERSONALISED_VIEW
             /// </summary>
             [EnumMember(Value = "PERSONALISED_VIEW")]
-            PERSONALISEDVIEW = 12
+            PERSONALISEDVIEW = 12,
+
+            /// <summary>
+            /// Enum VISUALIZATION for value: VISUALIZATION
+            /// </summary>
+            [EnumMember(Value = "VISUALIZATION")]
+            VISUALIZATION = 13
         }
 
 
@@ -130,7 +136,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateObjIdInput" /> class.
         /// </summary>
-        /// <param name="metadataIdentifier">GUID or name of the metadata object..</param>
+        /// <param name="metadataIdentifier">GUID or name of the metadata object. A visualization must be identified by GUID..</param>
         /// <param name="type">Type of metadata. Required if metadata_identifier is name of the object..</param>
         /// <param name="currentObjId">Current object ID value..</param>
         /// <param name="newObjId">New object ID value to set. (required).</param>
@@ -149,9 +155,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         }
 
         /// <summary>
-        /// GUID or name of the metadata object.
+        /// GUID or name of the metadata object. A visualization must be identified by GUID.
         /// </summary>
-        /// <value>GUID or name of the metadata object.</value>
+        /// <value>GUID or name of the metadata object. A visualization must be identified by GUID.</value>
         [DataMember(Name = "metadata_identifier", EmitDefaultValue = true)]
         public string MetadataIdentifier { get; set; }
 
