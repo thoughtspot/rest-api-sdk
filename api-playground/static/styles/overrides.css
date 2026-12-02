@@ -165,14 +165,15 @@ html[data-rest-api-playground-ready] body {
 
         #outsideClickWrapper > :first-child ~ * {
             display: none !important;
-            position: absolute !important;
+            position: fixed !important;
             top: 70px !important;
+            bottom: 16px !important;
             left: 0 !important;
             z-index: 100 !important;
             width: 100% !important;
             max-width: 355px !important;
             height: auto !important;
-            max-height: calc(100vh - 90px) !important;
+            max-height: none !important;
             overflow-y: auto !important;
             overscroll-behavior: contain !important;
             margin-top: 0 !important;
