@@ -171,7 +171,10 @@ html[data-rest-api-playground-ready] body {
             z-index: 100 !important;
             width: 100% !important;
             max-width: 355px !important;
-            height: calc(100vh - 140px) !important;
+            height: auto !important;
+            max-height: calc(100vh - 90px) !important;
+            overflow-y: auto !important;
+            overscroll-behavior: contain !important;
             margin-top: 0 !important;
             padding-top: 13px !important;
             background-color: inherit !important;
