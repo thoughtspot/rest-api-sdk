@@ -177,8 +177,21 @@ html[data-rest-api-playground-ready] body {
             background-color: inherit !important;
         }
 
-        #left-navbar-parent[data-menu-open] #outsideClickWrapper > :first-child ~ * {
+        #outsideClickWrapper > :first-child:hover ~ *,
+        #outsideClickWrapper > :first-child:focus-within ~ *,
+        #outsideClickWrapper > :first-child ~ *:hover,
+        #outsideClickWrapper > :first-child ~ *:focus-within {
             display: block !important;
+        }
+
+        #outsideClickWrapper > :first-child ~ *::before {
+            content: '' !important;
+            position: absolute !important;
+            top: -8px !important;
+            left: 0 !important;
+            right: 0 !important;
+            height: 8px !important;
+            background: transparent !important;
         }
 
         #left-navbar-parent #outsideClickWrapper > :first-child ~ * > :first-child {
