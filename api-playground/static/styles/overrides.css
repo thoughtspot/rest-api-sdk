@@ -156,11 +156,28 @@ html[data-rest-api-playground-ready] body {
             display: flex !important;
         }
 
-        #outsideClickWrapper [data-testid='menu-select'] {
+        #left-navbar-parent #outsideClickWrapper > [data-testid='menu-select'] {
             display: flex !important;
             align-items: center !important;
-            align-self: stretch !important;
-            height: 100% !important;
+            align-self: center !important;
+            height: 40px !important;
+            position: relative !important;
+            overflow: visible !important;
+        }
+
+        #left-navbar-parent #outsideClickWrapper > [data-testid='menu-select'] svg {
+            height: 12px !important;
+            align-self: center !important;
+        }
+
+        #left-navbar-parent #outsideClickWrapper > [data-testid='menu-select']::after {
+            content: '' !important;
+            position: absolute !important;
+            top: 100% !important;
+            left: 0 !important;
+            right: 0 !important;
+            height: 16px !important;
+            background: transparent !important;
         }
 
         #outsideClickWrapper > :first-child ~ * {
