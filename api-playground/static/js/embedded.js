@@ -130,26 +130,6 @@ const getEmbedConfigFromUrl = () =>
 
 setEmbedConfig(getEmbedConfigFromUrl());
 
-document.addEventListener(
-  'click',
-  (event) => {
-    const nav = document.getElementById('left-navbar-parent');
-    if (!nav || !event.target.closest) return;
-    if (event.target.closest('[data-testid="menu-select"]')) {
-      nav.toggleAttribute('data-menu-open');
-      return;
-    }
-    if (
-      event.target.closest('#outsideClickWrapper') &&
-      !event.target.closest('a[href]')
-    ) {
-      return;
-    }
-    nav.removeAttribute('data-menu-open');
-  },
-  true,
-);
-
 const setAPIMaticPortalConfig = () => {
   APIMaticDevPortal.ready(({ setConfig }) => {
     isApiMaticPortalReady = true;
