@@ -73,9 +73,45 @@ const getQueryParam = (name) => {
   return new URLSearchParams(pairs).get(name);
 };
 
-if (getQueryParam('isTopNavbar') === 'true') {
-  document.documentElement.dataset.tsTopNavbar = '1';
-}
+const EMBED_CONFIG_EVENT = 'updateEmbedConfig';
+
+const parseBoolean = (value) => value === 'true';
+
+const EMBED_CONFIG_SCHEMA = {
+  isTopNavbar: {
+    param: 'isTopNavbar',
+    parse: parseBoolean,
+    defaultValue: false,
+    apply: (value) => {
+      if (value) {
+        document.documentElement.dataset.tsTopNavbar = '1';
+      } else {
+        delete document.documentElement.dataset.tsTopNavbar;
+      }
+    },
+  },
+};
+
+const EMBED_CONFIG_KEYS = Object.keys(EMBED_CONFIG_SCHEMA);
+
+const embedConfig = {};
+
+const setEmbedConfig = (update) => {
+  EMBED_CONFIG_KEYS.forEach((key) => {
+    if (!(key in update) || embedConfig[key] === update[key]) return;
+    embedConfig[key] = update[key];
+    EMBED_CONFIG_SCHEMA[key].apply(update[key]);
+  });
+};
+
+const getEmbedConfigFromUrl = () =>
+  EMBED_CONFIG_KEYS.reduce((config, key) => {
+    const { param, parse, defaultValue } = EMBED_CONFIG_SCHEMA[key];
+    const value = getQueryParam(param);
+    return { ...config, [key]: value === null ? defaultValue : parse(value) };
+  }, {});
+
+setEmbedConfig(getEmbedConfigFromUrl());
 
 const getRequestedThemeMode = () => {
   const isDarkMode = getQueryParam('isDarkMode');
@@ -164,6 +200,8 @@ window.addEventListener('message', (event) => {
     if (playgroundConfig.apiResourceId) {
       navigateEndpoint(playgroundConfig.apiResourceId);
     }
+  } else if (event.data?.type === EMBED_CONFIG_EVENT) {
+    setEmbedConfig(event.data?.data || {});
   }
 });
 
