@@ -105,20 +105,17 @@ const EMBED_CONFIG_SCHEMA = {
 
 const EMBED_CONFIG_KEYS = Object.keys(EMBED_CONFIG_SCHEMA);
 
-const embedConfig = {};
-
-const setEmbedConfig = (update) => {
-  EMBED_CONFIG_KEYS.forEach((key) => {
-    if (!(key in update) || embedConfig[key] === update[key]) return;
-    embedConfig[key] = update[key];
-    EMBED_CONFIG_SCHEMA[key].apply(update[key]);
-  });
-};
+let embedConfig = {};
 
 const applyEmbedConfig = () => {
   EMBED_CONFIG_KEYS.forEach((key) =>
     EMBED_CONFIG_SCHEMA[key].apply(embedConfig[key])
   );
+};
+
+const setEmbedConfig = (config) => {
+  embedConfig = config;
+  applyEmbedConfig();
 };
 
 const getEmbedConfigFromUrl = () =>
@@ -183,8 +180,8 @@ window.addEventListener('message', (event) => {
     if (playgroundConfig.apiResourceId) {
       navigateEndpoint(playgroundConfig.apiResourceId);
     }
-  } else if (event.data?.type === EMBED_CONFIG_EVENT) {
-    setEmbedConfig(event.data?.data || {});
+  } else if (event.data?.type === EMBED_CONFIG_EVENT && event.data?.data) {
+    setEmbedConfig(event.data.data);
   }
 });
 
