@@ -33,9 +33,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
     public partial class DeployRevisionRequest : IValidatableObject
     {
         /// <summary>
-        /// What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL ignores the deploy marker, treats every object at the revision as a change, and observes no removals.
+        /// What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL treats every object at the revision as a change and, when the deploy marker is usable, also deletes the objects whose files left the branch since it; when there is no marker, or it is no longer in the branch history, FULL deploys without removals.
         /// </summary>
-        /// <value>What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL ignores the deploy marker, treats every object at the revision as a change, and observes no removals.</value>
+        /// <value>What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL treats every object at the revision as a change and, when the deploy marker is usable, also deletes the objects whose files left the branch since it; when there is no marker, or it is no longer in the branch history, FULL deploys without removals.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum DeployTypeEnum
         {
@@ -54,9 +54,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
 
 
         /// <summary>
-        /// What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL ignores the deploy marker, treats every object at the revision as a change, and observes no removals.
+        /// What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL treats every object at the revision as a change and, when the deploy marker is usable, also deletes the objects whose files left the branch since it; when there is no marker, or it is no longer in the branch history, FULL deploys without removals.
         /// </summary>
-        /// <value>What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL ignores the deploy marker, treats every object at the revision as a change, and observes no removals.</value>
+        /// <value>What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL treats every object at the revision as a change and, when the deploy marker is usable, also deletes the objects whose files left the branch since it; when there is no marker, or it is no longer in the branch history, FULL deploys without removals.</value>
         [DataMember(Name = "deploy_type", EmitDefaultValue = false)]
         public DeployTypeEnum? DeployType { get; set; }
         /// <summary>
@@ -96,7 +96,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// Initializes a new instance of the <see cref="DeployRevisionRequest" /> class.
         /// </summary>
         /// <param name="targetRevision">Revision to deploy, for example a Git commit SHA. Omit this to resolve and pin the head of your Org&#39;s configured branch. Either way the revision must be reachable from that branch..</param>
-        /// <param name="deployType">What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL ignores the deploy marker, treats every object at the revision as a change, and observes no removals. (default to DeployTypeEnum.DELTA).</param>
+        /// <param name="deployType">What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL treats every object at the revision as a change and, when the deploy marker is usable, also deletes the objects whose files left the branch since it; when there is no marker, or it is no longer in the branch history, FULL deploys without removals. (default to DeployTypeEnum.DELTA).</param>
         /// <param name="deployPolicy">How far the run goes and how it settles per-object failures. (default to DeployPolicyEnum.ALLORNONE).</param>
         public DeployRevisionRequest(string targetRevision = default, DeployTypeEnum? deployType = DeployTypeEnum.DELTA, DeployPolicyEnum? deployPolicy = DeployPolicyEnum.ALLORNONE)
         {

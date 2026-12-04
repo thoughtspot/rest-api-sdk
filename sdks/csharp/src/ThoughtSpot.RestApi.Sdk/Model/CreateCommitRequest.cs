@@ -33,6 +33,33 @@ namespace ThoughtSpot.RestApi.Sdk.Model
     public partial class CreateCommitRequest : IValidatableObject
     {
         /// <summary>
+        /// What the run does when this commit would leave files on the branch referring to columns it renames or removes or to Models or tables it deletes, or would add joins to tables missing from the branch. WARN, the default, pushes the commit; FAIL fails the run, not the request, so nothing is committed or pushed. Either way the run&#39;s broken_references in run search names those files. A refused commit shows there as a FAILED run with no revision, whose message is the refusal, starting with \&quot;Not committed:\&quot;; every object the commit would have written is FAILED with that message, while an object that had already failed export or was skipped keeps its own outcome; and broken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only what the check finds: a check that does not finish (NOT_CHECKED) lets the commit through, and files counted in unchecked_count are not checked.    Version: 27.2.0.cl or later 
+        /// </summary>
+        /// <value>What the run does when this commit would leave files on the branch referring to columns it renames or removes or to Models or tables it deletes, or would add joins to tables missing from the branch. WARN, the default, pushes the commit; FAIL fails the run, not the request, so nothing is committed or pushed. Either way the run&#39;s broken_references in run search names those files. A refused commit shows there as a FAILED run with no revision, whose message is the refusal, starting with \&quot;Not committed:\&quot;; every object the commit would have written is FAILED with that message, while an object that had already failed export or was skipped keeps its own outcome; and broken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only what the check finds: a check that does not finish (NOT_CHECKED) lets the commit through, and files counted in unchecked_count are not checked.    Version: 27.2.0.cl or later </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum BrokenReferencePolicyEnum
+        {
+            /// <summary>
+            /// Enum WARN for value: WARN
+            /// </summary>
+            [EnumMember(Value = "WARN")]
+            WARN = 1,
+
+            /// <summary>
+            /// Enum FAIL for value: FAIL
+            /// </summary>
+            [EnumMember(Value = "FAIL")]
+            FAIL = 2
+        }
+
+
+        /// <summary>
+        /// What the run does when this commit would leave files on the branch referring to columns it renames or removes or to Models or tables it deletes, or would add joins to tables missing from the branch. WARN, the default, pushes the commit; FAIL fails the run, not the request, so nothing is committed or pushed. Either way the run&#39;s broken_references in run search names those files. A refused commit shows there as a FAILED run with no revision, whose message is the refusal, starting with \&quot;Not committed:\&quot;; every object the commit would have written is FAILED with that message, while an object that had already failed export or was skipped keeps its own outcome; and broken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only what the check finds: a check that does not finish (NOT_CHECKED) lets the commit through, and files counted in unchecked_count are not checked.    Version: 27.2.0.cl or later 
+        /// </summary>
+        /// <value>What the run does when this commit would leave files on the branch referring to columns it renames or removes or to Models or tables it deletes, or would add joins to tables missing from the branch. WARN, the default, pushes the commit; FAIL fails the run, not the request, so nothing is committed or pushed. Either way the run&#39;s broken_references in run search names those files. A refused commit shows there as a FAILED run with no revision, whose message is the refusal, starting with \&quot;Not committed:\&quot;; every object the commit would have written is FAILED with that message, while an object that had already failed export or was skipped keeps its own outcome; and broken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only what the check finds: a check that does not finish (NOT_CHECKED) lets the commit through, and files counted in unchecked_count are not checked.    Version: 27.2.0.cl or later </value>
+        [DataMember(Name = "broken_reference_policy", EmitDefaultValue = false)]
+        public BrokenReferencePolicyEnum? BrokenReferencePolicy { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="CreateCommitRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -46,7 +73,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="objects">Objects to version in this run, each named by GUID, object ID, or name with its type. Every object must already exist in your Org, must have an object ID, and must be a Liveboard, an Answer, or a table, Model, view or SQL view. An object named more than once is versioned once. A run carries at most 50. (required).</param>
         /// <param name="commitMessage">Message for the single Git commit this run produces. Omit this to let ThoughtSpot generate one..</param>
         /// <param name="pruneDeletedObjectFiles">Also check every file on the branch against the objects in your Org, and remove the file of any object that no longer exists there, so the branch stops carrying deleted content. This is not limited to the objects in this request. (default to false).</param>
-        public CreateCommitRequest(List<VersionControlCommitObjectInput> objects = default, string commitMessage = default, bool? pruneDeletedObjectFiles = false)
+        /// <param name="brokenReferencePolicy">What the run does when this commit would leave files on the branch referring to columns it renames or removes or to Models or tables it deletes, or would add joins to tables missing from the branch. WARN, the default, pushes the commit; FAIL fails the run, not the request, so nothing is committed or pushed. Either way the run&#39;s broken_references in run search names those files. A refused commit shows there as a FAILED run with no revision, whose message is the refusal, starting with \&quot;Not committed:\&quot;; every object the commit would have written is FAILED with that message, while an object that had already failed export or was skipped keeps its own outcome; and broken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only what the check finds: a check that does not finish (NOT_CHECKED) lets the commit through, and files counted in unchecked_count are not checked.    Version: 27.2.0.cl or later  (default to BrokenReferencePolicyEnum.WARN).</param>
+        public CreateCommitRequest(List<VersionControlCommitObjectInput> objects = default, string commitMessage = default, bool? pruneDeletedObjectFiles = false, BrokenReferencePolicyEnum? brokenReferencePolicy = BrokenReferencePolicyEnum.WARN)
         {
             // to ensure "objects" is required (not null)
             if (objects == null)
@@ -57,6 +85,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.CommitMessage = commitMessage;
             // use default value if no "pruneDeletedObjectFiles" provided
             this.PruneDeletedObjectFiles = pruneDeletedObjectFiles ?? false;
+            this.BrokenReferencePolicy = brokenReferencePolicy;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -98,6 +127,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  Objects: ").Append(Objects).Append("\n");
             sb.Append("  CommitMessage: ").Append(CommitMessage).Append("\n");
             sb.Append("  PruneDeletedObjectFiles: ").Append(PruneDeletedObjectFiles).Append("\n");
+            sb.Append("  BrokenReferencePolicy: ").Append(BrokenReferencePolicy).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

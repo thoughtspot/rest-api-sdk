@@ -25,7 +25,7 @@ export class VersionControlDeployResponse {
     */
     'target_deployment_revision': string;
     /**
-    * Revision the Org last received, which this run compared against. Absent when there was none: the Org\'s first deploy, or deploy_type FULL.
+    * Revision the Org last received, which this run compared against: the DELTA base, and the revision whose removals a FULL also applies. Absent when there was none, such as on the Org\'s first deploy.
     */
     'last_deployed_revision'?: string | null;
     /**

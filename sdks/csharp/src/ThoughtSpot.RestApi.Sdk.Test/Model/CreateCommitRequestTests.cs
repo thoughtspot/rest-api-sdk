@@ -80,5 +80,14 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Model
         {
             // TODO unit test for the property 'PruneDeletedObjectFiles'
         }
+
+        /// <summary>
+        /// Test the property 'BrokenReferencePolicy'
+        /// </summary>
+        [Fact]
+        public void BrokenReferencePolicyTest()
+        {
+            // TODO unit test for the property 'BrokenReferencePolicy'
+        }
     }
 }

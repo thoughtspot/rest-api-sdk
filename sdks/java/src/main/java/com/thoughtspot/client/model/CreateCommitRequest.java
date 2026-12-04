@@ -62,6 +62,63 @@ public class CreateCommitRequest implements Serializable {
   @javax.annotation.Nullable
   private Boolean pruneDeletedObjectFiles = false;
 
+  /**
+   * What the run does when this commit would leave files on the branch referring to columns it renames or removes or to Models or tables it deletes, or would add joins to tables missing from the branch. WARN, the default, pushes the commit; FAIL fails the run, not the request, so nothing is committed or pushed. Either way the run&#39;s broken_references in run search names those files. A refused commit shows there as a FAILED run with no revision, whose message is the refusal, starting with \&quot;Not committed:\&quot;; every object the commit would have written is FAILED with that message, while an object that had already failed export or was skipped keeps its own outcome; and broken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only what the check finds: a check that does not finish (NOT_CHECKED) lets the commit through, and files counted in unchecked_count are not checked.    Version: 27.2.0.cl or later 
+   */
+  @JsonAdapter(BrokenReferencePolicyEnum.Adapter.class)
+  public enum BrokenReferencePolicyEnum {
+    WARN("WARN"),
+    
+    FAIL("FAIL");
+
+    private String value;
+
+    BrokenReferencePolicyEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static BrokenReferencePolicyEnum fromValue(String value) {
+      for (BrokenReferencePolicyEnum b : BrokenReferencePolicyEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<BrokenReferencePolicyEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final BrokenReferencePolicyEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public BrokenReferencePolicyEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return BrokenReferencePolicyEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      BrokenReferencePolicyEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_BROKEN_REFERENCE_POLICY = "broken_reference_policy";
+  @SerializedName(SERIALIZED_NAME_BROKEN_REFERENCE_POLICY)
+  @javax.annotation.Nullable
+  private BrokenReferencePolicyEnum brokenReferencePolicy = BrokenReferencePolicyEnum.WARN;
+
   public CreateCommitRequest() {
   }
 
@@ -129,6 +186,25 @@ public class CreateCommitRequest implements Serializable {
     this.pruneDeletedObjectFiles = pruneDeletedObjectFiles;
   }
 
+
+  public CreateCommitRequest brokenReferencePolicy(@javax.annotation.Nullable BrokenReferencePolicyEnum brokenReferencePolicy) {
+    this.brokenReferencePolicy = brokenReferencePolicy;
+    return this;
+  }
+
+  /**
+   * What the run does when this commit would leave files on the branch referring to columns it renames or removes or to Models or tables it deletes, or would add joins to tables missing from the branch. WARN, the default, pushes the commit; FAIL fails the run, not the request, so nothing is committed or pushed. Either way the run&#39;s broken_references in run search names those files. A refused commit shows there as a FAILED run with no revision, whose message is the refusal, starting with \&quot;Not committed:\&quot;; every object the commit would have written is FAILED with that message, while an object that had already failed export or was skipped keeps its own outcome; and broken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only what the check finds: a check that does not finish (NOT_CHECKED) lets the commit through, and files counted in unchecked_count are not checked.    Version: 27.2.0.cl or later 
+   * @return brokenReferencePolicy
+   */
+  @javax.annotation.Nullable
+  public BrokenReferencePolicyEnum getBrokenReferencePolicy() {
+    return brokenReferencePolicy;
+  }
+
+  public void setBrokenReferencePolicy(@javax.annotation.Nullable BrokenReferencePolicyEnum brokenReferencePolicy) {
+    this.brokenReferencePolicy = brokenReferencePolicy;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -186,13 +262,14 @@ public class CreateCommitRequest implements Serializable {
     CreateCommitRequest createCommitRequest = (CreateCommitRequest) o;
     return Objects.equals(this.objects, createCommitRequest.objects) &&
         Objects.equals(this.commitMessage, createCommitRequest.commitMessage) &&
-        Objects.equals(this.pruneDeletedObjectFiles, createCommitRequest.pruneDeletedObjectFiles)&&
+        Objects.equals(this.pruneDeletedObjectFiles, createCommitRequest.pruneDeletedObjectFiles) &&
+        Objects.equals(this.brokenReferencePolicy, createCommitRequest.brokenReferencePolicy)&&
         Objects.equals(this.additionalProperties, createCommitRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(objects, commitMessage, pruneDeletedObjectFiles, additionalProperties);
+    return Objects.hash(objects, commitMessage, pruneDeletedObjectFiles, brokenReferencePolicy, additionalProperties);
   }
 
   @Override
@@ -202,6 +279,7 @@ public class CreateCommitRequest implements Serializable {
     sb.append("    objects: ").append(toIndentedString(objects)).append("\n");
     sb.append("    commitMessage: ").append(toIndentedString(commitMessage)).append("\n");
     sb.append("    pruneDeletedObjectFiles: ").append(toIndentedString(pruneDeletedObjectFiles)).append("\n");
+    sb.append("    brokenReferencePolicy: ").append(toIndentedString(brokenReferencePolicy)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -228,6 +306,7 @@ public class CreateCommitRequest implements Serializable {
     openapiFields.add("objects");
     openapiFields.add("commit_message");
     openapiFields.add("prune_deleted_object_files");
+    openapiFields.add("broken_reference_policy");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -266,6 +345,13 @@ public class CreateCommitRequest implements Serializable {
       };
       if ((jsonObj.get("commit_message") != null && !jsonObj.get("commit_message").isJsonNull()) && !jsonObj.get("commit_message").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `commit_message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("commit_message").toString()));
+      }
+      if ((jsonObj.get("broken_reference_policy") != null && !jsonObj.get("broken_reference_policy").isJsonNull()) && !jsonObj.get("broken_reference_policy").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `broken_reference_policy` to be a primitive type in the JSON string but got `%s`", jsonObj.get("broken_reference_policy").toString()));
+      }
+      // validate the optional field `broken_reference_policy`
+      if (jsonObj.get("broken_reference_policy") != null && !jsonObj.get("broken_reference_policy").isJsonNull()) {
+        BrokenReferencePolicyEnum.validateJsonElement(jsonObj.get("broken_reference_policy"));
       }
   }
 

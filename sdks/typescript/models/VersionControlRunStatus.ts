@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 
+import { VersionControlBrokenReferences } from '../models/VersionControlBrokenReferences';
 import { VersionControlObjectResult } from '../models/VersionControlObjectResult';
 import { VersionControlPrincipal } from '../models/VersionControlPrincipal';
 import { HttpFile } from '../http/http';
@@ -55,6 +56,7 @@ export class VersionControlRunStatus {
     * Per-object outcomes. While state is RUNNING, an object the run has not reached yet is PENDING, and the list can still grow as a COMMIT run exports dependencies; once the run is terminal, it is complete and no object is PENDING.
     */
     'objects': Array<VersionControlObjectResult>;
+    'broken_references'?: VersionControlBrokenReferences;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -119,6 +121,12 @@ export class VersionControlRunStatus {
             "name": "objects",
             "baseName": "objects",
             "type": "Array<VersionControlObjectResult>",
+            "format": ""
+        },
+        {
+            "name": "broken_references",
+            "baseName": "broken_references",
+            "type": "VersionControlBrokenReferences",
             "format": ""
         }    ];
 

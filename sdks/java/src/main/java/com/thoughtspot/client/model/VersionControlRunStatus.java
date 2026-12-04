@@ -10,6 +10,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.thoughtspot.client.model.VersionControlBrokenReferences;
 import com.thoughtspot.client.model.VersionControlObjectResult;
 import com.thoughtspot.client.model.VersionControlPrincipal;
 import java.io.IOException;
@@ -207,6 +208,11 @@ public class VersionControlRunStatus implements Serializable {
   @SerializedName(SERIALIZED_NAME_OBJECTS)
   @javax.annotation.Nonnull
   private List<VersionControlObjectResult> objects;
+
+  public static final String SERIALIZED_NAME_BROKEN_REFERENCES = "broken_references";
+  @SerializedName(SERIALIZED_NAME_BROKEN_REFERENCES)
+  @javax.annotation.Nullable
+  private VersionControlBrokenReferences brokenReferences;
 
   public VersionControlRunStatus() {
   }
@@ -408,6 +414,25 @@ public class VersionControlRunStatus implements Serializable {
     this.objects = objects;
   }
 
+
+  public VersionControlRunStatus brokenReferences(@javax.annotation.Nullable VersionControlBrokenReferences brokenReferences) {
+    this.brokenReferences = brokenReferences;
+    return this;
+  }
+
+  /**
+   * Get brokenReferences
+   * @return brokenReferences
+   */
+  @javax.annotation.Nullable
+  public VersionControlBrokenReferences getBrokenReferences() {
+    return brokenReferences;
+  }
+
+  public void setBrokenReferences(@javax.annotation.Nullable VersionControlBrokenReferences brokenReferences) {
+    this.brokenReferences = brokenReferences;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -472,13 +497,14 @@ public class VersionControlRunStatus implements Serializable {
         Objects.equals(this.author, versionControlRunStatus.author) &&
         Objects.equals(this.branch, versionControlRunStatus.branch) &&
         Objects.equals(this.revision, versionControlRunStatus.revision) &&
-        Objects.equals(this.objects, versionControlRunStatus.objects)&&
+        Objects.equals(this.objects, versionControlRunStatus.objects) &&
+        Objects.equals(this.brokenReferences, versionControlRunStatus.brokenReferences)&&
         Objects.equals(this.additionalProperties, versionControlRunStatus.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, state, message, acceptedTimeInMillis, endTimeInMillis, author, branch, revision, objects, additionalProperties);
+    return Objects.hash(id, type, state, message, acceptedTimeInMillis, endTimeInMillis, author, branch, revision, objects, brokenReferences, additionalProperties);
   }
 
   @Override
@@ -495,6 +521,7 @@ public class VersionControlRunStatus implements Serializable {
     sb.append("    branch: ").append(toIndentedString(branch)).append("\n");
     sb.append("    revision: ").append(toIndentedString(revision)).append("\n");
     sb.append("    objects: ").append(toIndentedString(objects)).append("\n");
+    sb.append("    brokenReferences: ").append(toIndentedString(brokenReferences)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -528,6 +555,7 @@ public class VersionControlRunStatus implements Serializable {
     openapiFields.add("branch");
     openapiFields.add("revision");
     openapiFields.add("objects");
+    openapiFields.add("broken_references");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -594,6 +622,10 @@ public class VersionControlRunStatus implements Serializable {
       for (int i = 0; i < jsonArrayobjects.size(); i++) {
         VersionControlObjectResult.validateJsonElement(jsonArrayobjects.get(i));
       };
+      // validate the optional field `broken_references`
+      if (jsonObj.get("broken_references") != null && !jsonObj.get("broken_references").isJsonNull()) {
+        VersionControlBrokenReferences.validateJsonElement(jsonObj.get("broken_references"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

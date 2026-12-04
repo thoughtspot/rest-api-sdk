@@ -649,6 +649,9 @@ __all__ = [
     "VariableValue",
     "VariableValues",
     "VersionControlBranchDivergence",
+    "VersionControlBrokenReferenceIssue",
+    "VersionControlBrokenReferenceTarget",
+    "VersionControlBrokenReferences",
     "VersionControlCommitObjectInput",
     "VersionControlCommitResponse",
     "VersionControlConfig",
@@ -1323,6 +1326,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.variable_value import VariableValue as VariableValue
     from thoughtspot_rest_api_sdk.models.variable_values import VariableValues as VariableValues
     from thoughtspot_rest_api_sdk.models.version_control_branch_divergence import VersionControlBranchDivergence as VersionControlBranchDivergence
+    from thoughtspot_rest_api_sdk.models.version_control_broken_reference_issue import VersionControlBrokenReferenceIssue as VersionControlBrokenReferenceIssue
+    from thoughtspot_rest_api_sdk.models.version_control_broken_reference_target import VersionControlBrokenReferenceTarget as VersionControlBrokenReferenceTarget
+    from thoughtspot_rest_api_sdk.models.version_control_broken_references import VersionControlBrokenReferences as VersionControlBrokenReferences
     from thoughtspot_rest_api_sdk.models.version_control_commit_object_input import VersionControlCommitObjectInput as VersionControlCommitObjectInput
     from thoughtspot_rest_api_sdk.models.version_control_commit_response import VersionControlCommitResponse as VersionControlCommitResponse
     from thoughtspot_rest_api_sdk.models.version_control_config import VersionControlConfig as VersionControlConfig
@@ -2003,6 +2009,9 @@ from thoughtspot_rest_api_sdk.models.variable_update_scope_input import Variable
 from thoughtspot_rest_api_sdk.models.variable_value import VariableValue as VariableValue
 from thoughtspot_rest_api_sdk.models.variable_values import VariableValues as VariableValues
 from thoughtspot_rest_api_sdk.models.version_control_branch_divergence import VersionControlBranchDivergence as VersionControlBranchDivergence
+from thoughtspot_rest_api_sdk.models.version_control_broken_reference_issue import VersionControlBrokenReferenceIssue as VersionControlBrokenReferenceIssue
+from thoughtspot_rest_api_sdk.models.version_control_broken_reference_target import VersionControlBrokenReferenceTarget as VersionControlBrokenReferenceTarget
+from thoughtspot_rest_api_sdk.models.version_control_broken_references import VersionControlBrokenReferences as VersionControlBrokenReferences
 from thoughtspot_rest_api_sdk.models.version_control_commit_object_input import VersionControlCommitObjectInput as VersionControlCommitObjectInput
 from thoughtspot_rest_api_sdk.models.version_control_commit_response import VersionControlCommitResponse as VersionControlCommitResponse
 from thoughtspot_rest_api_sdk.models.version_control_config import VersionControlConfig as VersionControlConfig

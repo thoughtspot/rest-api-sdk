@@ -58,7 +58,12 @@
 
 
 ### POST /api/rest/2.0/version-control/commit
+-  added the new optional request property `broken_reference_policy`
 -  added the new `LOGICAL_TABLE` enum value to the request property `objects/items/type`
+
+
+### POST /api/rest/2.0/version-control/runs/search
+-  added the optional property `runs/items/broken_references` to the response with the `200` status
 
 
 

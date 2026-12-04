@@ -25460,6 +25460,10 @@ paths:
 
         Starts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.
 
+        The run also checks the files already on the branch. If this commit renames or removes a column, or deletes a Model or table, that other files on the branch still use, or adds a join, in a table, Model, view or SQL view, to a table that is neither on the branch nor in the commit, `broken_reference_policy` decides what happens: `WARN`, the default, pushes the commit, and `FAIL` fails the run, not the request, so nothing is committed or pushed. Either way the run's `broken_references` in run search names those files, to commit along with this one: it lists at most 100 issues, and `issue_count` holds the total. A file committed before this check existed, from an older cluster, or edited by hand has no record of the columns it uses, so it is counted in `unchecked_count` rather than checked until it is committed again.
+
+        A refused commit shows in run search as a `FAILED` run with no `revision`, whose `message` is the refusal, starting with "Not committed:". Every object the commit would have written is `FAILED` with that message, while an object that had already failed export or was skipped keeps its own outcome, and `broken_references` has `policy` `FAIL` and `status` `ISSUES_FOUND`. `FAIL` refuses only what the check finds: a check that does not finish (`NOT_CHECKED`) lets the commit through, and files counted in `unchecked_count` are not checked.
+
         Admission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
@@ -25504,8 +25508,9 @@ paths:
             \ body, object ids not enabled, an object that does not resolve or has\
             \ no object id, a name given without its type, a type that does not match\
             \ the object, a LOGICAL_TABLE that is not a table, Model, view or SQL\
-            \ view, a paused repository, and an org whose disabled_operations holds\
-            \ COMMIT. error.message names the reason."
+            \ view, a paused repository, an org whose disabled_operations holds COMMIT,\
+            \ and a broken_reference_policy other than WARN or FAIL. error.message\
+            \ names the reason."
         "401":
           content:
             application/json:
@@ -26078,6 +26083,8 @@ paths:
 
         Use this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org's commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.
 
+        A commit run that checked the branch for broken references also carries `broken_references`: the policy it used, whether the check found any issues, and the files the commit would leave referring to removed columns or missing tables: at most 100 issues, with `issue_count` holding the total. A commit that `broken_reference_policy` `FAIL` refused ends `FAILED` with no `revision`, and its `message` is the refusal, starting with "Not committed:".
+
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
 
@@ -26131,6 +26138,26 @@ paths:
                         action: UPDATE
                         status: SUCCESS
                         is_dependency: true
+                      broken_references:
+                        policy: WARN
+                        status: ISSUES_FOUND
+                        message: 1 file on the branch now refers to removed columns
+                          or missing tables.
+                        unchecked_count: 0
+                        issue_count: 1
+                        issues:
+                        - kind: STALE_DEPENDENT
+                          obj_id: Revenue-by-Region-c3e5a7b9
+                          type: ANSWER
+                          file_name: answer/Revenue-by-Region-c3e5a7b9.answer.tml
+                          in_commit: false
+                          referenced_object:
+                            obj_id: Sales-Model-a4e6c8d0
+                            type: LOGICAL_TABLE
+                            name: Sales Model
+                            file_name: model/Sales-Model-a4e6c8d0.model.tml
+                          missing_names:
+                          - Region
                     last_batch: true
               schema:
                 $ref: "#/components/schemas/VersionControlRunList"
@@ -30695,6 +30722,39 @@ components:
             status: PENDING
             message: message
             is_dependency: true
+          broken_references:
+            policy: WARN
+            status: NO_ISSUES_FOUND
+            message: message
+            unchecked_count: 1
+            issue_count: 5
+            issues:
+            - kind: STALE_DEPENDENT
+              obj_id: obj_id
+              type: LIVEBOARD
+              file_name: file_name
+              in_commit: true
+              referenced_object:
+                obj_id: obj_id
+                type: LIVEBOARD
+                name: name
+                file_name: file_name
+              missing_names:
+              - missing_names
+              - missing_names
+            - kind: STALE_DEPENDENT
+              obj_id: obj_id
+              type: LIVEBOARD
+              file_name: file_name
+              in_commit: true
+              referenced_object:
+                obj_id: obj_id
+                type: LIVEBOARD
+                name: name
+                file_name: file_name
+              missing_names:
+              - missing_names
+              - missing_names
         - id: id
           type: COMMIT
           state: RUNNING
@@ -30721,6 +30781,39 @@ components:
             status: PENDING
             message: message
             is_dependency: true
+          broken_references:
+            policy: WARN
+            status: NO_ISSUES_FOUND
+            message: message
+            unchecked_count: 1
+            issue_count: 5
+            issues:
+            - kind: STALE_DEPENDENT
+              obj_id: obj_id
+              type: LIVEBOARD
+              file_name: file_name
+              in_commit: true
+              referenced_object:
+                obj_id: obj_id
+                type: LIVEBOARD
+                name: name
+                file_name: file_name
+              missing_names:
+              - missing_names
+              - missing_names
+            - kind: STALE_DEPENDENT
+              obj_id: obj_id
+              type: LIVEBOARD
+              file_name: file_name
+              in_commit: true
+              referenced_object:
+                obj_id: obj_id
+                type: LIVEBOARD
+                name: name
+                file_name: file_name
+              missing_names:
+              - missing_names
+              - missing_names
         last_batch: true
       properties:
         runs:
@@ -30766,6 +30859,39 @@ components:
           status: PENDING
           message: message
           is_dependency: true
+        broken_references:
+          policy: WARN
+          status: NO_ISSUES_FOUND
+          message: message
+          unchecked_count: 1
+          issue_count: 5
+          issues:
+          - kind: STALE_DEPENDENT
+            obj_id: obj_id
+            type: LIVEBOARD
+            file_name: file_name
+            in_commit: true
+            referenced_object:
+              obj_id: obj_id
+              type: LIVEBOARD
+              name: name
+              file_name: file_name
+            missing_names:
+            - missing_names
+            - missing_names
+          - kind: STALE_DEPENDENT
+            obj_id: obj_id
+            type: LIVEBOARD
+            file_name: file_name
+            in_commit: true
+            referenced_object:
+              obj_id: obj_id
+              type: LIVEBOARD
+              name: name
+              file_name: file_name
+            missing_names:
+            - missing_names
+            - missing_names
       properties:
         id:
           description: "ID of the run, as returned when it was admitted."
@@ -30823,6 +30949,8 @@ components:
           items:
             $ref: "#/components/schemas/VersionControlObjectResult"
           type: array
+        broken_references:
+          $ref: "#/components/schemas/VersionControlBrokenReferences"
       required:
       - accepted_time_in_millis
       - author
@@ -30896,6 +31024,185 @@ components:
       required:
       - obj_id
       - status
+      type: object
+    VersionControlBrokenReferences:
+      description: |-
+        What a commit's broken-reference check found. It compares the Models and tables
+        the commit changes or deletes with the files already on the branch, through the
+        column uses recorded when each file was committed.
+      example:
+        policy: WARN
+        status: NO_ISSUES_FOUND
+        message: message
+        unchecked_count: 1
+        issue_count: 5
+        issues:
+        - kind: STALE_DEPENDENT
+          obj_id: obj_id
+          type: LIVEBOARD
+          file_name: file_name
+          in_commit: true
+          referenced_object:
+            obj_id: obj_id
+            type: LIVEBOARD
+            name: name
+            file_name: file_name
+          missing_names:
+          - missing_names
+          - missing_names
+        - kind: STALE_DEPENDENT
+          obj_id: obj_id
+          type: LIVEBOARD
+          file_name: file_name
+          in_commit: true
+          referenced_object:
+            obj_id: obj_id
+            type: LIVEBOARD
+            name: name
+            file_name: file_name
+          missing_names:
+          - missing_names
+          - missing_names
+      properties:
+        policy:
+          description: The policy the run used.
+          enum:
+          - WARN
+          - FAIL
+          type: string
+        status:
+          description: Outcome of the check.
+          enum:
+          - NO_ISSUES_FOUND
+          - ISSUES_FOUND
+          - NOT_CHECKED
+          type: string
+        message:
+          description: "A summary, or why the check did not run."
+          type: string
+        unchecked_count:
+          description: |-
+            How many files on the branch could use what the commit changes but were not
+            checked, having no recorded column uses: committed before the check existed,
+            from an older cluster, or edited by hand. Committing them records them.
+          format: int32
+          type: integer
+        issue_count:
+          description: |-
+            How many issues the check found in all, including any beyond the 100 in
+            issues.
+          format: int32
+          type: integer
+        issues:
+          description: |-
+            The files the commit would leave broken, sorted by file name: at most 100.
+            issue_count holds the total.
+          items:
+            $ref: "#/components/schemas/VersionControlBrokenReferenceIssue"
+          nullable: true
+          type: array
+      required:
+      - issue_count
+      - message
+      - policy
+      - status
+      - unchecked_count
+      type: object
+    VersionControlBrokenReferenceIssue:
+      description: |-
+        One file the commit would leave referring to a removed column or a missing
+        table.
+      example:
+        kind: STALE_DEPENDENT
+        obj_id: obj_id
+        type: LIVEBOARD
+        file_name: file_name
+        in_commit: true
+        referenced_object:
+          obj_id: obj_id
+          type: LIVEBOARD
+          name: name
+          file_name: file_name
+        missing_names:
+        - missing_names
+        - missing_names
+      properties:
+        kind:
+          description: What is broken.
+          enum:
+          - STALE_DEPENDENT
+          - MISSING_JOIN_TARGET
+          type: string
+        obj_id:
+          description: Object ID of the file's object.
+          type: string
+        type:
+          description: Type of the file's object.
+          enum:
+          - LIVEBOARD
+          - ANSWER
+          - LOGICAL_TABLE
+          - LOGICAL_COLUMN
+          - TEMPLATE_VARIABLE
+          nullable: true
+          type: string
+        file_name:
+          description: Repository path of the file.
+          type: string
+        in_commit:
+          description: True when the file is part of this commit.
+          type: boolean
+        referenced_object:
+          $ref: "#/components/schemas/VersionControlBrokenReferenceTarget"
+        missing_names:
+          description: |-
+            Column names the commit renames or removes that the file still uses.
+            STALE_DEPENDENT only, and absent when the referenced object is deleted.
+          items:
+            type: string
+          nullable: true
+          type: array
+      required:
+      - file_name
+      - in_commit
+      - kind
+      - obj_id
+      - referenced_object
+      type: object
+    VersionControlBrokenReferenceTarget:
+      description: |-
+        The object a broken reference points at: the Model or table the commit changes
+        or deletes, or the missing join destination.
+      example:
+        obj_id: obj_id
+        type: LIVEBOARD
+        name: name
+        file_name: file_name
+      properties:
+        obj_id:
+          description: Object ID of the object.
+          type: string
+        type:
+          description: Type of the object.
+          enum:
+          - LIVEBOARD
+          - ANSWER
+          - LOGICAL_TABLE
+          - LOGICAL_COLUMN
+          - TEMPLATE_VARIABLE
+          nullable: true
+          type: string
+        name:
+          description: Name of the object.
+          nullable: true
+          type: string
+        file_name:
+          description: Repository path of the object's file. Absent for a missing
+            join destination.
+          nullable: true
+          type: string
+      required:
+      - obj_id
       type: object
     ConnectionInput:
       example:
@@ -38829,8 +39136,9 @@ components:
           type: string
         last_deployed_revision:
           description: |-
-            Revision the Org last received, which this run compared against. Absent when
-            there was none: the Org's first deploy, or deploy_type FULL.
+            Revision the Org last received, which this run compared against: the DELTA
+            base, and the revision whose removals a FULL also applies. Absent when there
+            was none, such as on the Org's first deploy.
           nullable: true
           type: string
         accepted_time_in_millis:
@@ -51459,6 +51767,7 @@ components:
           type: LIVEBOARD
         commit_message: commit_message
         prune_deleted_object_files: false
+        broken_reference_policy: WARN
       properties:
         objects:
           description: |-
@@ -51483,6 +51792,26 @@ components:
             request.
           nullable: true
           type: boolean
+        broken_reference_policy:
+          default: WARN
+          description: "What the run does when this commit would leave files on the\
+            \ branch referring\nto columns it renames or removes or to Models or tables\
+            \ it deletes, or would\nadd joins to tables missing from the branch. WARN,\
+            \ the default, pushes the\ncommit; FAIL fails the run, not the request,\
+            \ so nothing is committed or\npushed. Either way the run's broken_references\
+            \ in run search names those\nfiles. A refused commit shows there as a\
+            \ FAILED run with no revision, whose\nmessage is the refusal, starting\
+            \ with \"Not committed:\"; every object the\ncommit would have written\
+            \ is FAILED with that message, while an object that\nhad already failed\
+            \ export or was skipped keeps its own outcome; and\nbroken_references\
+            \ has policy FAIL and status ISSUES_FOUND. FAIL refuses only\nwhat the\
+            \ check finds: a check that does not finish (NOT_CHECKED) lets the\ncommit\
+            \ through, and files counted in unchecked_count are not checked. \n  Version:\
+            \ 27.2.0.cl or later\n"
+          enum:
+          - WARN
+          - FAIL
+          type: string
       required:
       - objects
       type: object
@@ -51562,8 +51891,10 @@ components:
           description: |-
             What to compare the revision against. DELTA compares it with the revision
             this Org last received, which is what makes the Org converge on the branch.
-            FULL ignores the deploy marker, treats every object at the revision as a
-            change, and observes no removals.
+            FULL treats every object at the revision as a change and, when the deploy
+            marker is usable, also deletes the objects whose files left the branch since
+            it; when there is no marker, or it is no longer in the branch history, FULL
+            deploys without removals.
           enum:
           - DELTA
           - FULL

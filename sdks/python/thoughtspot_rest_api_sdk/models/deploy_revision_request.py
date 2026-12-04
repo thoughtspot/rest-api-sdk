@@ -26,7 +26,7 @@ class DeployRevisionRequest(BaseModel):
     DeployRevisionRequest
     """ # noqa: E501
     target_revision: Optional[StrictStr] = Field(default=None, description="Revision to deploy, for example a Git commit SHA. Omit this to resolve and pin the head of your Org's configured branch. Either way the revision must be reachable from that branch.")
-    deploy_type: Optional[StrictStr] = Field(default='DELTA', description="What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL ignores the deploy marker, treats every object at the revision as a change, and observes no removals.")
+    deploy_type: Optional[StrictStr] = Field(default='DELTA', description="What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL treats every object at the revision as a change and, when the deploy marker is usable, also deletes the objects whose files left the branch since it; when there is no marker, or it is no longer in the branch history, FULL deploys without removals.")
     deploy_policy: Optional[StrictStr] = Field(default='ALL_OR_NONE', description="How far the run goes and how it settles per-object failures.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["target_revision", "deploy_type", "deploy_policy"]

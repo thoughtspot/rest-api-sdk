@@ -575,6 +575,9 @@ export * from '../models/VariableUpdateScopeInput';
 export * from '../models/VariableValue';
 export * from '../models/VariableValues';
 export * from '../models/VersionControlBranchDivergence';
+export * from '../models/VersionControlBrokenReferenceIssue';
+export * from '../models/VersionControlBrokenReferenceTarget';
+export * from '../models/VersionControlBrokenReferences';
 export * from '../models/VersionControlCommitObjectInput';
 export * from '../models/VersionControlCommitResponse';
 export * from '../models/VersionControlConfig';
@@ -746,7 +749,7 @@ import { CreateAgentConversationRequest    , CreateAgentConversationRequestSpott
 import { CreateAnalystRequest } from '../models/CreateAnalystRequest';
 import { CreateCalendarRequest , CreateCalendarRequestCreationMethodEnum     , CreateCalendarRequestCalendarTypeEnum  , CreateCalendarRequestMonthOffsetEnum  , CreateCalendarRequestStartDayOfWeekEnum     } from '../models/CreateCalendarRequest';
 import { CreateCollectionRequest } from '../models/CreateCollectionRequest';
-import { CreateCommitRequest } from '../models/CreateCommitRequest';
+import { CreateCommitRequest   , CreateCommitRequestBrokenReferencePolicyEnum   } from '../models/CreateCommitRequest';
 import { CreateConfigRequest } from '../models/CreateConfigRequest';
 import { CreateConnectionConfigurationRequest     , CreateConnectionConfigurationRequestAuthenticationTypeEnum   , CreateConnectionConfigurationRequestPolicyTypeEnum   , CreateConnectionConfigurationRequestPolicyProcessesEnum   } from '../models/CreateConnectionConfigurationRequest';
 import { CreateConnectionRequest  , CreateConnectionRequestDataWarehouseTypeEnum     } from '../models/CreateConnectionRequest';
@@ -1195,6 +1198,9 @@ import { VariableUpdateScopeInput , VariableUpdateScopeInputPrincipalTypeEnum   
 import { VariableValue   , VariableValuePrincipalTypeEnum      } from '../models/VariableValue';
 import { VariableValues } from '../models/VariableValues';
 import { VersionControlBranchDivergence } from '../models/VersionControlBranchDivergence';
+import { VersionControlBrokenReferenceIssue, VersionControlBrokenReferenceIssueKindEnum   , VersionControlBrokenReferenceIssueTypeEnum       } from '../models/VersionControlBrokenReferenceIssue';
+import { VersionControlBrokenReferenceTarget , VersionControlBrokenReferenceTargetTypeEnum     } from '../models/VersionControlBrokenReferenceTarget';
+import { VersionControlBrokenReferences, VersionControlBrokenReferencesPolicyEnum  , VersionControlBrokenReferencesStatusEnum       } from '../models/VersionControlBrokenReferences';
 import { VersionControlCommitObjectInput , VersionControlCommitObjectInputTypeEnum   } from '../models/VersionControlCommitObjectInput';
 import { VersionControlCommitResponse } from '../models/VersionControlCommitResponse';
 import { VersionControlConfig , VersionControlConfigProviderEnum      , VersionControlConfigDisabledOperationsEnum       } from '../models/VersionControlConfig';
@@ -1213,7 +1219,7 @@ import { VersionControlPromotionResponse } from '../models/VersionControlPromoti
 import { VersionControlRestoreResponse } from '../models/VersionControlRestoreResponse';
 import { VersionControlRevisionDetails } from '../models/VersionControlRevisionDetails';
 import { VersionControlRunList } from '../models/VersionControlRunList';
-import { VersionControlRunStatus , VersionControlRunStatusTypeEnum  , VersionControlRunStatusStateEnum          } from '../models/VersionControlRunStatus';
+import { VersionControlRunStatus , VersionControlRunStatusTypeEnum  , VersionControlRunStatusStateEnum           } from '../models/VersionControlRunStatus';
 import { VisualizationFontsInput } from '../models/VisualizationFontsInput';
 import { WebhookAuthApiKey } from '../models/WebhookAuthApiKey';
 import { WebhookAuthApiKeyInput } from '../models/WebhookAuthApiKeyInput';
@@ -1294,6 +1300,7 @@ let enumsMap: Set<string> = new Set<string>([
     "CreateCalendarRequestCalendarTypeEnum",
     "CreateCalendarRequestMonthOffsetEnum",
     "CreateCalendarRequestStartDayOfWeekEnum",
+    "CreateCommitRequestBrokenReferencePolicyEnum",
     "CreateConnectionConfigurationRequestAuthenticationTypeEnum",
     "CreateConnectionConfigurationRequestPolicyTypeEnum",
     "CreateConnectionConfigurationRequestPolicyProcessesEnum",
@@ -1573,6 +1580,11 @@ let enumsMap: Set<string> = new Set<string>([
     "VariableUpdateAssignmentInputOperationEnum",
     "VariableUpdateScopeInputPrincipalTypeEnum",
     "VariableValuePrincipalTypeEnum",
+    "VersionControlBrokenReferenceIssueKindEnum",
+    "VersionControlBrokenReferenceIssueTypeEnum",
+    "VersionControlBrokenReferenceTargetTypeEnum",
+    "VersionControlBrokenReferencesPolicyEnum",
+    "VersionControlBrokenReferencesStatusEnum",
     "VersionControlCommitObjectInputTypeEnum",
     "VersionControlConfigProviderEnum",
     "VersionControlConfigDisabledOperationsEnum",
@@ -2177,6 +2189,9 @@ let typeMap: {[index: string]: any} = {
     "VariableValue": VariableValue,
     "VariableValues": VariableValues,
     "VersionControlBranchDivergence": VersionControlBranchDivergence,
+    "VersionControlBrokenReferenceIssue": VersionControlBrokenReferenceIssue,
+    "VersionControlBrokenReferenceTarget": VersionControlBrokenReferenceTarget,
+    "VersionControlBrokenReferences": VersionControlBrokenReferences,
     "VersionControlCommitObjectInput": VersionControlCommitObjectInput,
     "VersionControlCommitResponse": VersionControlCommitResponse,
     "VersionControlConfig": VersionControlConfig,
