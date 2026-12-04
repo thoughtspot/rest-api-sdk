@@ -25,7 +25,7 @@ class LiveboardOptionsInput(BaseModel):
     """
     Options to specify details of Liveboard.
     """ # noqa: E501
-    visualization_identifiers: List[StrictStr] = Field(description="Unique ID or name of visualizations.")
+    visualization_identifiers: List[StrictStr] = Field(description="GUID, obj_id or name of visualizations.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["visualization_identifiers"]
 

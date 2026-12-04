@@ -5,7 +5,7 @@ Options to specify details of Liveboard.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**VisualizationIdentifiers** | **List&lt;string&gt;** | Unique ID or name of visualizations. | 
+**VisualizationIdentifiers** | **List&lt;string&gt;** | GUID, obj_id or name of visualizations. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

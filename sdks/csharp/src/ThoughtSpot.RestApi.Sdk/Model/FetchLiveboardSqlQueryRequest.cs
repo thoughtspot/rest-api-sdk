@@ -44,7 +44,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// Initializes a new instance of the <see cref="FetchLiveboardSqlQueryRequest" /> class.
         /// </summary>
         /// <param name="metadataIdentifier">ID or name of the Liveboard. (required).</param>
-        /// <param name="visualizationIdentifiers">Unique ID or name of visualizations..</param>
+        /// <param name="visualizationIdentifiers">GUID, obj_id or name of visualizations..</param>
         public FetchLiveboardSqlQueryRequest(string metadataIdentifier = default, List<string> visualizationIdentifiers = default)
         {
             // to ensure "metadataIdentifier" is required (not null)
@@ -65,9 +65,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string MetadataIdentifier { get; set; }
 
         /// <summary>
-        /// Unique ID or name of visualizations.
+        /// GUID, obj_id or name of visualizations.
         /// </summary>
-        /// <value>Unique ID or name of visualizations.</value>
+        /// <value>GUID, obj_id or name of visualizations.</value>
         [DataMember(Name = "visualization_identifiers", EmitDefaultValue = false)]
         public List<string> VisualizationIdentifiers { get; set; }
 

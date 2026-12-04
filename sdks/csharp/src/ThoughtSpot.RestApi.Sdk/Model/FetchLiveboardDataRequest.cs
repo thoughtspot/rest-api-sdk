@@ -71,7 +71,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// Initializes a new instance of the <see cref="FetchLiveboardDataRequest" /> class.
         /// </summary>
         /// <param name="metadataIdentifier">GUID or name of the Liveboard. (required).</param>
-        /// <param name="visualizationIdentifiers">GUIDs or names of the visualizations on the Liveboard..</param>
+        /// <param name="visualizationIdentifiers">GUIDs, obj_ids or names of the visualizations on the Liveboard..</param>
         /// <param name="transientContent">Transient content of the Liveboard..</param>
         /// <param name="dataFormat">JSON output in compact or full format. The FULL option is available in 9.12.5.cl or later. (default to DataFormatEnum.COMPACT).</param>
         /// <param name="recordOffset">The starting record number from where the records should be included. (default to 0).</param>
@@ -106,9 +106,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string MetadataIdentifier { get; set; }
 
         /// <summary>
-        /// GUIDs or names of the visualizations on the Liveboard.
+        /// GUIDs, obj_ids or names of the visualizations on the Liveboard.
         /// </summary>
-        /// <value>GUIDs or names of the visualizations on the Liveboard.</value>
+        /// <value>GUIDs, obj_ids or names of the visualizations on the Liveboard.</value>
         [DataMember(Name = "visualization_identifiers", EmitDefaultValue = false)]
         public List<string> VisualizationIdentifiers { get; set; }
 

@@ -277,7 +277,7 @@ public class ShareMetadataRequest implements Serializable {
   }
 
   /**
-   * Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.
+   * GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.
    * @return visualizationIdentifiers
    */
   @javax.annotation.Nullable

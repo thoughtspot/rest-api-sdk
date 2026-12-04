@@ -16088,7 +16088,8 @@ paths:
                       isPublished: false
                       csrProtected: false
                     visualization_headers:
-                    - size: xs
+                    - objId: total-partial-revenue-00000005
+                      size: xs
                       vizType: CHART
                       title:
                         value:
@@ -39800,7 +39801,7 @@ components:
       description: Options to specify details of Liveboard.
       properties:
         visualization_identifiers:
-          description: Unique ID or name of visualizations.
+          description: "GUID, obj_id or name of visualizations."
           items:
             type: string
           type: array
@@ -45910,7 +45911,7 @@ components:
           description: GUID or name of the Liveboard.
           type: string
         visualization_identifiers:
-          description: GUIDs or names of the visualizations on the Liveboard.
+          description: "GUIDs, obj_ids or names of the visualizations on the Liveboard."
           items:
             type: string
           type: array
@@ -47300,7 +47301,7 @@ components:
           description: ID or name of the Liveboard.
           type: string
         visualization_identifiers:
-          description: Unique ID or name of visualizations.
+          description: "GUID, obj_id or name of visualizations."
           items:
             type: string
           type: array
@@ -48115,7 +48116,7 @@ components:
           type: string
         visualization_identifiers:
           description: |-
-            GUID or name of visualizations on the Liveboard. If this parameter is
+            GUID, obj_id or name of visualizations on the Liveboard. If this parameter is
             not defined, the API returns a report with all visualizations saved on a Liveboard.
           items:
             type: string
@@ -50309,8 +50310,9 @@ components:
             $ref: '#/components/schemas/SharePermissionsInput'
           type: array
         visualization_identifiers:
-          description: Options to specify details of Liveboard. First Liveboard encountered
-            in payload is considered to be the corresponding Liveboard.
+          description: "GUID, obj_id or name of visualizations on the Liveboard. First\
+            \ Liveboard encountered in payload is considered to be the corresponding\
+            \ Liveboard."
           items:
             type: string
           type: array

@@ -8601,7 +8601,7 @@ declare class FrequencyInput {
 */
 declare class LiveboardOptionsInput {
     /**
-    * Unique ID or name of visualizations.
+    * GUID, obj_id or name of visualizations.
     */
     'visualization_identifiers': Array<string>;
     static readonly discriminator: string | undefined;
@@ -12241,7 +12241,7 @@ declare class ExportLiveboardReportRequest {
     */
     'personalised_view_identifier'?: string;
     /**
-    * GUID or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.
+    * GUID, obj_id or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.
     */
     'visualization_identifiers'?: Array<string>;
     /**
@@ -13346,7 +13346,7 @@ declare class FetchLiveboardDataRequest {
     */
     'metadata_identifier': string;
     /**
-    * GUIDs or names of the visualizations on the Liveboard.
+    * GUIDs, obj_ids or names of the visualizations on the Liveboard.
     */
     'visualization_identifiers'?: Array<string>;
     /**
@@ -13414,7 +13414,7 @@ declare class FetchLiveboardSqlQueryRequest {
     */
     'metadata_identifier': string;
     /**
-    * Unique ID or name of visualizations.
+    * GUID, obj_id or name of visualizations.
     */
     'visualization_identifiers'?: Array<string>;
     static readonly discriminator: string | undefined;
@@ -23922,7 +23922,7 @@ declare class ShareMetadataRequest {
     */
     'permissions': Array<SharePermissionsInput>;
     /**
-    * Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.
+    * GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.
     */
     'visualization_identifiers'?: Array<string>;
     /**

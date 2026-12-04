@@ -45,6 +45,10 @@
 -  added the new `VISUALIZATION` enum value to the request property `headers_update/items/type`
 
 
+### POST /api/rest/2.0/metadata/search
+-  added the optional property `items/visualization_headers/items/objId` to the response with the `200` status
+
+
 ### POST /api/rest/2.0/metadata/update-obj-id
 -  added the new `VISUALIZATION` enum value to the request property `metadata/items/type`
 
