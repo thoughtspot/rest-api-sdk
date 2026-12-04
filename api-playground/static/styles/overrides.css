@@ -227,3 +227,7 @@ html[data-rest-api-playground-ready] body {
         }
     }
 }
+
+html[data-ts-hide-spotter-code] #left-navbar-parent > :first-child ~ * {
+    visibility: hidden !important;
+}

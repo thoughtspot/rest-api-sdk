@@ -101,6 +101,18 @@ const EMBED_CONFIG_SCHEMA = {
       }
     },
   },
+  hideSpotterCode: {
+    param: 'hideSpotterCode',
+    parse: parseBoolean,
+    defaultValue: false,
+    apply: (value) => {
+      if (value) {
+        document.documentElement.dataset.tsHideSpotterCode = '1';
+      } else {
+        delete document.documentElement.dataset.tsHideSpotterCode;
+      }
+    },
+  },
 };
 
 const EMBED_CONFIG_KEYS = Object.keys(EMBED_CONFIG_SCHEMA);
