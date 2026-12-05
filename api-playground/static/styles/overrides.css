@@ -229,6 +229,5 @@ html[data-rest-api-playground-ready] body {
 }
 
 html[data-ts-hide-spotter-code] #left-navbar-parent > :first-child ~ * {
-    /* height of the host button + a small gap */
-    padding-bottom: 56px !important;
+    padding-bottom: 50px !important;
 }
