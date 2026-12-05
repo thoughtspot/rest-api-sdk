@@ -67,27 +67,83 @@ function getElementByIdAsync(id) {
 
 document.getElementsByClassName('portal-header')[0].style.display = 'none';
 
-const getRequestedThemeMode = () => {
+const getQueryParam = (name) => {
   const [beforeHash] = window.location.href.split('#');
   const pairs = beforeHash.split(/[?&]/).slice(1).join('&');
-  const isDarkMode = new URLSearchParams(pairs).get('isDarkMode');
-  if (isDarkMode === 'true') return 'dark';
-  if (isDarkMode === 'false') return 'light';
-  return null;
+  return new URLSearchParams(pairs).get(name);
 };
-const applyRequestedThemeMode = () => {
-  const themeMode = getRequestedThemeMode();
-  if (!themeMode) return;
-  if (window.APIMaticDevPortal && window.APIMaticDevPortal.setThemeMode) {
-    window.APIMaticDevPortal.setThemeMode(themeMode);
-  }
+
+const EMBED_CONFIG_EVENT = 'updateEmbedConfig';
+
+const parseBoolean = (value) => value === 'true';
+
+const EMBED_CONFIG_SCHEMA = {
+  isDarkMode: {
+    param: 'isDarkMode',
+    parse: parseBoolean,
+    defaultValue: null,
+    apply: (value) => {
+      if (value === null || !isApiMaticPortalReady) return;
+      if (window.APIMaticDevPortal && window.APIMaticDevPortal.setThemeMode) {
+        window.APIMaticDevPortal.setThemeMode(value ? 'dark' : 'light');
+      }
+    },
+  },
+  isTopNavbar: {
+    param: 'isTopNavbar',
+    parse: parseBoolean,
+    defaultValue: false,
+    apply: (value) => {
+      if (value) {
+        document.documentElement.dataset.tsTopNavbar = '1';
+      } else {
+        delete document.documentElement.dataset.tsTopNavbar;
+      }
+    },
+  },
+  hideSpotterCode: {
+    param: 'hideSpotterCode',
+    parse: parseBoolean,
+    defaultValue: false,
+    apply: (value) => {
+      if (value) {
+        document.documentElement.dataset.tsHideSpotterCode = '1';
+      } else {
+        delete document.documentElement.dataset.tsHideSpotterCode;
+      }
+    },
+  },
 };
+
+const EMBED_CONFIG_KEYS = Object.keys(EMBED_CONFIG_SCHEMA);
+
+let embedConfig = {};
+
+const applyEmbedConfig = () => {
+  EMBED_CONFIG_KEYS.forEach((key) =>
+    EMBED_CONFIG_SCHEMA[key].apply(embedConfig[key])
+  );
+};
+
+const setEmbedConfig = (config) => {
+  embedConfig = config;
+  applyEmbedConfig();
+};
+
+const getEmbedConfigFromUrl = () =>
+  EMBED_CONFIG_KEYS.reduce((config, key) => {
+    const { param, parse, defaultValue } = EMBED_CONFIG_SCHEMA[key];
+    const value = getQueryParam(param);
+    return { ...config, [key]: value === null ? defaultValue : parse(value) };
+  }, {});
+
+setEmbedConfig(getEmbedConfigFromUrl());
 
 const setAPIMaticPortalConfig = () => {
   APIMaticDevPortal.ready(({ setConfig }) => {
     isApiMaticPortalReady = true;
     _setConfig = setConfig;
-    applyRequestedThemeMode();
+    applyEmbedConfig();
     document.documentElement.dataset.restApiPlaygroundReady = '1';
     window.parent.postMessage({ type: 'api-playground-ready' }, '*', [
       channel.port2,
@@ -136,6 +192,8 @@ window.addEventListener('message', (event) => {
     if (playgroundConfig.apiResourceId) {
       navigateEndpoint(playgroundConfig.apiResourceId);
     }
+  } else if (event.data?.type === EMBED_CONFIG_EVENT && event.data?.data) {
+    setEmbedConfig(event.data.data);
   }
 });
 
