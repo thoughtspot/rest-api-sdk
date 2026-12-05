@@ -184,7 +184,7 @@ html[data-rest-api-playground-ready] body {
             display: none !important;
             position: fixed !important;
             top: 64px !important;
-            left: 22px !important;
+            left: 20px !important;
             z-index: 100 !important;
             width: 100% !important;
             max-width: 355px !important;
