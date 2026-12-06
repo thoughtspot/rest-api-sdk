@@ -12612,6 +12612,9 @@ paths:
                     - type: CONVERSATION_SHARE_URL
                       value: "https://acme.thoughtspot.cloud/#/insights/conv-assist/s/{conversation-id}?{ts-query-params}"
                       is_overridden: false
+                    - type: DATA_APP_SHARE_URL
+                      value: ""
+                      is_overridden: false
                   - scope: ORG
                     org:
                       id: 1234567890
@@ -12637,6 +12640,9 @@ paths:
                       is_overridden: false
                     - type: CONVERSATION_SHARE_URL
                       value: "https://acme.thoughtspot.cloud/#/insights/conv-assist/s/{conversation-id}?{ts-query-params}"
+                      is_overridden: false
+                    - type: DATA_APP_SHARE_URL
+                      value: ""
                       is_overridden: false
               schema:
                 items:
@@ -12741,7 +12747,7 @@ paths:
 
         #### Placeholders
 
-        A template is rejected unless it contains the placeholders its type requires.
+        A template is rejected unless it contains the placeholders its type requires. The exception is `CONVERSATION_SHARE_URL` and `DATA_APP_SHARE_URL`, which also accept an empty value; an empty `DATA_APP_SHARE_URL` makes App links follow `GENERIC_URL`.
 
         | Link type | Required | Example |
         | --- | --- | --- |
@@ -12752,6 +12758,7 @@ paths:
         | `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |
         | `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |
         | `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |
+        | `DATA_APP_SHARE_URL` (27.2.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |
 
         `{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.
 
@@ -36857,6 +36864,7 @@ components:
           - UNSUBSCRIBE_URL
           - GENERIC_URL
           - CONVERSATION_SHARE_URL
+          - DATA_APP_SHARE_URL
           type: string
         value:
           description: The effective URL template at the requested scope.
@@ -43266,6 +43274,7 @@ components:
           - UNSUBSCRIBE_URL
           - GENERIC_URL
           - CONVERSATION_SHARE_URL
+          - DATA_APP_SHARE_URL
           type: string
         value:
           description: |-

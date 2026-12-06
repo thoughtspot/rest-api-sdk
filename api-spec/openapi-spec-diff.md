@@ -29,6 +29,14 @@
 -  added the new `DORIS` enum value to the request property `data_warehouse_types/items/`
 
 
+### POST /api/rest/2.0/customization/links/search
+- :warning: added the new `DATA_APP_SHARE_URL` enum value to the `items/templates/items/type` response property for the response status `200`
+
+
+### POST /api/rest/2.0/customization/links/update
+-  added the new `DATA_APP_SHARE_URL` enum value to the request property `templates/items/type`
+
+
 ### POST /api/rest/2.0/metadata/column-aliases/delete
 -  endpoint added
 
