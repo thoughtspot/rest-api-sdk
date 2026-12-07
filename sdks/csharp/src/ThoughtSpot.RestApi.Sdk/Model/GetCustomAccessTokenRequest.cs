@@ -93,7 +93,19 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum GROUPS for value: GROUPS
             /// </summary>
             [EnumMember(Value = "GROUPS")]
-            GROUPS = 3
+            GROUPS = 3,
+
+            /// <summary>
+            /// Enum VARIABLEVALUES for value: VARIABLE_VALUES
+            /// </summary>
+            [EnumMember(Value = "VARIABLE_VALUES")]
+            VARIABLEVALUES = 4,
+
+            /// <summary>
+            /// Enum ALL for value: ALL
+            /// </summary>
+            [EnumMember(Value = "ALL")]
+            ALL = 5
         }
 
         /// <summary>
@@ -114,14 +126,14 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="orgIdentifier">ID or name of the Org context to log in to. If the Org ID or name is not specified but a secret key is provided, the user will be logged into the Org associated with the secret key. If neither the Org ID/name nor the secret key is provided, the user will be logged into the Org context from their previous login session..</param>
         /// <param name="scope">The set of Orgs this token is authorized to operate in, recorded at issuance. Only applicable to a Tenant Administrator. Only SPECIFIC_ORGS is supported for a custom (ABAC) token - - it authorizes the token for the Orgs listed in org_identifiers. Each subsequent request selects one Org from this set using the &#x60;X-Org-Selector&#x60; header.   Version: 26.10.0.cl or later .</param>
         /// <param name="persistOption">Indicates whether the specified attributes should be persisted or not. RESET and NONE are not applicable if you are setting variable_values. (required).</param>
-        /// <param name="resetOption">&lt;div&gt;Beta &lt;/div&gt;  Attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;: &#x60;GROUPS&#x60;, &#x60;FILTER_RULES&#x60; or &#x60;PARAMETERS&#x60;. An empty list clears all three. &#x60;GROUPS&#x60; leaves the user only in the All group of the Org. &#x60;GROUPS&#x60; requires JWT RBAC..</param>
+        /// <param name="resetOption">&lt;div&gt;Beta &lt;/div&gt;  The attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;. &#x60;GROUPS&#x60; keeps the user only in the All group of the Org, and requires JWT RBAC. &#x60;VARIABLE_VALUES&#x60; clears the user&#39;s &#x60;variable_values&#x60; in the Org. &#x60;ALL&#x60; clears the groups, filter rules, parameters and &#x60;variable_values&#x60;. If empty, all of them except &#x60;variable_values&#x60; are cleared. &#x60;FILTER_RULES&#x60; and &#x60;PARAMETERS&#x60; are deprecated..</param>
         /// <param name="filterRules">Filter rules..</param>
         /// <param name="parameterValues">Allows developers to assign parameter values for existing parameters to a user at login. Note: Using parameter values for row level security use cases will ultimately be deprecated. Developers can still pass data security values via the Custom Access token via the variable_values field and create RLS rules based on custom variables. Please refer to the [ABAC via RLS documentation](https://developers.thoughtspot.com/docs/abac-user-parameters) for more details..</param>
         /// <param name="variableValues">List of variable values where &#x60;name&#x60; references an existing formula variable and &#x60;values&#x60; is any value from the corresponding column.    Version: 10.14.0.cl or later .</param>
         /// <param name="objects">Objects on which the parameter and variable values should be applied to.</param>
         /// <param name="email">(just-in-time (JIT) provisioning)Email address of the user. Specify this attribute when creating a new user..</param>
         /// <param name="displayName">(just-in-time (JIT) provisioning) Indicates display name of the user. Specify this attribute when creating a new user..</param>
-        /// <param name="groups">ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored..</param>
+        /// <param name="groups">ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. &#x60;REPLACE&#x60; with an empty list removes all groups except the All group. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored..</param>
         /// <param name="autoCreate">   Creates a new user if the specified username does not exist in ThoughtSpot. To provision a user just-in-time (JIT), set this attribute to true.      Note: For JIT provisioning of a user, the secret_key is required. New formula variables won&#39;t be created.     Version: 10.5.0.cl or later  (default to true).</param>
         public GetCustomAccessTokenRequest(string username = default, string password = @"", string secretKey = @"", int validityTimeInSec = 300, string orgIdentifier = default, TokenScopeInput scope = default, PersistOptionEnum persistOption = default, List<ResetOptionEnum> resetOption = default, List<FilterRules> filterRules = default, List<ParameterValues> parameterValues = default, List<VariableValues> variableValues = default, List<TokenAccessScopeObject> objects = default, string email = default, string displayName = default, List<GroupObject> groups = default, bool? autoCreate = true)
         {
@@ -195,9 +207,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public TokenScopeInput Scope { get; set; }
 
         /// <summary>
-        /// &lt;div&gt;Beta &lt;/div&gt;  Attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;: &#x60;GROUPS&#x60;, &#x60;FILTER_RULES&#x60; or &#x60;PARAMETERS&#x60;. An empty list clears all three. &#x60;GROUPS&#x60; leaves the user only in the All group of the Org. &#x60;GROUPS&#x60; requires JWT RBAC.
+        /// &lt;div&gt;Beta &lt;/div&gt;  The attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;. &#x60;GROUPS&#x60; keeps the user only in the All group of the Org, and requires JWT RBAC. &#x60;VARIABLE_VALUES&#x60; clears the user&#39;s &#x60;variable_values&#x60; in the Org. &#x60;ALL&#x60; clears the groups, filter rules, parameters and &#x60;variable_values&#x60;. If empty, all of them except &#x60;variable_values&#x60; are cleared. &#x60;FILTER_RULES&#x60; and &#x60;PARAMETERS&#x60; are deprecated.
         /// </summary>
-        /// <value>&lt;div&gt;Beta &lt;/div&gt;  Attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;: &#x60;GROUPS&#x60;, &#x60;FILTER_RULES&#x60; or &#x60;PARAMETERS&#x60;. An empty list clears all three. &#x60;GROUPS&#x60; leaves the user only in the All group of the Org. &#x60;GROUPS&#x60; requires JWT RBAC.</value>
+        /// <value>&lt;div&gt;Beta &lt;/div&gt;  The attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;. &#x60;GROUPS&#x60; keeps the user only in the All group of the Org, and requires JWT RBAC. &#x60;VARIABLE_VALUES&#x60; clears the user&#39;s &#x60;variable_values&#x60; in the Org. &#x60;ALL&#x60; clears the groups, filter rules, parameters and &#x60;variable_values&#x60;. If empty, all of them except &#x60;variable_values&#x60; are cleared. &#x60;FILTER_RULES&#x60; and &#x60;PARAMETERS&#x60; are deprecated.</value>
         [DataMember(Name = "reset_option", EmitDefaultValue = false)]
         public List<GetCustomAccessTokenRequest.ResetOptionEnum> ResetOption { get; set; }
 
@@ -244,9 +256,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.
+        /// ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. &#x60;REPLACE&#x60; with an empty list removes all groups except the All group. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.
         /// </summary>
-        /// <value>ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.</value>
+        /// <value>ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. &#x60;REPLACE&#x60; with an empty list removes all groups except the All group. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.</value>
         [DataMember(Name = "groups", EmitDefaultValue = false)]
         public List<GroupObject> Groups { get; set; }
 

@@ -5833,7 +5833,7 @@ paths:
 
         The API doesn't support `"persist_option": "RESET"` and `"persist_option": "NONE"` when `variable_values` are defined  in the request. If you are using `variable_values` for token generation, you must use other supported persist options such as `APPEND` or `REPLACE`.
 
-        If you want to use `RESET` or `NONE`, do not pass any `variable_values`. In such cases, `variable_values` will remain unaffected.
+        With `RESET`, the user's `variable_values` in the Org are cleared only when `reset_option` is `VARIABLE_VALUES` or `ALL`. With `NONE`, `variable_values` remain unaffected.
 
         #### Supported objects
 
@@ -44672,12 +44672,14 @@ components:
             <div>Beta
             </div>
 
-            Attributes to clear when `persist_option` is `RESET`: `GROUPS`, `FILTER_RULES` or `PARAMETERS`. An empty list clears all three. `GROUPS` leaves the user only in the All group of the Org. `GROUPS` requires JWT RBAC.
+            The attributes to clear when `persist_option` is `RESET`. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the groups, filter rules, parameters and `variable_values`. If empty, all of them except `variable_values` are cleared. `FILTER_RULES` and `PARAMETERS` are deprecated.
           items:
             enum:
             - FILTER_RULES
             - PARAMETERS
             - GROUPS
+            - VARIABLE_VALUES
+            - ALL
             type: string
           type: array
         filter_rules:
@@ -44721,6 +44723,7 @@ components:
           description: "ID or name of the groups to assign to the user. A new user\
             \ is created in these groups. For an existing user, `APPEND` adds the\
             \ groups, `REPLACE` replaces them, and `NONE` and `RESET` ignore them.\
+            \ `REPLACE` with an empty list removes all groups except the All group.\
             \ If `auto_create` is true, `APPEND` and `REPLACE` create missing groups.\
             \ If it is false, a missing group returns 400. Group changes for an existing\
             \ user require JWT RBAC. Without it, the groups are ignored."
