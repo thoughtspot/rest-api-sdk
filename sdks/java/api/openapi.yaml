@@ -45342,6 +45342,7 @@ components:
           - PERSONAL_ACCESS_TOKEN
           - OAUTH_CLIENT_CREDENTIALS
           - OAUTH_CLIENT_CREDENTIALS_WITH_X509
+          - OAUTH_WITH_PEZ
           type: string
         configuration:
           description: Configuration properties in JSON.

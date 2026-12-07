@@ -97,7 +97,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum OAUTHCLIENTCREDENTIALSWITHX509 for value: OAUTH_CLIENT_CREDENTIALS_WITH_X509
             /// </summary>
             [EnumMember(Value = "OAUTH_CLIENT_CREDENTIALS_WITH_X509")]
-            OAUTHCLIENTCREDENTIALSWITHX509 = 10
+            OAUTHCLIENTCREDENTIALSWITHX509 = 10,
+
+            /// <summary>
+            /// Enum OAUTHWITHPEZ for value: OAUTH_WITH_PEZ
+            /// </summary>
+            [EnumMember(Value = "OAUTH_WITH_PEZ")]
+            OAUTHWITHPEZ = 11
         }
 
 

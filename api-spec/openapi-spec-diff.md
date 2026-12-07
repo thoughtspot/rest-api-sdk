@@ -19,6 +19,10 @@
 - :warning: added the new `DORIS` enum value to the `items/data_warehouse_type` response property for the response status `200`
 
 
+### POST /api/rest/2.0/connection-configurations/{configuration_identifier}/update
+-  added the new `OAUTH_WITH_PEZ` enum value to the request property `authentication_type`
+
+
 ### POST /api/rest/2.0/connection/create
 - :warning: added the new `DORIS` enum value to the `data_warehouse_type` response property for the response status `200`
 -  added the new `DORIS` enum value to the request property `data_warehouse_type`
