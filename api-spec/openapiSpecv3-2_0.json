@@ -12505,6 +12505,11 @@
                             "type": "CONVERSATION_SHARE_URL",
                             "value": "https://acme.thoughtspot.cloud/#/insights/conv-assist/s/{conversation-id}?{ts-query-params}",
                             "is_overridden": false
+                          },
+                          {
+                            "type": "DATA_APP_SHARE_URL",
+                            "value": "",
+                            "is_overridden": false
                           }
                         ]
                       },
@@ -12548,6 +12553,11 @@
                           {
                             "type": "CONVERSATION_SHARE_URL",
                             "value": "https://acme.thoughtspot.cloud/#/insights/conv-assist/s/{conversation-id}?{ts-query-params}",
+                            "is_overridden": false
+                          },
+                          {
+                            "type": "DATA_APP_SHARE_URL",
+                            "value": "",
                             "is_overridden": false
                           }
                         ]
@@ -12672,7 +12682,7 @@
     "/api/rest/2.0/customization/links/update": {
       "post": {
         "operationId": "updateLinkCustomizations",
-        "description": "\n <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nUpdates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege.\n\n#### Usage guidelines\n\n- `scope: CLUSTER` changes the defaults inherited by all Orgs, and is available only to callers in the primary Org.\n- `scope: ORG` (default) changes the Org the caller is signed in to, and requires Orgs to be enabled.\n- This is a partial update. Only the types listed in `templates` change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected.\n- **REPLACE** (default) sets each listed type to the `value` provided in the request.\n- **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only `type`; a `value` alongside `RESET` is rejected. To clear every override, list all types with `RESET`. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.\n\n#### Placeholders\n\nA template is rejected unless it contains the placeholders its type requires.\n\n| Link type | Required | Example |\n| --- | --- | --- |\n| `LIVEBOARD_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}` |\n| `VISUALIZATION_SHARE_URL` | `{object-id}`, `{sub-object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}` |\n| `ANSWER_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/answers/{object-id}?{ts-query-params}` |\n| `SPOTIQ_ANALYSIS_URL` | `{object-id}` | `https://analytics.acme.com/insights/{object-id}` |\n| `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |\n| `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |\n| `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |\n\n`{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nUpdates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege.\n\n#### Usage guidelines\n\n- `scope: CLUSTER` changes the defaults inherited by all Orgs, and is available only to callers in the primary Org.\n- `scope: ORG` (default) changes the Org the caller is signed in to, and requires Orgs to be enabled.\n- This is a partial update. Only the types listed in `templates` change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected.\n- **REPLACE** (default) sets each listed type to the `value` provided in the request.\n- **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only `type`; a `value` alongside `RESET` is rejected. To clear every override, list all types with `RESET`. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.\n\n#### Placeholders\n\nA template is rejected unless it contains the placeholders its type requires. The exception is `CONVERSATION_SHARE_URL` and `DATA_APP_SHARE_URL`, which also accept an empty value; an empty `DATA_APP_SHARE_URL` makes App links follow `GENERIC_URL`.\n\n| Link type | Required | Example |\n| --- | --- | --- |\n| `LIVEBOARD_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}` |\n| `VISUALIZATION_SHARE_URL` | `{object-id}`, `{sub-object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}` |\n| `ANSWER_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/answers/{object-id}?{ts-query-params}` |\n| `SPOTIQ_ANALYSIS_URL` | `{object-id}` | `https://analytics.acme.com/insights/{object-id}` |\n| `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |\n| `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |\n| `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |\n| `DATA_APP_SHARE_URL` (27.2.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |\n\n`{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Link Customization",
           "26.11.0.cl"
@@ -16571,6 +16581,7 @@
                         },
                         "visualization_headers": [
                           {
+                            "objId": "total-partial-revenue-00000005",
                             "size": "xs",
                             "vizType": "CHART",
                             "title": {
@@ -19915,7 +19926,7 @@
     "/api/rest/2.0/metadata/update-obj-id": {
       "post": {
         "operationId": "updateMetadataObjId",
-        "description": "\nUpdate object IDs for given metadata objects. <br/> <span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 10.8.0.cl or later</span>\n\n## Prerequisites\n- **Privileges Required:**\n  - `DATAMANAGEMENT` (Can manage data) or `ADMINISTRATION` (Can administer ThoughtSpot).\n- **Additional Privileges (if RBAC is enabled):**\n  - `ORG_ADMINISTRATION` (Can manage orgs).\n\n---\n\n## Usage Guidelines\n\n### Parameters\n\n1. **metadata**  \n   - **Description:** List of metadata objects to update their object IDs.\n   - **Usage:**\n      - Use either `current_obj_id` alone OR use `metadata_identifier` with `type` (when needed).\n      - When using `metadata_identifier`, the `type` field is required if using a name instead of a GUID.\n      - The `new_obj_id` field is always required.\n\n---\n\n## Note\nThis API is specifically designed for updating object IDs of metadata objects. It internally uses the header update mechanism to perform the changes.\n\n## Best Practices\n\n1. **Backup Before Update:**  \n   Always export metadata as a backup before initiating the update process.\n\n2. **Validation:**\n   - When using `current_obj_id`, ensure it matches the existing object ID exactly.\n   - When using `metadata_identifier` with a name, ensure the `type` is specified correctly.\n   - Verify that the `new_obj_id` follows your naming conventions and is unique within your system.\n\n---\n\n## Examples\n\n### Using current_obj_id\n```json\n{\n  \"metadata\": [\n    {\n      \"current_obj_id\": \"existing_object_id\",\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using metadata_identifier with GUID\n```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"01234567-89ab-cdef-0123-456789abcdef\",\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using metadata_identifier with name and type\n```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"My Answer\",\n      \"type\": \"ANSWER\",\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Multiple objects update\n```json\n{\n  \"metadata\": [\n    {\n      \"current_obj_id\": \"existing_object_id_1\",\n      \"new_obj_id\": \"new_object_id_1\"\n    },\n    {\n      \"metadata_identifier\": \"My Worksheet\",\n      \"type\": \"LOGICAL_TABLE\",\n      \"new_obj_id\": \"new_object_id_2\"\n    }\n  ]\n}\n```\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\nUpdate object IDs for given metadata objects. <br/> <span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 10.8.0.cl or later</span>\n\n## Prerequisites\n- **Privileges Required:**\n  - `DATAMANAGEMENT` (Can manage data) or `ADMINISTRATION` (Can administer ThoughtSpot).\n- **Additional Privileges (if RBAC is enabled):**\n  - `ORG_ADMINISTRATION` (Can manage orgs).\n\n---\n\n## Usage Guidelines\n\n### Parameters\n\n1. **metadata**  \n   - **Description:** List of metadata objects to update their object IDs.\n   - **Usage:**\n      - Use either `current_obj_id` alone OR use `metadata_identifier` with `type` (when needed).\n      - When using `metadata_identifier`, the `type` field is required if using a name instead of a GUID.\n      - The `new_obj_id` field is always required.\n      - For a Liveboard visualization (`type` `VISUALIZATION`), use its GUID as `metadata_identifier`, or its `current_obj_id`. Visualizations cannot be identified by name. Only users who can modify the Liveboard can update the object ID of its visualizations.\n\n---\n\n## Note\nThis API is specifically designed for updating object IDs of metadata objects. It internally uses the header update mechanism to perform the changes.\n\n## Best Practices\n\n1. **Backup Before Update:**  \n   Always export metadata as a backup before initiating the update process.\n\n2. **Validation:**\n   - When using `current_obj_id`, ensure it matches the existing object ID exactly.\n   - When using `metadata_identifier` with a name, ensure the `type` is specified correctly.\n   - Verify that the `new_obj_id` follows your naming conventions and is unique within your system.\n\n---\n\n## Examples\n\n### Using current_obj_id\n```json\n{\n  \"metadata\": [\n    {\n      \"current_obj_id\": \"existing_object_id\",\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using metadata_identifier with GUID\n```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"01234567-89ab-cdef-0123-456789abcdef\",\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using metadata_identifier with name and type\n```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"My Answer\",\n      \"type\": \"ANSWER\",\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Updating a Liveboard visualization\n```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"fedcba98-7654-3210-fedc-ba9876543210\",\n      \"type\": \"VISUALIZATION\",\n      \"new_obj_id\": \"revenue-by-region\"\n    }\n  ]\n}\n```\n\n### Multiple objects update\n```json\n{\n  \"metadata\": [\n    {\n      \"current_obj_id\": \"existing_object_id_1\",\n      \"new_obj_id\": \"new_object_id_1\"\n    },\n    {\n      \"metadata_identifier\": \"My Worksheet\",\n      \"type\": \"LOGICAL_TABLE\",\n      \"new_obj_id\": \"new_object_id_2\"\n    }\n  ]\n}\n```\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Metadata",
           "10.8.0.cl"
@@ -28035,7 +28046,7 @@
     "/api/rest/2.0/version-control/commit": {
       "post": {
         "operationId": "createCommit",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.\n\nAdmission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.\n\nThe run also checks the files already on the branch. If this commit renames or removes a column, or deletes a Model or table, that other files on the branch still use, or adds a join, in a table, Model, view or SQL view, to a table that is neither on the branch nor in the commit, `broken_reference_policy` decides what happens: `WARN`, the default, pushes the commit, and `FAIL` fails the run, not the request, so nothing is committed or pushed. Either way the run's `broken_references` in run search names those files, to commit along with this one: it lists at most 100 issues, and `issue_count` holds the total. A file committed before this check existed, from an older cluster, or edited by hand has no record of the columns it uses, so it is counted in `unchecked_count` rather than checked until it is committed again.\n\nA refused commit shows in run search as a `FAILED` run with no `revision`, whose `message` is the refusal, starting with \"Not committed:\". Every object the commit would have written is `FAILED` with that message, while an object that had already failed export or was skipped keeps its own outcome, and `broken_references` has `policy` `FAIL` and `status` `ISSUES_FOUND`. `FAIL` refuses only what the check finds: a check that does not finish (`NOT_CHECKED`) lets the commit through, and files counted in `unchecked_count` are not checked.\n\nAdmission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -28076,7 +28087,7 @@
             }
           },
           "400": {
-            "description": "Invalid request, and nothing was admitted. Covers a malformed body, object ids not enabled, an object that does not resolve or has no object id, a name given without its type, a type that does not match the object, a LOGICAL_TABLE that is not a table, Model, view or SQL view, a paused repository, and an org whose disabled_operations holds COMMIT. error.message names the reason.",
+            "description": "Invalid request, and nothing was admitted. Covers a malformed body, object ids not enabled, an object that does not resolve or has no object id, a name given without its type, a type that does not match the object, a LOGICAL_TABLE that is not a table, Model, view or SQL view, a paused repository, an org whose disabled_operations holds COMMIT, and a broken_reference_policy other than WARN or FAIL. error.message names the reason.",
             "content": {
               "application/json": {
                 "schema": {
@@ -28780,7 +28791,7 @@
     "/api/rest/2.0/version-control/runs/search": {
       "post": {
         "operationId": "searchVersionControlRuns",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nReturns the commit, deploy and restore runs for your Org, newest first, each with its current state and its per-object outcomes. This is the only place per-object results are reported: a commit, deploy or restore receipt carries only a `run_id`.\n\nUse this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org's commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nReturns the commit, deploy and restore runs for your Org, newest first, each with its current state and its per-object outcomes. This is the only place per-object results are reported: a commit, deploy or restore receipt carries only a `run_id`.\n\nUse this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org's commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.\n\nA commit run that checked the branch for broken references also carries `broken_references`: the policy it used, whether the check found any issues, and the files the commit would leave referring to removed columns or missing tables: at most 100 issues, with `issue_count` holding the total. A commit that `broken_reference_policy` `FAIL` refused ends `FAILED` with no `revision`, and its `message` is the refusal, starting with \"Not committed:\".\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -28846,7 +28857,32 @@
                               "status": "SUCCESS",
                               "is_dependency": true
                             }
-                          ]
+                          ],
+                          "broken_references": {
+                            "policy": "WARN",
+                            "status": "ISSUES_FOUND",
+                            "message": "1 file on the branch now refers to removed columns or missing tables.",
+                            "unchecked_count": 0,
+                            "issue_count": 1,
+                            "issues": [
+                              {
+                                "kind": "STALE_DEPENDENT",
+                                "obj_id": "Revenue-by-Region-c3e5a7b9",
+                                "type": "ANSWER",
+                                "file_name": "answer/Revenue-by-Region-c3e5a7b9.answer.tml",
+                                "in_commit": false,
+                                "referenced_object": {
+                                  "obj_id": "Sales-Model-a4e6c8d0",
+                                  "type": "LOGICAL_TABLE",
+                                  "name": "Sales Model",
+                                  "file_name": "model/Sales-Model-a4e6c8d0.model.tml"
+                                },
+                                "missing_names": [
+                                  "Region"
+                                ]
+                              }
+                            ]
+                          }
                         }
                       ],
                       "last_batch": true
@@ -33553,6 +33589,11 @@
               "$ref": "#/components/schemas/VersionControlObjectResult"
             },
             "description": "Per-object outcomes. While state is RUNNING, an object the run has not reached\nyet is PENDING, and the list can still grow as a COMMIT run exports\ndependencies; once the run is terminal, it is complete and no object is\nPENDING."
+          },
+          "broken_references": {
+            "$ref": "#/components/schemas/VersionControlBrokenReferences",
+            "description": "What the commit's broken-reference check found. Commit runs that ran the\ncheck only. <br/>  <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>",
+            "nullable": true
           }
         },
         "description": "Current outcome of one run."
@@ -33619,6 +33660,150 @@
           }
         },
         "description": "Outcome for one object in a run."
+      },
+      "VersionControlBrokenReferences": {
+        "type": "object",
+        "required": [
+          "policy",
+          "status",
+          "message",
+          "unchecked_count",
+          "issue_count"
+        ],
+        "properties": {
+          "policy": {
+            "type": "string",
+            "enum": [
+              "WARN",
+              "FAIL"
+            ],
+            "description": "The policy the run used."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NO_ISSUES_FOUND",
+              "ISSUES_FOUND",
+              "NOT_CHECKED"
+            ],
+            "description": "Outcome of the check."
+          },
+          "message": {
+            "type": "string",
+            "description": "A summary, or why the check did not run."
+          },
+          "unchecked_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many files on the branch could use what the commit changes but were not\nchecked, having no recorded column uses: committed before the check existed,\nfrom an older cluster, or edited by hand. Committing them records them."
+          },
+          "issue_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many issues the check found in all, including any beyond the 100 in\nissues."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VersionControlBrokenReferenceIssue"
+            },
+            "description": "The files the commit would leave broken, sorted by file name: at most 100.\nissue_count holds the total.",
+            "nullable": true
+          }
+        },
+        "description": "What a commit's broken-reference check found. It compares the Models and tables\nthe commit changes or deletes with the files already on the branch, through the\ncolumn uses recorded when each file was committed."
+      },
+      "VersionControlBrokenReferenceIssue": {
+        "type": "object",
+        "required": [
+          "kind",
+          "obj_id",
+          "file_name",
+          "in_commit",
+          "referenced_object"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "STALE_DEPENDENT",
+              "MISSING_JOIN_TARGET"
+            ],
+            "description": "What is broken."
+          },
+          "obj_id": {
+            "type": "string",
+            "description": "Object ID of the file's object."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "LIVEBOARD",
+              "ANSWER",
+              "LOGICAL_TABLE",
+              "LOGICAL_COLUMN",
+              "TEMPLATE_VARIABLE"
+            ],
+            "description": "Type of the file's object.",
+            "nullable": true
+          },
+          "file_name": {
+            "type": "string",
+            "description": "Repository path of the file."
+          },
+          "in_commit": {
+            "type": "boolean",
+            "description": "True when the file is part of this commit."
+          },
+          "referenced_object": {
+            "$ref": "#/components/schemas/VersionControlBrokenReferenceTarget",
+            "description": "The object the file refers to."
+          },
+          "missing_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Column names the commit renames or removes that the file still uses.\nSTALE_DEPENDENT only, and absent when the referenced object is deleted.",
+            "nullable": true
+          }
+        },
+        "description": "One file the commit would leave referring to a removed column or a missing\ntable."
+      },
+      "VersionControlBrokenReferenceTarget": {
+        "type": "object",
+        "required": [
+          "obj_id"
+        ],
+        "properties": {
+          "obj_id": {
+            "type": "string",
+            "description": "Object ID of the object."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "LIVEBOARD",
+              "ANSWER",
+              "LOGICAL_TABLE",
+              "LOGICAL_COLUMN",
+              "TEMPLATE_VARIABLE"
+            ],
+            "description": "Type of the object.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the object.",
+            "nullable": true
+          },
+          "file_name": {
+            "type": "string",
+            "description": "Repository path of the object's file. Absent for a missing join destination.",
+            "nullable": true
+          }
+        },
+        "description": "The object a broken reference points at: the Model or table the commit changes\nor deletes, or the missing join destination."
       },
       "ConnectionInput": {
         "type": "object",
@@ -37599,7 +37784,8 @@
               "SPOTIQ_ANALYSIS_URL",
               "UNSUBSCRIBE_URL",
               "GENERIC_URL",
-              "CONVERSATION_SHARE_URL"
+              "CONVERSATION_SHARE_URL",
+              "DATA_APP_SHARE_URL"
             ],
             "description": "The link type this template applies to."
           },
@@ -39636,7 +39822,8 @@
               "COLLECTION",
               "ROLE",
               "TEMPLATE_VARIABLE",
-              "PERSONALISED_VIEW"
+              "PERSONALISED_VIEW",
+              "VISUALIZATION"
             ],
             "description": "Optional type of the header object.",
             "nullable": true
@@ -39677,7 +39864,7 @@
         "properties": {
           "metadata_identifier": {
             "type": "string",
-            "description": "GUID or name of the metadata object.",
+            "description": "GUID or name of the metadata object. A visualization must be identified by GUID.",
             "nullable": true
           },
           "type": {
@@ -39694,7 +39881,8 @@
               "COLLECTION",
               "ROLE",
               "TEMPLATE_VARIABLE",
-              "PERSONALISED_VIEW"
+              "PERSONALISED_VIEW",
+              "VISUALIZATION"
             ],
             "description": "Type of metadata. Required if metadata_identifier is name of the object.",
             "nullable": true
@@ -40417,7 +40605,7 @@
           },
           "last_deployed_revision": {
             "type": "string",
-            "description": "Revision the Org last received, which this run compared against. Absent when\nthere was none: the Org's first deploy, or deploy_type FULL.",
+            "description": "Revision the Org last received, which this run compared against: the DELTA\nbase, and the revision whose removals a FULL also applies. Absent when there\nwas none, such as on the Org's first deploy.",
             "nullable": true
           },
           "accepted_time_in_millis": {
@@ -40754,7 +40942,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Unique ID or name of visualizations."
+            "description": "GUID, obj_id or name of visualizations."
           }
         },
         "description": "Options to specify details of Liveboard."
@@ -43722,7 +43910,8 @@
               "SPOTIQ_ANALYSIS_URL",
               "UNSUBSCRIBE_URL",
               "GENERIC_URL",
-              "CONVERSATION_SHARE_URL"
+              "CONVERSATION_SHARE_URL",
+              "DATA_APP_SHARE_URL"
             ],
             "description": "The link type this entry applies to."
           },
@@ -44941,12 +45130,11 @@
             ]
           },
           "reset_option": {
-            "description": "<div><span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span><span class=\"since-beta-tag\">Beta</span></div>\n\nThe attributes to clear when `persist_option` is `RESET`. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the groups, filter rules, parameters and `variable_values`. If empty, all of them except `variable_values` are cleared. `FILTER_RULES` and `PARAMETERS` are deprecated.",
+            "description": "<div><span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span><span class=\"since-beta-tag\">Beta</span></div>\n\nThe attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.",
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
-                "FILTER_RULES",
                 "PARAMETERS",
                 "GROUPS",
                 "VARIABLE_VALUES",
@@ -45536,7 +45724,8 @@
               "OAUTH_WITH_PKCE",
               "PERSONAL_ACCESS_TOKEN",
               "OAUTH_CLIENT_CREDENTIALS",
-              "OAUTH_CLIENT_CREDENTIALS_WITH_X509"
+              "OAUTH_CLIENT_CREDENTIALS_WITH_X509",
+              "OAUTH_WITH_PEZ"
             ]
           },
           "configuration": {
@@ -46378,7 +46567,7 @@
             "type": "string"
           },
           "visualization_identifiers": {
-            "description": "GUIDs or names of the visualizations on the Liveboard.",
+            "description": "GUIDs, obj_ids or names of the visualizations on the Liveboard.",
             "type": "array",
             "items": {
               "type": "string"
@@ -47646,7 +47835,7 @@
             "type": "string"
           },
           "visualization_identifiers": {
-            "description": "Unique ID or name of visualizations.",
+            "description": "GUID, obj_id or name of visualizations.",
             "type": "array",
             "items": {
               "type": "string"
@@ -48337,7 +48526,7 @@
             "type": "string"
           },
           "visualization_identifiers": {
-            "description": "GUID or name of visualizations on the Liveboard. If this parameter is\nnot defined, the API returns a report with all visualizations saved on a Liveboard.",
+            "description": "GUID, obj_id or name of visualizations on the Liveboard. If this parameter is\nnot defined, the API returns a report with all visualizations saved on a Liveboard.",
             "type": "array",
             "items": {
               "type": "string"
@@ -50448,7 +50637,7 @@
             }
           },
           "visualization_identifiers": {
-            "description": "Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.",
+            "description": "GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.",
             "type": "array",
             "items": {
               "type": "string"
@@ -52015,6 +52204,15 @@
             "default": false,
             "type": "boolean",
             "nullable": true
+          },
+          "broken_reference_policy": {
+            "description": "What the run does when this commit would leave files on the branch referring\nto columns it renames or removes or to Models or tables it deletes, or would\nadd joins to tables missing from the branch. WARN, the default, pushes the\ncommit; FAIL fails the run, not the request, so nothing is committed or\npushed. Either way the run's broken_references in run search names those\nfiles. A refused commit shows there as a FAILED run with no revision, whose\nmessage is the refusal, starting with \"Not committed:\"; every object the\ncommit would have written is FAILED with that message, while an object that\nhad already failed export or was skipped keeps its own outcome; and\nbroken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only\nwhat the check finds: a check that does not finish (NOT_CHECKED) lets the\ncommit through, and files counted in unchecked_count are not checked. <br/>  <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>",
+            "default": "WARN",
+            "type": "string",
+            "enum": [
+              "WARN",
+              "FAIL"
+            ]
           }
         },
         "required": [
@@ -52081,7 +52279,7 @@
             "type": "string"
           },
           "deploy_type": {
-            "description": "What to compare the revision against. DELTA compares it with the revision\nthis Org last received, which is what makes the Org converge on the branch.\nFULL ignores the deploy marker, treats every object at the revision as a\nchange, and observes no removals.",
+            "description": "What to compare the revision against. DELTA compares it with the revision\nthis Org last received, which is what makes the Org converge on the branch.\nFULL treats every object at the revision as a change and, when the deploy\nmarker is usable, also deletes the objects whose files left the branch since\nit; when there is no marker, or it is no longer in the branch history, FULL\ndeploys without removals.",
             "default": "DELTA",
             "type": "string",
             "enum": [
