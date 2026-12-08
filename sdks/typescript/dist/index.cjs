@@ -676,8 +676,19 @@ __export(typescript_exports, {
   WebhookAuthenticationInput: () => WebhookAuthenticationInput,
   WebhookDeleteFailure: () => WebhookDeleteFailure,
   WebhookDeleteResponse: () => WebhookDeleteResponse,
+  WebhookEventActor: () => WebhookEventActor,
+  WebhookEventMetadataObject: () => WebhookEventMetadataObject,
+  WebhookEventSource: () => WebhookEventSource,
   WebhookKeyValuePair: () => WebhookKeyValuePair,
   WebhookKeyValuePairInput: () => WebhookKeyValuePairInput,
+  WebhookLiveboardScheduleData: () => WebhookLiveboardScheduleData,
+  WebhookLiveboardScheduleDetails: () => WebhookLiveboardScheduleDetails,
+  WebhookLiveboardScheduleEvent: () => WebhookLiveboardScheduleEvent,
+  WebhookLiveboardScheduleExportRequest: () => WebhookLiveboardScheduleExportRequest,
+  WebhookLiveboardScheduleFileAttachments: () => WebhookLiveboardScheduleFileAttachments,
+  WebhookLiveboardScheduleRecipient: () => WebhookLiveboardScheduleRecipient,
+  WebhookLiveboardScheduleStoredFile: () => WebhookLiveboardScheduleStoredFile,
+  WebhookLiveboardScheduleViewInfo: () => WebhookLiveboardScheduleViewInfo,
   WebhookOrg: () => WebhookOrg,
   WebhookPagination: () => WebhookPagination,
   WebhookResponse: () => WebhookResponse,
@@ -24258,6 +24269,120 @@ _WebhookDeleteResponse.attributeTypeMap = [
 ];
 var WebhookDeleteResponse = _WebhookDeleteResponse;
 
+// models/WebhookEventActor.ts
+var _WebhookEventActor = class _WebhookEventActor {
+  static getAttributeTypeMap() {
+    return _WebhookEventActor.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookEventActor.discriminator = void 0;
+_WebhookEventActor.mapping = void 0;
+_WebhookEventActor.attributeTypeMap = [
+  {
+    "name": "actorType",
+    "baseName": "actorType",
+    "type": "WebhookEventActorActorTypeEnum",
+    "format": ""
+  },
+  {
+    "name": "id",
+    "baseName": "id",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "name",
+    "baseName": "name",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "email",
+    "baseName": "email",
+    "type": "string",
+    "format": ""
+  }
+];
+var WebhookEventActor = _WebhookEventActor;
+
+// models/WebhookEventMetadataObject.ts
+var _WebhookEventMetadataObject = class _WebhookEventMetadataObject {
+  static getAttributeTypeMap() {
+    return _WebhookEventMetadataObject.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookEventMetadataObject.discriminator = void 0;
+_WebhookEventMetadataObject.mapping = void 0;
+_WebhookEventMetadataObject.attributeTypeMap = [
+  {
+    "name": "objectType",
+    "baseName": "objectType",
+    "type": "WebhookEventMetadataObjectObjectTypeEnum",
+    "format": ""
+  },
+  {
+    "name": "id",
+    "baseName": "id",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "name",
+    "baseName": "name",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "url",
+    "baseName": "url",
+    "type": "string",
+    "format": ""
+  }
+];
+var WebhookEventMetadataObject = _WebhookEventMetadataObject;
+
+// models/WebhookEventSource.ts
+var _WebhookEventSource = class _WebhookEventSource {
+  static getAttributeTypeMap() {
+    return _WebhookEventSource.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookEventSource.discriminator = void 0;
+_WebhookEventSource.mapping = void 0;
+_WebhookEventSource.attributeTypeMap = [
+  {
+    "name": "applicationName",
+    "baseName": "applicationName",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "applicationUrl",
+    "baseName": "applicationUrl",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "instanceId",
+    "baseName": "instanceId",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "orgId",
+    "baseName": "orgId",
+    "type": "string",
+    "format": ""
+  }
+];
+var WebhookEventSource = _WebhookEventSource;
+
 // models/WebhookKeyValuePair.ts
 var _WebhookKeyValuePair = class _WebhookKeyValuePair {
   static getAttributeTypeMap() {
@@ -24309,6 +24434,436 @@ _WebhookKeyValuePairInput.attributeTypeMap = [
   }
 ];
 var WebhookKeyValuePairInput = _WebhookKeyValuePairInput;
+
+// models/WebhookLiveboardScheduleData.ts
+var _WebhookLiveboardScheduleData = class _WebhookLiveboardScheduleData {
+  static getAttributeTypeMap() {
+    return _WebhookLiveboardScheduleData.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookLiveboardScheduleData.discriminator = void 0;
+_WebhookLiveboardScheduleData.mapping = void 0;
+_WebhookLiveboardScheduleData.attributeTypeMap = [
+  {
+    "name": "scheduleDetails",
+    "baseName": "scheduleDetails",
+    "type": "WebhookLiveboardScheduleDetails",
+    "format": ""
+  },
+  {
+    "name": "recipients",
+    "baseName": "recipients",
+    "type": "Array<WebhookLiveboardScheduleRecipient>",
+    "format": ""
+  },
+  {
+    "name": "aiHighlights",
+    "baseName": "aiHighlights",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "msgUniqueId",
+    "baseName": "msgUniqueId",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "channelID",
+    "baseName": "channelID",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "channelType",
+    "baseName": "channelType",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "communicationType",
+    "baseName": "communicationType",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "viewInfo",
+    "baseName": "viewInfo",
+    "type": "WebhookLiveboardScheduleViewInfo",
+    "format": ""
+  }
+];
+var WebhookLiveboardScheduleData = _WebhookLiveboardScheduleData;
+
+// models/WebhookLiveboardScheduleDetails.ts
+var _WebhookLiveboardScheduleDetails = class _WebhookLiveboardScheduleDetails {
+  static getAttributeTypeMap() {
+    return _WebhookLiveboardScheduleDetails.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookLiveboardScheduleDetails.discriminator = void 0;
+_WebhookLiveboardScheduleDetails.mapping = void 0;
+_WebhookLiveboardScheduleDetails.attributeTypeMap = [
+  {
+    "name": "scheduleId",
+    "baseName": "scheduleId",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "name",
+    "baseName": "name",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "description",
+    "baseName": "description",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "authorId",
+    "baseName": "authorId",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "creationTime",
+    "baseName": "creationTime",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "runId",
+    "baseName": "runId",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "fileFormat",
+    "baseName": "fileFormat",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "status",
+    "baseName": "status",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "userIds",
+    "baseName": "userIds",
+    "type": "Array<string>",
+    "format": ""
+  },
+  {
+    "name": "groupIds",
+    "baseName": "groupIds",
+    "type": "Array<string>",
+    "format": ""
+  },
+  {
+    "name": "emailIds",
+    "baseName": "emailIds",
+    "type": "Array<string>",
+    "format": ""
+  },
+  {
+    "name": "exportRequest",
+    "baseName": "exportRequest",
+    "type": "WebhookLiveboardScheduleExportRequest",
+    "format": ""
+  },
+  {
+    "name": "viewInfo",
+    "baseName": "viewInfo",
+    "type": "WebhookLiveboardScheduleViewInfo",
+    "format": ""
+  }
+];
+var WebhookLiveboardScheduleDetails = _WebhookLiveboardScheduleDetails;
+
+// models/WebhookLiveboardScheduleEvent.ts
+var _WebhookLiveboardScheduleEvent = class _WebhookLiveboardScheduleEvent {
+  static getAttributeTypeMap() {
+    return _WebhookLiveboardScheduleEvent.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookLiveboardScheduleEvent.discriminator = void 0;
+_WebhookLiveboardScheduleEvent.mapping = void 0;
+_WebhookLiveboardScheduleEvent.attributeTypeMap = [
+  {
+    "name": "eventId",
+    "baseName": "eventId",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "timestamp",
+    "baseName": "timestamp",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "eventType",
+    "baseName": "eventType",
+    "type": "WebhookLiveboardScheduleEventEventTypeEnum",
+    "format": ""
+  },
+  {
+    "name": "schemaVersion",
+    "baseName": "schemaVersion",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "source",
+    "baseName": "source",
+    "type": "WebhookEventSource",
+    "format": ""
+  },
+  {
+    "name": "actor",
+    "baseName": "actor",
+    "type": "WebhookEventActor",
+    "format": ""
+  },
+  {
+    "name": "metadataObject",
+    "baseName": "metadataObject",
+    "type": "WebhookEventMetadataObject",
+    "format": ""
+  },
+  {
+    "name": "data",
+    "baseName": "data",
+    "type": "WebhookLiveboardScheduleData",
+    "format": ""
+  }
+];
+var WebhookLiveboardScheduleEvent = _WebhookLiveboardScheduleEvent;
+
+// models/WebhookLiveboardScheduleExportRequest.ts
+var _WebhookLiveboardScheduleExportRequest = class _WebhookLiveboardScheduleExportRequest {
+  static getAttributeTypeMap() {
+    return _WebhookLiveboardScheduleExportRequest.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookLiveboardScheduleExportRequest.discriminator = void 0;
+_WebhookLiveboardScheduleExportRequest.mapping = void 0;
+_WebhookLiveboardScheduleExportRequest.attributeTypeMap = [
+  {
+    "name": "object_type",
+    "baseName": "object_type",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "request_type",
+    "baseName": "request_type",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "output_type",
+    "baseName": "output_type",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "pdf_params",
+    "baseName": "pdf_params",
+    "type": "any",
+    "format": ""
+  },
+  {
+    "name": "liveboard_params",
+    "baseName": "liveboard_params",
+    "type": "any",
+    "format": ""
+  }
+];
+var WebhookLiveboardScheduleExportRequest = _WebhookLiveboardScheduleExportRequest;
+
+// models/WebhookLiveboardScheduleFileAttachments.ts
+var _WebhookLiveboardScheduleFileAttachments = class _WebhookLiveboardScheduleFileAttachments {
+  static getAttributeTypeMap() {
+    return _WebhookLiveboardScheduleFileAttachments.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookLiveboardScheduleFileAttachments.discriminator = void 0;
+_WebhookLiveboardScheduleFileAttachments.mapping = void 0;
+_WebhookLiveboardScheduleFileAttachments.attributeTypeMap = [
+  {
+    "name": "files",
+    "baseName": "files",
+    "type": "Array<WebhookLiveboardScheduleStoredFile>",
+    "format": ""
+  },
+  {
+    "name": "error",
+    "baseName": "error",
+    "type": "string",
+    "format": ""
+  }
+];
+var WebhookLiveboardScheduleFileAttachments = _WebhookLiveboardScheduleFileAttachments;
+
+// models/WebhookLiveboardScheduleRecipient.ts
+var _WebhookLiveboardScheduleRecipient = class _WebhookLiveboardScheduleRecipient {
+  static getAttributeTypeMap() {
+    return _WebhookLiveboardScheduleRecipient.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookLiveboardScheduleRecipient.discriminator = void 0;
+_WebhookLiveboardScheduleRecipient.mapping = void 0;
+_WebhookLiveboardScheduleRecipient.attributeTypeMap = [
+  {
+    "name": "type",
+    "baseName": "type",
+    "type": "WebhookLiveboardScheduleRecipientTypeEnum",
+    "format": ""
+  },
+  {
+    "name": "id",
+    "baseName": "id",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "name",
+    "baseName": "name",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "email",
+    "baseName": "email",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "locale",
+    "baseName": "locale",
+    "type": "string",
+    "format": ""
+  }
+];
+var WebhookLiveboardScheduleRecipient = _WebhookLiveboardScheduleRecipient;
+
+// models/WebhookLiveboardScheduleStoredFile.ts
+var _WebhookLiveboardScheduleStoredFile = class _WebhookLiveboardScheduleStoredFile {
+  static getAttributeTypeMap() {
+    return _WebhookLiveboardScheduleStoredFile.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookLiveboardScheduleStoredFile.discriminator = void 0;
+_WebhookLiveboardScheduleStoredFile.mapping = void 0;
+_WebhookLiveboardScheduleStoredFile.attributeTypeMap = [
+  {
+    "name": "filename",
+    "baseName": "filename",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "contentType",
+    "baseName": "contentType",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "size",
+    "baseName": "size",
+    "type": "number",
+    "format": "int64"
+  },
+  {
+    "name": "provider",
+    "baseName": "provider",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "bucketName",
+    "baseName": "bucketName",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "region",
+    "baseName": "region",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "objectKey",
+    "baseName": "objectKey",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "uploadStatus",
+    "baseName": "uploadStatus",
+    "type": "WebhookLiveboardScheduleStoredFileUploadStatusEnum",
+    "format": ""
+  },
+  {
+    "name": "errorMessage",
+    "baseName": "errorMessage",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "uploadedAt",
+    "baseName": "uploadedAt",
+    "type": "string",
+    "format": ""
+  }
+];
+var WebhookLiveboardScheduleStoredFile = _WebhookLiveboardScheduleStoredFile;
+
+// models/WebhookLiveboardScheduleViewInfo.ts
+var _WebhookLiveboardScheduleViewInfo = class _WebhookLiveboardScheduleViewInfo {
+  static getAttributeTypeMap() {
+    return _WebhookLiveboardScheduleViewInfo.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_WebhookLiveboardScheduleViewInfo.discriminator = void 0;
+_WebhookLiveboardScheduleViewInfo.mapping = void 0;
+_WebhookLiveboardScheduleViewInfo.attributeTypeMap = [
+  {
+    "name": "viewId",
+    "baseName": "viewId",
+    "type": "string",
+    "format": ""
+  },
+  {
+    "name": "viewName",
+    "baseName": "viewName",
+    "type": "string",
+    "format": ""
+  }
+];
+var WebhookLiveboardScheduleViewInfo = _WebhookLiveboardScheduleViewInfo;
 
 // models/WebhookOrg.ts
 var _WebhookOrg = class _WebhookOrg {
@@ -25221,6 +25776,11 @@ var enumsMap = /* @__PURE__ */ new Set([
   "VersionControlPromoteStrategyInputConflictPolicyEnum",
   "VersionControlRunStatusTypeEnum",
   "VersionControlRunStatusStateEnum",
+  "WebhookEventActorActorTypeEnum",
+  "WebhookEventMetadataObjectObjectTypeEnum",
+  "WebhookLiveboardScheduleEventEventTypeEnum",
+  "WebhookLiveboardScheduleRecipientTypeEnum",
+  "WebhookLiveboardScheduleStoredFileUploadStatusEnum",
   "WebhookResponseEventsEnum",
   "WebhookResponseStatusEnum",
   "WebhookSignatureVerificationTypeEnum",
@@ -25844,8 +26404,19 @@ var typeMap = {
   "WebhookAuthenticationInput": WebhookAuthenticationInput,
   "WebhookDeleteFailure": WebhookDeleteFailure,
   "WebhookDeleteResponse": WebhookDeleteResponse,
+  "WebhookEventActor": WebhookEventActor,
+  "WebhookEventMetadataObject": WebhookEventMetadataObject,
+  "WebhookEventSource": WebhookEventSource,
   "WebhookKeyValuePair": WebhookKeyValuePair,
   "WebhookKeyValuePairInput": WebhookKeyValuePairInput,
+  "WebhookLiveboardScheduleData": WebhookLiveboardScheduleData,
+  "WebhookLiveboardScheduleDetails": WebhookLiveboardScheduleDetails,
+  "WebhookLiveboardScheduleEvent": WebhookLiveboardScheduleEvent,
+  "WebhookLiveboardScheduleExportRequest": WebhookLiveboardScheduleExportRequest,
+  "WebhookLiveboardScheduleFileAttachments": WebhookLiveboardScheduleFileAttachments,
+  "WebhookLiveboardScheduleRecipient": WebhookLiveboardScheduleRecipient,
+  "WebhookLiveboardScheduleStoredFile": WebhookLiveboardScheduleStoredFile,
+  "WebhookLiveboardScheduleViewInfo": WebhookLiveboardScheduleViewInfo,
   "WebhookOrg": WebhookOrg,
   "WebhookPagination": WebhookPagination,
   "WebhookResponse": WebhookResponse,
@@ -95468,8 +96039,19 @@ var createBasicConfig = (thoughtSpotHost, options) => {
   WebhookAuthenticationInput,
   WebhookDeleteFailure,
   WebhookDeleteResponse,
+  WebhookEventActor,
+  WebhookEventMetadataObject,
+  WebhookEventSource,
   WebhookKeyValuePair,
   WebhookKeyValuePairInput,
+  WebhookLiveboardScheduleData,
+  WebhookLiveboardScheduleDetails,
+  WebhookLiveboardScheduleEvent,
+  WebhookLiveboardScheduleExportRequest,
+  WebhookLiveboardScheduleFileAttachments,
+  WebhookLiveboardScheduleRecipient,
+  WebhookLiveboardScheduleStoredFile,
+  WebhookLiveboardScheduleViewInfo,
   WebhookOrg,
   WebhookPagination,
   WebhookResponse,
