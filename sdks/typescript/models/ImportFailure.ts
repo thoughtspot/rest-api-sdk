@@ -33,7 +33,7 @@ export class ImportFailure {
     */
     'message'?: string | null;
     /**
-    * Key of the entity in the imported file that failed, as written in its `id` field. Set by importContext only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later 
+    * Key of the entity in the imported file that failed, as written in its `id` field. Set by importOntology only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later 
     */
     'entity_key'?: string | null;
 

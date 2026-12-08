@@ -110,10 +110,7 @@ export * from '../models/ConfigureSecuritySettingsRequest';
 export * from '../models/ConnectionConfigurationResponse';
 export * from '../models/ConnectionConfigurationSearchRequest';
 export * from '../models/ConnectionInput';
-export * from '../models/ContextExportSummary';
-export * from '../models/ContextImportSummary';
 export * from '../models/ContextPayloadV2Input';
-export * from '../models/ContextScope';
 export * from '../models/Conversation';
 export * from '../models/ConversationMessage';
 export * from '../models/ConversationMessageResponse';
@@ -200,8 +197,6 @@ export * from '../models/EventChannelConfigInput';
 export * from '../models/ExcludeMetadataListItemInput';
 export * from '../models/ExportAnswerReportRequest';
 export * from '../models/ExportColumnAliasesRequest';
-export * from '../models/ExportContextRequest';
-export * from '../models/ExportContextResponse';
 export * from '../models/ExportLiveboardReportRequest';
 export * from '../models/ExportManualTranslationTemplateRequest';
 export * from '../models/ExportManualTranslationsRequest';
@@ -210,6 +205,8 @@ export * from '../models/ExportMemoryResponse';
 export * from '../models/ExportMetadataTMLBatchedRequest';
 export * from '../models/ExportMetadataTMLRequest';
 export * from '../models/ExportMetadataTypeInput';
+export * from '../models/ExportOntologyRequest';
+export * from '../models/ExportOntologyResponse';
 export * from '../models/ExportOptions';
 export * from '../models/ExportStyleLogosRequest';
 export * from '../models/ExternalTableInput';
@@ -256,8 +253,6 @@ export * from '../models/GroupObject';
 export * from '../models/GroupsImportListInput';
 export * from '../models/HeaderAttributeInput';
 export * from '../models/HeaderUpdateInput';
-export * from '../models/ImportContextRequest';
-export * from '../models/ImportContextResponse';
 export * from '../models/ImportDiagnostic';
 export * from '../models/ImportEPackAsyncTaskStatus';
 export * from '../models/ImportFailure';
@@ -265,6 +260,8 @@ export * from '../models/ImportMemoryRequest';
 export * from '../models/ImportMemoryResponse';
 export * from '../models/ImportMetadataTMLAsyncRequest';
 export * from '../models/ImportMetadataTMLRequest';
+export * from '../models/ImportOntologyRequest';
+export * from '../models/ImportOntologyResponse';
 export * from '../models/ImportSummary';
 export * from '../models/ImportTargetSource';
 export * from '../models/ImportUser';
@@ -316,6 +313,9 @@ export * from '../models/NavigationPanelInput';
 export * from '../models/ObjectIDAndName';
 export * from '../models/ObjectPrivilegesMetadataInput';
 export * from '../models/ObjectPrivilegesOfMetadataResponse';
+export * from '../models/OntologyExportSummary';
+export * from '../models/OntologyImportSummary';
+export * from '../models/OntologyScope';
 export * from '../models/Org';
 export * from '../models/OrgChannelConfigInput';
 export * from '../models/OrgChannelConfigResponse';
@@ -733,10 +733,7 @@ import { ConfigureSecuritySettingsRequest } from '../models/ConfigureSecuritySet
 import { ConnectionConfigurationResponse     , ConnectionConfigurationResponsePolicyProcessesEnum   , ConnectionConfigurationResponseDataWarehouseTypeEnum  , ConnectionConfigurationResponsePolicyTypeEnum     } from '../models/ConnectionConfigurationResponse';
 import { ConnectionConfigurationSearchRequest  , ConnectionConfigurationSearchRequestPolicyTypeEnum   } from '../models/ConnectionConfigurationSearchRequest';
 import { ConnectionInput } from '../models/ConnectionInput';
-import { ContextExportSummary } from '../models/ContextExportSummary';
-import { ContextImportSummary } from '../models/ContextImportSummary';
 import { ContextPayloadV2Input, ContextPayloadV2InputTypeEnum    } from '../models/ContextPayloadV2Input';
-import { ContextScope, ContextScopeTypeEnum    } from '../models/ContextScope';
 import { Conversation } from '../models/Conversation';
 import { ConversationMessage } from '../models/ConversationMessage';
 import { ConversationMessageResponse } from '../models/ConversationMessageResponse';
@@ -823,8 +820,6 @@ import { EventChannelConfigInput, EventChannelConfigInputEventTypeEnum  , EventC
 import { ExcludeMetadataListItemInput , ExcludeMetadataListItemInputTypeEnum   } from '../models/ExcludeMetadataListItemInput';
 import { ExportAnswerReportRequest   , ExportAnswerReportRequestFileFormatEnum        , ExportAnswerReportRequestTypeEnum   } from '../models/ExportAnswerReportRequest';
 import { ExportColumnAliasesRequest } from '../models/ExportColumnAliasesRequest';
-import { ExportContextRequest } from '../models/ExportContextRequest';
-import { ExportContextResponse } from '../models/ExportContextResponse';
 import { ExportLiveboardReportRequest     , ExportLiveboardReportRequestFileFormatEnum          } from '../models/ExportLiveboardReportRequest';
 import { ExportManualTranslationTemplateRequest } from '../models/ExportManualTranslationTemplateRequest';
 import { ExportManualTranslationsRequest, ExportManualTranslationsRequestScopeEnum   } from '../models/ExportManualTranslationsRequest';
@@ -833,6 +828,8 @@ import { ExportMemoryResponse } from '../models/ExportMemoryResponse';
 import { ExportMetadataTMLBatchedRequest, ExportMetadataTMLBatchedRequestMetadataTypeEnum    , ExportMetadataTMLBatchedRequestEdocFormatEnum     } from '../models/ExportMetadataTMLBatchedRequest';
 import { ExportMetadataTMLRequest   , ExportMetadataTMLRequestEdocFormatEnum  , ExportMetadataTMLRequestExportSchemaVersionEnum       } from '../models/ExportMetadataTMLRequest';
 import { ExportMetadataTypeInput, ExportMetadataTypeInputTypeEnum      } from '../models/ExportMetadataTypeInput';
+import { ExportOntologyRequest } from '../models/ExportOntologyRequest';
+import { ExportOntologyResponse } from '../models/ExportOntologyResponse';
 import { ExportOptions } from '../models/ExportOptions';
 import { ExportStyleLogosRequest, ExportStyleLogosRequestScopeEnum   } from '../models/ExportStyleLogosRequest';
 import { ExternalTableInput } from '../models/ExternalTableInput';
@@ -879,8 +876,6 @@ import { GroupObject } from '../models/GroupObject';
 import { GroupsImportListInput    , GroupsImportListInputPrivilegesEnum    , GroupsImportListInputTypeEnum   , GroupsImportListInputVisibilityEnum   } from '../models/GroupsImportListInput';
 import { HeaderAttributeInput } from '../models/HeaderAttributeInput';
 import { HeaderUpdateInput  , HeaderUpdateInputTypeEnum    } from '../models/HeaderUpdateInput';
-import { ImportContextRequest } from '../models/ImportContextRequest';
-import { ImportContextResponse, ImportContextResponseStatusEnum       } from '../models/ImportContextResponse';
 import { ImportDiagnostic, ImportDiagnosticSubStatusEnum    } from '../models/ImportDiagnostic';
 import { ImportEPackAsyncTaskStatus     , ImportEPackAsyncTaskStatusTaskStatusEnum   , ImportEPackAsyncTaskStatusImportPolicyEnum          } from '../models/ImportEPackAsyncTaskStatus';
 import { ImportFailure , ImportFailureReasonEnum      } from '../models/ImportFailure';
@@ -888,6 +883,8 @@ import { ImportMemoryRequest } from '../models/ImportMemoryRequest';
 import { ImportMemoryResponse, ImportMemoryResponseStatusEnum       } from '../models/ImportMemoryResponse';
 import { ImportMetadataTMLAsyncRequest   , ImportMetadataTMLAsyncRequestImportPolicyEnum      } from '../models/ImportMetadataTMLAsyncRequest';
 import { ImportMetadataTMLRequest , ImportMetadataTMLRequestImportPolicyEnum        } from '../models/ImportMetadataTMLRequest';
+import { ImportOntologyRequest } from '../models/ImportOntologyRequest';
+import { ImportOntologyResponse, ImportOntologyResponseStatusEnum       } from '../models/ImportOntologyResponse';
 import { ImportSummary, ImportSummaryMemoryTypeEnum        } from '../models/ImportSummary';
 import { ImportTargetSource , ImportTargetSourceTypeEnum   } from '../models/ImportTargetSource';
 import { ImportUser   , ImportUserAccountTypeEnum  , ImportUserAccountStatusEnum     , ImportUserVisibilityEnum       , ImportUserPreferredLocaleEnum    } from '../models/ImportUser';
@@ -939,6 +936,9 @@ import { NavigationPanelInput, NavigationPanelInputThemeEnum    } from '../model
 import { ObjectIDAndName } from '../models/ObjectIDAndName';
 import { ObjectPrivilegesMetadataInput, ObjectPrivilegesMetadataInputTypeEnum    } from '../models/ObjectPrivilegesMetadataInput';
 import { ObjectPrivilegesOfMetadataResponse } from '../models/ObjectPrivilegesOfMetadataResponse';
+import { OntologyExportSummary } from '../models/OntologyExportSummary';
+import { OntologyImportSummary } from '../models/OntologyImportSummary';
+import { OntologyScope, OntologyScopeTypeEnum    } from '../models/OntologyScope';
 import { Org } from '../models/Org';
 import { OrgChannelConfigInput , OrgChannelConfigInputOperationEnum   , OrgChannelConfigInputResetEventsEnum   } from '../models/OrgChannelConfigInput';
 import { OrgChannelConfigResponse } from '../models/OrgChannelConfigResponse';
@@ -1291,7 +1291,6 @@ let enumsMap: Set<string> = new Set<string>([
     "ConnectionConfigurationResponsePolicyTypeEnum",
     "ConnectionConfigurationSearchRequestPolicyTypeEnum",
     "ContextPayloadV2InputTypeEnum",
-    "ContextScopeTypeEnum",
     "ConversationPrincipalInfoTypeEnum",
     "ConversationPrincipalInfoPermissionEnum",
     "CopyObjectRequestTypeEnum",
@@ -1365,7 +1364,6 @@ let enumsMap: Set<string> = new Set<string>([
     "GroupsImportListInputTypeEnum",
     "GroupsImportListInputVisibilityEnum",
     "HeaderUpdateInputTypeEnum",
-    "ImportContextResponseStatusEnum",
     "ImportDiagnosticSubStatusEnum",
     "ImportEPackAsyncTaskStatusTaskStatusEnum",
     "ImportEPackAsyncTaskStatusImportPolicyEnum",
@@ -1373,6 +1371,7 @@ let enumsMap: Set<string> = new Set<string>([
     "ImportMemoryResponseStatusEnum",
     "ImportMetadataTMLAsyncRequestImportPolicyEnum",
     "ImportMetadataTMLRequestImportPolicyEnum",
+    "ImportOntologyResponseStatusEnum",
     "ImportSummaryMemoryTypeEnum",
     "ImportTargetSourceTypeEnum",
     "ImportUserAccountTypeEnum",
@@ -1404,6 +1403,7 @@ let enumsMap: Set<string> = new Set<string>([
     "NLInstructionsInfoInputScopeEnum",
     "NavigationPanelInputThemeEnum",
     "ObjectPrivilegesMetadataInputTypeEnum",
+    "OntologyScopeTypeEnum",
     "OrgChannelConfigInputOperationEnum",
     "OrgChannelConfigInputResetEventsEnum",
     "OrgPreferenceSearchCriteriaInputEventTypesEnum",
@@ -1724,10 +1724,7 @@ let typeMap: {[index: string]: any} = {
     "ConnectionConfigurationResponse": ConnectionConfigurationResponse,
     "ConnectionConfigurationSearchRequest": ConnectionConfigurationSearchRequest,
     "ConnectionInput": ConnectionInput,
-    "ContextExportSummary": ContextExportSummary,
-    "ContextImportSummary": ContextImportSummary,
     "ContextPayloadV2Input": ContextPayloadV2Input,
-    "ContextScope": ContextScope,
     "Conversation": Conversation,
     "ConversationMessage": ConversationMessage,
     "ConversationMessageResponse": ConversationMessageResponse,
@@ -1814,8 +1811,6 @@ let typeMap: {[index: string]: any} = {
     "ExcludeMetadataListItemInput": ExcludeMetadataListItemInput,
     "ExportAnswerReportRequest": ExportAnswerReportRequest,
     "ExportColumnAliasesRequest": ExportColumnAliasesRequest,
-    "ExportContextRequest": ExportContextRequest,
-    "ExportContextResponse": ExportContextResponse,
     "ExportLiveboardReportRequest": ExportLiveboardReportRequest,
     "ExportManualTranslationTemplateRequest": ExportManualTranslationTemplateRequest,
     "ExportManualTranslationsRequest": ExportManualTranslationsRequest,
@@ -1824,6 +1819,8 @@ let typeMap: {[index: string]: any} = {
     "ExportMetadataTMLBatchedRequest": ExportMetadataTMLBatchedRequest,
     "ExportMetadataTMLRequest": ExportMetadataTMLRequest,
     "ExportMetadataTypeInput": ExportMetadataTypeInput,
+    "ExportOntologyRequest": ExportOntologyRequest,
+    "ExportOntologyResponse": ExportOntologyResponse,
     "ExportOptions": ExportOptions,
     "ExportStyleLogosRequest": ExportStyleLogosRequest,
     "ExternalTableInput": ExternalTableInput,
@@ -1870,8 +1867,6 @@ let typeMap: {[index: string]: any} = {
     "GroupsImportListInput": GroupsImportListInput,
     "HeaderAttributeInput": HeaderAttributeInput,
     "HeaderUpdateInput": HeaderUpdateInput,
-    "ImportContextRequest": ImportContextRequest,
-    "ImportContextResponse": ImportContextResponse,
     "ImportDiagnostic": ImportDiagnostic,
     "ImportEPackAsyncTaskStatus": ImportEPackAsyncTaskStatus,
     "ImportFailure": ImportFailure,
@@ -1879,6 +1874,8 @@ let typeMap: {[index: string]: any} = {
     "ImportMemoryResponse": ImportMemoryResponse,
     "ImportMetadataTMLAsyncRequest": ImportMetadataTMLAsyncRequest,
     "ImportMetadataTMLRequest": ImportMetadataTMLRequest,
+    "ImportOntologyRequest": ImportOntologyRequest,
+    "ImportOntologyResponse": ImportOntologyResponse,
     "ImportSummary": ImportSummary,
     "ImportTargetSource": ImportTargetSource,
     "ImportUser": ImportUser,
@@ -1930,6 +1927,9 @@ let typeMap: {[index: string]: any} = {
     "ObjectIDAndName": ObjectIDAndName,
     "ObjectPrivilegesMetadataInput": ObjectPrivilegesMetadataInput,
     "ObjectPrivilegesOfMetadataResponse": ObjectPrivilegesOfMetadataResponse,
+    "OntologyExportSummary": OntologyExportSummary,
+    "OntologyImportSummary": OntologyImportSummary,
+    "OntologyScope": OntologyScope,
     "Org": Org,
     "OrgChannelConfigInput": OrgChannelConfigInput,
     "OrgChannelConfigResponse": OrgChannelConfigResponse,

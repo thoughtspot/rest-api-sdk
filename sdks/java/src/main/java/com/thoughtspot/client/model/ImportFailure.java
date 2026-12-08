@@ -224,7 +224,7 @@ public class ImportFailure implements Serializable {
   }
 
   /**
-   * Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importContext only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later 
+   * Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importOntology only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later 
    * @return entityKey
    */
   @javax.annotation.Nullable

@@ -3,6 +3,30 @@
 
 ## API Changes
 
+### POST /api/rest/2.0/ai/context/export
+- :warning: api path removed without deprecation
+
+
+### POST /api/rest/2.0/ai/context/import
+- :warning: api path removed without deprecation
+
+
+### POST /api/rest/2.0/ai/memory/export
+-  endpoint deprecated
+
+
+### POST /api/rest/2.0/ai/memory/import
+-  endpoint deprecated
+
+
+### POST /api/rest/2.0/ai/ontology/export
+-  endpoint added
+
+
+### POST /api/rest/2.0/ai/ontology/import
+-  endpoint added
+
+
 ### POST /api/rest/2.0/auth/token/custom
 -  added the new optional request property `reset_option`
 
@@ -78,6 +102,16 @@
 -  added the optional property `runs/items/broken_references` to the response with the `200` status
 
 
+
+
+## Components
+-  removed the schema `ContextExportSummary`
+-  removed the schema `ContextImportSummary`
+-  removed the schema `ContextScope`
+-  removed the schema `ExportContextRequest`
+-  removed the schema `ExportContextResponse`
+-  removed the schema `ImportContextRequest`
+-  removed the schema `ImportContextResponse`
 
 
 

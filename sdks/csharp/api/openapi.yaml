@@ -2543,282 +2543,24 @@ paths:
       - AI Management
       - AI
       - ThoughtSpotRest
-  /api/rest/2.0/ai/context/export:
-    post:
-      description: "\nExports the context that a selection of models, Spotter analysts\
-        \ and\norg-level context covers, as a YAML file to edit and import into another\n\
-        environment with importContext.\nRequires Spotter access and the right to\
-        \ write each selected scope: on each\nmodel, edit access, or view access together\
-        \ with the `CAN_MANAGE_SPOTTER`\nprivilege or the `SPOTTER_COACHING_PRIVILEGE`\
-        \ on that model; on each\nSpotter analyst, having created it, having it shared\
-        \ with you in `MODIFY`\nmode, the `ADMINISTRATION` privilege, or the `CAN_MANAGE_SPOTTER`\
-        \ privilege\ntogether with view access to it; and the `ADMINISTRATION` privilege\
-        \ for\norg-level and all-org context. \n  Version: 27.1.0.cl or later\n\n\n\
-        Exports Spotter's context for a selection of models, Spotter analysts and\
-        \ org-level context as a single YAML file. Context is the knowledge Spotter\
-        \ uses to answer questions: metrics, business definitions, answer plans, instructions,\
-        \ guardrails and data guides.\n\nUse it to move context between environments,\
-        \ for example from development to production: export from the source, edit\
-        \ the file if needed, and pass it to the `importContext` API in the target.\n\
-        \nRequires Spotter access: the `ADMINISTRATION`, `CAN_MANAGE_SPOTTER` or `CAN_USE_SPOTTER`\
-        \ privilege. You also need the right to write each selected scope:\n\n- Each\
-        \ model: edit access, or view access together with the `CAN_MANAGE_SPOTTER`\
-        \ privilege or the `SPOTTER_COACHING_PRIVILEGE` on that model.\n- Each Spotter\
-        \ analyst: you created it, it is shared with you in `MODIFY` mode (the `share_mode`\
-        \ of the `shareAnalyst` API), you have the `ADMINISTRATION` privilege, or\
-        \ you have the `CAN_MANAGE_SPOTTER` privilege together with view access to\
-        \ it.\n- Org-level context or the whole Org: the `ADMINISTRATION` privilege.\n\
-        \nUse a bearer token for the Org whose context you are exporting.\n\n####\
-        \ Usage guidelines\n\nSelect what to export with any combination of these\
-        \ fields. A request that selects nothing is rejected, and so is one whose\
-        \ selection covers no context, since the file would have nothing to import.\n\
-        \n- `model_identifiers`: GUIDs or obj_ids of models. Exports the context each\
-        \ model owns: entities scoped to that model alone, or to several models that\
-        \ are all selected.\n- `analyst_identifiers`: IDs of Spotter analysts. Exports\
-        \ every entity that names only selected analysts, including entities that\
-        \ also name models.\n- `include_analyst_models`: when `true`, also selects\
-        \ every model the selected analysts use.\n- `include_org_level_context`: when\
-        \ `true`, also selects the org-level context, which names no model and no\
-        \ analyst and applies to every question in the Org.\n- `export_all_org_context`:\
-        \ when `true`, selects everything in the Org. Use it on its own, without the\
-        \ other fields.\n\nEvery kind of context entity is always included; there\
-        \ is no filter by type. Personal context that a user saved for themselves\
-        \ is never exported.\n\nThe response contains:\n\n- `content`: the YAML file.\
-        \ Pass it to `importContext` as is or after editing.\n- `summary`: what the\
-        \ file holds per owner, each entry with its `scope` and `exported_count`.\
-        \ The `scope` has a `type` (`DATA_MODEL`, `ANALYST` or `ORG`) and the `identifiers`\
-        \ of the models or analysts, empty for `ORG`. Every selected model and analyst\
-        \ has an entry, even with a count of 0, and so does the Org when org-level\
-        \ context is selected. With `export_all_org_context`, only the owners that\
-        \ have context have an entry.\n- `additional_model_identifiers` and `additional_analyst_identifiers`:\
-        \ context that a selected model or analyst shares with models or analysts\
-        \ outside the selection is left out of the file, because importing this selection\
-        \ wouldn't replace it. These lists name those other models and analysts: add\
-        \ them to the selection and export again to include that context. Empty when\
-        \ nothing was left out. For example:\n  - A metric scoped to models M1 and\
-        \ M2 belongs to both. Selecting only M1 leaves it out and lists M2 in `additional_model_identifiers`.\n\
-        \  - An instruction scoped to analysts A and B belongs to both. Selecting\
-        \ only A leaves it out and lists B in `additional_analyst_identifiers`.\n\
-        \  - With `include_analyst_models`, analyst A's models are selected. A metric\
-        \ scoped to A's model M1 and to model M3, which A doesn't use, is left out,\
-        \ and M3 is listed.\n\n#### What an import of this file replaces\n\nThe file\
-        \ records its selection. Importing it replaces exactly the context that selection\
-        \ covers in the target, and nothing else:\n\n- With `include_analyst_models`,\
-        \ the file lists the models the analysts use in the source, and the import\
-        \ replaces those models' context even if the analysts use other models in\
-        \ the target.\n- With `export_all_org_context`, the import replaces all of\
-        \ the target Org's context, including context on models and analysts that\
-        \ exist only in the target.\n\nContext of other analysts on a selected model\
-        \ is kept. A model's own context also applies inside every analyst that uses\
-        \ it, so replacing it changes those analysts' answers too; the import's dry\
-        \ run lists them.\n\n#### Limits\n\nAn export fails rather than truncating\
-        \ when the selection is over the limits: 10,000 entities or a 10 MiB file.\
-        \ Export a smaller selection instead.\n\n#### Error responses\n\n| Code |\
-        \ Description |\n|------|-------------|\n| 400  | Bad request — nothing is\
-        \ selected, `export_all_org_context` is combined with other fields, a model\
-        \ or analyst is unknown, the selection covers no context, the Org doesn't\
-        \ use the context layer, or the selection is over the export limits. |\n|\
-        \ 401  | Unauthorized — authentication token is missing, expired, or invalid.\
-        \ |\n| 403  | Forbidden — the user doesn't have Spotter access, or doesn't\
-        \ have the right to write a selected model, analyst, org-level context or\
-        \ the whole Org, as listed above. |\n| 500  | Unexpected error — include the\
-        \ `incident_id_guid` from the error response when contacting support. |\n\n\
-        > ###### Note:\n> - Available from version 27.1.0.cl and later, for Orgs that\
-        \ use the context layer. Orgs that store Spotter memory instead use the `exportMemory`\
-        \ and `importMemory` APIs.\n> - This endpoint requires Spotter — please contact\
-        \ ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n\n"
-      operationId: exportContext
-      parameters: []
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ExportContextRequest"
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              examples:
-                example_1:
-                  summary: The exported YAML file and what it holds per owner
-                  value:
-                    content: |
-                      selection: { models: [gtm] }
-                      models:
-                        gtm: { guid: 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c, obj_id: gtm_model }
-                      entities:
-                      - id: ctx_2a7c11
-                        type: BUSINESS_DEFINITION
-                        title: Region
-                        scope: { models: [gtm] }
-                        definition: Region means sales territory, not billing country.
-                      - id: ctx_8f2a61
-                        type: METRIC
-                        title: ARR
-                        scope: { models: [gtm] }
-                        expression:
-                          formula: sum ( [Contract Value] ) where [Recurring] = 'true'
-                          columns: { gtm: [Contract Value, Recurring] }
-                    summary:
-                    - scope:
-                        type: DATA_MODEL
-                        identifiers:
-                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
-                      exported_count: 2
-                    additional_model_identifiers: []
-                    additional_analyst_identifiers: []
-                example_2:
-                  summary: "An analyst with its model and the org-level context: the\
-                    \ Org has an entry with no identifiers, here with no org-level\
-                    \ context to export"
-                  value:
-                    content: |
-                      selection: { models: [gtm], analysts: [sales], org_level_context: true }
-                      models:
-                        gtm: { guid: 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c, obj_id: gtm_model }
-                      analysts:
-                        sales: { id: 9b7d41c0-1c2d-4e5f-8a9b-0c1d2e3f4a5b, name: Sales analyst }
-                      entities:
-                      - id: ctx_2a7c11
-                        type: BUSINESS_DEFINITION
-                        title: Region
-                        scope: { models: [gtm] }
-                        definition: Region means sales territory, not billing country.
-                      - id: ctx_51c3d0
-                        type: NON_SEMANTIC_INSTRUCTION
-                        title: Answer format
-                        scope: { analysts: [sales] }
-                        instruction: Lead with a short table, then one sentence.
-                    summary:
-                    - scope:
-                        type: DATA_MODEL
-                        identifiers:
-                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
-                      exported_count: 1
-                    - scope:
-                        type: ANALYST
-                        identifiers:
-                        - 9b7d41c0-1c2d-4e5f-8a9b-0c1d2e3f4a5b
-                      exported_count: 1
-                    - scope:
-                        type: ORG
-                        identifiers: []
-                      exported_count: 0
-                    additional_model_identifiers: []
-                    additional_analyst_identifiers: []
-                example_3:
-                  summary: "A model and an analyst, with context left out because\
-                    \ a selected model shares it with an unselected one"
-                  value:
-                    content: |
-                      selection: { models: [gtm], analysts: [sales] }
-                      models:
-                        gtm: { guid: 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c, obj_id: gtm_model }
-                      analysts:
-                        sales: { id: 9b7d41c0-1c2d-4e5f-8a9b-0c1d2e3f4a5b, name: Sales analyst }
-                      entities:
-                      - id: ctx_2a7c11
-                        type: BUSINESS_DEFINITION
-                        title: Region
-                        scope: { models: [gtm] }
-                        definition: Region means sales territory, not billing country.
-                      - id: ctx_51c3d0
-                        type: NON_SEMANTIC_INSTRUCTION
-                        title: Answer format
-                        scope: { analysts: [sales] }
-                        instruction: Lead with a short table, then one sentence.
-                    summary:
-                    - scope:
-                        type: DATA_MODEL
-                        identifiers:
-                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
-                      exported_count: 1
-                    - scope:
-                        type: ANALYST
-                        identifiers:
-                        - 9b7d41c0-1c2d-4e5f-8a9b-0c1d2e3f4a5b
-                      exported_count: 1
-                    additional_model_identifiers:
-                    - 7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d
-                    additional_analyst_identifiers: []
-              schema:
-                $ref: "#/components/schemas/ExportContextResponse"
-          description: Common successful response
-        "201":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ExportContextResponse"
-          description: Common error response
-        "400":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Operation failed
-        "401":
-          content:
-            application/json:
-              examples:
-                no_rights_on_model:
-                  summary: No right to write a selected model
-                  value:
-                    error:
-                      message:
-                        debug:
-                          code: 2104
-                          incident_id_guid: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
-                          trace_id_guid: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
-                          debug: "[\"no edit rights on data model 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c\"\
-                            ]"
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Unauthorized access.
-        "403":
-          content:
-            application/json:
-              examples:
-                no_rights_on_model:
-                  summary: No right to write a selected model
-                  value:
-                    error:
-                      message:
-                        debug:
-                          code: 2104
-                          incident_id_guid: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
-                          trace_id_guid: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
-                          debug: "[\"no edit rights on data model 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c\"\
-                            ]"
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Forbidden access.
-        "500":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Operation failed
-      tags:
-      - AI Management
-      - AI
-      - ThoughtSpotRest
   /api/rest/2.0/ai/memory/export:
     post:
+      deprecated: true
       description: "\nExports memory entries (rules, recipes, and always-apply rules)\
         \ for\nthe specified data-models as a single YAML payload. The payload can\n\
         be edited locally and re-submitted through `importMemory`.\nRequires Spotter\
         \ access (use/manage) and either edit or memory\naccess on corresponding data\
-        \ model sources. \n Version: 26.8.0.cl or later\n\n\nThis API allows users\
-        \ to export data-model memories for a given list of data-models. This exported\
-        \ yaml file can then be modified and used as input to the import API in target\
-        \ env.\n\nThis API enables customers to migrate memories from a source env\
-        \ to a target env. This improves memory adoption for Spotter by giving the\
-        \ users a chance to develop their memories in one env and replicate the same\
-        \ in another env.\n\n#### Usage guidelines\n\nTo export memory for one or\
-        \ more data-models, the request may include:\n- `sources`: A list of typed\
-        \ scope groups identifying which data-models to export memory for. Each group\
-        \ contains:\n  - `type`: The source object type for this group — `DATA_MODEL`.\n\
+        \ model sources. \n Version: 26.8.0.cl or later\n\n\n**Deprecated** — Use\
+        \ `exportOntology` instead in Orgs that use the ontology layer.\n\nThis API\
+        \ allows users to export data-model memories for a given list of data-models.\
+        \ This exported yaml file can then be modified and used as input to the import\
+        \ API in target env.\n\nThis API enables customers to migrate memories from\
+        \ a source env to a target env. This improves memory adoption for Spotter\
+        \ by giving the users a chance to develop their memories in one env and replicate\
+        \ the same in another env.\n\n#### Usage guidelines\n\nTo export memory for\
+        \ one or more data-models, the request may include:\n- `sources`: A list of\
+        \ typed scope groups identifying which data-models to export memory for. Each\
+        \ group contains:\n  - `type`: The source object type for this group — `DATA_MODEL`.\n\
         \  - `identifiers`: An array of GUIDs or human-readable `obj_id`s of the data-models\
         \ to export memory for. obj_ids are resolved server-side before forwarding.\n\
         \nThe API returns a response object with:\n- `content`: The serialized memory\
@@ -2841,14 +2583,17 @@ paths:
         \                                                 |\n| 403  | Forbidden —\
         \ the authenticated user does not have necessary permissions, or lacks read\
         \ access on a referenced data-model, or the bearer token does not correspond\
-        \ to the data-model's org. |\n\n> ###### Note:\n> - To use this API, the user\
-        \ needs Spotter access (use/manage) and either edit or memory access on the\
-        \ data-model and they must use corresponding org related bearerToken where\
-        \ the data-model exists.\n> - This endpoint is currently in Beta. Breaking\
-        \ changes may be introduced before the endpoint is made Generally Available.\n\
-        > - Available from version 26.8.0.cl and later.\n> - This endpoint requires\
-        \ Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.\n\
-        \n\n\n\n\n"
+        \ to the data-model's org. |\n\n> ###### Note:\n> - This endpoint is deprecated\
+        \ from 27.1.0.cl. In Orgs that use the ontology layer, Spotter answers from\
+        \ the ontology rather than memory, so use `exportOntology` there. Orgs that\
+        \ still store Spotter memory can keep using this endpoint until they move\
+        \ to the ontology layer.\n> - To use this API, the user needs Spotter access\
+        \ (use/manage) and either edit or memory access on the data-model and they\
+        \ must use corresponding org related bearerToken where the data-model exists.\n\
+        > - This endpoint is currently in Beta. Breaking changes may be introduced\
+        \ before the endpoint is made Generally Available.\n> - Available from version\
+        \ 26.8.0.cl and later.\n> - This endpoint requires Spotter — please contact\
+        \ ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n\n"
       operationId: exportMemory
       parameters: []
       requestBody:
@@ -3087,6 +2832,268 @@ paths:
         "403":
           content:
             application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Operation failed
+      tags:
+      - AI Management
+      - AI
+      - ThoughtSpotRest
+  /api/rest/2.0/ai/ontology/export:
+    post:
+      description: "\nExports the ontology that a selection of models, Spotter analysts\
+        \ and the\norg-level ontology covers, as a YAML file to edit and import into\
+        \ another\nenvironment with importOntology.\nRequires Spotter access and the\
+        \ right to write each selected scope: on each\nmodel, edit access, or view\
+        \ access together with the `CAN_MANAGE_SPOTTER`\nprivilege or the `SPOTTER_COACHING_PRIVILEGE`\
+        \ on that model; on each\nSpotter analyst, having created it, having it shared\
+        \ with you in `MODIFY`\nmode, the `ADMINISTRATION` privilege, or the `CAN_MANAGE_SPOTTER`\
+        \ privilege\ntogether with view access to it; and the `ADMINISTRATION` privilege\
+        \ for\nthe org-level ontology and the whole Org's ontology. \n  Version: 27.1.0.cl\
+        \ or later\n\n\nExports Spotter's ontology for a selection of models, Spotter\
+        \ analysts and the org-level ontology as a single YAML file. The ontology\
+        \ is the knowledge Spotter uses to answer questions: metrics, business definitions,\
+        \ answer plans, instructions, guardrails and data guides.\n\nUse it to move\
+        \ the ontology between environments, for example from development to production:\
+        \ export from the source, edit the file if needed, and pass it to the `importOntology`\
+        \ API in the target.\n\nRequires Spotter access: the `ADMINISTRATION`, `CAN_MANAGE_SPOTTER`\
+        \ or `CAN_USE_SPOTTER` privilege. You also need the right to write each selected\
+        \ scope:\n\n- Each model: edit access, or view access together with the `CAN_MANAGE_SPOTTER`\
+        \ privilege or the `SPOTTER_COACHING_PRIVILEGE` on that model.\n- Each Spotter\
+        \ analyst: you created it, it is shared with you in `MODIFY` mode (the `share_mode`\
+        \ of the `shareAnalyst` API), you have the `ADMINISTRATION` privilege, or\
+        \ you have the `CAN_MANAGE_SPOTTER` privilege together with view access to\
+        \ it.\n- The org-level ontology or the whole Org: the `ADMINISTRATION` privilege.\n\
+        \nUse a bearer token for the Org whose ontology you are exporting.\n\n####\
+        \ Usage guidelines\n\nSelect what to export with any combination of these\
+        \ fields. A request that selects nothing is rejected, and so is one whose\
+        \ selection covers no ontology entities, since the file would have nothing\
+        \ to import.\n\n- `model_identifiers`: GUIDs or obj_ids of models. Exports\
+        \ the entities each model owns: entities scoped to that model alone, or to\
+        \ several models that are all selected.\n- `analyst_identifiers`: IDs of Spotter\
+        \ analysts. Exports every entity that names only selected analysts, including\
+        \ entities that also name models.\n- `include_analyst_models`: when `true`,\
+        \ also selects every model the selected analysts use.\n- `include_org_level_ontology`:\
+        \ when `true`, also selects the org-level ontology, which names no model and\
+        \ no analyst and applies to every question in the Org.\n- `export_all_org_ontology`:\
+        \ when `true`, selects everything in the Org. Use it on its own, without the\
+        \ other fields.\n\nEvery kind of ontology entity is always included; there\
+        \ is no filter by type. Personal entities that a user saved for themselves\
+        \ are never exported.\n\nThe response contains:\n\n- `content`: the YAML file.\
+        \ Pass it to `importOntology` as is or after editing.\n- `summary`: what the\
+        \ file holds per owner, each entry with its `scope` and `exported_count`.\
+        \ The `scope` has a `type` (`DATA_MODEL`, `ANALYST` or `ORG`) and the `identifiers`\
+        \ of the models or analysts, empty for `ORG`. Every selected model and analyst\
+        \ has an entry, even with a count of 0, and so does the Org when the org-level\
+        \ ontology is selected. With `export_all_org_ontology`, only the owners that\
+        \ have ontology entities have an entry.\n- `additional_model_identifiers`\
+        \ and `additional_analyst_identifiers`: entities that a selected model or\
+        \ analyst shares with models or analysts outside the selection are left out\
+        \ of the file, because importing this selection wouldn't replace them. These\
+        \ lists name those other models and analysts: add them to the selection and\
+        \ export again to include those entities. Empty when nothing was left out.\
+        \ For example:\n  - A metric scoped to models M1 and M2 belongs to both. Selecting\
+        \ only M1 leaves it out and lists M2 in `additional_model_identifiers`.\n\
+        \  - An instruction scoped to analysts A and B belongs to both. Selecting\
+        \ only A leaves it out and lists B in `additional_analyst_identifiers`.\n\
+        \  - With `include_analyst_models`, analyst A's models are selected. A metric\
+        \ scoped to A's model M1 and to model M3, which A doesn't use, is left out,\
+        \ and M3 is listed.\n\n#### What an import of this file replaces\n\nThe file\
+        \ records its selection. Importing it replaces exactly the part of the ontology\
+        \ that selection covers in the target, and nothing else:\n\n- With `include_analyst_models`,\
+        \ the file lists the models the analysts use in the source, and the import\
+        \ replaces those models' entities even if the analysts use other models in\
+        \ the target.\n- With `export_all_org_ontology`, the import replaces the target\
+        \ Org's whole ontology, including entities on models and analysts that exist\
+        \ only in the target.\n\nOther analysts' entities on a selected model are\
+        \ kept. A model's own entities also apply inside every analyst that uses it,\
+        \ so replacing them changes those analysts' answers too; the import's dry\
+        \ run lists them.\n\n#### Limits\n\nAn export fails rather than truncating\
+        \ when the selection is over the limits: 10,000 entities or a 10 MiB file.\
+        \ Export a smaller selection instead.\n\n#### Error responses\n\n| Code |\
+        \ Description |\n|------|-------------|\n| 400  | Bad request — nothing is\
+        \ selected, `export_all_org_ontology` is combined with other fields, a model\
+        \ or analyst is unknown, the selection covers no ontology entities, the Org\
+        \ doesn't use the ontology layer, or the selection is over the export limits.\
+        \ |\n| 401  | Unauthorized — authentication token is missing, expired, or\
+        \ invalid. |\n| 403  | Forbidden — the user doesn't have Spotter access, or\
+        \ doesn't have the right to write a selected model, analyst, the org-level\
+        \ ontology or the whole Org, as listed above. |\n| 500  | Unexpected error\
+        \ — include the `incident_id_guid` from the error response when contacting\
+        \ support. |\n\n> ###### Note:\n> - Available from version 27.1.0.cl and later,\
+        \ for Orgs that use the ontology layer. Orgs that store Spotter memory instead\
+        \ use the `exportMemory` and `importMemory` APIs (deprecated from 27.1.0.cl).\n\
+        > - This endpoint requires Spotter — please contact ThoughtSpot Support to\
+        \ enable Spotter on your cluster.\n\n\n\n\n\n"
+      operationId: exportOntology
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExportOntologyRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  summary: The exported YAML file and what it holds per owner
+                  value:
+                    content: |
+                      selection: { models: [gtm] }
+                      models:
+                        gtm: { guid: 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c, obj_id: gtm_model }
+                      entities:
+                      - id: ctx_2a7c11
+                        type: BUSINESS_DEFINITION
+                        title: Region
+                        scope: { models: [gtm] }
+                        definition: Region means sales territory, not billing country.
+                      - id: ctx_8f2a61
+                        type: METRIC
+                        title: ARR
+                        scope: { models: [gtm] }
+                        expression:
+                          formula: sum ( [Contract Value] ) where [Recurring] = 'true'
+                          columns: { gtm: [Contract Value, Recurring] }
+                    summary:
+                    - scope:
+                        type: DATA_MODEL
+                        identifiers:
+                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
+                      exported_count: 2
+                    additional_model_identifiers: []
+                    additional_analyst_identifiers: []
+                example_2:
+                  summary: "An analyst with its model and the org-level ontology:\
+                    \ the Org has an entry with no identifiers, here with no org-level\
+                    \ entities to export"
+                  value:
+                    content: |
+                      selection: { models: [gtm], analysts: [sales], org_level_context: true }
+                      models:
+                        gtm: { guid: 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c, obj_id: gtm_model }
+                      analysts:
+                        sales: { id: 9b7d41c0-1c2d-4e5f-8a9b-0c1d2e3f4a5b, name: Sales analyst }
+                      entities:
+                      - id: ctx_2a7c11
+                        type: BUSINESS_DEFINITION
+                        title: Region
+                        scope: { models: [gtm] }
+                        definition: Region means sales territory, not billing country.
+                      - id: ctx_51c3d0
+                        type: NON_SEMANTIC_INSTRUCTION
+                        title: Answer format
+                        scope: { analysts: [sales] }
+                        instruction: Lead with a short table, then one sentence.
+                    summary:
+                    - scope:
+                        type: DATA_MODEL
+                        identifiers:
+                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
+                      exported_count: 1
+                    - scope:
+                        type: ANALYST
+                        identifiers:
+                        - 9b7d41c0-1c2d-4e5f-8a9b-0c1d2e3f4a5b
+                      exported_count: 1
+                    - scope:
+                        type: ORG
+                        identifiers: []
+                      exported_count: 0
+                    additional_model_identifiers: []
+                    additional_analyst_identifiers: []
+                example_3:
+                  summary: "A model and an analyst, with entities left out because\
+                    \ a selected model shares them with an unselected one"
+                  value:
+                    content: |
+                      selection: { models: [gtm], analysts: [sales] }
+                      models:
+                        gtm: { guid: 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c, obj_id: gtm_model }
+                      analysts:
+                        sales: { id: 9b7d41c0-1c2d-4e5f-8a9b-0c1d2e3f4a5b, name: Sales analyst }
+                      entities:
+                      - id: ctx_2a7c11
+                        type: BUSINESS_DEFINITION
+                        title: Region
+                        scope: { models: [gtm] }
+                        definition: Region means sales territory, not billing country.
+                      - id: ctx_51c3d0
+                        type: NON_SEMANTIC_INSTRUCTION
+                        title: Answer format
+                        scope: { analysts: [sales] }
+                        instruction: Lead with a short table, then one sentence.
+                    summary:
+                    - scope:
+                        type: DATA_MODEL
+                        identifiers:
+                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
+                      exported_count: 1
+                    - scope:
+                        type: ANALYST
+                        identifiers:
+                        - 9b7d41c0-1c2d-4e5f-8a9b-0c1d2e3f4a5b
+                      exported_count: 1
+                    additional_model_identifiers:
+                    - 7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d
+                    additional_analyst_identifiers: []
+              schema:
+                $ref: "#/components/schemas/ExportOntologyResponse"
+          description: Common successful response
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExportOntologyResponse"
+          description: Common error response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Operation failed
+        "401":
+          content:
+            application/json:
+              examples:
+                no_rights_on_model:
+                  summary: No right to write a selected model
+                  value:
+                    error:
+                      message:
+                        debug:
+                          code: 2104
+                          incident_id_guid: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+                          trace_id_guid: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+                          debug: "[\"no edit rights on data model 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c\"\
+                            ]"
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              examples:
+                no_rights_on_model:
+                  summary: No right to write a selected model
+                  value:
+                    error:
+                      message:
+                        debug:
+                          code: 2104
+                          incident_id_guid: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+                          trace_id_guid: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+                          debug: "[\"no edit rights on data model 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c\"\
+                            ]"
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Forbidden access.
@@ -4147,250 +4154,9 @@ paths:
       - AI Management
       - AI
       - ThoughtSpotRest
-  /api/rest/2.0/ai/context/import:
-    post:
-      description: "\nImports a YAML file of context, usually from exportContext,\
-        \ and replaces\nthe context its selection covers in this environment: it inserts\
-        \ the file's\nentities with new IDs, then deletes the rest of that context.\
-        \ Run with\n`dry_run` set to `true` first to validate the file and preview\
-        \ the changes.\nRequires Spotter access and the right to write every scope\
-        \ in the file: on\neach model, edit access, or view access together with the\n\
-        `CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE` on that\n\
-        model; on each Spotter analyst, having created it, having it shared with\n\
-        you in `MODIFY` mode, the `ADMINISTRATION` privilege, or the\n`CAN_MANAGE_SPOTTER`\
-        \ privilege together with view access to it; and the\n`ADMINISTRATION` privilege\
-        \ for org-level and all-org context. \n  Version: 27.1.0.cl or later\n\n\n\
-        Imports a YAML file of Spotter context, usually one produced by the `exportContext`\
-        \ API, and replaces the context its selection covers in this environment.\
-        \ Context is the knowledge Spotter uses to answer questions: metrics, business\
-        \ definitions, answer plans, instructions, guardrails and data guides.\n\n\
-        Use it to move context between environments, for example from development\
-        \ to production. Always run it with `dry_run` set to `true` first: the dry\
-        \ run validates the whole file and shows what the import would delete and\
-        \ insert, without writing anything.\n\nRequires Spotter access: the `ADMINISTRATION`,\
-        \ `CAN_MANAGE_SPOTTER` or `CAN_USE_SPOTTER` privilege. You also need the right\
-        \ to write every scope in the file:\n\n- Each model: edit access, or view\
-        \ access together with the `CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE`\
-        \ on that model.\n- Each Spotter analyst: you created it, it is shared with\
-        \ you in `MODIFY` mode (the `share_mode` of the `shareAnalyst` API), you have\
-        \ the `ADMINISTRATION` privilege, or you have the `CAN_MANAGE_SPOTTER` privilege\
-        \ together with view access to it.\n- Org-level context or the whole Org:\
-        \ the `ADMINISTRATION` privilege.\n\nA scope you can't write is reported as\
-        \ an `ACCESS_DENIED` validation failure. Use a bearer token for the Org you\
-        \ are importing into.\n\n#### Usage guidelines\n\nThe request must include:\n\
-        \n- `content`: the YAML file, typically the `content` returned by `exportContext`,\
-        \ as is or edited. The file names its own selection, so no other identifiers\
-        \ are needed. Up to 10 MiB.\n- `dry_run`: required, with no default. `true`\
-        \ validates the file and previews the changes; `false` applies them.\n\nAn\
-        \ import is a full replace. The file's entities are inserted as new entities\
-        \ with new IDs, then everything else its selection covers is deleted. Nothing\
-        \ outside the selection changes, except that an entity outside it can gain\
-        \ a relationship the file lists.\n\nThe response contains:\n\n- `status`:\
-        \ `SUCCESS` (in a dry run, the preview is complete), `VALIDATION_FAILED` (the\
-        \ file has problems, listed in `validation_failures`; nothing was written)\
-        \ or `FAILED` (a valid file hit a server error; see `diagnostics`).\n- `summary`:\
-        \ per owner, the entities before the import (`existing_record_count`), deleted\
-        \ and inserted. Previews in a dry run. Each entry's `scope` has a `type` (`DATA_MODEL`,\
-        \ `ANALYST` or `ORG`) and the `identifiers` of the models or analysts, empty\
-        \ for `ORG`. Every selected model and analyst has an entry, and so does the\
-        \ Org when the file selects org-level context. When the file selects the whole\
-        \ Org, only the owners with context in this environment or in the file have\
-        \ an entry.\n- `validation_failures`: every problem in the file, each with\
-        \ its `line_number`, `entity_key`, `field_name`, `reason` and `message`, so\
-        \ you can fix the file in one pass.\n- `diagnostics`: warnings and failure\
-        \ causes, grouped by `sub_status` (`WARNING`, `FAILURE` or `ROLLED_BACK`).\
-        \ Warnings include a selected model or analyst left with no context, an analyst's\
-        \ context deleted on a model the file doesn't name, analysts outside the selection\
-        \ whose answers change through a replaced model's context, and entities outside\
-        \ the import whose references or relationships into the replaced context break,\
-        \ because the entities they point at get new IDs.\n- `operation_id`: include\
-        \ it when contacting support.\n\n#### What is replaced\n\nOnly the file's\
-        \ selection decides what is replaced; the entities in the file neither widen\
-        \ nor narrow it. Each entity belongs to exactly one owner, decided by the\
-        \ names in its scope:\n\n- An entity that names analysts belongs to those\
-        \ analysts.\n- Otherwise, an entity that names models belongs to those models.\n\
-        - Otherwise, it is org-level context.\n\nAn entity is replaced when the selection\
-        \ includes every part of its owner. For example, a file that selects analyst\
-        \ A and model M1 replaces M1's own context and all of A's context, including\
-        \ A's context on models the file never names. It keeps analyst B's context\
-        \ on M1, and entities that also name an unselected model or analyst.\n\n####\
-        \ File format\n\nThe file is YAML with the file's `selection`, the `models`\
-        \ and `analysts` it refers to by alias, and its `entities`:\n\n```yaml\nselection:\
-        \ { models: [gtm], analysts: [sales] }\nmodels:\n  gtm: { guid: 3f1c0e2a-…\
-        , obj_id: gtm_model }    # used to find the model; not stored\nanalysts:\n\
-        \  sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst;\
-        \ not stored\nentities:\n- id: ctx_2a7c11                                \
-        \ # a key within this file; not stored\n  type: BUSINESS_DEFINITION\n  title:\
-        \ Region\n  scope: { models: [gtm] }\n  definition: Region means sales territory,\
-        \ not billing country.\n- id: ctx_51c3d0\n  type: NON_SEMANTIC_INSTRUCTION\n\
-        \  title: Answer format\n  scope: { analysts: [sales] }\n  instruction: Lead\
-        \ with a short table, then one sentence.\n```\n\nThe identifiers in the file\
-        \ are for reference only and aren't stored as written:\n\n- Entity `id`s are\
-        \ keys within the file, which references and relationships use to point at\
-        \ each other. The target gives every entity a new ID.\n- The aliases (`gtm`,\
-        \ `sales`) only link the entities' scopes to the `models` and `analysts` entries.\n\
-        - The `guid`, `obj_id`, `id` and `name` values under `models` and `analysts`\
-        \ are only used to find each model and analyst in the target: models by obj_id,\
-        \ then by GUID; analysts by ID, then by name. Stored context points at the\
-        \ target's own objects.\n\n#### Validations\n\nThe whole file is validated\
-        \ before anything is written, in a dry run and a real import alike. If anything\
-        \ fails, nothing is written and every failure is returned together.\n\nEach\
-        \ failure has one of these reasons:\n\n| Reason | Meaning |\n|--------|---------|\n\
-        | `SCHEMA` | The YAML is invalid, or has an unknown field or a bad value.\
-        \ |\n| `VALIDATION` | A required field is missing, a key is duplicated, the\
-        \ file has no entities, or a limit is passed. |\n| `CHAR_LIMIT` | A field\
-        \ is longer than its limit. |\n| `CHAR_BUDGET` | A scope's non-semantic instructions\
-        \ or guardrails together exceed their character budget. |\n| `SCOPE` | An\
-        \ entity is outside the file's selection, is personal context, or names a\
-        \ model that isn't one of its analyst's models. |\n| `UNRESOLVED_SOURCE` |\
-        \ A model or analyst isn't found in this environment. |\n| `UNRESOLVED_COLUMN`\
-        \ | A column isn't found by name in its model. |\n| `UNRESOLVED_REFERENCE`\
-        \ | A reference or relationship names an entity key that isn't in the file.\
-        \ |\n| `INVALID_RELATIONSHIP` | A relationship isn't allowed between those\
-        \ kinds of entity, forms a loop, or is part of a chain deeper than 10. |\n\
-        | `ACCESS_DENIED` | You can't write a scope the file involves. |\n\n#### Limits\n\
-        \nThe current limits, and what a file over each one fails with:\n\n| Limit\
-        \ | Value | Fails with |\n|-------|-------|------------|\n| File size | 10\
-        \ MiB | A `400` error, before the file is validated |\n| Entities per file\
-        \ | 10,000 | `VALIDATION` |\n| Title of an entity | 120 characters | `CHAR_LIMIT`\
-        \ |\n| Any other text field of an entity | 4,000 characters | `CHAR_LIMIT`\
-        \ |\n| `NON_SEMANTIC_INSTRUCTION` entities of one scope, combined | 2,000\
-        \ characters | `CHAR_BUDGET` |\n| `GUARDRAIL` entities of one scope, combined\
-        \ | 2,000 characters | `CHAR_BUDGET` |\n| Depth of a chain of relationships\
-        \ | 10 | `INVALID_RELATIONSHIP` |\n\nA `DATA_GUIDE` entity must also name\
-        \ at least one model and no analyst; otherwise it fails with `SCOPE`.\n\n\
-        #### Error responses\n\nProblems in the file are not errors: the call returns\
-        \ `200` with `VALIDATION_FAILED`, and the details are in `validation_failures`.\n\
-        \n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `dry_run`\
-        \ is missing, the file is over 10 MiB, or the Org doesn't use the context\
-        \ layer. |\n| 401  | Unauthorized — authentication token is missing, expired,\
-        \ or invalid. |\n| 403  | Forbidden — the user doesn't have Spotter access.\
-        \ |\n| 500  | Unexpected error — include the `incident_id_guid` from the error\
-        \ response when contacting support. |\n\n> ###### Important:\n> Never run\
-        \ with `dry_run` set to `false` without first checking a dry run. A real import\
-        \ deletes and replaces the context the file's selection covers.\n\n> ######\
-        \ Note:\n> - Available from version 27.1.0.cl and later, for Orgs that use\
-        \ the context layer. Orgs that store Spotter memory instead use the `exportMemory`\
-        \ and `importMemory` APIs.\n> - This endpoint requires Spotter — please contact\
-        \ ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n\n"
-      operationId: importContext
-      parameters: []
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ImportContextRequest"
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              examples:
-                example_1:
-                  summary: Dry run preview
-                  value:
-                    status: SUCCESS
-                    summary:
-                    - scope:
-                        type: DATA_MODEL
-                        identifiers:
-                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
-                      existing_record_count: 4
-                      deleted_record_count: 4
-                      inserted_record_count: 2
-                    validation_failures: []
-                    diagnostics: []
-                    operation_id: 66666666-6666-6666-6666-666666666666
-                example_2:
-                  summary: Import applied after checking the dry run
-                  value:
-                    status: SUCCESS
-                    summary:
-                    - scope:
-                        type: DATA_MODEL
-                        identifiers:
-                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
-                      existing_record_count: 4
-                      deleted_record_count: 4
-                      inserted_record_count: 2
-                    validation_failures: []
-                    diagnostics: []
-                    operation_id: 66666666-6666-6666-6666-666666666668
-                example_3:
-                  summary: "Dry run with a warning: an analyst outside the selection\
-                    \ is affected"
-                  value:
-                    status: SUCCESS
-                    summary:
-                    - scope:
-                        type: DATA_MODEL
-                        identifiers:
-                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
-                      existing_record_count: 4
-                      deleted_record_count: 4
-                      inserted_record_count: 2
-                    validation_failures: []
-                    diagnostics:
-                    - sub_status: WARNING
-                      messages:
-                      - "Analyst Pricing uses model gtm_model, whose context is replaced;\
-                        \ its answers on gtm_model change"
-                    operation_id: 66666666-6666-6666-6666-666666666669
-                example_4:
-                  summary: "Validation failures: nothing was written"
-                  value:
-                    status: VALIDATION_FAILED
-                    summary: []
-                    validation_failures:
-                    - entity_key: ctx_8f2a61
-                      line_number: 16
-                      field_name: expression.columns
-                      reason: UNRESOLVED_COLUMN
-                      message: Column 'Recurring' isn't in model gtm_model
-                    diagnostics:
-                    - sub_status: FAILURE
-                      messages:
-                      - 1 validation failure; nothing was written
-                    operation_id: 66666666-6666-6666-6666-666666666667
-              schema:
-                $ref: "#/components/schemas/ImportContextResponse"
-          description: Common successful response
-        "201":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ImportContextResponse"
-          description: Common error response
-        "400":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Operation failed
-        "401":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Unauthorized access.
-        "403":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Forbidden access.
-        "500":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Operation failed
-      tags:
-      - AI Management
-      - AI
-      - ThoughtSpotRest
   /api/rest/2.0/ai/memory/import:
     post:
+      deprecated: true
       description: "\nImports memory entries (rules, recipes, and always-apply rules)\
         \ from\na YAML payload, typically a payload produced by `exportMemory` and\n\
         edited locally. The imported entries replace the existing memory for\nthe\
@@ -4399,8 +4165,9 @@ paths:
         \ failures without making\nchanges, then re-run with `dry_run = false` to\
         \ apply the import. An\nimport is not applied if any row fails validation.\n\
         Requires Spotter access (use/manage) and either edit or memory\naccess on\
-        \ corresponding data model sources. \n Version: 26.8.0.cl or later\n\n\nThis\
-        \ API allows users to import data-model memories using a given yaml file.\
+        \ corresponding data model sources. \n Version: 26.8.0.cl or later\n\n\n**Deprecated**\
+        \ — Use `importOntology` instead in Orgs that use the ontology layer.\n\n\
+        This API allows users to import data-model memories using a given yaml file.\
         \ This yaml file can be obtained from the export memory API in source env\
         \ and can be modified and used as input to the import API in target env.\n\
         \nThis API enables customers to migrate memories from a source env to a target\
@@ -4572,13 +4339,17 @@ paths:
         : [\n                \"Validation failures present; fix them and re-run to\
         \ see the DRY_RUN preview.\"\n            ]\n        }\n    ],\n    \"operation_id\"\
         : \"66666666-6666-6666-6666-666666666666\"\n}\n```\n\n> ###### Note:\n> -\
-        \ To use this API, the user needs Spotter access (use/manage) and either edit\
-        \ or memory access on the data-model and they must use corresponding org related\
-        \ bearerToken where the data-model exists.\n> - This endpoint is currently\
-        \ in Beta. Breaking changes may be introduced before the endpoint is made\
-        \ Generally Available.\n> - Available from version 26.8.0.cl and later.\n\
-        > - This endpoint requires Spotter — please contact ThoughtSpot Support to\
-        \ enable Spotter on your cluster.\n\n\n\n\n\n"
+        \ This endpoint is deprecated from 27.1.0.cl. In Orgs that use the ontology\
+        \ layer, Spotter answers from the ontology rather than memory, so use `importOntology`\
+        \ there. Orgs that still store Spotter memory can keep using this endpoint\
+        \ until they move to the ontology layer.\n> - To use this API, the user needs\
+        \ Spotter access (use/manage) and either edit or memory access on the data-model\
+        \ and they must use corresponding org related bearerToken where the data-model\
+        \ exists.\n> - This endpoint is currently in Beta. Breaking changes may be\
+        \ introduced before the endpoint is made Generally Available.\n> - Available\
+        \ from version 26.8.0.cl and later.\n> - This endpoint requires Spotter —\
+        \ please contact ThoughtSpot Support to enable Spotter on your cluster.\n\n\
+        \n\n\n\n"
       operationId: importMemory
       parameters: []
       requestBody:
@@ -4664,6 +4435,249 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ImportMemoryResponse"
+          description: Common error response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Operation failed
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Operation failed
+      tags:
+      - AI Management
+      - AI
+      - ThoughtSpotRest
+  /api/rest/2.0/ai/ontology/import:
+    post:
+      description: "\nImports a YAML file of ontology entities, usually from exportOntology,\
+        \ and\nreplaces the part of the ontology its selection covers in this environment:\n\
+        it inserts the file's entities with new IDs, then deletes the rest of that\n\
+        part. Run with `dry_run` set to `true` first to validate the file and\npreview\
+        \ the changes.\nRequires Spotter access and the right to write every scope\
+        \ in the file: on\neach model, edit access, or view access together with the\n\
+        `CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE` on that\n\
+        model; on each Spotter analyst, having created it, having it shared with\n\
+        you in `MODIFY` mode, the `ADMINISTRATION` privilege, or the\n`CAN_MANAGE_SPOTTER`\
+        \ privilege together with view access to it; and the\n`ADMINISTRATION` privilege\
+        \ for the org-level ontology and the whole Org's\nontology. \n  Version: 27.1.0.cl\
+        \ or later\n\n\nImports a YAML file of Spotter's ontology, usually one produced\
+        \ by the `exportOntology` API, and replaces the part of the ontology its selection\
+        \ covers in this environment. The ontology is the knowledge Spotter uses to\
+        \ answer questions: metrics, business definitions, answer plans, instructions,\
+        \ guardrails and data guides.\n\nUse it to move the ontology between environments,\
+        \ for example from development to production. Always run it with `dry_run`\
+        \ set to `true` first: the dry run validates the whole file and shows what\
+        \ the import would delete and insert, without writing anything.\n\nRequires\
+        \ Spotter access: the `ADMINISTRATION`, `CAN_MANAGE_SPOTTER` or `CAN_USE_SPOTTER`\
+        \ privilege. You also need the right to write every scope in the file:\n\n\
+        - Each model: edit access, or view access together with the `CAN_MANAGE_SPOTTER`\
+        \ privilege or the `SPOTTER_COACHING_PRIVILEGE` on that model.\n- Each Spotter\
+        \ analyst: you created it, it is shared with you in `MODIFY` mode (the `share_mode`\
+        \ of the `shareAnalyst` API), you have the `ADMINISTRATION` privilege, or\
+        \ you have the `CAN_MANAGE_SPOTTER` privilege together with view access to\
+        \ it.\n- The org-level ontology or the whole Org: the `ADMINISTRATION` privilege.\n\
+        \nA scope you can't write is reported as an `ACCESS_DENIED` validation failure.\
+        \ Use a bearer token for the Org you are importing into.\n\n#### Usage guidelines\n\
+        \nThe request must include:\n\n- `content`: the YAML file, typically the `content`\
+        \ returned by `exportOntology`, as is or edited. The file names its own selection,\
+        \ so no other identifiers are needed. Up to 10 MiB.\n- `dry_run`: required,\
+        \ with no default. `true` validates the file and previews the changes; `false`\
+        \ applies them.\n\nAn import is a full replace. The file's entities are inserted\
+        \ as new entities with new IDs, then everything else its selection covers\
+        \ is deleted. Nothing outside the selection changes, except that an entity\
+        \ outside it can gain a relationship the file lists.\n\nThe response contains:\n\
+        \n- `status`: `SUCCESS` (in a dry run, the preview is complete), `VALIDATION_FAILED`\
+        \ (the file has problems, listed in `validation_failures`; nothing was written)\
+        \ or `FAILED` (a valid file hit a server error; see `diagnostics`).\n- `summary`:\
+        \ per owner, the entities before the import (`existing_record_count`), deleted\
+        \ and inserted. Previews in a dry run. Each entry's `scope` has a `type` (`DATA_MODEL`,\
+        \ `ANALYST` or `ORG`) and the `identifiers` of the models or analysts, empty\
+        \ for `ORG`. Every selected model and analyst has an entry, and so does the\
+        \ Org when the file selects the org-level ontology. When the file selects\
+        \ the whole Org, only the owners with ontology entities in this environment\
+        \ or in the file have an entry.\n- `validation_failures`: every problem in\
+        \ the file, each with its `line_number`, `entity_key`, `field_name`, `reason`\
+        \ and `message`, so you can fix the file in one pass.\n- `diagnostics`: warnings\
+        \ and failure causes, grouped by `sub_status` (`WARNING`, `FAILURE` or `ROLLED_BACK`).\
+        \ Warnings include a selected model or analyst left with no ontology entities,\
+        \ an analyst's entities deleted on a model the file doesn't name, analysts\
+        \ outside the selection whose answers change through a replaced model's entities,\
+        \ and entities outside the import whose references or relationships into the\
+        \ replaced part break, because the entities they point at get new IDs.\n-\
+        \ `operation_id`: include it when contacting support.\n\n#### What is replaced\n\
+        \nOnly the file's selection decides what is replaced; the entities in the\
+        \ file neither widen nor narrow it. Each entity belongs to exactly one owner,\
+        \ decided by the names in its scope:\n\n- An entity that names analysts belongs\
+        \ to those analysts.\n- Otherwise, an entity that names models belongs to\
+        \ those models.\n- Otherwise, it is part of the org-level ontology.\n\nAn\
+        \ entity is replaced when the selection includes every part of its owner.\
+        \ For example, a file that selects analyst A and model M1 replaces M1's own\
+        \ entities and all of A's entities, including A's entities on models the file\
+        \ never names. It keeps analyst B's entities on M1, and entities that also\
+        \ name an unselected model or analyst.\n\n#### File format\n\nThe file is\
+        \ YAML with the file's `selection`, the `models` and `analysts` it refers\
+        \ to by alias, and its `entities`:\n\n```yaml\nselection: { models: [gtm],\
+        \ analysts: [sales] }\nmodels:\n  gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model\
+        \ }    # used to find the model; not stored\nanalysts:\n  sales: { id: 9b7d41c0-…\
+        , name: Sales analyst }  # used to find the analyst; not stored\nentities:\n\
+        - id: ctx_2a7c11                                 # a key within this file;\
+        \ not stored\n  type: BUSINESS_DEFINITION\n  title: Region\n  scope: { models:\
+        \ [gtm] }\n  definition: Region means sales territory, not billing country.\n\
+        - id: ctx_51c3d0\n  type: NON_SEMANTIC_INSTRUCTION\n  title: Answer format\n\
+        \  scope: { analysts: [sales] }\n  instruction: Lead with a short table, then\
+        \ one sentence.\n```\n\nThe identifiers in the file are for reference only\
+        \ and aren't stored as written:\n\n- Entity `id`s are keys within the file,\
+        \ which references and relationships use to point at each other. The target\
+        \ gives every entity a new ID.\n- The aliases (`gtm`, `sales`) only link the\
+        \ entities' scopes to the `models` and `analysts` entries.\n- The `guid`,\
+        \ `obj_id`, `id` and `name` values under `models` and `analysts` are only\
+        \ used to find each model and analyst in the target: models by obj_id, then\
+        \ by GUID; analysts by ID, then by name. Stored entities point at the target's\
+        \ own objects.\n\n#### Validations\n\nThe whole file is validated before anything\
+        \ is written, in a dry run and a real import alike. If anything fails, nothing\
+        \ is written and every failure is returned together.\n\nEach failure has one\
+        \ of these reasons:\n\n| Reason | Meaning |\n|--------|---------|\n| `SCHEMA`\
+        \ | The YAML is invalid, or has an unknown field or a bad value. |\n| `VALIDATION`\
+        \ | A required field is missing, a key is duplicated, the file has no entities,\
+        \ or a limit is passed. |\n| `CHAR_LIMIT` | A field is longer than its limit.\
+        \ |\n| `CHAR_BUDGET` | A scope's non-semantic instructions or guardrails together\
+        \ exceed their character budget. |\n| `SCOPE` | An entity is outside the file's\
+        \ selection, is a personal entity, or names a model that isn't one of its\
+        \ analyst's models. |\n| `UNRESOLVED_SOURCE` | A model or analyst isn't found\
+        \ in this environment. |\n| `UNRESOLVED_COLUMN` | A column isn't found by\
+        \ name in its model. |\n| `UNRESOLVED_REFERENCE` | A reference or relationship\
+        \ names an entity key that isn't in the file. |\n| `INVALID_RELATIONSHIP`\
+        \ | A relationship isn't allowed between those kinds of entity, forms a loop,\
+        \ or is part of a chain deeper than 10. |\n| `ACCESS_DENIED` | You can't write\
+        \ a scope the file involves. |\n\n#### Limits\n\nThe current limits, and what\
+        \ a file over each one fails with:\n\n| Limit | Value | Fails with |\n|-------|-------|------------|\n\
+        | File size | 10 MiB | A `400` error, before the file is validated |\n| Entities\
+        \ per file | 10,000 | `VALIDATION` |\n| Title of an entity | 120 characters\
+        \ | `CHAR_LIMIT` |\n| Any other text field of an entity | 4,000 characters\
+        \ | `CHAR_LIMIT` |\n| `NON_SEMANTIC_INSTRUCTION` entities of one scope, combined\
+        \ | 2,000 characters | `CHAR_BUDGET` |\n| `GUARDRAIL` entities of one scope,\
+        \ combined | 2,000 characters | `CHAR_BUDGET` |\n| Depth of a chain of relationships\
+        \ | 10 | `INVALID_RELATIONSHIP` |\n\nA `DATA_GUIDE` entity must also name\
+        \ at least one model and no analyst; otherwise it fails with `SCOPE`.\n\n\
+        #### Error responses\n\nProblems in the file are not errors: the call returns\
+        \ `200` with `VALIDATION_FAILED`, and the details are in `validation_failures`.\n\
+        \n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `dry_run`\
+        \ is missing, the file is over 10 MiB, or the Org doesn't use the ontology\
+        \ layer. |\n| 401  | Unauthorized — authentication token is missing, expired,\
+        \ or invalid. |\n| 403  | Forbidden — the user doesn't have Spotter access.\
+        \ |\n| 500  | Unexpected error — include the `incident_id_guid` from the error\
+        \ response when contacting support. |\n\n> ###### Important:\n> Never run\
+        \ with `dry_run` set to `false` without first checking a dry run. A real import\
+        \ deletes and replaces the part of the ontology the file's selection covers.\n\
+        \n> ###### Note:\n> - Available from version 27.1.0.cl and later, for Orgs\
+        \ that use the ontology layer. Orgs that store Spotter memory instead use\
+        \ the `exportMemory` and `importMemory` APIs (deprecated from 27.1.0.cl).\n\
+        > - This endpoint requires Spotter — please contact ThoughtSpot Support to\
+        \ enable Spotter on your cluster.\n\n\n\n\n\n"
+      operationId: importOntology
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ImportOntologyRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                example_1:
+                  summary: Dry run preview
+                  value:
+                    status: SUCCESS
+                    summary:
+                    - scope:
+                        type: DATA_MODEL
+                        identifiers:
+                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
+                      existing_record_count: 4
+                      deleted_record_count: 4
+                      inserted_record_count: 2
+                    validation_failures: []
+                    diagnostics: []
+                    operation_id: 66666666-6666-6666-6666-666666666666
+                example_2:
+                  summary: Import applied after checking the dry run
+                  value:
+                    status: SUCCESS
+                    summary:
+                    - scope:
+                        type: DATA_MODEL
+                        identifiers:
+                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
+                      existing_record_count: 4
+                      deleted_record_count: 4
+                      inserted_record_count: 2
+                    validation_failures: []
+                    diagnostics: []
+                    operation_id: 66666666-6666-6666-6666-666666666668
+                example_3:
+                  summary: "Dry run with a warning: an analyst outside the selection\
+                    \ is affected"
+                  value:
+                    status: SUCCESS
+                    summary:
+                    - scope:
+                        type: DATA_MODEL
+                        identifiers:
+                        - 3f1c0e2a-7b4d-4c1e-9a2f-5d6e7f8a9b0c
+                      existing_record_count: 4
+                      deleted_record_count: 4
+                      inserted_record_count: 2
+                    validation_failures: []
+                    diagnostics:
+                    - sub_status: WARNING
+                      messages:
+                      - "Analyst Pricing uses model gtm_model, whose context is replaced;\
+                        \ its answers on gtm_model change"
+                    operation_id: 66666666-6666-6666-6666-666666666669
+                example_4:
+                  summary: "Validation failures: nothing was written"
+                  value:
+                    status: VALIDATION_FAILED
+                    summary: []
+                    validation_failures:
+                    - entity_key: ctx_8f2a61
+                      line_number: 16
+                      field_name: expression.columns
+                      reason: UNRESOLVED_COLUMN
+                      message: Column 'Recurring' isn't in model gtm_model
+                    diagnostics:
+                    - sub_status: FAILURE
+                      messages:
+                      - 1 validation failure; nothing was written
+                    operation_id: 66666666-6666-6666-6666-666666666667
+              schema:
+                $ref: "#/components/schemas/ImportOntologyResponse"
+          description: Common successful response
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportOntologyResponse"
           description: Common error response
         "400":
           content:
@@ -34114,8 +34128,8 @@ components:
           nullable: true
           type: string
       type: object
-    ExportContextResponse:
-      description: "Response from exportContext: the exported file, and what it holds\
+    ExportOntologyResponse:
+      description: "Response from exportOntology: the exported file, and what it holds\
         \ per owner."
       example:
         content: content
@@ -34141,38 +34155,38 @@ components:
       properties:
         content:
           description: |-
-            The exported context as a YAML file. Pass it to importContext in the target
-            environment, as is or after editing.
+            The exported ontology as a YAML file. Pass it to importOntology in the
+            target environment, as is or after editing.
           nullable: true
           type: string
         summary:
           description: |-
             What the file holds, one entry per owner. Every selected model and analyst
-            has an entry, even with a count of 0, and so does the Org when org-level
-            context is selected. With `export_all_org_context`, only the owners that
-            have context have an entry.
+            has an entry, even with a count of 0, and so does the Org when the
+            org-level ontology is selected. With `export_all_org_ontology`, only the
+            owners that have ontology entities have an entry.
           items:
-            $ref: "#/components/schemas/ContextExportSummary"
+            $ref: "#/components/schemas/OntologyExportSummary"
           nullable: true
           type: array
         additional_model_identifiers:
           description: |-
-            Context that a selected model shares with models outside the selection is
-            left out of the file, because importing this selection wouldn't replace it.
-            These are the GUIDs of those other models: add them to `model_identifiers`
-            and export again to include that context. For example, a metric scoped to
-            models M1 and M2 is left out when only M1 is selected, and M2 is listed
-            here. Empty when nothing was left out.
+            Entities that a selected model shares with models outside the selection
+            are left out of the file, because importing this selection wouldn't
+            replace them. These are the GUIDs of those other models: add them to
+            `model_identifiers` and export again to include those entities. For
+            example, a metric scoped to models M1 and M2 is left out when only M1 is
+            selected, and M2 is listed here. Empty when nothing was left out.
           items:
             type: string
           nullable: true
           type: array
         additional_analyst_identifiers:
           description: |-
-            Context that a selected Spotter analyst shares with analysts outside the
-            selection is left out of the file, because importing this selection
-            wouldn't replace it. These are the IDs of those other analysts: add them to
-            `analyst_identifiers` and export again to include that context. For
+            Entities that a selected Spotter analyst shares with analysts outside the
+            selection are left out of the file, because importing this selection
+            wouldn't replace them. These are the IDs of those other analysts: add them
+            to `analyst_identifiers` and export again to include those entities. For
             example, an instruction scoped to analysts A and B is left out when only A
             is selected, and B is listed here. Empty when nothing was left out.
           items:
@@ -34180,7 +34194,7 @@ components:
           nullable: true
           type: array
       type: object
-    ContextExportSummary:
+    OntologyExportSummary:
       description: What an export wrote to the file for one owner.
       example:
         scope:
@@ -34191,16 +34205,16 @@ components:
         exported_count: 0
       properties:
         scope:
-          $ref: "#/components/schemas/ContextScope"
+          $ref: "#/components/schemas/OntologyScope"
         exported_count:
           description: Number of entities with this owner written to the file.
           format: int32
           nullable: true
           type: integer
       type: object
-    ContextScope:
+    OntologyScope:
       description: |-
-        The owner of a group of context entities: a kind of owner and its
+        The owner of a group of ontology entities: a kind of owner and its
         identifiers.
       example:
         type: DATA_MODEL
@@ -41224,7 +41238,7 @@ components:
           type: string
         entity_key:
           description: "Key of the entity in the imported file that failed, as written\
-            \ in its `id`\nfield. Set by importContext only; empty when the failure\
+            \ in its `id`\nfield. Set by importOntology only; empty when the failure\
             \ concerns the file\nas a whole. \n  Version: 27.1.0.cl or later\n"
           nullable: true
           type: string
@@ -41260,9 +41274,9 @@ components:
           nullable: true
           type: array
       type: object
-    ImportContextResponse:
+    ImportOntologyResponse:
       description: |-
-        Response from importContext. `status` says how the import ended; the other
+        Response from importOntology. `status` says how the import ended; the other
         fields say what it changed, or would change in a dry run, and why it failed.
       example:
         status: SUCCESS
@@ -41320,11 +41334,11 @@ components:
           description: |-
             What the import changes, one entry per owner: entities before the import,
             deleted and inserted. Previews in a dry run. Every selected model and
-            analyst has an entry, and so does the Org when the file selects org-level
-            context. When the file selects the whole Org, only the owners with context
-            in this environment or in the file have an entry.
+            analyst has an entry, and so does the Org when the file selects the
+            org-level ontology. When the file selects the whole Org, only the owners
+            with ontology entities in this environment or in the file have an entry.
           items:
-            $ref: "#/components/schemas/ContextImportSummary"
+            $ref: "#/components/schemas/OntologyImportSummary"
           nullable: true
           type: array
         validation_failures:
@@ -41338,10 +41352,11 @@ components:
         diagnostics:
           description: |-
             Warnings and failure causes, grouped by `sub_status`. Warnings include a
-            selected model or analyst left with no context, an analyst's context
-            deleted on a model the file doesn't name, analysts outside the selection
-            whose answers change through a replaced model's context, and references
-            into the replaced context that break because their targets get new IDs.
+            selected model or analyst left with no ontology entities, an analyst's
+            entities deleted on a model the file doesn't name, analysts outside the
+            selection whose answers change through a replaced model's entities, and
+            references into the replaced entities that break because their targets
+            get new IDs.
           items:
             $ref: "#/components/schemas/ImportDiagnostic"
           nullable: true
@@ -41355,7 +41370,7 @@ components:
       required:
       - status
       type: object
-    ContextImportSummary:
+    OntologyImportSummary:
       description: "What an import changes for one owner, or would change in a dry\
         \ run."
       example:
@@ -41369,7 +41384,7 @@ components:
         inserted_record_count: 1
       properties:
         scope:
-          $ref: "#/components/schemas/ContextScope"
+          $ref: "#/components/schemas/OntologyScope"
         existing_record_count:
           description: Number of entities with this owner in this environment before
             the import.
@@ -43623,60 +43638,6 @@ components:
       required:
       - keys
       type: object
-    ExportContextRequest:
-      example:
-        model_identifiers:
-        - model_identifiers
-        - model_identifiers
-        analyst_identifiers:
-        - analyst_identifiers
-        - analyst_identifiers
-        include_analyst_models: false
-        include_org_level_context: false
-        export_all_org_context: false
-      properties:
-        model_identifiers:
-          default: []
-          description: |-
-            GUIDs or obj_ids of the models whose context to export. Exports the
-            context each model owns: entities scoped to that model, or to several
-            models that are all selected.
-          items:
-            type: string
-          type: array
-        analyst_identifiers:
-          default: []
-          description: |-
-            IDs of the Spotter analysts whose context to export. Exports every entity
-            that names only selected analysts, whichever models it also names.
-          items:
-            type: string
-          type: array
-        include_analyst_models:
-          default: false
-          description: |-
-            When `true`, also selects every model the selected analysts use. The file
-            lists those models, so importing it replaces exactly them.
-          nullable: true
-          type: boolean
-        include_org_level_context:
-          default: false
-          description: |-
-            When `true`, also selects the org-level context: entities that name no
-            model and no analyst and apply to every question in the Org. Requires the
-            `ADMINISTRATION` privilege.
-          nullable: true
-          type: boolean
-        export_all_org_context:
-          default: false
-          description: |-
-            When `true`, selects everything in the Org: every model, every analyst
-            and the org-level context. Must be used on its own. Importing the
-            resulting file replaces all of the target Org's context. Requires the
-            `ADMINISTRATION` privilege.
-          nullable: true
-          type: boolean
-      type: object
     ExportMemoryRequest:
       example:
         sources:
@@ -43700,6 +43661,60 @@ components:
       required:
       - sources
       type: object
+    ExportOntologyRequest:
+      example:
+        model_identifiers:
+        - model_identifiers
+        - model_identifiers
+        analyst_identifiers:
+        - analyst_identifiers
+        - analyst_identifiers
+        include_analyst_models: false
+        include_org_level_ontology: false
+        export_all_org_ontology: false
+      properties:
+        model_identifiers:
+          default: []
+          description: |-
+            GUIDs or obj_ids of the models whose ontology to export. Exports the
+            entities each model owns: entities scoped to that model, or to several
+            models that are all selected.
+          items:
+            type: string
+          type: array
+        analyst_identifiers:
+          default: []
+          description: |-
+            IDs of the Spotter analysts whose ontology to export. Exports every
+            entity that names only selected analysts, whichever models it also names.
+          items:
+            type: string
+          type: array
+        include_analyst_models:
+          default: false
+          description: |-
+            When `true`, also selects every model the selected analysts use. The file
+            lists those models, so importing it replaces exactly them.
+          nullable: true
+          type: boolean
+        include_org_level_ontology:
+          default: false
+          description: |-
+            When `true`, also selects the org-level ontology: entities that name no
+            model and no analyst and apply to every question in the Org. Requires the
+            `ADMINISTRATION` privilege.
+          nullable: true
+          type: boolean
+        export_all_org_ontology:
+          default: false
+          description: |-
+            When `true`, selects everything in the Org: every model, every analyst
+            and the org-level ontology. Must be used on its own. Importing the
+            resulting file replaces the target Org's whole ontology. Requires the
+            `ADMINISTRATION` privilege.
+          nullable: true
+          type: boolean
+      type: object
     GetNLInstructionsRequest:
       example:
         data_source_identifier: data_source_identifier
@@ -43710,27 +43725,6 @@ components:
           type: string
       required:
       - data_source_identifier
-      type: object
-    ImportContextRequest:
-      example:
-        content: content
-        dry_run: true
-      properties:
-        content:
-          description: |-
-            The YAML file to import, usually the `content` returned by exportContext,
-            edited or as is. The file's own selection decides what is replaced, so no
-            other identifiers are needed. Up to 10 MiB.
-          type: string
-        dry_run:
-          description: |-
-            Required. When `true`, validates the file and returns what the import
-            would change, without writing anything. When `false`, applies the import.
-            There is no default, so a real import is never triggered by omission.
-          type: boolean
-      required:
-      - content
-      - dry_run
       type: object
     ImportMemoryRequest:
       example:
@@ -43749,6 +43743,27 @@ components:
             counts and row failures without writing anything. Pass `false` to
             apply the import. The caller must choose explicitly so
             a real import is never triggered by omission.
+          type: boolean
+      required:
+      - content
+      - dry_run
+      type: object
+    ImportOntologyRequest:
+      example:
+        content: content
+        dry_run: true
+      properties:
+        content:
+          description: |-
+            The YAML file to import, usually the `content` returned by
+            exportOntology, edited or as is. The file's own selection decides what is
+            replaced, so no other identifiers are needed. Up to 10 MiB.
+          type: string
+        dry_run:
+          description: |-
+            Required. When `true`, validates the file and returns what the import
+            would change, without writing anything. When `false`, applies the import.
+            There is no default, so a real import is never triggered by omission.
           type: boolean
       required:
       - content
@@ -52717,16 +52732,16 @@ x-roles:
   tags:
   - 26.11.0.cl
   description: Roles for version 26.11.0.cl
-- name: 27.1.0.cl
-  id: 27.1.0.cl
-  tags:
-  - 27.1.0.cl
-  description: Roles for version 27.1.0.cl
 - name: 26.8.0.cl
   id: 26.8.0.cl
   tags:
   - 26.8.0.cl
   description: Roles for version 26.8.0.cl
+- name: 27.1.0.cl
+  id: 27.1.0.cl
+  tags:
+  - 27.1.0.cl
+  description: Roles for version 27.1.0.cl
 - name: 26.9.0.cl
   id: 26.9.0.cl
   tags:

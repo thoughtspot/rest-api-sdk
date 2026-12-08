@@ -120,7 +120,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="reason">Machine-readable category for the failure (e.g. &#x60;VALIDATION&#x60;, &#x60;ACCESS_DENIED&#x60;, &#x60;CHAR_LIMIT&#x60;)..</param>
         /// <param name="fieldName">Dotted path to the offending field within the item (e.g. &#x60;content.rule_definition&#x60;) for inline highlighting. Absent when the failure is item-level rather than field-level..</param>
         /// <param name="message">Human-readable description of the failure..</param>
-        /// <param name="entityKey">Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importContext only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later .</param>
+        /// <param name="entityKey">Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importOntology only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later .</param>
         public ImportFailure(int? lineNumber = default, ReasonEnum? reason = default, string fieldName = default, string message = default, string entityKey = default)
         {
             this.LineNumber = lineNumber;
@@ -153,9 +153,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string Message { get; set; }
 
         /// <summary>
-        /// Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importContext only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later 
+        /// Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importOntology only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later 
         /// </summary>
-        /// <value>Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importContext only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later </value>
+        /// <value>Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importOntology only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later </value>
         [DataMember(Name = "entity_key", EmitDefaultValue = true)]
         public string EntityKey { get; set; }
 
