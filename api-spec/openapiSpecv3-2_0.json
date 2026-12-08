@@ -58440,6 +58440,478 @@
         },
         "description": "List of runtime parameters need to set during the session."
       },
+      "WebhookLiveboardScheduleEvent": {
+        "type": "object",
+        "description": "Event that ThoughtSpot sends to a webhook subscribed to `LIVEBOARD_SCHEDULE` each time a scheduled Liveboard runs. ThoughtSpot sends one event for each ThoughtSpot user on the schedule and one event for all external email recipients together.\n\nHow the event arrives depends on the webhook configuration and the run:\n- No storage destination, no files: the request body is this object, sent as `application/json`.\n- No storage destination, with files: a `multipart/form-data` request. The `payload` field holds this object as JSON, and each file is a part named after its extension: `pdf_files`, `csv_files`, `xlsx_files` or `other_files`.\n- Storage destination (AWS S3 or GCP GCS) configured: always a `multipart/form-data` request, even when the run has no files. The `payload` field holds this object and the `file_attachments` field holds a `WebhookLiveboardScheduleFileAttachments` object as JSON. The files are written to the bucket and are not in the request.\n\nIf signature verification is configured, the request has a header (default `X-Webhook-Signature`) with the value `sha256=<signature>,t=<timestamp>`. `signature` is the hex-encoded HMAC-SHA256, keyed with the webhook secret, of `<timestamp>.` followed by the raw request body.<br/>  <span class=\"since-beta-tag\">Version: 10.14.0.cl or later</span>",
+        "required": [
+          "eventId",
+          "timestamp",
+          "eventType",
+          "schemaVersion",
+          "source",
+          "actor",
+          "metadataObject",
+          "data"
+        ],
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "description": "Unique identifier of the event."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Time ThoughtSpot sent the event, as an RFC 3339 string in UTC."
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "LIVEBOARD_SCHEDULE"
+            ],
+            "description": "Type of the event. Always `LIVEBOARD_SCHEDULE` for this payload."
+          },
+          "schemaVersion": {
+            "type": "string",
+            "description": "Version of the payload format. Currently `1.0`."
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookEventSource"
+              }
+            ],
+            "description": "ThoughtSpot instance and Org that sent the event."
+          },
+          "actor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookEventActor"
+              }
+            ],
+            "description": "Who triggered the event. Always the system for schedules."
+          },
+          "metadataObject": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookEventMetadataObject"
+              }
+            ],
+            "description": "Liveboard the schedule exported."
+          },
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookLiveboardScheduleData"
+              }
+            ],
+            "description": "Details of the schedule run and its recipients."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookEventSource": {
+        "type": "object",
+        "description": "ThoughtSpot instance and Org that sent a webhook event.",
+        "required": [
+          "applicationName",
+          "instanceId",
+          "orgId"
+        ],
+        "properties": {
+          "applicationName": {
+            "type": "string",
+            "description": "Name of the sending application. Always `ThoughtSpot`."
+          },
+          "applicationUrl": {
+            "type": "string",
+            "description": "URL of the ThoughtSpot instance. Omitted when it is not known."
+          },
+          "instanceId": {
+            "type": "string",
+            "description": "Identifier of the ThoughtSpot instance that sent the event."
+          },
+          "orgId": {
+            "type": "string",
+            "description": "Identifier of the Org the event belongs to."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookEventActor": {
+        "type": "object",
+        "description": "Who or what triggered a webhook event.",
+        "required": [
+          "actorType"
+        ],
+        "properties": {
+          "actorType": {
+            "type": "string",
+            "enum": [
+              "SYSTEM"
+            ],
+            "description": "Type of actor. `SYSTEM` for events that ThoughtSpot triggers, such as schedules."
+          },
+          "id": {
+            "type": "string",
+            "description": "Identifier of the actor. Not sent for `SYSTEM` events."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the actor. Not sent for `SYSTEM` events."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address of the actor. Not sent for `SYSTEM` events."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookEventMetadataObject": {
+        "type": "object",
+        "description": "ThoughtSpot object that a webhook event is about.",
+        "required": [
+          "objectType",
+          "name",
+          "url"
+        ],
+        "properties": {
+          "objectType": {
+            "type": "string",
+            "enum": [
+              "LIVEBOARD"
+            ],
+            "description": "Type of the object. Always `LIVEBOARD` for Liveboard schedule events."
+          },
+          "id": {
+            "type": "string",
+            "description": "GUID of the object. Omitted when ThoughtSpot cannot determine it."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the object as shown in the notification."
+          },
+          "url": {
+            "type": "string",
+            "description": "Link to the object in ThoughtSpot."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookLiveboardScheduleData": {
+        "type": "object",
+        "description": "Details of a scheduled Liveboard run, sent in the `data` field of the event.",
+        "required": [
+          "scheduleDetails",
+          "recipients",
+          "aiHighlights",
+          "msgUniqueId",
+          "channelID",
+          "channelType",
+          "communicationType"
+        ],
+        "properties": {
+          "scheduleDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookLiveboardScheduleDetails"
+              }
+            ],
+            "description": "Schedule that ran and the settings of this run."
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookLiveboardScheduleRecipient"
+            },
+            "description": "Recipients this event is for."
+          },
+          "aiHighlights": {
+            "type": "string",
+            "description": "AI-generated highlights of the Liveboard, when AI highlights are enabled for the schedule. Otherwise an empty string."
+          },
+          "msgUniqueId": {
+            "type": "string",
+            "description": "Unique identifier of the message, for tracing and de-duplicating deliveries."
+          },
+          "channelID": {
+            "type": "string",
+            "description": "Identifier of the webhook configuration that received the event."
+          },
+          "channelType": {
+            "type": "string",
+            "description": "Delivery channel. Always `webhook`."
+          },
+          "communicationType": {
+            "type": "string",
+            "description": "Internal notification type. Always `LiveboardSchedules` for this event."
+          },
+          "viewInfo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookLiveboardScheduleViewInfo"
+              }
+            ],
+            "nullable": true,
+            "description": "Personalized view the schedule runs on. Usually not sent here; read `scheduleDetails.viewInfo` instead, which is always present."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookLiveboardScheduleDetails": {
+        "type": "object",
+        "description": "Schedule that ran and the settings of this run. Every field is always sent; text fields that have no value are empty strings.",
+        "required": [
+          "scheduleId",
+          "name",
+          "description",
+          "authorId",
+          "creationTime",
+          "runId",
+          "fileFormat",
+          "status",
+          "userIds",
+          "groupIds",
+          "emailIds",
+          "exportRequest",
+          "viewInfo"
+        ],
+        "properties": {
+          "scheduleId": {
+            "type": "string",
+            "description": "GUID of the schedule."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the schedule."
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the schedule, or an empty string."
+          },
+          "authorId": {
+            "type": "string",
+            "description": "GUID of the user who created the schedule."
+          },
+          "creationTime": {
+            "type": "string",
+            "description": "When the schedule was created, as an RFC 3339 string in UTC. Empty when not known."
+          },
+          "runId": {
+            "type": "string",
+            "description": "Identifier of this run of the schedule."
+          },
+          "fileFormat": {
+            "type": "string",
+            "description": "Format of the exported files as set on the schedule, such as `pdf`, `csv` or `xlsx`."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of the schedule. Currently always `SCHEDULED`."
+          },
+          "userIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "GUIDs of the users the schedule sends to."
+          },
+          "groupIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "GUIDs of the groups the schedule sends to."
+          },
+          "emailIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses added to the schedule as recipients."
+          },
+          "exportRequest": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookLiveboardScheduleExportRequest"
+              }
+            ],
+            "nullable": true,
+            "description": "Export settings used to produce the files, or `null` when not available."
+          },
+          "viewInfo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookLiveboardScheduleViewInfo"
+              }
+            ],
+            "nullable": true,
+            "description": "Personalized view the schedule runs on, or `null` for the default view."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookLiveboardScheduleExportRequest": {
+        "type": "object",
+        "description": "Export settings of the schedule. Only the top-level fields are typed: the nested parameter objects follow ThoughtSpot export options and can gain fields between releases.",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "description": "Type of object exported. `LIVEBOARD` for Liveboard schedules."
+          },
+          "request_type": {
+            "type": "string",
+            "description": "Type of export request. `SCHEDULE` for scheduled exports."
+          },
+          "output_type": {
+            "type": "string",
+            "description": "Format of the exported files, such as `PDF`, `CSV` or `XLSX`. More values may be added as ThoughtSpot supports more export formats."
+          },
+          "pdf_params": {
+            "type": "object",
+            "description": "PDF options, such as `orientation` and `page_size`. Sent for PDF exports."
+          },
+          "liveboard_params": {
+            "type": "object",
+            "description": "Liveboard options, such as `layout_type`, `liveboard_viz_selection` and `print_document_params`."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookLiveboardScheduleViewInfo": {
+        "type": "object",
+        "description": "Personalized view of a Liveboard.",
+        "required": [
+          "viewId",
+          "viewName"
+        ],
+        "properties": {
+          "viewId": {
+            "type": "string",
+            "description": "GUID of the personalized view."
+          },
+          "viewName": {
+            "type": "string",
+            "description": "Name of the personalized view."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookLiveboardScheduleRecipient": {
+        "type": "object",
+        "description": "Recipient of a scheduled Liveboard event.",
+        "required": [
+          "type",
+          "email",
+          "locale"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "USER",
+              "EXTERNAL_EMAIL"
+            ],
+            "description": "Kind of recipient: `USER` for a ThoughtSpot user, `EXTERNAL_EMAIL` for an email address that is not a ThoughtSpot user."
+          },
+          "id": {
+            "type": "string",
+            "description": "GUID of the ThoughtSpot user. Sent only when `type` is `USER`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name of the recipient. Sent only when known."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address of the recipient."
+          },
+          "locale": {
+            "type": "string",
+            "description": "Locale of the recipient, such as `en_US`. May be an empty string."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookLiveboardScheduleFileAttachments": {
+        "type": "object",
+        "description": "Where ThoughtSpot stored the files of a Liveboard schedule run, sent as JSON in the `file_attachments` field of the request when the webhook has a storage destination. If some files fail to upload, the event is still sent: check `uploadStatus` on each file.<br/>  <span class=\"since-beta-tag\">Version: 26.3.0.cl or later</span>",
+        "required": [
+          "files"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookLiveboardScheduleStoredFile"
+            },
+            "description": "One entry per file. Empty when the run has no files or the storage destination could not be used."
+          },
+          "error": {
+            "type": "string",
+            "description": "Sent when every upload failed or the storage destination could not be used."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
+      "WebhookLiveboardScheduleStoredFile": {
+        "type": "object",
+        "description": "A file of a Liveboard schedule run and where it was stored.",
+        "required": [
+          "filename",
+          "contentType",
+          "size",
+          "provider",
+          "uploadStatus",
+          "uploadedAt"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "Name of the file."
+          },
+          "contentType": {
+            "type": "string",
+            "description": "MIME type of the file, such as `application/pdf`."
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Size of the file in bytes."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Storage provider of the destination. Currently `AWS_S3` or `GCP_GCS`; more values may be added as ThoughtSpot supports more storage providers."
+          },
+          "bucketName": {
+            "type": "string",
+            "description": "Bucket the file was written to. Sent only for successful uploads."
+          },
+          "region": {
+            "type": "string",
+            "description": "AWS region of the bucket. Sent only for successful AWS S3 uploads."
+          },
+          "objectKey": {
+            "type": "string",
+            "description": "Object key of the file in the bucket. Sent only for successful uploads."
+          },
+          "uploadStatus": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "FAILED"
+            ],
+            "description": "Whether the file was uploaded."
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Why the upload failed. Sent only when `uploadStatus` is `FAILED`."
+          },
+          "uploadedAt": {
+            "type": "string",
+            "description": "When the file was uploaded, as an RFC 3339 string in UTC. For failed uploads this is `0001-01-01T00:00:00Z`."
+          }
+        },
+        "x-thoughtspot-outbound-payload": true
+      },
       "CreateAnalystRequest": {
         "type": "object",
         "properties": {
