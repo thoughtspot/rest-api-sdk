@@ -113,13 +113,3 @@ body {
 html[data-rest-api-playground-ready] body {
     opacity: 1;
 }
-
-/* X-Org-Selector is optional, but OpenAPI marks every scheme in a security
-   requirement as required. Hide the REQUIRED badges and the empty-field error
-   for the orgSelector scheme only. */
-fieldset:has(> .rjsf-element-properties > .rjsf-field-string input[aria-label="X-Org-Selector"])
-    > .rjsf-object-header .rjsf-element-required,
-.rjsf-field-string:has(input[aria-label="X-Org-Selector"]) .rjsf-element-required,
-.rjsf-field-string:has(input[aria-label="X-Org-Selector"]) .rjsf-error-detail {
-    display: none !important;
-}
