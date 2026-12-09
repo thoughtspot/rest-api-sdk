@@ -49144,7 +49144,8 @@
               "enum": [
                 "SAGE_INDEXING",
                 "ROW_COUNT_STATS",
-                "SCHEDULED_LIVEBOARDS"
+                "SCHEDULED_LIVEBOARDS",
+                "SPOTTER"
               ]
             },
             "nullable": true
@@ -59639,12 +59640,11 @@
             ]
           },
           "reset_option": {
-            "description": "<div><span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span><span class=\"since-beta-tag\">Beta</span></div>\n\nThe attributes to clear when `persist_option` is `RESET`. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the groups, filter rules, parameters and `variable_values`. If empty, all of them except `variable_values` are cleared. `FILTER_RULES` and `PARAMETERS` are deprecated.",
+            "description": "<div><span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span><span class=\"since-beta-tag\">Beta</span></div>\n\nThe attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.",
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
-                "FILTER_RULES",
                 "PARAMETERS",
                 "GROUPS",
                 "VARIABLE_VALUES",
@@ -60157,14 +60157,15 @@
             }
           },
           "policy_processes": {
-            "description": "Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.",
+            "description": "Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.",
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
                 "SAGE_INDEXING",
                 "ROW_COUNT_STATS",
-                "SCHEDULED_LIVEBOARDS"
+                "SCHEDULED_LIVEBOARDS",
+                "SPOTTER"
               ]
             }
           }
@@ -60259,14 +60260,15 @@
             }
           },
           "policy_processes": {
-            "description": "Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.",
+            "description": "Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.",
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
                 "SAGE_INDEXING",
                 "ROW_COUNT_STATS",
-                "SCHEDULED_LIVEBOARDS"
+                "SCHEDULED_LIVEBOARDS",
+                "SPOTTER"
               ]
             }
           },
