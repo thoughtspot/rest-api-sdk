@@ -260,6 +260,14 @@
         "26.12.0.cl"
       ],
       "description": "Roles for version 26.12.0.cl"
+    },
+    {
+      "name": "27.2.0.cl",
+      "id": "27.2.0.cl",
+      "tags": [
+        "27.2.0.cl"
+      ],
+      "description": "Roles for version 27.2.0.cl"
     }
   ],
   "tags": [],
@@ -32022,6 +32030,794 @@
             "orgSelector": []
           }
         ]
+      }
+    },
+    "/api/rest/2.0/ai/benchmark/runs/{run_identifier}/status": {
+      "get": {
+        "operationId": "getBenchmarkRunStatus",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\nGets the progress of a Spotter Benchmark run: its state, how many of its questions are in each stage, and the scores so far. Use it to poll a run started with `createBenchmarkRun` until it finishes, or to show its progress in your own tooling.\n\nRequires the `ADMINISTRATION` privilege, and Spotter Benchmark enabled on the cluster.\n\n#### Usage guidelines\n\n- `run_identifier` *(path parameter)*: the ID of the run, as returned by `createBenchmarkRun`.\n\nA run has finished when `status` is `COMPLETED`, `COMPLETED_WITH_ERRORS` or `CANCELLED`. Poll no more often than every few seconds.\n\nThe response contains:\n\n- `status`, and `stall_reason` when a `RUNNING` run is waiting, for example on the cluster's daily question allowance. The run continues on its own once the condition clears.\n- Question counts by stage: `pending_count`, `running_count`, `completed_count`, `failed_count` and `cancelled_count`, which add up to `total_count`.\n- Scores: `scored_count`, `passed_count`, `pass_rate` and `average_score`. `pass_rate` and `average_score` are empty until a question is scored.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `run_identifier` is not a run ID (UUID). |\n| 401  | Unauthorized — the bearer token or session is missing, expired, or invalid. |\n| 403  | Forbidden — the caller does not have the `ADMINISTRATION` privilege, or Spotter Benchmark is not enabled on the cluster. |\n| 404  | Not found — no run with this ID exists in the Org. |\n\n> ###### Note:\n>\n> - This endpoint is in Beta. Contact ThoughtSpot Support to enable Spotter Benchmark on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "AI Management",
+          "27.2.0.cl"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique identifier of the run, as returned by createBenchmarkRun."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Common successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRunStatusResponse"
+                },
+                "examples": {
+                  "example_1": {
+                    "summary": "A run partway through",
+                    "value": {
+                      "run_identifier": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+                      "status": "RUNNING",
+                      "stall_reason": null,
+                      "total_count": 120,
+                      "pending_count": 70,
+                      "running_count": 4,
+                      "completed_count": 45,
+                      "failed_count": 1,
+                      "cancelled_count": 0,
+                      "scored_count": 43,
+                      "passed_count": 38,
+                      "pass_rate": 0.8837,
+                      "average_score": 0.8612
+                    }
+                  },
+                  "example_2": {
+                    "summary": "A running run waiting on the cluster's daily question allowance",
+                    "value": {
+                      "run_identifier": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+                      "status": "RUNNING",
+                      "stall_reason": "DAILY_CAP_EXHAUSTED",
+                      "total_count": 120,
+                      "pending_count": 20,
+                      "running_count": 0,
+                      "completed_count": 100,
+                      "failed_count": 0,
+                      "cancelled_count": 0,
+                      "scored_count": 97,
+                      "passed_count": 85,
+                      "pass_rate": 0.8763,
+                      "average_score": 0.854
+                    }
+                  },
+                  "example_3": {
+                    "summary": "A finished run",
+                    "value": {
+                      "run_identifier": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+                      "status": "COMPLETED_WITH_ERRORS",
+                      "stall_reason": null,
+                      "total_count": 120,
+                      "pending_count": 0,
+                      "running_count": 0,
+                      "completed_count": 118,
+                      "failed_count": 2,
+                      "cancelled_count": 0,
+                      "scored_count": 115,
+                      "passed_count": 101,
+                      "pass_rate": 0.8783,
+                      "average_score": 0.8571
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Common error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRunStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rest/2.0/ai/benchmark/questions/import": {
+      "post": {
+        "operationId": "importBenchmarkQuestions",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\nImports Spotter Benchmark questions from a CSV file. Each question pairs a natural-language question on a model with its expected answer, which runs created with `createBenchmarkRun` score Spotter's answers against.\n\nRequires the `ADMINISTRATION` privilege, and Spotter Benchmark enabled on the cluster. The questions are created in the Org of the bearer token or session.\n\n#### Usage guidelines\n\n- Send the request as `multipart/form-data`, with the CSV file in `questions_file`.\n- The file must have a header row. Each data row creates one question.\n- Requests must include a `Content-Length` header; a request without one is rejected with a `411` error. Files of up to **25 MB** are supported; a larger request is rejected with a `413` error.\n\n#### CSV columns\n\n| Column | Required | Description |\n|--------|----------|-------------|\n| `data_model` | Yes | Name of the model the question is asked on. Matched case-insensitively against the models the caller can access. |\n| `question` | Yes | The question, as a user would ask Spotter. |\n| `type` | Yes | `text` if `expected_output` is the expected answer in words, or `sql` if it is the SQL that returns the expected answer. |\n| `expected_output` | Yes | The expected answer, or its SQL. |\n| `tags` | No | Tags, separated by commas or semicolons. They are stored in uppercase. |\n| `note` | No | Guidance for scoring the answer, for example which details must match. |\n\nA file exported with `exportBenchmarkQuestions` has these columns and can be imported as is, for example to copy questions to another Org or cluster.\n\nThe import creates every question or none: if any row is invalid, no question is created, and the error names the first invalid row.\n\nThe response lists the identifiers of the new questions, in file order. Pass them to `createBenchmarkRun` as `question_identifiers` to run just these questions.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `questions_file` is missing, empty, or not UTF-8 text. |\n| 401  | Unauthorized — the bearer token or session is missing, expired, or invalid. |\n| 403  | Forbidden — the caller does not have the `ADMINISTRATION` privilege, or Spotter Benchmark is not enabled on the cluster. |\n| 411  | Length required — the request has no `Content-Length` header. |\n| 413  | Payload too large — the file is over 25 MB. |\n| 422  | Unprocessable — a row is missing a required column, its `type` is not `text` or `sql`, or its model doesn't exist or isn't accessible. |\n\n> ###### Note:\n>\n> - This endpoint is in Beta. Contact ThoughtSpot Support to enable Spotter Benchmark on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "AI Management",
+          "27.2.0.cl"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "questions_file": {
+                    "description": "CSV file of benchmark questions, one per row, with a header row. Required\ncolumns: `data_model`, `question`, `type` and `expected_output`.\nOptional: `tags` and `note`. Max file size: 25 MB.",
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "questions_file"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Common successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkQuestionImportResponse"
+                },
+                "examples": {
+                  "example_1": {
+                    "summary": "Two questions created from a two-row file",
+                    "value": {
+                      "imported_count": 2,
+                      "question_identifiers": [
+                        "0b6c4e1a-2f3d-4c5b-9a8e-7d6c5b4a3f2e",
+                        "1c7d5f2b-3a4e-4d6c-8b9f-8e7d6c5b4a3f"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Common error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkQuestionImportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rest/2.0/ai/benchmark/questions/export": {
+      "post": {
+        "operationId": "exportBenchmarkQuestions",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\nExports Spotter Benchmark questions as a CSV file, in the format `importBenchmarkQuestions` accepts. Use it to back up questions, edit them in a spreadsheet, or copy them to another Org or cluster.\n\nRequires the `ADMINISTRATION` privilege, and Spotter Benchmark enabled on the cluster. Exports the questions of the Org of the bearer token or session.\n\n#### Usage guidelines\n\n- `model_identifiers`: optional. Exports only questions on any of these models (GUIDs).\n- `tags`: optional. Exports only questions that carry all of these tags. Tags are case-sensitive, and the import stores them in uppercase.\n- With neither, every question in the Org is exported, newest first.\n\nThe file has a header row and the columns `data_model`, `question`, `type`, `expected_output`, `tags` and `note`; see `importBenchmarkQuestions` for what each holds. A cell that starts with `=`, `+`, `-` or `@` is prefixed with `'`, so spreadsheets don't run it as a formula. The import removes the prefix.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `model_identifiers` or `tags` is not a list of non-blank strings. |\n| 401  | Unauthorized — the bearer token or session is missing, expired, or invalid. |\n| 403  | Forbidden — the caller does not have the `ADMINISTRATION` privilege, or Spotter Benchmark is not enabled on the cluster. |\n\n> ###### Note:\n>\n> - This endpoint is in Beta. Contact ThoughtSpot Support to enable Spotter Benchmark on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "AI Management",
+          "27.2.0.cl"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportBenchmarkQuestionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Common successful response",
+            "content": {
+              "text/csv": {}
+            }
+          },
+          "400": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rest/2.0/ai/benchmark/runs/create": {
+      "post": {
+        "operationId": "createBenchmarkRun",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\nStarts a Spotter Benchmark run: Spotter answers a set of benchmark questions, and each answer is scored against the question's expected answer. Use it to measure Spotter's accuracy on your data, for example after changing a model or its ontology, or on a schedule to catch regressions.\n\nRequires the `ADMINISTRATION` privilege, and Spotter Benchmark enabled on the cluster. Runs and questions belong to the Org of the bearer token or session.\n\n#### Usage guidelines\n\n- `name`: required, and must not match another run in the Org.\n- `description`: optional.\n\nSelect the questions in one of two ways:\n\n- `question_identifiers`: the IDs of specific questions.\n- `model_identifiers` and `tags`: every question on any of the given models (GUIDs) that also carries all of the given tags. Pass either filter or both.\n\nPassing `question_identifiers` together with a filter returns a `422`. With neither, the run covers every benchmark question in the Org.\n\nThe run starts in the background. The response is the new run, usually in the `PENDING` state. Pass its `run_identifier` to `getBenchmarkRunStatus` to follow its progress, and to `pauseBenchmarkRun`, `resumeBenchmarkRun` or `stopBenchmarkRun` to control it.\n\nThe run asks Spotter with the caller's credentials. If they expire before the run finishes, the run pauses with `paused_reason` `SESSION_EXPIRED`; resume it with `resumeBenchmarkRun` and a valid token.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 401  | Unauthorized — the bearer token or session is missing, expired, or invalid. |\n| 403  | Forbidden — the caller does not have the `ADMINISTRATION` privilege, or Spotter Benchmark is not enabled on the cluster. |\n| 422  | Unprocessable — both `question_identifiers` and a filter were passed, the name is blank or already used, no question matched, or a question doesn't exist. |\n| 503  | Service unavailable — the cluster's Spotter settings couldn't be read. Retry later. |\n\n> ###### Note:\n>\n> - This endpoint is in Beta. Contact ThoughtSpot Support to enable Spotter Benchmark on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "AI Management",
+          "27.2.0.cl"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBenchmarkRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Common successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRun"
+                },
+                "examples": {
+                  "example_1": {
+                    "summary": "The new run, waiting to start",
+                    "value": {
+                      "run_identifier": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+                      "name": "Nightly regression",
+                      "description": "Sales model after the December ontology update",
+                      "status": "PENDING",
+                      "paused_reason": null,
+                      "created_at": "2026-12-07T10:00:00Z",
+                      "updated_at": "2026-12-07T10:00:00Z",
+                      "started_at": null,
+                      "completed_at": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Common error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rest/2.0/ai/benchmark/runs/{run_identifier}/pause": {
+      "post": {
+        "operationId": "pauseBenchmarkRun",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\nPauses a Spotter Benchmark run that is `PENDING` or `RUNNING`. No new questions are sent to Spotter until the run is resumed with `resumeBenchmarkRun`. Use it to free capacity for another run, or to hold a run while you fix a model.\n\nRequires the `ADMINISTRATION` privilege, and Spotter Benchmark enabled on the cluster.\n\n#### Usage guidelines\n\n- `run_identifier` *(path parameter)*: the ID of the run, as returned by `createBenchmarkRun`.\n\nThe response is the run, with `status` `PAUSED` and `paused_reason` `USER_PAUSED`. To end a run for good instead, use `stopBenchmarkRun`.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `run_identifier` is not a run ID (UUID). |\n| 401  | Unauthorized — the bearer token or session is missing, expired, or invalid. |\n| 403  | Forbidden — the caller does not have the `ADMINISTRATION` privilege, or Spotter Benchmark is not enabled on the cluster. |\n| 404  | Not found — no run with this ID exists in the Org. |\n| 422  | Unprocessable — the run is not `PENDING` or `RUNNING`. |\n\n> ###### Note:\n>\n> - This endpoint is in Beta. Contact ThoughtSpot Support to enable Spotter Benchmark on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "AI Management",
+          "27.2.0.cl"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique identifier of the run to pause."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Common successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRun"
+                },
+                "examples": {
+                  "example_1": {
+                    "summary": "The paused run",
+                    "value": {
+                      "run_identifier": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+                      "name": "Nightly regression",
+                      "description": "Sales model after the December ontology update",
+                      "status": "PAUSED",
+                      "paused_reason": "USER_PAUSED",
+                      "created_at": "2026-12-07T10:00:00Z",
+                      "updated_at": "2026-12-07T10:15:42Z",
+                      "started_at": "2026-12-07T10:00:04Z",
+                      "completed_at": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Common error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rest/2.0/ai/benchmark/runs/{run_identifier}/results/export": {
+      "post": {
+        "operationId": "exportBenchmarkRunResults",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\nExports the results of a Spotter Benchmark run as a CSV file, one row per question: Spotter's answer, its score and why it was scored that way. Use it to review failures, or to keep a record of a run.\n\nRequires the `ADMINISTRATION` privilege, and Spotter Benchmark enabled on the cluster. The run must belong to the Org of the bearer token or session.\n\n#### Usage guidelines\n\n- `run_identifier`: the run, as returned by `createBenchmarkRun`.\n- `result`: optional. Exports only the questions with this result, for example `FAILED`. With none, every question of the run is exported.\n\nA run can be exported at any time; questions not yet scored have the status `Pending` or `Running`.\n\nThe file has a header row and these columns:\n\n| Column | Description |\n|--------|-------------|\n| `Query` | The question. |\n| `Expected Output` | The expected answer, or its SQL. |\n| `Output` | Spotter's answer. |\n| `Evaluator Reasoning` | Why the answer got its score. |\n| `Score` | The score. |\n| `Latency (ms)` | How long Spotter took to answer. |\n| `Status` | `Passed`, `Failed`, `Error`, `Pending`, `Running` or `Cancelled`. |\n| `Spotter Conversation Link` | Link to Spotter's conversation for the question. |\n\nA cell that starts with `=`, `+`, `-` or `@` is prefixed with `'`, so spreadsheets don't run it as a formula.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `run_identifier` is not a run ID (UUID), or `result` is not a valid value. |\n| 401  | Unauthorized — the bearer token or session is missing, expired, or invalid. |\n| 403  | Forbidden — the caller does not have the `ADMINISTRATION` privilege, or Spotter Benchmark is not enabled on the cluster. |\n| 404  | Not found — no run with this identifier exists in the Org. |\n\n> ###### Note:\n>\n> - This endpoint is in Beta. Contact ThoughtSpot Support to enable Spotter Benchmark on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "AI Management",
+          "27.2.0.cl"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportBenchmarkRunResultsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique identifier of the run, as returned by createBenchmarkRun."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Common successful response",
+            "content": {
+              "text/csv": {}
+            }
+          },
+          "400": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rest/2.0/ai/benchmark/runs/{run_identifier}/stop": {
+      "post": {
+        "operationId": "stopBenchmarkRun",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\nStops a Spotter Benchmark run for good. Questions not yet answered are cancelled, and results scored before the stop are kept. Use it to end a run started with the wrong questions, or one you no longer need.\n\nRequires the `ADMINISTRATION` privilege, and Spotter Benchmark enabled on the cluster.\n\n#### Usage guidelines\n\n- `run_identifier` *(path parameter)*: the ID of the run, as returned by `createBenchmarkRun`.\n\nThe response is the run, with `status` `CANCELLED`. A stopped run can't be resumed; to pause a run and continue it later, use `pauseBenchmarkRun`.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `run_identifier` is not a run ID (UUID). |\n| 401  | Unauthorized — the bearer token or session is missing, expired, or invalid. |\n| 403  | Forbidden — the caller does not have the `ADMINISTRATION` privilege, or Spotter Benchmark is not enabled on the cluster. |\n| 404  | Not found — no run with this ID exists in the Org. |\n| 422  | Unprocessable — the run has already finished or been stopped. |\n\n> ###### Note:\n>\n> - This endpoint is in Beta. Contact ThoughtSpot Support to enable Spotter Benchmark on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "AI Management",
+          "27.2.0.cl"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique identifier of the run to stop."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Common successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRun"
+                },
+                "examples": {
+                  "example_1": {
+                    "summary": "The stopped run, with the results scored before the stop kept",
+                    "value": {
+                      "run_identifier": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+                      "name": "Nightly regression",
+                      "description": "Sales model after the December ontology update",
+                      "status": "CANCELLED",
+                      "paused_reason": null,
+                      "created_at": "2026-12-07T10:00:00Z",
+                      "updated_at": "2026-12-07T10:20:31Z",
+                      "started_at": "2026-12-07T10:00:04Z",
+                      "completed_at": "2026-12-07T10:20:31Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Common error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rest/2.0/ai/benchmark/runs/{run_identifier}/resume": {
+      "post": {
+        "operationId": "resumeBenchmarkRun",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>\n\nResumes a paused Spotter Benchmark run, which continues with the questions it hasn't answered yet. Use it after `pauseBenchmarkRun`, or when a run paused because the credentials it uses to ask Spotter expired.\n\nRequires the `ADMINISTRATION` privilege, and Spotter Benchmark enabled on the cluster.\n\n#### Usage guidelines\n\n- `run_identifier` *(path parameter)*: the ID of the run, as returned by `createBenchmarkRun`.\n\nWhen the run is paused with `paused_reason` `SESSION_EXPIRED`, it continues with the credentials of this request, so send a valid bearer token for the same Org.\n\nThe response is the run, with `status` `RUNNING`.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `run_identifier` is not a run ID (UUID). |\n| 401  | Unauthorized — the bearer token or session is missing, expired, or invalid. |\n| 403  | Forbidden — the caller does not have the `ADMINISTRATION` privilege, or Spotter Benchmark is not enabled on the cluster. |\n| 404  | Not found — no run with this ID exists in the Org. |\n| 422  | Unprocessable — the run is not `PAUSED`. |\n\n> ###### Note:\n>\n> - This endpoint is in Beta. Contact ThoughtSpot Support to enable Spotter Benchmark on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "AI Management",
+          "27.2.0.cl"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique identifier of the paused run to resume."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Common successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRun"
+                },
+                "examples": {
+                  "example_1": {
+                    "summary": "The resumed run",
+                    "value": {
+                      "run_identifier": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+                      "name": "Nightly regression",
+                      "description": "Sales model after the December ontology update",
+                      "status": "RUNNING",
+                      "paused_reason": null,
+                      "created_at": "2026-12-07T10:00:00Z",
+                      "updated_at": "2026-12-07T10:40:12Z",
+                      "started_at": "2026-12-07T10:00:04Z",
+                      "completed_at": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Common error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -69567,6 +70363,263 @@
               "owner_guid": "4e5f6a7b-8c9d-4e0f-9a1b-2c3d4e5f6a7b",
               "description": "",
               "name": "Sales Table"
+            }
+          }
+        }
+      },
+      "BenchmarkRunStatusResponse": {
+        "type": "object",
+        "required": [
+          "run_identifier",
+          "status",
+          "total_count",
+          "pending_count",
+          "running_count",
+          "completed_count",
+          "failed_count",
+          "cancelled_count",
+          "scored_count",
+          "passed_count"
+        ],
+        "properties": {
+          "run_identifier": {
+            "type": "string",
+            "description": "Unique identifier of the run."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "RUNNING",
+              "PAUSED",
+              "COMPLETED",
+              "COMPLETED_WITH_ERRORS",
+              "CANCELLED"
+            ],
+            "description": "Lifecycle state of the run."
+          },
+          "stall_reason": {
+            "type": "string",
+            "enum": [
+              "DAILY_CAP_EXHAUSTED",
+              "TENANT_CAP_REACHED",
+              "AWAITING_SLOT",
+              "BACKOFF_WAIT"
+            ],
+            "description": "Why a `RUNNING` run is not making progress. Empty when it is progressing\nor not running.",
+            "nullable": true
+          },
+          "total_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of questions in the run."
+          },
+          "pending_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of questions waiting to be sent to Spotter, including those\nwaiting for a retry."
+          },
+          "running_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of questions being answered by Spotter or scored right now."
+          },
+          "completed_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of questions that finished: scored, or answered in a way that\ncan't be scored, such as Spotter returning no answer."
+          },
+          "failed_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of questions that failed after every retry."
+          },
+          "cancelled_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of questions not run because the run was stopped."
+          },
+          "scored_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of questions whose answer was scored against the expected answer."
+          },
+          "passed_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of scored questions that passed."
+          },
+          "pass_rate": {
+            "type": "number",
+            "format": "float",
+            "description": "`passed_count` divided by `scored_count`, from 0 to 1. Empty until a\nquestion is scored.",
+            "nullable": true
+          },
+          "average_score": {
+            "type": "number",
+            "format": "float",
+            "description": "Average score of the scored questions, from 0 to 1. Empty until a\nquestion is scored.",
+            "nullable": true
+          }
+        },
+        "description": "Progress of a Spotter Benchmark run: its state, how many of its questions\nare in each stage, and the scores so far."
+      },
+      "ExportBenchmarkRunResultsRequest": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "description": "Exports only the questions with this result. Omit it to export every\nquestion of the run.",
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "ERROR",
+              "PENDING",
+              "RUNNING",
+              "CANCELLED"
+            ]
+          }
+        }
+      },
+      "BenchmarkQuestionImportResponse": {
+        "type": "object",
+        "required": [
+          "imported_count",
+          "question_identifiers"
+        ],
+        "properties": {
+          "imported_count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of questions created, one per data row of the file."
+          },
+          "question_identifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Unique identifiers of the created questions, in the order of the rows in\nthe file. Pass them to createBenchmarkRun as `question_identifiers`."
+          }
+        },
+        "description": "The questions created by importBenchmarkQuestions."
+      },
+      "BenchmarkRun": {
+        "type": "object",
+        "required": [
+          "run_identifier",
+          "name",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "run_identifier": {
+            "type": "string",
+            "description": "Unique identifier of the run. Pass it to getBenchmarkRunStatus,\npauseBenchmarkRun, resumeBenchmarkRun and stopBenchmarkRun."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the run."
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the run, if one was given.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "RUNNING",
+              "PAUSED",
+              "COMPLETED",
+              "COMPLETED_WITH_ERRORS",
+              "CANCELLED"
+            ],
+            "description": "Lifecycle state of the run."
+          },
+          "paused_reason": {
+            "type": "string",
+            "enum": [
+              "USER_PAUSED",
+              "SESSION_EXPIRED"
+            ],
+            "description": "Why the run is paused. Set only when `status` is `PAUSED`.",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the run was created, in ISO 8601 format."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the run last changed, in ISO 8601 format."
+          },
+          "started_at": {
+            "type": "string",
+            "description": "When the first question was sent to Spotter, in ISO 8601 format. Empty\nuntil the run starts.",
+            "nullable": true
+          },
+          "completed_at": {
+            "type": "string",
+            "description": "When the run finished or was stopped, in ISO 8601 format. Empty until\nthen.",
+            "nullable": true
+          }
+        },
+        "description": "A Spotter Benchmark run: one pass of a set of benchmark questions through\nSpotter, with each answer scored against the question's expected answer."
+      },
+      "CreateBenchmarkRunRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Name of the run, shown on the Benchmark page. Must not be blank.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Optional description of the run, for example what changed since the\nprevious run.",
+            "type": "string"
+          },
+          "question_identifiers": {
+            "description": "IDs of the benchmark questions to run. Use either this or the\n`model_identifiers` and `tags` filters, not both. With neither, the run\ncovers every benchmark question in the Org.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "model_identifiers": {
+            "description": "Runs the questions on any of these models. GUIDs of models. Combine\nwith `tags` to narrow the selection further. Passing both this and\n`question_identifiers` is rejected.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "description": "Runs the questions that carry every one of these tags. Combine with\n`model_identifiers` to narrow the selection further. Passing both this\nand `question_identifiers` is rejected.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "ExportBenchmarkQuestionsRequest": {
+        "type": "object",
+        "properties": {
+          "model_identifiers": {
+            "description": "GUIDs of models. Exports only questions on any of these models.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "description": "Tags. Exports only questions that carry all of these tags.",
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }
