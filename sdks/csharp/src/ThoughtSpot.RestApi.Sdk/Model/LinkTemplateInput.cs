@@ -107,7 +107,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// Initializes a new instance of the <see cref="LinkTemplateInput" /> class.
         /// </summary>
         /// <param name="type">The link type this entry applies to. (required).</param>
-        /// <param name="value">URL template to set, including the placeholders this type requires. Required under REPLACE; supplying it with RESET is rejected..</param>
+        /// <param name="value">URL template to set, including the placeholders this type requires. Must be an absolute http or https URL. Required under REPLACE; supplying it with RESET is rejected..</param>
         public LinkTemplateInput(TypeEnum type = default, string value = default)
         {
             this.Type = type;
@@ -116,9 +116,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         }
 
         /// <summary>
-        /// URL template to set, including the placeholders this type requires. Required under REPLACE; supplying it with RESET is rejected.
+        /// URL template to set, including the placeholders this type requires. Must be an absolute http or https URL. Required under REPLACE; supplying it with RESET is rejected.
         /// </summary>
-        /// <value>URL template to set, including the placeholders this type requires. Required under REPLACE; supplying it with RESET is rejected.</value>
+        /// <value>URL template to set, including the placeholders this type requires. Must be an absolute http or https URL. Required under REPLACE; supplying it with RESET is rejected.</value>
         [DataMember(Name = "value", EmitDefaultValue = true)]
         public string Value { get; set; }
 

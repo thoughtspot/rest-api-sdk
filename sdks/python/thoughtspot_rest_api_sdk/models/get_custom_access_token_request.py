@@ -38,7 +38,7 @@ class GetCustomAccessTokenRequest(BaseModel):
     org_identifier: Optional[StrictStr] = Field(default=None, description="ID or name of the Org context to log in to. If the Org ID or name is not specified but a secret key is provided, the user will be logged into the Org associated with the secret key. If neither the Org ID/name nor the secret key is provided, the user will be logged into the Org context from their previous login session.")
     scope: Optional[TokenScopeInput] = Field(default=None, description="The set of Orgs this token is authorized to operate in, recorded at issuance. Only applicable to a Tenant Administrator. Only SPECIFIC_ORGS is supported for a custom (ABAC) token -- it authorizes the token for the Orgs listed in org_identifiers. Each subsequent request selects one Org from this set using the `X-Org-Selector` header.   Version: 26.10.0.cl or later ")
     persist_option: StrictStr = Field(description="Indicates whether the specified attributes should be persisted or not. RESET and NONE are not applicable if you are setting variable_values.")
-    reset_option: Optional[List[StrictStr]] = Field(default=None, description="<div>Beta </div>  The attributes to clear when `persist_option` is `RESET`. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the groups, filter rules, parameters and `variable_values`. If empty, all of them except `variable_values` are cleared. `FILTER_RULES` and `PARAMETERS` are deprecated.")
+    reset_option: Optional[List[StrictStr]] = Field(default=None, description="<div>Beta </div>  The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.")
     filter_rules: Optional[List[FilterRules]] = Field(default=None, description="Filter rules.")
     parameter_values: Optional[List[ParameterValues]] = Field(default=None, description="Allows developers to assign parameter values for existing parameters to a user at login. Note: Using parameter values for row level security use cases will ultimately be deprecated. Developers can still pass data security values via the Custom Access token via the variable_values field and create RLS rules based on custom variables. Please refer to the [ABAC via RLS documentation](https://developers.thoughtspot.com/docs/abac-user-parameters) for more details.")
     variable_values: Optional[List[VariableValues]] = Field(default=None, description="List of variable values where `name` references an existing formula variable and `values` is any value from the corresponding column.    Version: 10.14.0.cl or later ")
@@ -64,8 +64,8 @@ class GetCustomAccessTokenRequest(BaseModel):
             return value
 
         for i in value:
-            if i not in set(['FILTER_RULES', 'PARAMETERS', 'GROUPS', 'VARIABLE_VALUES', 'ALL']):
-                raise ValueError("each list item must be one of ('FILTER_RULES', 'PARAMETERS', 'GROUPS', 'VARIABLE_VALUES', 'ALL')")
+            if i not in set(['PARAMETERS', 'GROUPS', 'VARIABLE_VALUES', 'ALL']):
+                raise ValueError("each list item must be one of ('PARAMETERS', 'GROUPS', 'VARIABLE_VALUES', 'ALL')")
         return value
 
     model_config = ConfigDict(

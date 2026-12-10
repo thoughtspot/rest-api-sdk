@@ -48,7 +48,7 @@ export class GetCustomAccessTokenRequest {
     */
     'persist_option': GetCustomAccessTokenRequestPersistOptionEnum;
     /**
-    * <div>Beta </div>  The attributes to clear when `persist_option` is `RESET`. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user\'s `variable_values` in the Org. `ALL` clears the groups, filter rules, parameters and `variable_values`. If empty, all of them except `variable_values` are cleared. `FILTER_RULES` and `PARAMETERS` are deprecated.
+    * <div>Beta </div>  The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user\'s `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.
     */
     'reset_option'?: Array<GetCustomAccessTokenRequestResetOptionEnum>;
     /**
@@ -195,5 +195,5 @@ export class GetCustomAccessTokenRequest {
 }
 
     export type GetCustomAccessTokenRequestPersistOptionEnum = "REPLACE" | "APPEND" | "NONE" | "RESET" ;
-    export type GetCustomAccessTokenRequestResetOptionEnum = "FILTER_RULES" | "PARAMETERS" | "GROUPS" | "VARIABLE_VALUES" | "ALL" ;
+    export type GetCustomAccessTokenRequestResetOptionEnum = "PARAMETERS" | "GROUPS" | "VARIABLE_VALUES" | "ALL" ;
 

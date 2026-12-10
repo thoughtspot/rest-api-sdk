@@ -35,7 +35,7 @@ class UpdateConnectionConfigurationRequest(BaseModel):
     configuration: Optional[Any] = Field(default=None, description="Configuration properties in JSON.")
     policy_type: Optional[StrictStr] = Field(default=None, description="Type of policy.")
     policy_principals: Optional[List[StrictStr]] = Field(default=None, description="Unique ID or name of the User and User Groups.")
-    policy_processes: Optional[List[StrictStr]] = Field(default=None, description="Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.")
+    policy_processes: Optional[List[StrictStr]] = Field(default=None, description="Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.")
     disable: Optional[StrictBool] = Field(default=False, description="Indicates whether the configuration enable/disable.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["connection_identifier", "name", "description", "same_as_parent", "policy_process_options", "authentication_type", "configuration", "policy_type", "policy_principals", "policy_processes", "disable"]
@@ -67,8 +67,8 @@ class UpdateConnectionConfigurationRequest(BaseModel):
             return value
 
         for i in value:
-            if i not in set(['SAGE_INDEXING', 'ROW_COUNT_STATS', 'SCHEDULED_LIVEBOARDS']):
-                raise ValueError("each list item must be one of ('SAGE_INDEXING', 'ROW_COUNT_STATS', 'SCHEDULED_LIVEBOARDS')")
+            if i not in set(['SAGE_INDEXING', 'ROW_COUNT_STATS', 'SCHEDULED_LIVEBOARDS', 'SPOTTER']):
+                raise ValueError("each list item must be one of ('SAGE_INDEXING', 'ROW_COUNT_STATS', 'SCHEDULED_LIVEBOARDS', 'SPOTTER')")
         return value
 
     model_config = ConfigDict(

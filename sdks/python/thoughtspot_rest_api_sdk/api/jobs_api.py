@@ -425,6 +425,7 @@ class JobsApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 

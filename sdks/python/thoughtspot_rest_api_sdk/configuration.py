@@ -114,6 +114,7 @@ AuthSettings = TypedDict(
     "AuthSettings",
     {
         "bearerAuth": BearerAuthSetting,
+        "orgSelector": APIKeyAuthSetting,
     },
     total=False,
 )
@@ -190,6 +191,25 @@ class Configuration:
     :param date_format: Date format string for serialization.
 
     :Example:
+
+    API Key Authentication Example.
+    Given the following security scheme in the OpenAPI specification:
+      components:
+        securitySchemes:
+          cookieAuth:         # name for the security scheme
+            type: apiKey
+            in: cookie
+            name: JSESSIONID  # cookie name
+
+    You can programmatically set the cookie:
+
+conf = thoughtspot_rest_api_sdk.Configuration(
+    api_key={'cookieAuth': 'abc123'}
+    api_key_prefix={'cookieAuth': 'JSESSIONID'}
+)
+
+    The following cookie will be added to the HTTP request:
+       Cookie: JSESSIONID abc123
     """
 
     _default: ClassVar[Optional[Self]] = None
@@ -619,6 +639,15 @@ class Configuration:
                 'in': 'header',
                 'key': 'Authorization',
                 'value': 'Bearer ' + self.access_token
+            }
+        if 'orgSelector' in self.api_key:
+            auth['orgSelector'] = {
+                'type': 'api_key',
+                'in': 'header',
+                'key': 'X-Org-Selector',
+                'value': self.get_api_key_with_prefix(
+                    'orgSelector',
+                ),
             }
         return auth
 

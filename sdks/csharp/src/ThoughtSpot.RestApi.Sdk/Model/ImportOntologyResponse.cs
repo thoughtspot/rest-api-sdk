@@ -79,7 +79,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="status">Terminal status of the import. &#x60;SUCCESS&#x60; means it completed, or in a dry run that the preview is complete. &#x60;VALIDATION_FAILED&#x60; means the file has problems, all listed in &#x60;validation_failures&#x60;, and nothing was written. &#x60;FAILED&#x60; means a valid file hit a server error; see &#x60;diagnostics&#x60;. (required).</param>
         /// <param name="summary">What the import changes, one entry per owner: entities before the import, deleted and inserted. Previews in a dry run. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry..</param>
         /// <param name="validationFailures">Every problem found in the file, each with its line, entity key, field, reason and message. Nothing is written when any are present..</param>
-        /// <param name="diagnostics">Warnings and failure causes, grouped by &#x60;sub_status&#x60;. Warnings include a selected model or analyst left with no ontology entities, an analyst&#39;s entities deleted on a model the file doesn&#39;t name, analysts outside the selection whose answers change through a replaced model&#39;s entities, and references into the replaced entities that break because their targets get new IDs..</param>
+        /// <param name="diagnostics">Warnings and failure causes, grouped by &#x60;sub_status&#x60;. Warnings include a selected model or analyst left with no ontology entities, and an analyst&#39;s entities deleted on a model the file doesn&#39;t name..</param>
         /// <param name="operationId">Server-generated identifier for this import. Include it when contacting support to help correlate server-side logs..</param>
         public ImportOntologyResponse(StatusEnum status = default, List<OntologyImportSummary> summary = default, List<ImportFailure> validationFailures = default, List<ImportDiagnostic> diagnostics = default, string operationId = default)
         {
@@ -106,9 +106,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public List<ImportFailure> ValidationFailures { get; set; }
 
         /// <summary>
-        /// Warnings and failure causes, grouped by &#x60;sub_status&#x60;. Warnings include a selected model or analyst left with no ontology entities, an analyst&#39;s entities deleted on a model the file doesn&#39;t name, analysts outside the selection whose answers change through a replaced model&#39;s entities, and references into the replaced entities that break because their targets get new IDs.
+        /// Warnings and failure causes, grouped by &#x60;sub_status&#x60;. Warnings include a selected model or analyst left with no ontology entities, and an analyst&#39;s entities deleted on a model the file doesn&#39;t name.
         /// </summary>
-        /// <value>Warnings and failure causes, grouped by &#x60;sub_status&#x60;. Warnings include a selected model or analyst left with no ontology entities, an analyst&#39;s entities deleted on a model the file doesn&#39;t name, analysts outside the selection whose answers change through a replaced model&#39;s entities, and references into the replaced entities that break because their targets get new IDs.</value>
+        /// <value>Warnings and failure causes, grouped by &#x60;sub_status&#x60;. Warnings include a selected model or analyst left with no ontology entities, and an analyst&#39;s entities deleted on a model the file doesn&#39;t name.</value>
         [DataMember(Name = "diagnostics", EmitDefaultValue = true)]
         public List<ImportDiagnostic> Diagnostics { get; set; }
 

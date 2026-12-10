@@ -32,7 +32,7 @@ export class ImportOntologyResponse {
     */
     'validation_failures'?: Array<ImportFailure> | null;
     /**
-    * Warnings and failure causes, grouped by `sub_status`. Warnings include a selected model or analyst left with no ontology entities, an analyst\'s entities deleted on a model the file doesn\'t name, analysts outside the selection whose answers change through a replaced model\'s entities, and references into the replaced entities that break because their targets get new IDs.
+    * Warnings and failure causes, grouped by `sub_status`. Warnings include a selected model or analyst left with no ontology entities, and an analyst\'s entities deleted on a model the file doesn\'t name.
     */
     'diagnostics'?: Array<ImportDiagnostic> | null;
     /**

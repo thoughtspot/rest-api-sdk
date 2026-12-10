@@ -440,6 +440,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -828,6 +829,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -1216,6 +1218,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -1604,6 +1607,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -2013,6 +2017,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -2401,6 +2406,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -2789,6 +2795,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -3177,6 +3184,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -3565,6 +3573,7 @@ class VersionControlApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 

@@ -2502,7 +2502,7 @@
     "/api/rest/2.0/ai/ontology/export": {
       "post": {
         "operationId": "exportOntology",
-        "description": "\nExports the ontology that a selection of models, Spotter analysts and the\norg-level ontology covers, as a YAML file to edit and import into another\nenvironment with importOntology.\nRequires Spotter access and the right to write each selected scope: on each\nmodel, edit access, or view access together with the `CAN_MANAGE_SPOTTER`\nprivilege or the `SPOTTER_COACHING_PRIVILEGE` on that model; on each\nSpotter analyst, having created it, having it shared with you in `MODIFY`\nmode, the `ADMINISTRATION` privilege, or the `CAN_MANAGE_SPOTTER` privilege\ntogether with view access to it; and the `ADMINISTRATION` privilege for\nthe org-level ontology and the whole Org's ontology. <br/>  <span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>\n\nExports Spotter's ontology for a selection of models, Spotter analysts and the org-level ontology as a single YAML file. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.\n\nUse it to move the ontology between environments, for example from development to production: export from the source, edit the file if needed, and pass it to the `importOntology` API in the target.\n\nRequires Spotter access: the `ADMINISTRATION`, `CAN_MANAGE_SPOTTER` or `CAN_USE_SPOTTER` privilege. You also need the right to write each selected scope:\n\n- Each model: edit access, or view access together with the `CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE` on that model.\n- Each Spotter analyst: you created it, it is shared with you in `MODIFY` mode (the `share_mode` of the `shareAnalyst` API), you have the `ADMINISTRATION` privilege, or you have the `CAN_MANAGE_SPOTTER` privilege together with view access to it.\n- The org-level ontology or the whole Org: the `ADMINISTRATION` privilege.\n\nUse a bearer token for the Org whose ontology you are exporting.\n\n#### Usage guidelines\n\nSelect what to export with any combination of these fields. A request that selects nothing is rejected, and so is one whose selection covers no ontology entities, since the file would have nothing to import.\n\n- `model_identifiers`: GUIDs or obj_ids of models. Exports the entities each model owns: entities scoped to that model alone, or to several models that are all selected.\n- `analyst_identifiers`: IDs of Spotter analysts. Exports every entity that names only selected analysts, including entities that also name models.\n- `include_analyst_models`: when `true`, also selects every model the selected analysts use.\n- `include_org_level_ontology`: when `true`, also selects the org-level ontology, which names no model and no analyst and applies to every question in the Org.\n- `export_all_org_ontology`: when `true`, selects everything in the Org. Use it on its own, without the other fields.\n\nEvery kind of ontology entity is always included; there is no filter by type. Personal entities that a user saved for themselves are never exported.\n\nThe response contains:\n\n- `content`: the YAML file. Pass it to `importOntology` as is or after editing.\n- `summary`: what the file holds per owner, each entry with its `scope` and `exported_count`. The `scope` has a `type` (`DATA_MODEL`, `ANALYST` or `ORG`) and the `identifiers` of the models or analysts, empty for `ORG`. Every selected model and analyst has an entry, even with a count of 0, and so does the Org when the org-level ontology is selected. With `export_all_org_ontology`, only the owners that have ontology entities have an entry.\n- `additional_model_identifiers` and `additional_analyst_identifiers`: entities that a selected model or analyst shares with models or analysts outside the selection are left out of the file, because importing this selection wouldn't replace them. These lists name those other models and analysts: add them to the selection and export again to include those entities. Empty when nothing was left out. For example:\n  - A metric scoped to models M1 and M2 belongs to both. Selecting only M1 leaves it out and lists M2 in `additional_model_identifiers`.\n  - An instruction scoped to analysts A and B belongs to both. Selecting only A leaves it out and lists B in `additional_analyst_identifiers`.\n  - With `include_analyst_models`, analyst A's models are selected. A metric scoped to A's model M1 and to model M3, which A doesn't use, is left out, and M3 is listed.\n\n#### What an import of this file replaces\n\nThe file records its selection. Importing it replaces exactly the part of the ontology that selection covers in the target, and nothing else:\n\n- With `include_analyst_models`, the file lists the models the analysts use in the source, and the import replaces those models' entities even if the analysts use other models in the target.\n- With `export_all_org_ontology`, the import replaces the target Org's whole ontology, including entities on models and analysts that exist only in the target.\n\nOther analysts' entities on a selected model are kept. A model's own entities also apply inside every analyst that uses it, so replacing them changes those analysts' answers too; the import's dry run lists them.\n\n#### Limits\n\nAn export fails rather than truncating when the selection is over the limits: 10,000 entities or a 10 MiB file. Export a smaller selection instead.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — nothing is selected, `export_all_org_ontology` is combined with other fields, a model or analyst is unknown, the selection covers no ontology entities, the Org doesn't use the ontology layer, or the selection is over the export limits. |\n| 401  | Unauthorized — authentication token is missing, expired, or invalid. |\n| 403  | Forbidden — the user doesn't have Spotter access, or doesn't have the right to write a selected model, analyst, the org-level ontology or the whole Org, as listed above. |\n| 500  | Unexpected error — include the `incident_id_guid` from the error response when contacting support. |\n\n> ###### Note:\n> - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the `exportMemory` and `importMemory` APIs (deprecated from 27.1.0.cl).\n> - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\nExports the ontology that a selection of models, Spotter analysts and the\norg-level ontology covers, as a YAML file to edit and import into another\nenvironment with importOntology.\nRequires Spotter access and the right to write each selected scope: on each\nmodel, edit access, or view access together with the `CAN_MANAGE_SPOTTER`\nprivilege or the `SPOTTER_COACHING_PRIVILEGE` on that model; on each\nSpotter analyst, having created it, having it shared with you in `MODIFY`\nmode, the `ADMINISTRATION` privilege, or the `CAN_MANAGE_SPOTTER` privilege\ntogether with view access to it; and the `ADMINISTRATION` privilege for\nthe org-level ontology and the whole Org's ontology. <br/>  <span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>\n\nExports Spotter's ontology for a selection of models, Spotter analysts and the org-level ontology as a single YAML file. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.\n\nUse it to move the ontology between environments, for example from development to production: export from the source, edit the file if needed, and pass it to the `importOntology` API in the target.\n\nRequires Spotter access: the `ADMINISTRATION`, `CAN_MANAGE_SPOTTER` or `CAN_USE_SPOTTER` privilege. You also need the right to write each selected scope:\n\n- Each model: edit access, or view access together with the `CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE` on that model.\n- Each Spotter analyst: you created it, it is shared with you in `MODIFY` mode (the `share_mode` of the `shareAnalyst` API), you have the `ADMINISTRATION` privilege, or you have the `CAN_MANAGE_SPOTTER` privilege together with view access to it.\n- The org-level ontology or the whole Org: the `ADMINISTRATION` privilege.\n\nUse a bearer token for the Org whose ontology you are exporting.\n\n#### Usage guidelines\n\nSelect what to export with any combination of these fields. A request that selects nothing is rejected, and so is one whose selection covers no ontology entities, since the file would have nothing to import.\n\n- `model_identifiers`: GUIDs or obj_ids of models. Exports the entities each model owns: entities scoped to that model alone, or to several models that are all selected.\n- `analyst_identifiers`: IDs of Spotter analysts. Exports every entity that names only selected analysts, including entities that also name models.\n- `include_analyst_models`: when `true`, also selects every model the selected analysts use.\n- `include_org_level_ontology`: when `true`, also selects the org-level ontology, which names no model and no analyst and applies to every question in the Org.\n- `export_all_org_ontology`: when `true`, selects everything in the Org. Use it on its own, without the other fields.\n\nEvery kind of ontology entity is always included; there is no filter by type. Personal entities that a user saved for themselves are never exported.\n\nThe response contains:\n\n- `content`: the YAML file. Pass it to `importOntology` as is or after editing.\n- `summary`: what the file holds per owner, each entry with its `scope` and `exported_count`. The `scope` has a `type` (`DATA_MODEL`, `ANALYST` or `ORG`) and the `identifiers` of the models or analysts, empty for `ORG`. Every selected model and analyst has an entry, even with a count of 0, and so does the Org when the org-level ontology is selected. With `export_all_org_ontology`, only the owners that have ontology entities have an entry.\n- `additional_model_identifiers` and `additional_analyst_identifiers`: entities that a selected model or analyst shares with models or analysts outside the selection are left out of the file, because importing this selection wouldn't replace them. These lists name those other models and analysts: add them to the selection and export again to include those entities. Empty when nothing was left out. For example:\n  - A metric scoped to models M1 and M2 belongs to both. Selecting only M1 leaves it out and lists M2 in `additional_model_identifiers`.\n  - An instruction scoped to analysts A and B belongs to both. Selecting only A leaves it out and lists B in `additional_analyst_identifiers`.\n  - With `include_analyst_models`, analyst A's models are selected. A metric scoped to A's model M1 and to model M3, which A doesn't use, is left out, and M3 is listed.\n\n#### What an import of this file replaces\n\nThe file records its selection. Importing it replaces exactly the part of the ontology that selection covers in the target, and nothing else:\n\n- With `include_analyst_models`, the file lists the models the analysts use in the source, and the import replaces those models' entities even if the analysts use other models in the target.\n- With `export_all_org_ontology`, the import replaces the target Org's whole ontology, including entities on models and analysts that exist only in the target.\n\nOther analysts' entities on a selected model are kept. A model's own entities also apply inside every analyst that uses it, so replacing them changes those analysts' answers too.\n\n#### Limits\n\nAn export fails rather than truncating when the selection is over the limits: 10,000 entities or a 10 MiB file. Export a smaller selection instead.\n\n#### Error responses\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — nothing is selected, `export_all_org_ontology` is combined with other fields, a model or analyst is unknown, the selection covers no ontology entities, the Org doesn't use the ontology layer, or the selection is over the export limits. |\n| 401  | Unauthorized — authentication token is missing, expired, or invalid. |\n| 403  | Forbidden — the user doesn't have Spotter access, or doesn't have the right to write a selected model, analyst, the org-level ontology or the whole Org, as listed above. |\n| 500  | Unexpected error — include the `incident_id_guid` from the error response when contacting support. |\n\n> ###### Note:\n> - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the `exportMemory` and `importMemory` APIs (deprecated from 27.1.0.cl).\n> - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "AI Management",
           "27.1.0.cl"
@@ -3840,7 +3840,7 @@
     "/api/rest/2.0/ai/ontology/import": {
       "post": {
         "operationId": "importOntology",
-        "description": "\nImports a YAML file of ontology entities, usually from exportOntology, and\nreplaces the part of the ontology its selection covers in this environment:\nit inserts the file's entities with new IDs, then deletes the rest of that\npart. Run with `dry_run` set to `true` first to validate the file and\npreview the changes.\nRequires Spotter access and the right to write every scope in the file: on\neach model, edit access, or view access together with the\n`CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE` on that\nmodel; on each Spotter analyst, having created it, having it shared with\nyou in `MODIFY` mode, the `ADMINISTRATION` privilege, or the\n`CAN_MANAGE_SPOTTER` privilege together with view access to it; and the\n`ADMINISTRATION` privilege for the org-level ontology and the whole Org's\nontology. <br/>  <span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>\n\nImports a YAML file of Spotter's ontology, usually one produced by the `exportOntology` API, and replaces the part of the ontology its selection covers in this environment. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.\n\nUse it to move the ontology between environments, for example from development to production. Always run it with `dry_run` set to `true` first: the dry run validates the whole file and shows what the import would delete and insert, without writing anything.\n\nRequires Spotter access: the `ADMINISTRATION`, `CAN_MANAGE_SPOTTER` or `CAN_USE_SPOTTER` privilege. You also need the right to write every scope in the file:\n\n- Each model: edit access, or view access together with the `CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE` on that model.\n- Each Spotter analyst: you created it, it is shared with you in `MODIFY` mode (the `share_mode` of the `shareAnalyst` API), you have the `ADMINISTRATION` privilege, or you have the `CAN_MANAGE_SPOTTER` privilege together with view access to it.\n- The org-level ontology or the whole Org: the `ADMINISTRATION` privilege.\n\nA scope you can't write is reported as an `ACCESS_DENIED` validation failure. Use a bearer token for the Org you are importing into.\n\n#### Usage guidelines\n\nThe request must include:\n\n- `content`: the YAML file, typically the `content` returned by `exportOntology`, as is or edited. The file names its own selection, so no other identifiers are needed. Up to 10 MiB.\n- `dry_run`: required, with no default. `true` validates the file and previews the changes; `false` applies them.\n\nAn import is a full replace. The file's entities are inserted as new entities with new IDs, then everything else its selection covers is deleted. Nothing outside the selection changes, except that an entity outside it can gain a relationship the file lists.\n\nThe response contains:\n\n- `status`: `SUCCESS` (in a dry run, the preview is complete), `VALIDATION_FAILED` (the file has problems, listed in `validation_failures`; nothing was written) or `FAILED` (a valid file hit a server error; see `diagnostics`).\n- `summary`: per owner, the entities before the import (`existing_record_count`), deleted and inserted. Previews in a dry run. Each entry's `scope` has a `type` (`DATA_MODEL`, `ANALYST` or `ORG`) and the `identifiers` of the models or analysts, empty for `ORG`. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry.\n- `validation_failures`: every problem in the file, each with its `line_number`, `entity_key`, `field_name`, `reason` and `message`, so you can fix the file in one pass.\n- `diagnostics`: warnings and failure causes, grouped by `sub_status` (`WARNING`, `FAILURE` or `ROLLED_BACK`). Warnings include a selected model or analyst left with no ontology entities, an analyst's entities deleted on a model the file doesn't name, analysts outside the selection whose answers change through a replaced model's entities, and entities outside the import whose references or relationships into the replaced part break, because the entities they point at get new IDs.\n- `operation_id`: include it when contacting support.\n\n#### What is replaced\n\nOnly the file's selection decides what is replaced; the entities in the file neither widen nor narrow it. Each entity belongs to exactly one owner, decided by the names in its scope:\n\n- An entity that names analysts belongs to those analysts.\n- Otherwise, an entity that names models belongs to those models.\n- Otherwise, it is part of the org-level ontology.\n\nAn entity is replaced when the selection includes every part of its owner. For example, a file that selects analyst A and model M1 replaces M1's own entities and all of A's entities, including A's entities on models the file never names. It keeps analyst B's entities on M1, and entities that also name an unselected model or analyst.\n\n#### File format\n\nThe file is YAML with the file's `selection`, the `models` and `analysts` it refers to by alias, and its `entities`:\n\n```yaml\nselection: { models: [gtm], analysts: [sales] }\nmodels:\n  gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find the model; not stored\nanalysts:\n  sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst; not stored\nentities:\n- id: ctx_2a7c11                                 # a key within this file; not stored\n  type: BUSINESS_DEFINITION\n  title: Region\n  scope: { models: [gtm] }\n  definition: Region means sales territory, not billing country.\n- id: ctx_51c3d0\n  type: NON_SEMANTIC_INSTRUCTION\n  title: Answer format\n  scope: { analysts: [sales] }\n  instruction: Lead with a short table, then one sentence.\n```\n\nThe identifiers in the file are for reference only and aren't stored as written:\n\n- Entity `id`s are keys within the file, which references and relationships use to point at each other. The target gives every entity a new ID.\n- The aliases (`gtm`, `sales`) only link the entities' scopes to the `models` and `analysts` entries.\n- The `guid`, `obj_id`, `id` and `name` values under `models` and `analysts` are only used to find each model and analyst in the target: models by obj_id, then by GUID; analysts by ID, then by name. Stored entities point at the target's own objects.\n\n#### Validations\n\nThe whole file is validated before anything is written, in a dry run and a real import alike. If anything fails, nothing is written and every failure is returned together.\n\nEach failure has one of these reasons:\n\n| Reason | Meaning |\n|--------|---------|\n| `SCHEMA` | The YAML is invalid, or has an unknown field or a bad value. |\n| `VALIDATION` | A required field is missing, a key is duplicated, the file has no entities, or a limit is passed. |\n| `CHAR_LIMIT` | A field is longer than its limit. |\n| `CHAR_BUDGET` | A scope's non-semantic instructions or guardrails together exceed their character budget. |\n| `SCOPE` | An entity is outside the file's selection, is a personal entity, or names a model that isn't one of its analyst's models. |\n| `UNRESOLVED_SOURCE` | A model or analyst isn't found in this environment. |\n| `UNRESOLVED_COLUMN` | A column isn't found by name in its model. |\n| `UNRESOLVED_REFERENCE` | A reference or relationship names an entity key that isn't in the file. |\n| `INVALID_RELATIONSHIP` | A relationship isn't allowed between those kinds of entity, forms a loop, or is part of a chain deeper than 10. |\n| `ACCESS_DENIED` | You can't write a scope the file involves. |\n\n#### Limits\n\nThe current limits, and what a file over each one fails with:\n\n| Limit | Value | Fails with |\n|-------|-------|------------|\n| File size | 10 MiB | A `400` error, before the file is validated |\n| Entities per file | 10,000 | `VALIDATION` |\n| Title of an entity | 120 characters | `CHAR_LIMIT` |\n| Any other text field of an entity | 4,000 characters | `CHAR_LIMIT` |\n| `NON_SEMANTIC_INSTRUCTION` entities of one scope, combined | 2,000 characters | `CHAR_BUDGET` |\n| `GUARDRAIL` entities of one scope, combined | 2,000 characters | `CHAR_BUDGET` |\n| Depth of a chain of relationships | 10 | `INVALID_RELATIONSHIP` |\n\nA `DATA_GUIDE` entity must also name at least one model and no analyst; otherwise it fails with `SCOPE`.\n\n#### Error responses\n\nProblems in the file are not errors: the call returns `200` with `VALIDATION_FAILED`, and the details are in `validation_failures`.\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `dry_run` is missing, the file is over 10 MiB, or the Org doesn't use the ontology layer. |\n| 401  | Unauthorized — authentication token is missing, expired, or invalid. |\n| 403  | Forbidden — the user doesn't have Spotter access. |\n| 500  | Unexpected error — include the `incident_id_guid` from the error response when contacting support. |\n\n> ###### Important:\n> Never run with `dry_run` set to `false` without first checking a dry run. A real import deletes and replaces the part of the ontology the file's selection covers.\n\n> ###### Note:\n> - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the `exportMemory` and `importMemory` APIs (deprecated from 27.1.0.cl).\n> - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\nImports a YAML file of ontology entities, usually from exportOntology, and\nreplaces the part of the ontology its selection covers in this environment:\nit inserts the file's entities with new IDs, then deletes the rest of that\npart. Run with `dry_run` set to `true` first to validate the file and\npreview the changes.\nRequires Spotter access and the right to write every scope in the file: on\neach model, edit access, or view access together with the\n`CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE` on that\nmodel; on each Spotter analyst, having created it, having it shared with\nyou in `MODIFY` mode, the `ADMINISTRATION` privilege, or the\n`CAN_MANAGE_SPOTTER` privilege together with view access to it; and the\n`ADMINISTRATION` privilege for the org-level ontology and the whole Org's\nontology. <br/>  <span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>\n\nImports a YAML file of Spotter's ontology, usually one produced by the `exportOntology` API, and replaces the part of the ontology its selection covers in this environment. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.\n\nUse it to move the ontology between environments, for example from development to production. Always run it with `dry_run` set to `true` first: the dry run validates the whole file and shows what the import would delete and insert, without writing anything.\n\nRequires Spotter access: the `ADMINISTRATION`, `CAN_MANAGE_SPOTTER` or `CAN_USE_SPOTTER` privilege. You also need the right to write every scope in the file:\n\n- Each model: edit access, or view access together with the `CAN_MANAGE_SPOTTER` privilege or the `SPOTTER_COACHING_PRIVILEGE` on that model.\n- Each Spotter analyst: you created it, it is shared with you in `MODIFY` mode (the `share_mode` of the `shareAnalyst` API), you have the `ADMINISTRATION` privilege, or you have the `CAN_MANAGE_SPOTTER` privilege together with view access to it.\n- The org-level ontology or the whole Org: the `ADMINISTRATION` privilege.\n\nA scope you can't write is reported as an `ACCESS_DENIED` validation failure. Use a bearer token for the Org you are importing into.\n\n#### Usage guidelines\n\nThe request must include:\n\n- `content`: the YAML file, typically the `content` returned by `exportOntology`, as is or edited. The file names its own selection, so no other identifiers are needed. Up to 10 MiB.\n- `dry_run`: required, with no default. `true` validates the file and previews the changes; `false` applies them.\n\nAn import is a full replace. The file's entities are inserted as new entities with new IDs, then everything else its selection covers is deleted. Nothing outside the selection changes, except that an entity outside it can gain a relationship the file lists.\n\nThe response contains:\n\n- `status`: `SUCCESS` (in a dry run, the preview is complete), `VALIDATION_FAILED` (the file has problems, listed in `validation_failures`; nothing was written) or `FAILED` (a valid file hit a server error; see `diagnostics`).\n- `summary`: per owner, the entities before the import (`existing_record_count`), deleted and inserted. Previews in a dry run. Each entry's `scope` has a `type` (`DATA_MODEL`, `ANALYST` or `ORG`) and the `identifiers` of the models or analysts, empty for `ORG`. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry.\n- `validation_failures`: every problem in the file, each with its `line_number`, `entity_key`, `field_name`, `reason` and `message`, so you can fix the file in one pass.\n- `diagnostics`: warnings and failure causes, grouped by `sub_status` (`WARNING`, `FAILURE` or `ROLLED_BACK`). Warnings include a selected model or analyst left with no ontology entities, and an analyst's entities deleted on a model the file doesn't name.\n- `operation_id`: include it when contacting support.\n\n#### What is replaced\n\nOnly the file's selection decides what is replaced; the entities in the file neither widen nor narrow it. Each entity belongs to exactly one owner, decided by the names in its scope:\n\n- An entity that names analysts belongs to those analysts.\n- Otherwise, an entity that names models belongs to those models.\n- Otherwise, it is part of the org-level ontology.\n\nAn entity is replaced when the selection includes every part of its owner. For example, a file that selects analyst A and model M1 replaces M1's own entities and all of A's entities, including A's entities on models the file never names. It keeps analyst B's entities on M1, and entities that also name an unselected model or analyst.\n\n#### File format\n\nThe file is YAML with the file's `selection`, the `models` and `analysts` it refers to by alias, and its `entities`:\n\n```yaml\nselection: { models: [gtm], analysts: [sales] }\nmodels:\n  gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find the model; not stored\nanalysts:\n  sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst; not stored\nentities:\n- id: ctx_2a7c11                                 # a key within this file; not stored\n  type: BUSINESS_DEFINITION\n  title: Region\n  scope: { models: [gtm] }\n  definition: Region means sales territory, not billing country.\n- id: ctx_51c3d0\n  type: NON_SEMANTIC_INSTRUCTION\n  title: Answer format\n  scope: { analysts: [sales] }\n  instruction: Lead with a short table, then one sentence.\n```\n\nThe identifiers in the file are for reference only and aren't stored as written:\n\n- Entity `id`s are keys within the file, which references and relationships use to point at each other. The target gives every entity a new ID.\n- The aliases (`gtm`, `sales`) only link the entities' scopes to the `models` and `analysts` entries.\n- The `guid`, `obj_id`, `id` and `name` values under `models` and `analysts` are only used to find each model and analyst in the target: models by obj_id, then by GUID; analysts by ID, then by name. Stored entities point at the target's own objects.\n\n#### Validations\n\nThe whole file is validated before anything is written, in a dry run and a real import alike. If anything fails, nothing is written and every failure is returned together.\n\nEach failure has one of these reasons:\n\n| Reason | Meaning |\n|--------|---------|\n| `SCHEMA` | The YAML is invalid, or has an unknown field or a bad value. |\n| `VALIDATION` | A required field is missing, a key is duplicated, the file has no entities, or a limit is passed. |\n| `CHAR_LIMIT` | A field is longer than its limit. |\n| `CHAR_BUDGET` | A scope's non-semantic instructions or guardrails together exceed their character budget. |\n| `SCOPE` | An entity is outside the file's selection, is a personal entity, or names a model that isn't one of its analyst's models. |\n| `UNRESOLVED_SOURCE` | A model or analyst isn't found in this environment. |\n| `UNRESOLVED_COLUMN` | A column isn't found by name in its model. |\n| `UNRESOLVED_REFERENCE` | A reference or relationship names an entity key that isn't in the file. |\n| `INVALID_RELATIONSHIP` | A relationship isn't allowed between those kinds of entity, forms a loop, or is part of a chain deeper than 10. |\n| `ACCESS_DENIED` | You can't write a scope the file involves. |\n\n#### Limits\n\nThe current limits, and what a file over each one fails with:\n\n| Limit | Value | Fails with |\n|-------|-------|------------|\n| File size | 10 MiB | A `400` error, before the file is validated |\n| Entities per file | 10,000 | `VALIDATION` |\n| Title of an entity | 120 characters | `CHAR_LIMIT` |\n| Any other text field of an entity | 4,000 characters | `CHAR_LIMIT` |\n| `NON_SEMANTIC_INSTRUCTION` entities of one scope, combined | 2,000 characters | `CHAR_BUDGET` |\n| `GUARDRAIL` entities of one scope, combined | 2,000 characters | `CHAR_BUDGET` |\n| Depth of a chain of relationships | 10 | `INVALID_RELATIONSHIP` |\n\nA `DATA_GUIDE` entity must also name at least one model and no analyst; otherwise it fails with `SCOPE`.\n\n#### Error responses\n\nProblems in the file are not errors: the call returns `200` with `VALIDATION_FAILED`, and the details are in `validation_failures`.\n\n| Code | Description |\n|------|-------------|\n| 400  | Bad request — `dry_run` is missing, the file is over 10 MiB, or the Org doesn't use the ontology layer. |\n| 401  | Unauthorized — authentication token is missing, expired, or invalid. |\n| 403  | Forbidden — the user doesn't have Spotter access. |\n| 500  | Unexpected error — include the `incident_id_guid` from the error response when contacting support. |\n\n> ###### Important:\n> Never run with `dry_run` set to `false` without first checking a dry run. A real import deletes and replaces the part of the ontology the file's selection covers.\n\n> ###### Note:\n> - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the `exportMemory` and `importMemory` APIs (deprecated from 27.1.0.cl).\n> - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "AI Management",
           "27.1.0.cl"
@@ -3910,7 +3910,7 @@
                     }
                   },
                   "example_3": {
-                    "summary": "Dry run with a warning: an analyst outside the selection is affected",
+                    "summary": "Dry run with a warning: a selected model is left with no entities",
                     "value": {
                       "status": "SUCCESS",
                       "summary": [
@@ -3924,6 +3924,17 @@
                           "existing_record_count": 4,
                           "deleted_record_count": 4,
                           "inserted_record_count": 2
+                        },
+                        {
+                          "scope": {
+                            "type": "DATA_MODEL",
+                            "identifiers": [
+                              "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d"
+                            ]
+                          },
+                          "existing_record_count": 3,
+                          "deleted_record_count": 3,
+                          "inserted_record_count": 0
                         }
                       ],
                       "validation_failures": [],
@@ -3931,7 +3942,7 @@
                         {
                           "sub_status": "WARNING",
                           "messages": [
-                            "Analyst Pricing uses model gtm_model, whose context is replaced; its answers on gtm_model change"
+                            "data model finance is left with no context: the import deletes its 3 entities and the file has none for it"
                           ]
                         }
                       ],
@@ -4628,7 +4639,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/session/user": {
@@ -4977,7 +4997,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/session/token": {
@@ -5403,14 +5432,14 @@
                     }
                   },
                   "example_4": {
-                    "description": "Full-access token authorized for all member Orgs (Tenant Admin). The token is not bound to one Org, so org_id is -1 and org_ids is omitted.",
+                    "description": "Full-access token authorized for all member Orgs (Tenant Admin). org_id is the Primary Org (0), where requests without X-Org-Selector run; org_ids is omitted.",
                     "value": {
                       "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.example_all_orgs_token.signature",
                       "creation_time_in_millis": 1724277430000,
                       "expiration_time_in_millis": 1724277730000,
                       "scope": {
                         "access_type": "FULL",
-                        "org_id": -1,
+                        "org_id": 0,
                         "org_scope": "ALL_MEMBER_ORGS"
                       },
                       "valid_for_user_id": "59481331-ee53-42be-a548-bd87be6ddd4a",
@@ -5860,7 +5889,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/session/logout": {
@@ -5946,7 +5984,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/token/revoke": {
@@ -6234,7 +6281,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/token/validate": {
@@ -6506,7 +6562,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/collections/delete": {
@@ -6589,7 +6654,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/collections/search": {
@@ -6662,7 +6736,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/collections/{collection_identifier}/update": {
@@ -6748,7 +6831,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection-configurations/search": {
@@ -6850,7 +6942,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection-configurations/create": {
@@ -6947,7 +7048,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection-configurations/delete": {
@@ -7013,7 +7123,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection-configurations/{configuration_identifier}/update": {
@@ -7089,7 +7208,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection/create": {
@@ -7232,7 +7360,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection/delete": {
@@ -7299,7 +7436,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/delete": {
@@ -7365,7 +7511,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/download-connection-metadata-changes/{connection_identifier}": {
@@ -7434,7 +7589,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/fetch-connection-diff-status/{connection_identifier}": {
@@ -7507,7 +7671,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/revoke-refresh-tokens": {
@@ -7610,7 +7783,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection/search": {
@@ -7817,7 +7999,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/resync-metadata": {
@@ -7910,7 +8101,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection/update": {
@@ -7977,7 +8177,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/status": {
@@ -8063,7 +8272,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/update": {
@@ -8139,7 +8357,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/custom-actions": {
@@ -8291,7 +8518,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/custom-actions/{custom_action_identifier}/delete": {
@@ -8418,7 +8654,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/custom-actions/search": {
@@ -8558,7 +8803,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/custom-actions/{custom_action_identifier}/update": {
@@ -8695,7 +8949,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/create": {
@@ -8768,7 +9031,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/{calendar_identifier}/delete": {
@@ -8834,7 +9106,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/generate-csv": {
@@ -8916,7 +9197,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/search": {
@@ -8992,7 +9282,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/{calendar_identifier}/update": {
@@ -9068,7 +9367,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/answer/data": {
@@ -9203,7 +9511,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/liveboard/data": {
@@ -9342,7 +9659,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/searchdata": {
@@ -9473,7 +9799,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/dbt-connection": {
@@ -9609,7 +9944,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/generate-sync-tml": {
@@ -9751,7 +10095,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/generate-tml": {
@@ -9909,7 +10262,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/search": {
@@ -9975,7 +10337,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/{dbt_connection_identifier}/delete": {
@@ -10041,7 +10412,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/update-dbt-connection": {
@@ -10169,7 +10549,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email": {
@@ -10274,7 +10663,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/{template_identifier}/delete": {
@@ -10331,7 +10729,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/delete": {
@@ -10397,7 +10804,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/search": {
@@ -10519,7 +10935,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/update": {
@@ -10585,7 +11010,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/validate": {
@@ -10631,7 +11065,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/configurations/features/search": {
@@ -10798,7 +11241,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/configurations/features/assignments/update": {
@@ -10953,7 +11405,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/configurations/features/values/update": {
@@ -11112,7 +11573,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/create": {
@@ -11232,7 +11702,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/{group_identifier}/delete": {
@@ -11298,7 +11777,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/import": {
@@ -11371,7 +11859,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/search": {
@@ -11543,7 +12040,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/{group_identifier}/update": {
@@ -11619,7 +12125,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/create": {
@@ -11739,7 +12254,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/columns/create": {
@@ -11860,7 +12384,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/delete": {
@@ -11986,7 +12519,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/columns/{column_identifier}/delete": {
@@ -12121,7 +12663,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/update": {
@@ -12222,7 +12773,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/jobs/history/communication-channels/search": {
@@ -12434,7 +12994,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/links/search": {
@@ -12678,13 +13247,22 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/links/update": {
       "post": {
         "operationId": "updateLinkCustomizations",
-        "description": "\n <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nUpdates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege.\n\n#### Usage guidelines\n\n- `scope: CLUSTER` changes the defaults inherited by all Orgs, and is available only to callers in the primary Org.\n- `scope: ORG` (default) changes the Org the caller is signed in to, and requires Orgs to be enabled.\n- This is a partial update. Only the types listed in `templates` change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected.\n- **REPLACE** (default) sets each listed type to the `value` provided in the request.\n- **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only `type`; a `value` alongside `RESET` is rejected. To clear every override, list all types with `RESET`. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.\n\n#### Placeholders\n\nA template is rejected unless it contains the placeholders its type requires. The exception is `CONVERSATION_SHARE_URL` and `DATA_APP_SHARE_URL`, which also accept an empty value; an empty `DATA_APP_SHARE_URL` makes App links follow `GENERIC_URL`.\n\n| Link type | Required | Example |\n| --- | --- | --- |\n| `LIVEBOARD_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}` |\n| `VISUALIZATION_SHARE_URL` | `{object-id}`, `{sub-object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}` |\n| `ANSWER_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/answers/{object-id}?{ts-query-params}` |\n| `SPOTIQ_ANALYSIS_URL` | `{object-id}` | `https://analytics.acme.com/insights/{object-id}` |\n| `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |\n| `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |\n| `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |\n| `DATA_APP_SHARE_URL` (27.2.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |\n\n`{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nUpdates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege.\n\n#### Usage guidelines\n\n- `scope: CLUSTER` changes the defaults inherited by all Orgs, and is available only to callers in the primary Org.\n- `scope: ORG` (default) changes the Org the caller is signed in to, and requires Orgs to be enabled.\n- This is a partial update. Only the types listed in `templates` change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected.\n- **REPLACE** (default) sets each listed type to the `value` provided in the request.\n- **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only `type`; a `value` alongside `RESET` is rejected. To clear every override, list all types with `RESET`. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.\n\n#### Placeholders\n\nA template is rejected unless it contains the placeholders its type requires. The exception is `CONVERSATION_SHARE_URL` and `DATA_APP_SHARE_URL`, which also accept an empty value; an empty `DATA_APP_SHARE_URL` makes App links follow `GENERIC_URL`.\n\nA template must also be an absolute `http` or `https` URL with a host.\n\n| Link type | Required | Example |\n| --- | --- | --- |\n| `LIVEBOARD_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}` |\n| `VISUALIZATION_SHARE_URL` | `{object-id}`, `{sub-object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}` |\n| `ANSWER_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/answers/{object-id}?{ts-query-params}` |\n| `SPOTIQ_ANALYSIS_URL` | `{object-id}` | `https://analytics.acme.com/insights/{object-id}` |\n| `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |\n| `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |\n| `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |\n| `DATA_APP_SHARE_URL` (27.2.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |\n\n`{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Link Customization",
           "26.11.0.cl"
@@ -12722,6 +13300,21 @@
                             "incident_id_guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
                             "trace_id_guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
                             "debug": "[\"Invalid template for GENERIC_URL: value must contain {path}.\"]"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "invalid_url": {
+                    "summary": "Template is not an absolute http or https URL",
+                    "value": {
+                      "error": {
+                        "message": {
+                          "debug": {
+                            "code": 10002,
+                            "incident_id_guid": "f6789012-3456-7890-fabc-678901234567",
+                            "trace_id_guid": "f6789012-3456-7890-fabc-678901234567",
+                            "debug": "[\"Invalid template for GENERIC_URL: value must be an absolute http or https URL.\"]"
                           }
                         }
                       }
@@ -12827,7 +13420,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/logs/fetch": {
@@ -12903,7 +13505,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/delete": {
@@ -12969,7 +13580,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/export": {
@@ -13047,7 +13667,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/template/export": {
@@ -13142,7 +13771,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/locales/{locale}/export": {
@@ -13236,7 +13874,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/import": {
@@ -13321,7 +13968,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/{logical_table_identifier}/build-index": {
@@ -13397,7 +14053,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/worksheets/convert": {
@@ -13470,7 +14135,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/copyobject": {
@@ -13553,7 +14227,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/column-aliases/delete": {
@@ -13619,7 +14302,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/delete": {
@@ -13685,7 +14377,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/column-aliases/export": {
@@ -13763,7 +14464,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/export": {
@@ -13928,7 +14638,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/export/batch": {
@@ -14082,7 +14801,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/answer/sql": {
@@ -14155,7 +14883,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/async/status": {
@@ -14308,7 +15045,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/liveboard/sql": {
@@ -14381,7 +15127,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/{guid}/search-readiness": {
@@ -14492,7 +15247,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/sql/fetch": {
@@ -14627,7 +15391,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/column-aliases/import": {
@@ -14722,7 +15495,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/import": {
@@ -14834,7 +15616,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/async/import": {
@@ -14950,7 +15741,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/parameterize": {
@@ -15017,7 +15817,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/parameterize-fields": {
@@ -15083,7 +15892,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/search": {
@@ -19790,7 +20608,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/unparameterize": {
@@ -19856,7 +20683,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/headers/update": {
@@ -19922,7 +20758,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/update-obj-id": {
@@ -19988,7 +20833,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/orgs/create": {
@@ -20072,7 +20926,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/orgs/{org_identifier}/delete": {
@@ -20138,7 +21001,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/orgs/search": {
@@ -20234,7 +21106,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/orgs/{org_identifier}/update": {
@@ -20310,7 +21191,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/report/answer": {
@@ -20379,7 +21269,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/report/liveboard": {
@@ -20448,7 +21347,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/roles/create": {
@@ -20521,7 +21429,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/roles/{role_identifier}/delete": {
@@ -20587,7 +21504,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/roles/search": {
@@ -20663,7 +21589,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/roles/{role_identifier}/update": {
@@ -20746,7 +21681,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/schedules/create": {
@@ -20819,7 +21763,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/schedules/{schedule_identifier}/delete": {
@@ -20885,7 +21838,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/schedules/search": {
@@ -20961,7 +21923,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/schedules/{schedule_identifier}/update": {
@@ -21037,7 +22008,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/assign": {
@@ -21103,7 +22083,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/column/rules/fetch": {
@@ -21179,7 +22168,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/fetch-object-privileges": {
@@ -21289,7 +22287,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/principals/fetch-permissions": {
@@ -21432,7 +22439,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/fetch-permissions": {
@@ -21608,7 +22624,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/manage-object-privilege": {
@@ -21674,7 +22699,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/publish": {
@@ -21750,7 +22784,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/share": {
@@ -21816,7 +22859,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/unpublish": {
@@ -21882,7 +22934,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/column/rules/update": {
@@ -21948,7 +23009,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/semantic-integrations/create": {
@@ -22041,7 +23111,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/semantic-integrations/{semantic_integration_identifier}/delete": {
@@ -22107,7 +23186,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/semantic-integrations/{semantic_integration_identifier}/import": {
@@ -22190,7 +23278,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/semantic-integrations/search": {
@@ -22266,7 +23363,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/fonts/delete": {
@@ -22424,7 +23530,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/logos/export": {
@@ -22550,7 +23665,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/search": {
@@ -22957,7 +24081,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/fonts/search": {
@@ -23134,7 +24267,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/update": {
@@ -23354,7 +24496,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/fonts/{font_identifier}/update": {
@@ -23490,7 +24641,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/fonts/upload": {
@@ -23679,7 +24839,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/preferences/communication-channels/configure": {
@@ -23805,7 +24974,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/security-settings/configure": {
@@ -23931,7 +25109,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/config": {
@@ -24048,7 +25235,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system": {
@@ -24220,7 +25416,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/config-overrides": {
@@ -24385,7 +25590,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/preferences/communication-channels/search": {
@@ -24548,7 +25762,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/security-settings/search": {
@@ -24799,7 +26022,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/config-update": {
@@ -24925,7 +26157,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/communication-channels/validate": {
@@ -25170,7 +26411,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/assign": {
@@ -25236,7 +26486,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/create": {
@@ -25327,7 +26586,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/{tag_identifier}/delete": {
@@ -25393,7 +26661,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/search": {
@@ -25503,7 +26780,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/unassign": {
@@ -25569,7 +26855,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/{tag_identifier}/update": {
@@ -25645,7 +26940,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/activate": {
@@ -25883,7 +27187,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/change-password": {
@@ -25949,7 +27262,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/create": {
@@ -26184,7 +27506,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/deactivate": {
@@ -26257,7 +27588,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/{user_identifier}/delete": {
@@ -26323,7 +27663,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/force-logout": {
@@ -26389,7 +27738,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/import": {
@@ -26462,7 +27820,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/reset-password": {
@@ -26528,7 +27895,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/search": {
@@ -26773,7 +28149,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/{user_identifier}/update": {
@@ -26849,7 +28234,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/create": {
@@ -26932,7 +28326,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/delete": {
@@ -26999,7 +28402,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/delete": {
@@ -27065,7 +28477,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/update-values": {
@@ -27141,7 +28562,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/search": {
@@ -27217,7 +28647,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/update": {
@@ -27303,7 +28742,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/update-values": {
@@ -27370,7 +28818,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/branches/commit": {
@@ -27443,7 +28900,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/config/create": {
@@ -27516,7 +28982,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/config/delete": {
@@ -27582,7 +29057,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/commits/deploy": {
@@ -27658,7 +29142,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/commits/{commit_id}/revert": {
@@ -27741,7 +29234,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/commits/search": {
@@ -27817,7 +29319,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/config/search": {
@@ -27893,7 +29404,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/config/update": {
@@ -27966,7 +29486,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/branches/validate": {
@@ -28042,7 +29571,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/commit": {
@@ -28148,7 +29686,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/config/create": {
@@ -28261,7 +29808,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/config/delete": {
@@ -28317,7 +29873,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/deploy": {
@@ -28421,7 +29986,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/branch/promote": {
@@ -28587,7 +30161,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/commit/restore": {
@@ -28690,7 +30273,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/config/search": {
@@ -28787,7 +30379,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/runs/search": {
@@ -28934,7 +30535,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/config/update": {
@@ -29000,7 +30610,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/create": {
@@ -29321,7 +30940,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/delete": {
@@ -29611,7 +31239,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/storage-config": {
@@ -29853,7 +31490,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/search": {
@@ -30221,7 +31867,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/{webhook_identifier}/update": {
@@ -30357,7 +32012,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     }
   },
@@ -49144,7 +50808,8 @@
               "enum": [
                 "SAGE_INDEXING",
                 "ROW_COUNT_STATS",
-                "SCHEDULED_LIVEBOARDS"
+                "SCHEDULED_LIVEBOARDS",
+                "SPOTTER"
               ]
             },
             "nullable": true
@@ -56160,7 +57825,7 @@
             "items": {
               "$ref": "#/components/schemas/ImportDiagnostic"
             },
-            "description": "Warnings and failure causes, grouped by `sub_status`. Warnings include a\nselected model or analyst left with no ontology entities, an analyst's\nentities deleted on a model the file doesn't name, analysts outside the\nselection whose answers change through a replaced model's entities, and\nreferences into the replaced entities that break because their targets\nget new IDs.",
+            "description": "Warnings and failure causes, grouped by `sub_status`. Warnings include a\nselected model or analyst left with no ontology entities, and an analyst's\nentities deleted on a model the file doesn't name.",
             "nullable": true
           },
           "operation_id": {
@@ -57548,7 +59213,7 @@
           },
           "value": {
             "type": "string",
-            "description": "URL template to set, including the placeholders this type requires. Required under\nREPLACE; supplying it with RESET is rejected.",
+            "description": "URL template to set, including the placeholders this type requires. Must be an\nabsolute http or https URL. Required under REPLACE; supplying it with RESET is\nrejected.",
             "nullable": true
           }
         },
@@ -59639,12 +61304,11 @@
             ]
           },
           "reset_option": {
-            "description": "<div><span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span><span class=\"since-beta-tag\">Beta</span></div>\n\nThe attributes to clear when `persist_option` is `RESET`. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the groups, filter rules, parameters and `variable_values`. If empty, all of them except `variable_values` are cleared. `FILTER_RULES` and `PARAMETERS` are deprecated.",
+            "description": "<div><span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span><span class=\"since-beta-tag\">Beta</span></div>\n\nThe attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.",
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
-                "FILTER_RULES",
                 "PARAMETERS",
                 "GROUPS",
                 "VARIABLE_VALUES",
@@ -60157,14 +61821,15 @@
             }
           },
           "policy_processes": {
-            "description": "Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.",
+            "description": "Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.",
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
                 "SAGE_INDEXING",
                 "ROW_COUNT_STATS",
-                "SCHEDULED_LIVEBOARDS"
+                "SCHEDULED_LIVEBOARDS",
+                "SPOTTER"
               ]
             }
           }
@@ -60259,14 +61924,15 @@
             }
           },
           "policy_processes": {
-            "description": "Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.",
+            "description": "Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.",
             "type": "array",
             "items": {
               "type": "string",
               "enum": [
                 "SAGE_INDEXING",
                 "ROW_COUNT_STATS",
-                "SCHEDULED_LIVEBOARDS"
+                "SCHEDULED_LIVEBOARDS",
+                "SPOTTER"
               ]
             }
           },
@@ -67910,6 +69576,12 @@
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer"
+      },
+      "orgSelector": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Org-Selector",
+        "description": "Per-request target Org selector (Org id or name) within the calling token's scope. Selects one Org from the token's authorized set for this request. Optional; not an authentication credential."
       }
     }
   },

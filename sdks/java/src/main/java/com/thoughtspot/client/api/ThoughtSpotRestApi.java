@@ -432,7 +432,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -575,7 +575,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -714,7 +714,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -855,7 +855,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -1002,7 +1002,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -1141,7 +1141,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -1284,7 +1284,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -1423,7 +1423,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -1562,7 +1562,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -1701,7 +1701,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -1844,7 +1844,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -1988,7 +1988,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -2428,7 +2428,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -2571,7 +2571,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -2716,7 +2716,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -2865,7 +2865,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -3008,7 +3008,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -3151,7 +3151,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -3452,7 +3452,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -3601,7 +3601,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -3742,7 +3742,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -3891,7 +3891,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -4045,7 +4045,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -4188,7 +4188,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -4331,7 +4331,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -4476,7 +4476,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -4625,7 +4625,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -4768,7 +4768,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -4911,7 +4911,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -5055,7 +5055,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -5202,7 +5202,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -5348,7 +5348,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -5540,7 +5540,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -5729,7 +5729,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -5907,7 +5907,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -6073,7 +6073,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -6208,7 +6208,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -6498,7 +6498,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -6638,7 +6638,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -6784,7 +6784,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -6923,7 +6923,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -7064,7 +7064,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -7210,7 +7210,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -7349,7 +7349,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -7637,7 +7637,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -7783,7 +7783,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -7923,7 +7923,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -8066,7 +8066,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -8207,7 +8207,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -8354,7 +8354,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -8493,7 +8493,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -8632,7 +8632,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -8771,7 +8771,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -8910,7 +8910,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -9049,7 +9049,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -9188,7 +9188,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -9327,7 +9327,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -9470,7 +9470,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -9756,7 +9756,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -9895,7 +9895,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -10036,7 +10036,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -10182,7 +10182,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -10319,7 +10319,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -10450,7 +10450,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -10593,7 +10593,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -10738,7 +10738,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -10888,7 +10888,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -11032,7 +11032,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -11176,7 +11176,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -11316,7 +11316,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -11461,7 +11461,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -11604,7 +11604,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -11903,7 +11903,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -12046,7 +12046,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -12207,7 +12207,7 @@ public class ThoughtSpotRestApi {
 
     /**
      * 
-     *  Exports the ontology that a selection of models, Spotter analysts and the org-level ontology covers, as a YAML file to edit and import into another environment with importOntology. Requires Spotter access and the right to write each selected scope: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Exports Spotter&#39;s ontology for a selection of models, Spotter analysts and the org-level ontology as a single YAML file. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production: export from the source, edit the file if needed, and pass it to the &#x60;importOntology&#x60; API in the target.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write each selected scope:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  Use a bearer token for the Org whose ontology you are exporting.  #### Usage guidelines  Select what to export with any combination of these fields. A request that selects nothing is rejected, and so is one whose selection covers no ontology entities, since the file would have nothing to import.  - &#x60;model_identifiers&#x60;: GUIDs or obj_ids of models. Exports the entities each model owns: entities scoped to that model alone, or to several models that are all selected. - &#x60;analyst_identifiers&#x60;: IDs of Spotter analysts. Exports every entity that names only selected analysts, including entities that also name models. - &#x60;include_analyst_models&#x60;: when &#x60;true&#x60;, also selects every model the selected analysts use. - &#x60;include_org_level_ontology&#x60;: when &#x60;true&#x60;, also selects the org-level ontology, which names no model and no analyst and applies to every question in the Org. - &#x60;export_all_org_ontology&#x60;: when &#x60;true&#x60;, selects everything in the Org. Use it on its own, without the other fields.  Every kind of ontology entity is always included; there is no filter by type. Personal entities that a user saved for themselves are never exported.  The response contains:  - &#x60;content&#x60;: the YAML file. Pass it to &#x60;importOntology&#x60; as is or after editing. - &#x60;summary&#x60;: what the file holds per owner, each entry with its &#x60;scope&#x60; and &#x60;exported_count&#x60;. The &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, even with a count of 0, and so does the Org when the org-level ontology is selected. With &#x60;export_all_org_ontology&#x60;, only the owners that have ontology entities have an entry. - &#x60;additional_model_identifiers&#x60; and &#x60;additional_analyst_identifiers&#x60;: entities that a selected model or analyst shares with models or analysts outside the selection are left out of the file, because importing this selection wouldn&#39;t replace them. These lists name those other models and analysts: add them to the selection and export again to include those entities. Empty when nothing was left out. For example:   - A metric scoped to models M1 and M2 belongs to both. Selecting only M1 leaves it out and lists M2 in &#x60;additional_model_identifiers&#x60;.   - An instruction scoped to analysts A and B belongs to both. Selecting only A leaves it out and lists B in &#x60;additional_analyst_identifiers&#x60;.   - With &#x60;include_analyst_models&#x60;, analyst A&#39;s models are selected. A metric scoped to A&#39;s model M1 and to model M3, which A doesn&#39;t use, is left out, and M3 is listed.  #### What an import of this file replaces  The file records its selection. Importing it replaces exactly the part of the ontology that selection covers in the target, and nothing else:  - With &#x60;include_analyst_models&#x60;, the file lists the models the analysts use in the source, and the import replaces those models&#39; entities even if the analysts use other models in the target. - With &#x60;export_all_org_ontology&#x60;, the import replaces the target Org&#39;s whole ontology, including entities on models and analysts that exist only in the target.  Other analysts&#39; entities on a selected model are kept. A model&#39;s own entities also apply inside every analyst that uses it, so replacing them changes those analysts&#39; answers too; the import&#39;s dry run lists them.  #### Limits  An export fails rather than truncating when the selection is over the limits: 10,000 entities or a 10 MiB file. Export a smaller selection instead.  #### Error responses  | Code | Description | |------|-------------| | 400  | Bad request — nothing is selected, &#x60;export_all_org_ontology&#x60; is combined with other fields, a model or analyst is unknown, the selection covers no ontology entities, the Org doesn&#39;t use the ontology layer, or the selection is over the export limits. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access, or doesn&#39;t have the right to write a selected model, analyst, the org-level ontology or the whole Org, as listed above. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
+     *  Exports the ontology that a selection of models, Spotter analysts and the org-level ontology covers, as a YAML file to edit and import into another environment with importOntology. Requires Spotter access and the right to write each selected scope: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Exports Spotter&#39;s ontology for a selection of models, Spotter analysts and the org-level ontology as a single YAML file. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production: export from the source, edit the file if needed, and pass it to the &#x60;importOntology&#x60; API in the target.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write each selected scope:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  Use a bearer token for the Org whose ontology you are exporting.  #### Usage guidelines  Select what to export with any combination of these fields. A request that selects nothing is rejected, and so is one whose selection covers no ontology entities, since the file would have nothing to import.  - &#x60;model_identifiers&#x60;: GUIDs or obj_ids of models. Exports the entities each model owns: entities scoped to that model alone, or to several models that are all selected. - &#x60;analyst_identifiers&#x60;: IDs of Spotter analysts. Exports every entity that names only selected analysts, including entities that also name models. - &#x60;include_analyst_models&#x60;: when &#x60;true&#x60;, also selects every model the selected analysts use. - &#x60;include_org_level_ontology&#x60;: when &#x60;true&#x60;, also selects the org-level ontology, which names no model and no analyst and applies to every question in the Org. - &#x60;export_all_org_ontology&#x60;: when &#x60;true&#x60;, selects everything in the Org. Use it on its own, without the other fields.  Every kind of ontology entity is always included; there is no filter by type. Personal entities that a user saved for themselves are never exported.  The response contains:  - &#x60;content&#x60;: the YAML file. Pass it to &#x60;importOntology&#x60; as is or after editing. - &#x60;summary&#x60;: what the file holds per owner, each entry with its &#x60;scope&#x60; and &#x60;exported_count&#x60;. The &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, even with a count of 0, and so does the Org when the org-level ontology is selected. With &#x60;export_all_org_ontology&#x60;, only the owners that have ontology entities have an entry. - &#x60;additional_model_identifiers&#x60; and &#x60;additional_analyst_identifiers&#x60;: entities that a selected model or analyst shares with models or analysts outside the selection are left out of the file, because importing this selection wouldn&#39;t replace them. These lists name those other models and analysts: add them to the selection and export again to include those entities. Empty when nothing was left out. For example:   - A metric scoped to models M1 and M2 belongs to both. Selecting only M1 leaves it out and lists M2 in &#x60;additional_model_identifiers&#x60;.   - An instruction scoped to analysts A and B belongs to both. Selecting only A leaves it out and lists B in &#x60;additional_analyst_identifiers&#x60;.   - With &#x60;include_analyst_models&#x60;, analyst A&#39;s models are selected. A metric scoped to A&#39;s model M1 and to model M3, which A doesn&#39;t use, is left out, and M3 is listed.  #### What an import of this file replaces  The file records its selection. Importing it replaces exactly the part of the ontology that selection covers in the target, and nothing else:  - With &#x60;include_analyst_models&#x60;, the file lists the models the analysts use in the source, and the import replaces those models&#39; entities even if the analysts use other models in the target. - With &#x60;export_all_org_ontology&#x60;, the import replaces the target Org&#39;s whole ontology, including entities on models and analysts that exist only in the target.  Other analysts&#39; entities on a selected model are kept. A model&#39;s own entities also apply inside every analyst that uses it, so replacing them changes those analysts&#39; answers too.  #### Limits  An export fails rather than truncating when the selection is over the limits: 10,000 entities or a 10 MiB file. Export a smaller selection instead.  #### Error responses  | Code | Description | |------|-------------| | 400  | Bad request — nothing is selected, &#x60;export_all_org_ontology&#x60; is combined with other fields, a model or analyst is unknown, the selection covers no ontology entities, the Org doesn&#39;t use the ontology layer, or the selection is over the export limits. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access, or doesn&#39;t have the right to write a selected model, analyst, the org-level ontology or the whole Org, as listed above. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
      * @param exportOntologyRequest  (required)
      * @return ExportOntologyResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -12230,7 +12230,7 @@ public class ThoughtSpotRestApi {
 
     /**
      * 
-     *  Exports the ontology that a selection of models, Spotter analysts and the org-level ontology covers, as a YAML file to edit and import into another environment with importOntology. Requires Spotter access and the right to write each selected scope: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Exports Spotter&#39;s ontology for a selection of models, Spotter analysts and the org-level ontology as a single YAML file. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production: export from the source, edit the file if needed, and pass it to the &#x60;importOntology&#x60; API in the target.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write each selected scope:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  Use a bearer token for the Org whose ontology you are exporting.  #### Usage guidelines  Select what to export with any combination of these fields. A request that selects nothing is rejected, and so is one whose selection covers no ontology entities, since the file would have nothing to import.  - &#x60;model_identifiers&#x60;: GUIDs or obj_ids of models. Exports the entities each model owns: entities scoped to that model alone, or to several models that are all selected. - &#x60;analyst_identifiers&#x60;: IDs of Spotter analysts. Exports every entity that names only selected analysts, including entities that also name models. - &#x60;include_analyst_models&#x60;: when &#x60;true&#x60;, also selects every model the selected analysts use. - &#x60;include_org_level_ontology&#x60;: when &#x60;true&#x60;, also selects the org-level ontology, which names no model and no analyst and applies to every question in the Org. - &#x60;export_all_org_ontology&#x60;: when &#x60;true&#x60;, selects everything in the Org. Use it on its own, without the other fields.  Every kind of ontology entity is always included; there is no filter by type. Personal entities that a user saved for themselves are never exported.  The response contains:  - &#x60;content&#x60;: the YAML file. Pass it to &#x60;importOntology&#x60; as is or after editing. - &#x60;summary&#x60;: what the file holds per owner, each entry with its &#x60;scope&#x60; and &#x60;exported_count&#x60;. The &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, even with a count of 0, and so does the Org when the org-level ontology is selected. With &#x60;export_all_org_ontology&#x60;, only the owners that have ontology entities have an entry. - &#x60;additional_model_identifiers&#x60; and &#x60;additional_analyst_identifiers&#x60;: entities that a selected model or analyst shares with models or analysts outside the selection are left out of the file, because importing this selection wouldn&#39;t replace them. These lists name those other models and analysts: add them to the selection and export again to include those entities. Empty when nothing was left out. For example:   - A metric scoped to models M1 and M2 belongs to both. Selecting only M1 leaves it out and lists M2 in &#x60;additional_model_identifiers&#x60;.   - An instruction scoped to analysts A and B belongs to both. Selecting only A leaves it out and lists B in &#x60;additional_analyst_identifiers&#x60;.   - With &#x60;include_analyst_models&#x60;, analyst A&#39;s models are selected. A metric scoped to A&#39;s model M1 and to model M3, which A doesn&#39;t use, is left out, and M3 is listed.  #### What an import of this file replaces  The file records its selection. Importing it replaces exactly the part of the ontology that selection covers in the target, and nothing else:  - With &#x60;include_analyst_models&#x60;, the file lists the models the analysts use in the source, and the import replaces those models&#39; entities even if the analysts use other models in the target. - With &#x60;export_all_org_ontology&#x60;, the import replaces the target Org&#39;s whole ontology, including entities on models and analysts that exist only in the target.  Other analysts&#39; entities on a selected model are kept. A model&#39;s own entities also apply inside every analyst that uses it, so replacing them changes those analysts&#39; answers too; the import&#39;s dry run lists them.  #### Limits  An export fails rather than truncating when the selection is over the limits: 10,000 entities or a 10 MiB file. Export a smaller selection instead.  #### Error responses  | Code | Description | |------|-------------| | 400  | Bad request — nothing is selected, &#x60;export_all_org_ontology&#x60; is combined with other fields, a model or analyst is unknown, the selection covers no ontology entities, the Org doesn&#39;t use the ontology layer, or the selection is over the export limits. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access, or doesn&#39;t have the right to write a selected model, analyst, the org-level ontology or the whole Org, as listed above. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
+     *  Exports the ontology that a selection of models, Spotter analysts and the org-level ontology covers, as a YAML file to edit and import into another environment with importOntology. Requires Spotter access and the right to write each selected scope: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Exports Spotter&#39;s ontology for a selection of models, Spotter analysts and the org-level ontology as a single YAML file. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production: export from the source, edit the file if needed, and pass it to the &#x60;importOntology&#x60; API in the target.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write each selected scope:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  Use a bearer token for the Org whose ontology you are exporting.  #### Usage guidelines  Select what to export with any combination of these fields. A request that selects nothing is rejected, and so is one whose selection covers no ontology entities, since the file would have nothing to import.  - &#x60;model_identifiers&#x60;: GUIDs or obj_ids of models. Exports the entities each model owns: entities scoped to that model alone, or to several models that are all selected. - &#x60;analyst_identifiers&#x60;: IDs of Spotter analysts. Exports every entity that names only selected analysts, including entities that also name models. - &#x60;include_analyst_models&#x60;: when &#x60;true&#x60;, also selects every model the selected analysts use. - &#x60;include_org_level_ontology&#x60;: when &#x60;true&#x60;, also selects the org-level ontology, which names no model and no analyst and applies to every question in the Org. - &#x60;export_all_org_ontology&#x60;: when &#x60;true&#x60;, selects everything in the Org. Use it on its own, without the other fields.  Every kind of ontology entity is always included; there is no filter by type. Personal entities that a user saved for themselves are never exported.  The response contains:  - &#x60;content&#x60;: the YAML file. Pass it to &#x60;importOntology&#x60; as is or after editing. - &#x60;summary&#x60;: what the file holds per owner, each entry with its &#x60;scope&#x60; and &#x60;exported_count&#x60;. The &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, even with a count of 0, and so does the Org when the org-level ontology is selected. With &#x60;export_all_org_ontology&#x60;, only the owners that have ontology entities have an entry. - &#x60;additional_model_identifiers&#x60; and &#x60;additional_analyst_identifiers&#x60;: entities that a selected model or analyst shares with models or analysts outside the selection are left out of the file, because importing this selection wouldn&#39;t replace them. These lists name those other models and analysts: add them to the selection and export again to include those entities. Empty when nothing was left out. For example:   - A metric scoped to models M1 and M2 belongs to both. Selecting only M1 leaves it out and lists M2 in &#x60;additional_model_identifiers&#x60;.   - An instruction scoped to analysts A and B belongs to both. Selecting only A leaves it out and lists B in &#x60;additional_analyst_identifiers&#x60;.   - With &#x60;include_analyst_models&#x60;, analyst A&#39;s models are selected. A metric scoped to A&#39;s model M1 and to model M3, which A doesn&#39;t use, is left out, and M3 is listed.  #### What an import of this file replaces  The file records its selection. Importing it replaces exactly the part of the ontology that selection covers in the target, and nothing else:  - With &#x60;include_analyst_models&#x60;, the file lists the models the analysts use in the source, and the import replaces those models&#39; entities even if the analysts use other models in the target. - With &#x60;export_all_org_ontology&#x60;, the import replaces the target Org&#39;s whole ontology, including entities on models and analysts that exist only in the target.  Other analysts&#39; entities on a selected model are kept. A model&#39;s own entities also apply inside every analyst that uses it, so replacing them changes those analysts&#39; answers too.  #### Limits  An export fails rather than truncating when the selection is over the limits: 10,000 entities or a 10 MiB file. Export a smaller selection instead.  #### Error responses  | Code | Description | |------|-------------| | 400  | Bad request — nothing is selected, &#x60;export_all_org_ontology&#x60; is combined with other fields, a model or analyst is unknown, the selection covers no ontology entities, the Org doesn&#39;t use the ontology layer, or the selection is over the export limits. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access, or doesn&#39;t have the right to write a selected model, analyst, the org-level ontology or the whole Org, as listed above. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
      * @param exportOntologyRequest  (required)
      * @return ApiResponse&lt;ExportOntologyResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -12254,7 +12254,7 @@ public class ThoughtSpotRestApi {
 
     /**
      *  (asynchronously)
-     *  Exports the ontology that a selection of models, Spotter analysts and the org-level ontology covers, as a YAML file to edit and import into another environment with importOntology. Requires Spotter access and the right to write each selected scope: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Exports Spotter&#39;s ontology for a selection of models, Spotter analysts and the org-level ontology as a single YAML file. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production: export from the source, edit the file if needed, and pass it to the &#x60;importOntology&#x60; API in the target.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write each selected scope:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  Use a bearer token for the Org whose ontology you are exporting.  #### Usage guidelines  Select what to export with any combination of these fields. A request that selects nothing is rejected, and so is one whose selection covers no ontology entities, since the file would have nothing to import.  - &#x60;model_identifiers&#x60;: GUIDs or obj_ids of models. Exports the entities each model owns: entities scoped to that model alone, or to several models that are all selected. - &#x60;analyst_identifiers&#x60;: IDs of Spotter analysts. Exports every entity that names only selected analysts, including entities that also name models. - &#x60;include_analyst_models&#x60;: when &#x60;true&#x60;, also selects every model the selected analysts use. - &#x60;include_org_level_ontology&#x60;: when &#x60;true&#x60;, also selects the org-level ontology, which names no model and no analyst and applies to every question in the Org. - &#x60;export_all_org_ontology&#x60;: when &#x60;true&#x60;, selects everything in the Org. Use it on its own, without the other fields.  Every kind of ontology entity is always included; there is no filter by type. Personal entities that a user saved for themselves are never exported.  The response contains:  - &#x60;content&#x60;: the YAML file. Pass it to &#x60;importOntology&#x60; as is or after editing. - &#x60;summary&#x60;: what the file holds per owner, each entry with its &#x60;scope&#x60; and &#x60;exported_count&#x60;. The &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, even with a count of 0, and so does the Org when the org-level ontology is selected. With &#x60;export_all_org_ontology&#x60;, only the owners that have ontology entities have an entry. - &#x60;additional_model_identifiers&#x60; and &#x60;additional_analyst_identifiers&#x60;: entities that a selected model or analyst shares with models or analysts outside the selection are left out of the file, because importing this selection wouldn&#39;t replace them. These lists name those other models and analysts: add them to the selection and export again to include those entities. Empty when nothing was left out. For example:   - A metric scoped to models M1 and M2 belongs to both. Selecting only M1 leaves it out and lists M2 in &#x60;additional_model_identifiers&#x60;.   - An instruction scoped to analysts A and B belongs to both. Selecting only A leaves it out and lists B in &#x60;additional_analyst_identifiers&#x60;.   - With &#x60;include_analyst_models&#x60;, analyst A&#39;s models are selected. A metric scoped to A&#39;s model M1 and to model M3, which A doesn&#39;t use, is left out, and M3 is listed.  #### What an import of this file replaces  The file records its selection. Importing it replaces exactly the part of the ontology that selection covers in the target, and nothing else:  - With &#x60;include_analyst_models&#x60;, the file lists the models the analysts use in the source, and the import replaces those models&#39; entities even if the analysts use other models in the target. - With &#x60;export_all_org_ontology&#x60;, the import replaces the target Org&#39;s whole ontology, including entities on models and analysts that exist only in the target.  Other analysts&#39; entities on a selected model are kept. A model&#39;s own entities also apply inside every analyst that uses it, so replacing them changes those analysts&#39; answers too; the import&#39;s dry run lists them.  #### Limits  An export fails rather than truncating when the selection is over the limits: 10,000 entities or a 10 MiB file. Export a smaller selection instead.  #### Error responses  | Code | Description | |------|-------------| | 400  | Bad request — nothing is selected, &#x60;export_all_org_ontology&#x60; is combined with other fields, a model or analyst is unknown, the selection covers no ontology entities, the Org doesn&#39;t use the ontology layer, or the selection is over the export limits. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access, or doesn&#39;t have the right to write a selected model, analyst, the org-level ontology or the whole Org, as listed above. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
+     *  Exports the ontology that a selection of models, Spotter analysts and the org-level ontology covers, as a YAML file to edit and import into another environment with importOntology. Requires Spotter access and the right to write each selected scope: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Exports Spotter&#39;s ontology for a selection of models, Spotter analysts and the org-level ontology as a single YAML file. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production: export from the source, edit the file if needed, and pass it to the &#x60;importOntology&#x60; API in the target.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write each selected scope:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  Use a bearer token for the Org whose ontology you are exporting.  #### Usage guidelines  Select what to export with any combination of these fields. A request that selects nothing is rejected, and so is one whose selection covers no ontology entities, since the file would have nothing to import.  - &#x60;model_identifiers&#x60;: GUIDs or obj_ids of models. Exports the entities each model owns: entities scoped to that model alone, or to several models that are all selected. - &#x60;analyst_identifiers&#x60;: IDs of Spotter analysts. Exports every entity that names only selected analysts, including entities that also name models. - &#x60;include_analyst_models&#x60;: when &#x60;true&#x60;, also selects every model the selected analysts use. - &#x60;include_org_level_ontology&#x60;: when &#x60;true&#x60;, also selects the org-level ontology, which names no model and no analyst and applies to every question in the Org. - &#x60;export_all_org_ontology&#x60;: when &#x60;true&#x60;, selects everything in the Org. Use it on its own, without the other fields.  Every kind of ontology entity is always included; there is no filter by type. Personal entities that a user saved for themselves are never exported.  The response contains:  - &#x60;content&#x60;: the YAML file. Pass it to &#x60;importOntology&#x60; as is or after editing. - &#x60;summary&#x60;: what the file holds per owner, each entry with its &#x60;scope&#x60; and &#x60;exported_count&#x60;. The &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, even with a count of 0, and so does the Org when the org-level ontology is selected. With &#x60;export_all_org_ontology&#x60;, only the owners that have ontology entities have an entry. - &#x60;additional_model_identifiers&#x60; and &#x60;additional_analyst_identifiers&#x60;: entities that a selected model or analyst shares with models or analysts outside the selection are left out of the file, because importing this selection wouldn&#39;t replace them. These lists name those other models and analysts: add them to the selection and export again to include those entities. Empty when nothing was left out. For example:   - A metric scoped to models M1 and M2 belongs to both. Selecting only M1 leaves it out and lists M2 in &#x60;additional_model_identifiers&#x60;.   - An instruction scoped to analysts A and B belongs to both. Selecting only A leaves it out and lists B in &#x60;additional_analyst_identifiers&#x60;.   - With &#x60;include_analyst_models&#x60;, analyst A&#39;s models are selected. A metric scoped to A&#39;s model M1 and to model M3, which A doesn&#39;t use, is left out, and M3 is listed.  #### What an import of this file replaces  The file records its selection. Importing it replaces exactly the part of the ontology that selection covers in the target, and nothing else:  - With &#x60;include_analyst_models&#x60;, the file lists the models the analysts use in the source, and the import replaces those models&#39; entities even if the analysts use other models in the target. - With &#x60;export_all_org_ontology&#x60;, the import replaces the target Org&#39;s whole ontology, including entities on models and analysts that exist only in the target.  Other analysts&#39; entities on a selected model are kept. A model&#39;s own entities also apply inside every analyst that uses it, so replacing them changes those analysts&#39; answers too.  #### Limits  An export fails rather than truncating when the selection is over the limits: 10,000 entities or a 10 MiB file. Export a smaller selection instead.  #### Error responses  | Code | Description | |------|-------------| | 400  | Bad request — nothing is selected, &#x60;export_all_org_ontology&#x60; is combined with other fields, a model or analyst is unknown, the selection covers no ontology entities, the Org doesn&#39;t use the ontology layer, or the selection is over the export limits. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access, or doesn&#39;t have the right to write a selected model, analyst, the org-level ontology or the whole Org, as listed above. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
      * @param exportOntologyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -12343,7 +12343,7 @@ public class ThoughtSpotRestApi {
         }
 
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -12489,7 +12489,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -12632,7 +12632,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -12775,7 +12775,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -12918,7 +12918,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -13061,7 +13061,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -13204,7 +13204,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -13347,7 +13347,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -13490,7 +13490,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -13633,7 +13633,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -13776,7 +13776,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -13919,7 +13919,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -14062,7 +14062,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -14205,7 +14205,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -14348,7 +14348,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -14487,7 +14487,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -15090,7 +15090,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -15805,7 +15805,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -16716,7 +16716,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -16849,7 +16849,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -16982,7 +16982,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -17260,7 +17260,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -17414,7 +17414,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -17576,7 +17576,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -17874,7 +17874,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -18017,7 +18017,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -18178,7 +18178,7 @@ public class ThoughtSpotRestApi {
 
     /**
      * 
-     *  Imports a YAML file of ontology entities, usually from exportOntology, and replaces the part of the ontology its selection covers in this environment: it inserts the file&#39;s entities with new IDs, then deletes the rest of that part. Run with &#x60;dry_run&#x60; set to &#x60;true&#x60; first to validate the file and preview the changes. Requires Spotter access and the right to write every scope in the file: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Imports a YAML file of Spotter&#39;s ontology, usually one produced by the &#x60;exportOntology&#x60; API, and replaces the part of the ontology its selection covers in this environment. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production. Always run it with &#x60;dry_run&#x60; set to &#x60;true&#x60; first: the dry run validates the whole file and shows what the import would delete and insert, without writing anything.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write every scope in the file:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  A scope you can&#39;t write is reported as an &#x60;ACCESS_DENIED&#x60; validation failure. Use a bearer token for the Org you are importing into.  #### Usage guidelines  The request must include:  - &#x60;content&#x60;: the YAML file, typically the &#x60;content&#x60; returned by &#x60;exportOntology&#x60;, as is or edited. The file names its own selection, so no other identifiers are needed. Up to 10 MiB. - &#x60;dry_run&#x60;: required, with no default. &#x60;true&#x60; validates the file and previews the changes; &#x60;false&#x60; applies them.  An import is a full replace. The file&#39;s entities are inserted as new entities with new IDs, then everything else its selection covers is deleted. Nothing outside the selection changes, except that an entity outside it can gain a relationship the file lists.  The response contains:  - &#x60;status&#x60;: &#x60;SUCCESS&#x60; (in a dry run, the preview is complete), &#x60;VALIDATION_FAILED&#x60; (the file has problems, listed in &#x60;validation_failures&#x60;; nothing was written) or &#x60;FAILED&#x60; (a valid file hit a server error; see &#x60;diagnostics&#x60;). - &#x60;summary&#x60;: per owner, the entities before the import (&#x60;existing_record_count&#x60;), deleted and inserted. Previews in a dry run. Each entry&#39;s &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry. - &#x60;validation_failures&#x60;: every problem in the file, each with its &#x60;line_number&#x60;, &#x60;entity_key&#x60;, &#x60;field_name&#x60;, &#x60;reason&#x60; and &#x60;message&#x60;, so you can fix the file in one pass. - &#x60;diagnostics&#x60;: warnings and failure causes, grouped by &#x60;sub_status&#x60; (&#x60;WARNING&#x60;, &#x60;FAILURE&#x60; or &#x60;ROLLED_BACK&#x60;). Warnings include a selected model or analyst left with no ontology entities, an analyst&#39;s entities deleted on a model the file doesn&#39;t name, analysts outside the selection whose answers change through a replaced model&#39;s entities, and entities outside the import whose references or relationships into the replaced part break, because the entities they point at get new IDs. - &#x60;operation_id&#x60;: include it when contacting support.  #### What is replaced  Only the file&#39;s selection decides what is replaced; the entities in the file neither widen nor narrow it. Each entity belongs to exactly one owner, decided by the names in its scope:  - An entity that names analysts belongs to those analysts. - Otherwise, an entity that names models belongs to those models. - Otherwise, it is part of the org-level ontology.  An entity is replaced when the selection includes every part of its owner. For example, a file that selects analyst A and model M1 replaces M1&#39;s own entities and all of A&#39;s entities, including A&#39;s entities on models the file never names. It keeps analyst B&#39;s entities on M1, and entities that also name an unselected model or analyst.  #### File format  The file is YAML with the file&#39;s &#x60;selection&#x60;, the &#x60;models&#x60; and &#x60;analysts&#x60; it refers to by alias, and its &#x60;entities&#x60;:  &#x60;&#x60;&#x60;yaml selection: { models: [gtm], analysts: [sales] } models:   gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find the model; not stored analysts:   sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst; not stored entities: - id: ctx_2a7c11                                 # a key within this file; not stored   type: BUSINESS_DEFINITION   title: Region   scope: { models: [gtm] }   definition: Region means sales territory, not billing country. - id: ctx_51c3d0   type: NON_SEMANTIC_INSTRUCTION   title: Answer format   scope: { analysts: [sales] }   instruction: Lead with a short table, then one sentence. &#x60;&#x60;&#x60;  The identifiers in the file are for reference only and aren&#39;t stored as written:  - Entity &#x60;id&#x60;s are keys within the file, which references and relationships use to point at each other. The target gives every entity a new ID. - The aliases (&#x60;gtm&#x60;, &#x60;sales&#x60;) only link the entities&#39; scopes to the &#x60;models&#x60; and &#x60;analysts&#x60; entries. - The &#x60;guid&#x60;, &#x60;obj_id&#x60;, &#x60;id&#x60; and &#x60;name&#x60; values under &#x60;models&#x60; and &#x60;analysts&#x60; are only used to find each model and analyst in the target: models by obj_id, then by GUID; analysts by ID, then by name. Stored entities point at the target&#39;s own objects.  #### Validations  The whole file is validated before anything is written, in a dry run and a real import alike. If anything fails, nothing is written and every failure is returned together.  Each failure has one of these reasons:  | Reason | Meaning | |--------|---------| | &#x60;SCHEMA&#x60; | The YAML is invalid, or has an unknown field or a bad value. | | &#x60;VALIDATION&#x60; | A required field is missing, a key is duplicated, the file has no entities, or a limit is passed. | | &#x60;CHAR_LIMIT&#x60; | A field is longer than its limit. | | &#x60;CHAR_BUDGET&#x60; | A scope&#39;s non-semantic instructions or guardrails together exceed their character budget. | | &#x60;SCOPE&#x60; | An entity is outside the file&#39;s selection, is a personal entity, or names a model that isn&#39;t one of its analyst&#39;s models. | | &#x60;UNRESOLVED_SOURCE&#x60; | A model or analyst isn&#39;t found in this environment. | | &#x60;UNRESOLVED_COLUMN&#x60; | A column isn&#39;t found by name in its model. | | &#x60;UNRESOLVED_REFERENCE&#x60; | A reference or relationship names an entity key that isn&#39;t in the file. | | &#x60;INVALID_RELATIONSHIP&#x60; | A relationship isn&#39;t allowed between those kinds of entity, forms a loop, or is part of a chain deeper than 10. | | &#x60;ACCESS_DENIED&#x60; | You can&#39;t write a scope the file involves. |  #### Limits  The current limits, and what a file over each one fails with:  | Limit | Value | Fails with | |-------|-------|------------| | File size | 10 MiB | A &#x60;400&#x60; error, before the file is validated | | Entities per file | 10,000 | &#x60;VALIDATION&#x60; | | Title of an entity | 120 characters | &#x60;CHAR_LIMIT&#x60; | | Any other text field of an entity | 4,000 characters | &#x60;CHAR_LIMIT&#x60; | | &#x60;NON_SEMANTIC_INSTRUCTION&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | &#x60;GUARDRAIL&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | Depth of a chain of relationships | 10 | &#x60;INVALID_RELATIONSHIP&#x60; |  A &#x60;DATA_GUIDE&#x60; entity must also name at least one model and no analyst; otherwise it fails with &#x60;SCOPE&#x60;.  #### Error responses  Problems in the file are not errors: the call returns &#x60;200&#x60; with &#x60;VALIDATION_FAILED&#x60;, and the details are in &#x60;validation_failures&#x60;.  | Code | Description | |------|-------------| | 400  | Bad request — &#x60;dry_run&#x60; is missing, the file is over 10 MiB, or the Org doesn&#39;t use the ontology layer. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Important: &gt; Never run with &#x60;dry_run&#x60; set to &#x60;false&#x60; without first checking a dry run. A real import deletes and replaces the part of the ontology the file&#39;s selection covers.  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
+     *  Imports a YAML file of ontology entities, usually from exportOntology, and replaces the part of the ontology its selection covers in this environment: it inserts the file&#39;s entities with new IDs, then deletes the rest of that part. Run with &#x60;dry_run&#x60; set to &#x60;true&#x60; first to validate the file and preview the changes. Requires Spotter access and the right to write every scope in the file: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Imports a YAML file of Spotter&#39;s ontology, usually one produced by the &#x60;exportOntology&#x60; API, and replaces the part of the ontology its selection covers in this environment. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production. Always run it with &#x60;dry_run&#x60; set to &#x60;true&#x60; first: the dry run validates the whole file and shows what the import would delete and insert, without writing anything.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write every scope in the file:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  A scope you can&#39;t write is reported as an &#x60;ACCESS_DENIED&#x60; validation failure. Use a bearer token for the Org you are importing into.  #### Usage guidelines  The request must include:  - &#x60;content&#x60;: the YAML file, typically the &#x60;content&#x60; returned by &#x60;exportOntology&#x60;, as is or edited. The file names its own selection, so no other identifiers are needed. Up to 10 MiB. - &#x60;dry_run&#x60;: required, with no default. &#x60;true&#x60; validates the file and previews the changes; &#x60;false&#x60; applies them.  An import is a full replace. The file&#39;s entities are inserted as new entities with new IDs, then everything else its selection covers is deleted. Nothing outside the selection changes, except that an entity outside it can gain a relationship the file lists.  The response contains:  - &#x60;status&#x60;: &#x60;SUCCESS&#x60; (in a dry run, the preview is complete), &#x60;VALIDATION_FAILED&#x60; (the file has problems, listed in &#x60;validation_failures&#x60;; nothing was written) or &#x60;FAILED&#x60; (a valid file hit a server error; see &#x60;diagnostics&#x60;). - &#x60;summary&#x60;: per owner, the entities before the import (&#x60;existing_record_count&#x60;), deleted and inserted. Previews in a dry run. Each entry&#39;s &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry. - &#x60;validation_failures&#x60;: every problem in the file, each with its &#x60;line_number&#x60;, &#x60;entity_key&#x60;, &#x60;field_name&#x60;, &#x60;reason&#x60; and &#x60;message&#x60;, so you can fix the file in one pass. - &#x60;diagnostics&#x60;: warnings and failure causes, grouped by &#x60;sub_status&#x60; (&#x60;WARNING&#x60;, &#x60;FAILURE&#x60; or &#x60;ROLLED_BACK&#x60;). Warnings include a selected model or analyst left with no ontology entities, and an analyst&#39;s entities deleted on a model the file doesn&#39;t name. - &#x60;operation_id&#x60;: include it when contacting support.  #### What is replaced  Only the file&#39;s selection decides what is replaced; the entities in the file neither widen nor narrow it. Each entity belongs to exactly one owner, decided by the names in its scope:  - An entity that names analysts belongs to those analysts. - Otherwise, an entity that names models belongs to those models. - Otherwise, it is part of the org-level ontology.  An entity is replaced when the selection includes every part of its owner. For example, a file that selects analyst A and model M1 replaces M1&#39;s own entities and all of A&#39;s entities, including A&#39;s entities on models the file never names. It keeps analyst B&#39;s entities on M1, and entities that also name an unselected model or analyst.  #### File format  The file is YAML with the file&#39;s &#x60;selection&#x60;, the &#x60;models&#x60; and &#x60;analysts&#x60; it refers to by alias, and its &#x60;entities&#x60;:  &#x60;&#x60;&#x60;yaml selection: { models: [gtm], analysts: [sales] } models:   gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find the model; not stored analysts:   sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst; not stored entities: - id: ctx_2a7c11                                 # a key within this file; not stored   type: BUSINESS_DEFINITION   title: Region   scope: { models: [gtm] }   definition: Region means sales territory, not billing country. - id: ctx_51c3d0   type: NON_SEMANTIC_INSTRUCTION   title: Answer format   scope: { analysts: [sales] }   instruction: Lead with a short table, then one sentence. &#x60;&#x60;&#x60;  The identifiers in the file are for reference only and aren&#39;t stored as written:  - Entity &#x60;id&#x60;s are keys within the file, which references and relationships use to point at each other. The target gives every entity a new ID. - The aliases (&#x60;gtm&#x60;, &#x60;sales&#x60;) only link the entities&#39; scopes to the &#x60;models&#x60; and &#x60;analysts&#x60; entries. - The &#x60;guid&#x60;, &#x60;obj_id&#x60;, &#x60;id&#x60; and &#x60;name&#x60; values under &#x60;models&#x60; and &#x60;analysts&#x60; are only used to find each model and analyst in the target: models by obj_id, then by GUID; analysts by ID, then by name. Stored entities point at the target&#39;s own objects.  #### Validations  The whole file is validated before anything is written, in a dry run and a real import alike. If anything fails, nothing is written and every failure is returned together.  Each failure has one of these reasons:  | Reason | Meaning | |--------|---------| | &#x60;SCHEMA&#x60; | The YAML is invalid, or has an unknown field or a bad value. | | &#x60;VALIDATION&#x60; | A required field is missing, a key is duplicated, the file has no entities, or a limit is passed. | | &#x60;CHAR_LIMIT&#x60; | A field is longer than its limit. | | &#x60;CHAR_BUDGET&#x60; | A scope&#39;s non-semantic instructions or guardrails together exceed their character budget. | | &#x60;SCOPE&#x60; | An entity is outside the file&#39;s selection, is a personal entity, or names a model that isn&#39;t one of its analyst&#39;s models. | | &#x60;UNRESOLVED_SOURCE&#x60; | A model or analyst isn&#39;t found in this environment. | | &#x60;UNRESOLVED_COLUMN&#x60; | A column isn&#39;t found by name in its model. | | &#x60;UNRESOLVED_REFERENCE&#x60; | A reference or relationship names an entity key that isn&#39;t in the file. | | &#x60;INVALID_RELATIONSHIP&#x60; | A relationship isn&#39;t allowed between those kinds of entity, forms a loop, or is part of a chain deeper than 10. | | &#x60;ACCESS_DENIED&#x60; | You can&#39;t write a scope the file involves. |  #### Limits  The current limits, and what a file over each one fails with:  | Limit | Value | Fails with | |-------|-------|------------| | File size | 10 MiB | A &#x60;400&#x60; error, before the file is validated | | Entities per file | 10,000 | &#x60;VALIDATION&#x60; | | Title of an entity | 120 characters | &#x60;CHAR_LIMIT&#x60; | | Any other text field of an entity | 4,000 characters | &#x60;CHAR_LIMIT&#x60; | | &#x60;NON_SEMANTIC_INSTRUCTION&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | &#x60;GUARDRAIL&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | Depth of a chain of relationships | 10 | &#x60;INVALID_RELATIONSHIP&#x60; |  A &#x60;DATA_GUIDE&#x60; entity must also name at least one model and no analyst; otherwise it fails with &#x60;SCOPE&#x60;.  #### Error responses  Problems in the file are not errors: the call returns &#x60;200&#x60; with &#x60;VALIDATION_FAILED&#x60;, and the details are in &#x60;validation_failures&#x60;.  | Code | Description | |------|-------------| | 400  | Bad request — &#x60;dry_run&#x60; is missing, the file is over 10 MiB, or the Org doesn&#39;t use the ontology layer. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Important: &gt; Never run with &#x60;dry_run&#x60; set to &#x60;false&#x60; without first checking a dry run. A real import deletes and replaces the part of the ontology the file&#39;s selection covers.  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
      * @param importOntologyRequest  (required)
      * @return ImportOntologyResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -18201,7 +18201,7 @@ public class ThoughtSpotRestApi {
 
     /**
      * 
-     *  Imports a YAML file of ontology entities, usually from exportOntology, and replaces the part of the ontology its selection covers in this environment: it inserts the file&#39;s entities with new IDs, then deletes the rest of that part. Run with &#x60;dry_run&#x60; set to &#x60;true&#x60; first to validate the file and preview the changes. Requires Spotter access and the right to write every scope in the file: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Imports a YAML file of Spotter&#39;s ontology, usually one produced by the &#x60;exportOntology&#x60; API, and replaces the part of the ontology its selection covers in this environment. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production. Always run it with &#x60;dry_run&#x60; set to &#x60;true&#x60; first: the dry run validates the whole file and shows what the import would delete and insert, without writing anything.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write every scope in the file:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  A scope you can&#39;t write is reported as an &#x60;ACCESS_DENIED&#x60; validation failure. Use a bearer token for the Org you are importing into.  #### Usage guidelines  The request must include:  - &#x60;content&#x60;: the YAML file, typically the &#x60;content&#x60; returned by &#x60;exportOntology&#x60;, as is or edited. The file names its own selection, so no other identifiers are needed. Up to 10 MiB. - &#x60;dry_run&#x60;: required, with no default. &#x60;true&#x60; validates the file and previews the changes; &#x60;false&#x60; applies them.  An import is a full replace. The file&#39;s entities are inserted as new entities with new IDs, then everything else its selection covers is deleted. Nothing outside the selection changes, except that an entity outside it can gain a relationship the file lists.  The response contains:  - &#x60;status&#x60;: &#x60;SUCCESS&#x60; (in a dry run, the preview is complete), &#x60;VALIDATION_FAILED&#x60; (the file has problems, listed in &#x60;validation_failures&#x60;; nothing was written) or &#x60;FAILED&#x60; (a valid file hit a server error; see &#x60;diagnostics&#x60;). - &#x60;summary&#x60;: per owner, the entities before the import (&#x60;existing_record_count&#x60;), deleted and inserted. Previews in a dry run. Each entry&#39;s &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry. - &#x60;validation_failures&#x60;: every problem in the file, each with its &#x60;line_number&#x60;, &#x60;entity_key&#x60;, &#x60;field_name&#x60;, &#x60;reason&#x60; and &#x60;message&#x60;, so you can fix the file in one pass. - &#x60;diagnostics&#x60;: warnings and failure causes, grouped by &#x60;sub_status&#x60; (&#x60;WARNING&#x60;, &#x60;FAILURE&#x60; or &#x60;ROLLED_BACK&#x60;). Warnings include a selected model or analyst left with no ontology entities, an analyst&#39;s entities deleted on a model the file doesn&#39;t name, analysts outside the selection whose answers change through a replaced model&#39;s entities, and entities outside the import whose references or relationships into the replaced part break, because the entities they point at get new IDs. - &#x60;operation_id&#x60;: include it when contacting support.  #### What is replaced  Only the file&#39;s selection decides what is replaced; the entities in the file neither widen nor narrow it. Each entity belongs to exactly one owner, decided by the names in its scope:  - An entity that names analysts belongs to those analysts. - Otherwise, an entity that names models belongs to those models. - Otherwise, it is part of the org-level ontology.  An entity is replaced when the selection includes every part of its owner. For example, a file that selects analyst A and model M1 replaces M1&#39;s own entities and all of A&#39;s entities, including A&#39;s entities on models the file never names. It keeps analyst B&#39;s entities on M1, and entities that also name an unselected model or analyst.  #### File format  The file is YAML with the file&#39;s &#x60;selection&#x60;, the &#x60;models&#x60; and &#x60;analysts&#x60; it refers to by alias, and its &#x60;entities&#x60;:  &#x60;&#x60;&#x60;yaml selection: { models: [gtm], analysts: [sales] } models:   gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find the model; not stored analysts:   sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst; not stored entities: - id: ctx_2a7c11                                 # a key within this file; not stored   type: BUSINESS_DEFINITION   title: Region   scope: { models: [gtm] }   definition: Region means sales territory, not billing country. - id: ctx_51c3d0   type: NON_SEMANTIC_INSTRUCTION   title: Answer format   scope: { analysts: [sales] }   instruction: Lead with a short table, then one sentence. &#x60;&#x60;&#x60;  The identifiers in the file are for reference only and aren&#39;t stored as written:  - Entity &#x60;id&#x60;s are keys within the file, which references and relationships use to point at each other. The target gives every entity a new ID. - The aliases (&#x60;gtm&#x60;, &#x60;sales&#x60;) only link the entities&#39; scopes to the &#x60;models&#x60; and &#x60;analysts&#x60; entries. - The &#x60;guid&#x60;, &#x60;obj_id&#x60;, &#x60;id&#x60; and &#x60;name&#x60; values under &#x60;models&#x60; and &#x60;analysts&#x60; are only used to find each model and analyst in the target: models by obj_id, then by GUID; analysts by ID, then by name. Stored entities point at the target&#39;s own objects.  #### Validations  The whole file is validated before anything is written, in a dry run and a real import alike. If anything fails, nothing is written and every failure is returned together.  Each failure has one of these reasons:  | Reason | Meaning | |--------|---------| | &#x60;SCHEMA&#x60; | The YAML is invalid, or has an unknown field or a bad value. | | &#x60;VALIDATION&#x60; | A required field is missing, a key is duplicated, the file has no entities, or a limit is passed. | | &#x60;CHAR_LIMIT&#x60; | A field is longer than its limit. | | &#x60;CHAR_BUDGET&#x60; | A scope&#39;s non-semantic instructions or guardrails together exceed their character budget. | | &#x60;SCOPE&#x60; | An entity is outside the file&#39;s selection, is a personal entity, or names a model that isn&#39;t one of its analyst&#39;s models. | | &#x60;UNRESOLVED_SOURCE&#x60; | A model or analyst isn&#39;t found in this environment. | | &#x60;UNRESOLVED_COLUMN&#x60; | A column isn&#39;t found by name in its model. | | &#x60;UNRESOLVED_REFERENCE&#x60; | A reference or relationship names an entity key that isn&#39;t in the file. | | &#x60;INVALID_RELATIONSHIP&#x60; | A relationship isn&#39;t allowed between those kinds of entity, forms a loop, or is part of a chain deeper than 10. | | &#x60;ACCESS_DENIED&#x60; | You can&#39;t write a scope the file involves. |  #### Limits  The current limits, and what a file over each one fails with:  | Limit | Value | Fails with | |-------|-------|------------| | File size | 10 MiB | A &#x60;400&#x60; error, before the file is validated | | Entities per file | 10,000 | &#x60;VALIDATION&#x60; | | Title of an entity | 120 characters | &#x60;CHAR_LIMIT&#x60; | | Any other text field of an entity | 4,000 characters | &#x60;CHAR_LIMIT&#x60; | | &#x60;NON_SEMANTIC_INSTRUCTION&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | &#x60;GUARDRAIL&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | Depth of a chain of relationships | 10 | &#x60;INVALID_RELATIONSHIP&#x60; |  A &#x60;DATA_GUIDE&#x60; entity must also name at least one model and no analyst; otherwise it fails with &#x60;SCOPE&#x60;.  #### Error responses  Problems in the file are not errors: the call returns &#x60;200&#x60; with &#x60;VALIDATION_FAILED&#x60;, and the details are in &#x60;validation_failures&#x60;.  | Code | Description | |------|-------------| | 400  | Bad request — &#x60;dry_run&#x60; is missing, the file is over 10 MiB, or the Org doesn&#39;t use the ontology layer. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Important: &gt; Never run with &#x60;dry_run&#x60; set to &#x60;false&#x60; without first checking a dry run. A real import deletes and replaces the part of the ontology the file&#39;s selection covers.  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
+     *  Imports a YAML file of ontology entities, usually from exportOntology, and replaces the part of the ontology its selection covers in this environment: it inserts the file&#39;s entities with new IDs, then deletes the rest of that part. Run with &#x60;dry_run&#x60; set to &#x60;true&#x60; first to validate the file and preview the changes. Requires Spotter access and the right to write every scope in the file: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Imports a YAML file of Spotter&#39;s ontology, usually one produced by the &#x60;exportOntology&#x60; API, and replaces the part of the ontology its selection covers in this environment. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production. Always run it with &#x60;dry_run&#x60; set to &#x60;true&#x60; first: the dry run validates the whole file and shows what the import would delete and insert, without writing anything.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write every scope in the file:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  A scope you can&#39;t write is reported as an &#x60;ACCESS_DENIED&#x60; validation failure. Use a bearer token for the Org you are importing into.  #### Usage guidelines  The request must include:  - &#x60;content&#x60;: the YAML file, typically the &#x60;content&#x60; returned by &#x60;exportOntology&#x60;, as is or edited. The file names its own selection, so no other identifiers are needed. Up to 10 MiB. - &#x60;dry_run&#x60;: required, with no default. &#x60;true&#x60; validates the file and previews the changes; &#x60;false&#x60; applies them.  An import is a full replace. The file&#39;s entities are inserted as new entities with new IDs, then everything else its selection covers is deleted. Nothing outside the selection changes, except that an entity outside it can gain a relationship the file lists.  The response contains:  - &#x60;status&#x60;: &#x60;SUCCESS&#x60; (in a dry run, the preview is complete), &#x60;VALIDATION_FAILED&#x60; (the file has problems, listed in &#x60;validation_failures&#x60;; nothing was written) or &#x60;FAILED&#x60; (a valid file hit a server error; see &#x60;diagnostics&#x60;). - &#x60;summary&#x60;: per owner, the entities before the import (&#x60;existing_record_count&#x60;), deleted and inserted. Previews in a dry run. Each entry&#39;s &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry. - &#x60;validation_failures&#x60;: every problem in the file, each with its &#x60;line_number&#x60;, &#x60;entity_key&#x60;, &#x60;field_name&#x60;, &#x60;reason&#x60; and &#x60;message&#x60;, so you can fix the file in one pass. - &#x60;diagnostics&#x60;: warnings and failure causes, grouped by &#x60;sub_status&#x60; (&#x60;WARNING&#x60;, &#x60;FAILURE&#x60; or &#x60;ROLLED_BACK&#x60;). Warnings include a selected model or analyst left with no ontology entities, and an analyst&#39;s entities deleted on a model the file doesn&#39;t name. - &#x60;operation_id&#x60;: include it when contacting support.  #### What is replaced  Only the file&#39;s selection decides what is replaced; the entities in the file neither widen nor narrow it. Each entity belongs to exactly one owner, decided by the names in its scope:  - An entity that names analysts belongs to those analysts. - Otherwise, an entity that names models belongs to those models. - Otherwise, it is part of the org-level ontology.  An entity is replaced when the selection includes every part of its owner. For example, a file that selects analyst A and model M1 replaces M1&#39;s own entities and all of A&#39;s entities, including A&#39;s entities on models the file never names. It keeps analyst B&#39;s entities on M1, and entities that also name an unselected model or analyst.  #### File format  The file is YAML with the file&#39;s &#x60;selection&#x60;, the &#x60;models&#x60; and &#x60;analysts&#x60; it refers to by alias, and its &#x60;entities&#x60;:  &#x60;&#x60;&#x60;yaml selection: { models: [gtm], analysts: [sales] } models:   gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find the model; not stored analysts:   sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst; not stored entities: - id: ctx_2a7c11                                 # a key within this file; not stored   type: BUSINESS_DEFINITION   title: Region   scope: { models: [gtm] }   definition: Region means sales territory, not billing country. - id: ctx_51c3d0   type: NON_SEMANTIC_INSTRUCTION   title: Answer format   scope: { analysts: [sales] }   instruction: Lead with a short table, then one sentence. &#x60;&#x60;&#x60;  The identifiers in the file are for reference only and aren&#39;t stored as written:  - Entity &#x60;id&#x60;s are keys within the file, which references and relationships use to point at each other. The target gives every entity a new ID. - The aliases (&#x60;gtm&#x60;, &#x60;sales&#x60;) only link the entities&#39; scopes to the &#x60;models&#x60; and &#x60;analysts&#x60; entries. - The &#x60;guid&#x60;, &#x60;obj_id&#x60;, &#x60;id&#x60; and &#x60;name&#x60; values under &#x60;models&#x60; and &#x60;analysts&#x60; are only used to find each model and analyst in the target: models by obj_id, then by GUID; analysts by ID, then by name. Stored entities point at the target&#39;s own objects.  #### Validations  The whole file is validated before anything is written, in a dry run and a real import alike. If anything fails, nothing is written and every failure is returned together.  Each failure has one of these reasons:  | Reason | Meaning | |--------|---------| | &#x60;SCHEMA&#x60; | The YAML is invalid, or has an unknown field or a bad value. | | &#x60;VALIDATION&#x60; | A required field is missing, a key is duplicated, the file has no entities, or a limit is passed. | | &#x60;CHAR_LIMIT&#x60; | A field is longer than its limit. | | &#x60;CHAR_BUDGET&#x60; | A scope&#39;s non-semantic instructions or guardrails together exceed their character budget. | | &#x60;SCOPE&#x60; | An entity is outside the file&#39;s selection, is a personal entity, or names a model that isn&#39;t one of its analyst&#39;s models. | | &#x60;UNRESOLVED_SOURCE&#x60; | A model or analyst isn&#39;t found in this environment. | | &#x60;UNRESOLVED_COLUMN&#x60; | A column isn&#39;t found by name in its model. | | &#x60;UNRESOLVED_REFERENCE&#x60; | A reference or relationship names an entity key that isn&#39;t in the file. | | &#x60;INVALID_RELATIONSHIP&#x60; | A relationship isn&#39;t allowed between those kinds of entity, forms a loop, or is part of a chain deeper than 10. | | &#x60;ACCESS_DENIED&#x60; | You can&#39;t write a scope the file involves. |  #### Limits  The current limits, and what a file over each one fails with:  | Limit | Value | Fails with | |-------|-------|------------| | File size | 10 MiB | A &#x60;400&#x60; error, before the file is validated | | Entities per file | 10,000 | &#x60;VALIDATION&#x60; | | Title of an entity | 120 characters | &#x60;CHAR_LIMIT&#x60; | | Any other text field of an entity | 4,000 characters | &#x60;CHAR_LIMIT&#x60; | | &#x60;NON_SEMANTIC_INSTRUCTION&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | &#x60;GUARDRAIL&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | Depth of a chain of relationships | 10 | &#x60;INVALID_RELATIONSHIP&#x60; |  A &#x60;DATA_GUIDE&#x60; entity must also name at least one model and no analyst; otherwise it fails with &#x60;SCOPE&#x60;.  #### Error responses  Problems in the file are not errors: the call returns &#x60;200&#x60; with &#x60;VALIDATION_FAILED&#x60;, and the details are in &#x60;validation_failures&#x60;.  | Code | Description | |------|-------------| | 400  | Bad request — &#x60;dry_run&#x60; is missing, the file is over 10 MiB, or the Org doesn&#39;t use the ontology layer. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Important: &gt; Never run with &#x60;dry_run&#x60; set to &#x60;false&#x60; without first checking a dry run. A real import deletes and replaces the part of the ontology the file&#39;s selection covers.  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
      * @param importOntologyRequest  (required)
      * @return ApiResponse&lt;ImportOntologyResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -18225,7 +18225,7 @@ public class ThoughtSpotRestApi {
 
     /**
      *  (asynchronously)
-     *  Imports a YAML file of ontology entities, usually from exportOntology, and replaces the part of the ontology its selection covers in this environment: it inserts the file&#39;s entities with new IDs, then deletes the rest of that part. Run with &#x60;dry_run&#x60; set to &#x60;true&#x60; first to validate the file and preview the changes. Requires Spotter access and the right to write every scope in the file: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Imports a YAML file of Spotter&#39;s ontology, usually one produced by the &#x60;exportOntology&#x60; API, and replaces the part of the ontology its selection covers in this environment. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production. Always run it with &#x60;dry_run&#x60; set to &#x60;true&#x60; first: the dry run validates the whole file and shows what the import would delete and insert, without writing anything.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write every scope in the file:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  A scope you can&#39;t write is reported as an &#x60;ACCESS_DENIED&#x60; validation failure. Use a bearer token for the Org you are importing into.  #### Usage guidelines  The request must include:  - &#x60;content&#x60;: the YAML file, typically the &#x60;content&#x60; returned by &#x60;exportOntology&#x60;, as is or edited. The file names its own selection, so no other identifiers are needed. Up to 10 MiB. - &#x60;dry_run&#x60;: required, with no default. &#x60;true&#x60; validates the file and previews the changes; &#x60;false&#x60; applies them.  An import is a full replace. The file&#39;s entities are inserted as new entities with new IDs, then everything else its selection covers is deleted. Nothing outside the selection changes, except that an entity outside it can gain a relationship the file lists.  The response contains:  - &#x60;status&#x60;: &#x60;SUCCESS&#x60; (in a dry run, the preview is complete), &#x60;VALIDATION_FAILED&#x60; (the file has problems, listed in &#x60;validation_failures&#x60;; nothing was written) or &#x60;FAILED&#x60; (a valid file hit a server error; see &#x60;diagnostics&#x60;). - &#x60;summary&#x60;: per owner, the entities before the import (&#x60;existing_record_count&#x60;), deleted and inserted. Previews in a dry run. Each entry&#39;s &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry. - &#x60;validation_failures&#x60;: every problem in the file, each with its &#x60;line_number&#x60;, &#x60;entity_key&#x60;, &#x60;field_name&#x60;, &#x60;reason&#x60; and &#x60;message&#x60;, so you can fix the file in one pass. - &#x60;diagnostics&#x60;: warnings and failure causes, grouped by &#x60;sub_status&#x60; (&#x60;WARNING&#x60;, &#x60;FAILURE&#x60; or &#x60;ROLLED_BACK&#x60;). Warnings include a selected model or analyst left with no ontology entities, an analyst&#39;s entities deleted on a model the file doesn&#39;t name, analysts outside the selection whose answers change through a replaced model&#39;s entities, and entities outside the import whose references or relationships into the replaced part break, because the entities they point at get new IDs. - &#x60;operation_id&#x60;: include it when contacting support.  #### What is replaced  Only the file&#39;s selection decides what is replaced; the entities in the file neither widen nor narrow it. Each entity belongs to exactly one owner, decided by the names in its scope:  - An entity that names analysts belongs to those analysts. - Otherwise, an entity that names models belongs to those models. - Otherwise, it is part of the org-level ontology.  An entity is replaced when the selection includes every part of its owner. For example, a file that selects analyst A and model M1 replaces M1&#39;s own entities and all of A&#39;s entities, including A&#39;s entities on models the file never names. It keeps analyst B&#39;s entities on M1, and entities that also name an unselected model or analyst.  #### File format  The file is YAML with the file&#39;s &#x60;selection&#x60;, the &#x60;models&#x60; and &#x60;analysts&#x60; it refers to by alias, and its &#x60;entities&#x60;:  &#x60;&#x60;&#x60;yaml selection: { models: [gtm], analysts: [sales] } models:   gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find the model; not stored analysts:   sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst; not stored entities: - id: ctx_2a7c11                                 # a key within this file; not stored   type: BUSINESS_DEFINITION   title: Region   scope: { models: [gtm] }   definition: Region means sales territory, not billing country. - id: ctx_51c3d0   type: NON_SEMANTIC_INSTRUCTION   title: Answer format   scope: { analysts: [sales] }   instruction: Lead with a short table, then one sentence. &#x60;&#x60;&#x60;  The identifiers in the file are for reference only and aren&#39;t stored as written:  - Entity &#x60;id&#x60;s are keys within the file, which references and relationships use to point at each other. The target gives every entity a new ID. - The aliases (&#x60;gtm&#x60;, &#x60;sales&#x60;) only link the entities&#39; scopes to the &#x60;models&#x60; and &#x60;analysts&#x60; entries. - The &#x60;guid&#x60;, &#x60;obj_id&#x60;, &#x60;id&#x60; and &#x60;name&#x60; values under &#x60;models&#x60; and &#x60;analysts&#x60; are only used to find each model and analyst in the target: models by obj_id, then by GUID; analysts by ID, then by name. Stored entities point at the target&#39;s own objects.  #### Validations  The whole file is validated before anything is written, in a dry run and a real import alike. If anything fails, nothing is written and every failure is returned together.  Each failure has one of these reasons:  | Reason | Meaning | |--------|---------| | &#x60;SCHEMA&#x60; | The YAML is invalid, or has an unknown field or a bad value. | | &#x60;VALIDATION&#x60; | A required field is missing, a key is duplicated, the file has no entities, or a limit is passed. | | &#x60;CHAR_LIMIT&#x60; | A field is longer than its limit. | | &#x60;CHAR_BUDGET&#x60; | A scope&#39;s non-semantic instructions or guardrails together exceed their character budget. | | &#x60;SCOPE&#x60; | An entity is outside the file&#39;s selection, is a personal entity, or names a model that isn&#39;t one of its analyst&#39;s models. | | &#x60;UNRESOLVED_SOURCE&#x60; | A model or analyst isn&#39;t found in this environment. | | &#x60;UNRESOLVED_COLUMN&#x60; | A column isn&#39;t found by name in its model. | | &#x60;UNRESOLVED_REFERENCE&#x60; | A reference or relationship names an entity key that isn&#39;t in the file. | | &#x60;INVALID_RELATIONSHIP&#x60; | A relationship isn&#39;t allowed between those kinds of entity, forms a loop, or is part of a chain deeper than 10. | | &#x60;ACCESS_DENIED&#x60; | You can&#39;t write a scope the file involves. |  #### Limits  The current limits, and what a file over each one fails with:  | Limit | Value | Fails with | |-------|-------|------------| | File size | 10 MiB | A &#x60;400&#x60; error, before the file is validated | | Entities per file | 10,000 | &#x60;VALIDATION&#x60; | | Title of an entity | 120 characters | &#x60;CHAR_LIMIT&#x60; | | Any other text field of an entity | 4,000 characters | &#x60;CHAR_LIMIT&#x60; | | &#x60;NON_SEMANTIC_INSTRUCTION&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | &#x60;GUARDRAIL&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | Depth of a chain of relationships | 10 | &#x60;INVALID_RELATIONSHIP&#x60; |  A &#x60;DATA_GUIDE&#x60; entity must also name at least one model and no analyst; otherwise it fails with &#x60;SCOPE&#x60;.  #### Error responses  Problems in the file are not errors: the call returns &#x60;200&#x60; with &#x60;VALIDATION_FAILED&#x60;, and the details are in &#x60;validation_failures&#x60;.  | Code | Description | |------|-------------| | 400  | Bad request — &#x60;dry_run&#x60; is missing, the file is over 10 MiB, or the Org doesn&#39;t use the ontology layer. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Important: &gt; Never run with &#x60;dry_run&#x60; set to &#x60;false&#x60; without first checking a dry run. A real import deletes and replaces the part of the ontology the file&#39;s selection covers.  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
+     *  Imports a YAML file of ontology entities, usually from exportOntology, and replaces the part of the ontology its selection covers in this environment: it inserts the file&#39;s entities with new IDs, then deletes the rest of that part. Run with &#x60;dry_run&#x60; set to &#x60;true&#x60; first to validate the file and preview the changes. Requires Spotter access and the right to write every scope in the file: on each model, edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model; on each Spotter analyst, having created it, having it shared with you in &#x60;MODIFY&#x60; mode, the &#x60;ADMINISTRATION&#x60; privilege, or the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it; and the &#x60;ADMINISTRATION&#x60; privilege for the org-level ontology and the whole Org&#39;s ontology.    Version: 27.1.0.cl or later   Imports a YAML file of Spotter&#39;s ontology, usually one produced by the &#x60;exportOntology&#x60; API, and replaces the part of the ontology its selection covers in this environment. The ontology is the knowledge Spotter uses to answer questions: metrics, business definitions, answer plans, instructions, guardrails and data guides.  Use it to move the ontology between environments, for example from development to production. Always run it with &#x60;dry_run&#x60; set to &#x60;true&#x60; first: the dry run validates the whole file and shows what the import would delete and insert, without writing anything.  Requires Spotter access: the &#x60;ADMINISTRATION&#x60;, &#x60;CAN_MANAGE_SPOTTER&#x60; or &#x60;CAN_USE_SPOTTER&#x60; privilege. You also need the right to write every scope in the file:  - Each model: edit access, or view access together with the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege or the &#x60;SPOTTER_COACHING_PRIVILEGE&#x60; on that model. - Each Spotter analyst: you created it, it is shared with you in &#x60;MODIFY&#x60; mode (the &#x60;share_mode&#x60; of the &#x60;shareAnalyst&#x60; API), you have the &#x60;ADMINISTRATION&#x60; privilege, or you have the &#x60;CAN_MANAGE_SPOTTER&#x60; privilege together with view access to it. - The org-level ontology or the whole Org: the &#x60;ADMINISTRATION&#x60; privilege.  A scope you can&#39;t write is reported as an &#x60;ACCESS_DENIED&#x60; validation failure. Use a bearer token for the Org you are importing into.  #### Usage guidelines  The request must include:  - &#x60;content&#x60;: the YAML file, typically the &#x60;content&#x60; returned by &#x60;exportOntology&#x60;, as is or edited. The file names its own selection, so no other identifiers are needed. Up to 10 MiB. - &#x60;dry_run&#x60;: required, with no default. &#x60;true&#x60; validates the file and previews the changes; &#x60;false&#x60; applies them.  An import is a full replace. The file&#39;s entities are inserted as new entities with new IDs, then everything else its selection covers is deleted. Nothing outside the selection changes, except that an entity outside it can gain a relationship the file lists.  The response contains:  - &#x60;status&#x60;: &#x60;SUCCESS&#x60; (in a dry run, the preview is complete), &#x60;VALIDATION_FAILED&#x60; (the file has problems, listed in &#x60;validation_failures&#x60;; nothing was written) or &#x60;FAILED&#x60; (a valid file hit a server error; see &#x60;diagnostics&#x60;). - &#x60;summary&#x60;: per owner, the entities before the import (&#x60;existing_record_count&#x60;), deleted and inserted. Previews in a dry run. Each entry&#39;s &#x60;scope&#x60; has a &#x60;type&#x60; (&#x60;DATA_MODEL&#x60;, &#x60;ANALYST&#x60; or &#x60;ORG&#x60;) and the &#x60;identifiers&#x60; of the models or analysts, empty for &#x60;ORG&#x60;. Every selected model and analyst has an entry, and so does the Org when the file selects the org-level ontology. When the file selects the whole Org, only the owners with ontology entities in this environment or in the file have an entry. - &#x60;validation_failures&#x60;: every problem in the file, each with its &#x60;line_number&#x60;, &#x60;entity_key&#x60;, &#x60;field_name&#x60;, &#x60;reason&#x60; and &#x60;message&#x60;, so you can fix the file in one pass. - &#x60;diagnostics&#x60;: warnings and failure causes, grouped by &#x60;sub_status&#x60; (&#x60;WARNING&#x60;, &#x60;FAILURE&#x60; or &#x60;ROLLED_BACK&#x60;). Warnings include a selected model or analyst left with no ontology entities, and an analyst&#39;s entities deleted on a model the file doesn&#39;t name. - &#x60;operation_id&#x60;: include it when contacting support.  #### What is replaced  Only the file&#39;s selection decides what is replaced; the entities in the file neither widen nor narrow it. Each entity belongs to exactly one owner, decided by the names in its scope:  - An entity that names analysts belongs to those analysts. - Otherwise, an entity that names models belongs to those models. - Otherwise, it is part of the org-level ontology.  An entity is replaced when the selection includes every part of its owner. For example, a file that selects analyst A and model M1 replaces M1&#39;s own entities and all of A&#39;s entities, including A&#39;s entities on models the file never names. It keeps analyst B&#39;s entities on M1, and entities that also name an unselected model or analyst.  #### File format  The file is YAML with the file&#39;s &#x60;selection&#x60;, the &#x60;models&#x60; and &#x60;analysts&#x60; it refers to by alias, and its &#x60;entities&#x60;:  &#x60;&#x60;&#x60;yaml selection: { models: [gtm], analysts: [sales] } models:   gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find the model; not stored analysts:   sales: { id: 9b7d41c0-…, name: Sales analyst }  # used to find the analyst; not stored entities: - id: ctx_2a7c11                                 # a key within this file; not stored   type: BUSINESS_DEFINITION   title: Region   scope: { models: [gtm] }   definition: Region means sales territory, not billing country. - id: ctx_51c3d0   type: NON_SEMANTIC_INSTRUCTION   title: Answer format   scope: { analysts: [sales] }   instruction: Lead with a short table, then one sentence. &#x60;&#x60;&#x60;  The identifiers in the file are for reference only and aren&#39;t stored as written:  - Entity &#x60;id&#x60;s are keys within the file, which references and relationships use to point at each other. The target gives every entity a new ID. - The aliases (&#x60;gtm&#x60;, &#x60;sales&#x60;) only link the entities&#39; scopes to the &#x60;models&#x60; and &#x60;analysts&#x60; entries. - The &#x60;guid&#x60;, &#x60;obj_id&#x60;, &#x60;id&#x60; and &#x60;name&#x60; values under &#x60;models&#x60; and &#x60;analysts&#x60; are only used to find each model and analyst in the target: models by obj_id, then by GUID; analysts by ID, then by name. Stored entities point at the target&#39;s own objects.  #### Validations  The whole file is validated before anything is written, in a dry run and a real import alike. If anything fails, nothing is written and every failure is returned together.  Each failure has one of these reasons:  | Reason | Meaning | |--------|---------| | &#x60;SCHEMA&#x60; | The YAML is invalid, or has an unknown field or a bad value. | | &#x60;VALIDATION&#x60; | A required field is missing, a key is duplicated, the file has no entities, or a limit is passed. | | &#x60;CHAR_LIMIT&#x60; | A field is longer than its limit. | | &#x60;CHAR_BUDGET&#x60; | A scope&#39;s non-semantic instructions or guardrails together exceed their character budget. | | &#x60;SCOPE&#x60; | An entity is outside the file&#39;s selection, is a personal entity, or names a model that isn&#39;t one of its analyst&#39;s models. | | &#x60;UNRESOLVED_SOURCE&#x60; | A model or analyst isn&#39;t found in this environment. | | &#x60;UNRESOLVED_COLUMN&#x60; | A column isn&#39;t found by name in its model. | | &#x60;UNRESOLVED_REFERENCE&#x60; | A reference or relationship names an entity key that isn&#39;t in the file. | | &#x60;INVALID_RELATIONSHIP&#x60; | A relationship isn&#39;t allowed between those kinds of entity, forms a loop, or is part of a chain deeper than 10. | | &#x60;ACCESS_DENIED&#x60; | You can&#39;t write a scope the file involves. |  #### Limits  The current limits, and what a file over each one fails with:  | Limit | Value | Fails with | |-------|-------|------------| | File size | 10 MiB | A &#x60;400&#x60; error, before the file is validated | | Entities per file | 10,000 | &#x60;VALIDATION&#x60; | | Title of an entity | 120 characters | &#x60;CHAR_LIMIT&#x60; | | Any other text field of an entity | 4,000 characters | &#x60;CHAR_LIMIT&#x60; | | &#x60;NON_SEMANTIC_INSTRUCTION&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | &#x60;GUARDRAIL&#x60; entities of one scope, combined | 2,000 characters | &#x60;CHAR_BUDGET&#x60; | | Depth of a chain of relationships | 10 | &#x60;INVALID_RELATIONSHIP&#x60; |  A &#x60;DATA_GUIDE&#x60; entity must also name at least one model and no analyst; otherwise it fails with &#x60;SCOPE&#x60;.  #### Error responses  Problems in the file are not errors: the call returns &#x60;200&#x60; with &#x60;VALIDATION_FAILED&#x60;, and the details are in &#x60;validation_failures&#x60;.  | Code | Description | |------|-------------| | 400  | Bad request — &#x60;dry_run&#x60; is missing, the file is over 10 MiB, or the Org doesn&#39;t use the ontology layer. | | 401  | Unauthorized — authentication token is missing, expired, or invalid. | | 403  | Forbidden — the user doesn&#39;t have Spotter access. | | 500  | Unexpected error — include the &#x60;incident_id_guid&#x60; from the error response when contacting support. |  &gt; ###### Important: &gt; Never run with &#x60;dry_run&#x60; set to &#x60;false&#x60; without first checking a dry run. A real import deletes and replaces the part of the ontology the file&#39;s selection covers.  &gt; ###### Note: &gt; - Available from version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs that store Spotter memory instead use the &#x60;exportMemory&#x60; and &#x60;importMemory&#x60; APIs (deprecated from 27.1.0.cl). &gt; - This endpoint requires Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.      
      * @param importOntologyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -18308,7 +18308,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -18454,7 +18454,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -18597,7 +18597,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -18907,7 +18907,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -19047,7 +19047,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -19178,7 +19178,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -19319,7 +19319,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -19465,7 +19465,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -19605,7 +19605,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -19752,7 +19752,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -19896,7 +19896,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -20199,7 +20199,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -20340,7 +20340,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -20491,7 +20491,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -20646,7 +20646,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -21089,7 +21089,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -21232,7 +21232,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -21375,7 +21375,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -21518,7 +21518,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -21661,7 +21661,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -21804,7 +21804,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -21947,7 +21947,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -22090,7 +22090,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -22235,7 +22235,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -22385,7 +22385,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -22527,7 +22527,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -22668,7 +22668,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -22814,7 +22814,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -22957,7 +22957,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -23100,7 +23100,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -23243,7 +23243,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -23386,7 +23386,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -23529,7 +23529,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -23672,7 +23672,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -23815,7 +23815,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -23958,7 +23958,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -24101,7 +24101,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -24391,7 +24391,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -24534,7 +24534,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -24677,7 +24677,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -24818,7 +24818,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -24953,7 +24953,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -25096,7 +25096,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -26633,7 +26633,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -27075,7 +27075,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -27229,7 +27229,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -27368,7 +27368,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -27507,7 +27507,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -27805,7 +27805,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -27955,7 +27955,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -28105,7 +28105,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -28244,7 +28244,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -28389,7 +28389,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -28537,7 +28537,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -28687,7 +28687,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -28839,7 +28839,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -29148,7 +29148,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -29356,7 +29356,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -29529,7 +29529,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -29669,7 +29669,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -29816,7 +29816,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -29965,7 +29965,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -30119,7 +30119,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -30136,7 +30136,7 @@ public class ThoughtSpotRestApi {
 
     /**
      * 
-     *   Version: 26.11.0.cl or later   Updates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.  Requires &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) or &#x60;DEVELOPER&#x60; (**Has developer privilege**) privilege.  #### Usage guidelines  - &#x60;scope: CLUSTER&#x60; changes the defaults inherited by all Orgs, and is available only to callers in the primary Org. - &#x60;scope: ORG&#x60; (default) changes the Org the caller is signed in to, and requires Orgs to be enabled. - This is a partial update. Only the types listed in &#x60;templates&#x60; change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected. - **REPLACE** (default) sets each listed type to the &#x60;value&#x60; provided in the request. - **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only &#x60;type&#x60;; a &#x60;value&#x60; alongside &#x60;RESET&#x60; is rejected. To clear every override, list all types with &#x60;RESET&#x60;. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.  #### Placeholders  A template is rejected unless it contains the placeholders its type requires. The exception is &#x60;CONVERSATION_SHARE_URL&#x60; and &#x60;DATA_APP_SHARE_URL&#x60;, which also accept an empty value; an empty &#x60;DATA_APP_SHARE_URL&#x60; makes App links follow &#x60;GENERIC_URL&#x60;.  | Link type | Required | Example | | --- | --- | --- | | &#x60;LIVEBOARD_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}&#x60; | | &#x60;VISUALIZATION_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{sub-object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}&#x60; | | &#x60;ANSWER_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/answers/{object-id}?{ts-query-params}&#x60; | | &#x60;SPOTIQ_ANALYSIS_URL&#x60; | &#x60;{object-id}&#x60; | &#x60;https://analytics.acme.com/insights/{object-id}&#x60; | | &#x60;UNSUBSCRIBE_URL&#x60; | none | &#x60;https://analytics.acme.com/account/email-preferences&#x60; | | &#x60;GENERIC_URL&#x60; | &#x60;{path}&#x60; | &#x60;https://analytics.acme.com/{path}&#x60; | | &#x60;CONVERSATION_SHARE_URL&#x60; | &#x60;{conversation-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}&#x60; | | &#x60;DATA_APP_SHARE_URL&#x60; (27.2.0.cl or later) | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/apps/{object-id}?{ts-query-params}&#x60; |  &#x60;{ts-query-params}&#x60; is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.      
+     *   Version: 26.11.0.cl or later   Updates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.  Requires &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) or &#x60;DEVELOPER&#x60; (**Has developer privilege**) privilege.  #### Usage guidelines  - &#x60;scope: CLUSTER&#x60; changes the defaults inherited by all Orgs, and is available only to callers in the primary Org. - &#x60;scope: ORG&#x60; (default) changes the Org the caller is signed in to, and requires Orgs to be enabled. - This is a partial update. Only the types listed in &#x60;templates&#x60; change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected. - **REPLACE** (default) sets each listed type to the &#x60;value&#x60; provided in the request. - **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only &#x60;type&#x60;; a &#x60;value&#x60; alongside &#x60;RESET&#x60; is rejected. To clear every override, list all types with &#x60;RESET&#x60;. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.  #### Placeholders  A template is rejected unless it contains the placeholders its type requires. The exception is &#x60;CONVERSATION_SHARE_URL&#x60; and &#x60;DATA_APP_SHARE_URL&#x60;, which also accept an empty value; an empty &#x60;DATA_APP_SHARE_URL&#x60; makes App links follow &#x60;GENERIC_URL&#x60;.  A template must also be an absolute &#x60;http&#x60; or &#x60;https&#x60; URL with a host.  | Link type | Required | Example | | --- | --- | --- | | &#x60;LIVEBOARD_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}&#x60; | | &#x60;VISUALIZATION_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{sub-object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}&#x60; | | &#x60;ANSWER_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/answers/{object-id}?{ts-query-params}&#x60; | | &#x60;SPOTIQ_ANALYSIS_URL&#x60; | &#x60;{object-id}&#x60; | &#x60;https://analytics.acme.com/insights/{object-id}&#x60; | | &#x60;UNSUBSCRIBE_URL&#x60; | none | &#x60;https://analytics.acme.com/account/email-preferences&#x60; | | &#x60;GENERIC_URL&#x60; | &#x60;{path}&#x60; | &#x60;https://analytics.acme.com/{path}&#x60; | | &#x60;CONVERSATION_SHARE_URL&#x60; | &#x60;{conversation-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}&#x60; | | &#x60;DATA_APP_SHARE_URL&#x60; (27.2.0.cl or later) | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/apps/{object-id}?{ts-query-params}&#x60; |  &#x60;{ts-query-params}&#x60; is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.      
      * @param updateLinkCustomizationsRequest  (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -30156,7 +30156,7 @@ public class ThoughtSpotRestApi {
 
     /**
      * 
-     *   Version: 26.11.0.cl or later   Updates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.  Requires &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) or &#x60;DEVELOPER&#x60; (**Has developer privilege**) privilege.  #### Usage guidelines  - &#x60;scope: CLUSTER&#x60; changes the defaults inherited by all Orgs, and is available only to callers in the primary Org. - &#x60;scope: ORG&#x60; (default) changes the Org the caller is signed in to, and requires Orgs to be enabled. - This is a partial update. Only the types listed in &#x60;templates&#x60; change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected. - **REPLACE** (default) sets each listed type to the &#x60;value&#x60; provided in the request. - **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only &#x60;type&#x60;; a &#x60;value&#x60; alongside &#x60;RESET&#x60; is rejected. To clear every override, list all types with &#x60;RESET&#x60;. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.  #### Placeholders  A template is rejected unless it contains the placeholders its type requires. The exception is &#x60;CONVERSATION_SHARE_URL&#x60; and &#x60;DATA_APP_SHARE_URL&#x60;, which also accept an empty value; an empty &#x60;DATA_APP_SHARE_URL&#x60; makes App links follow &#x60;GENERIC_URL&#x60;.  | Link type | Required | Example | | --- | --- | --- | | &#x60;LIVEBOARD_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}&#x60; | | &#x60;VISUALIZATION_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{sub-object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}&#x60; | | &#x60;ANSWER_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/answers/{object-id}?{ts-query-params}&#x60; | | &#x60;SPOTIQ_ANALYSIS_URL&#x60; | &#x60;{object-id}&#x60; | &#x60;https://analytics.acme.com/insights/{object-id}&#x60; | | &#x60;UNSUBSCRIBE_URL&#x60; | none | &#x60;https://analytics.acme.com/account/email-preferences&#x60; | | &#x60;GENERIC_URL&#x60; | &#x60;{path}&#x60; | &#x60;https://analytics.acme.com/{path}&#x60; | | &#x60;CONVERSATION_SHARE_URL&#x60; | &#x60;{conversation-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}&#x60; | | &#x60;DATA_APP_SHARE_URL&#x60; (27.2.0.cl or later) | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/apps/{object-id}?{ts-query-params}&#x60; |  &#x60;{ts-query-params}&#x60; is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.      
+     *   Version: 26.11.0.cl or later   Updates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.  Requires &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) or &#x60;DEVELOPER&#x60; (**Has developer privilege**) privilege.  #### Usage guidelines  - &#x60;scope: CLUSTER&#x60; changes the defaults inherited by all Orgs, and is available only to callers in the primary Org. - &#x60;scope: ORG&#x60; (default) changes the Org the caller is signed in to, and requires Orgs to be enabled. - This is a partial update. Only the types listed in &#x60;templates&#x60; change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected. - **REPLACE** (default) sets each listed type to the &#x60;value&#x60; provided in the request. - **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only &#x60;type&#x60;; a &#x60;value&#x60; alongside &#x60;RESET&#x60; is rejected. To clear every override, list all types with &#x60;RESET&#x60;. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.  #### Placeholders  A template is rejected unless it contains the placeholders its type requires. The exception is &#x60;CONVERSATION_SHARE_URL&#x60; and &#x60;DATA_APP_SHARE_URL&#x60;, which also accept an empty value; an empty &#x60;DATA_APP_SHARE_URL&#x60; makes App links follow &#x60;GENERIC_URL&#x60;.  A template must also be an absolute &#x60;http&#x60; or &#x60;https&#x60; URL with a host.  | Link type | Required | Example | | --- | --- | --- | | &#x60;LIVEBOARD_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}&#x60; | | &#x60;VISUALIZATION_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{sub-object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}&#x60; | | &#x60;ANSWER_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/answers/{object-id}?{ts-query-params}&#x60; | | &#x60;SPOTIQ_ANALYSIS_URL&#x60; | &#x60;{object-id}&#x60; | &#x60;https://analytics.acme.com/insights/{object-id}&#x60; | | &#x60;UNSUBSCRIBE_URL&#x60; | none | &#x60;https://analytics.acme.com/account/email-preferences&#x60; | | &#x60;GENERIC_URL&#x60; | &#x60;{path}&#x60; | &#x60;https://analytics.acme.com/{path}&#x60; | | &#x60;CONVERSATION_SHARE_URL&#x60; | &#x60;{conversation-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}&#x60; | | &#x60;DATA_APP_SHARE_URL&#x60; (27.2.0.cl or later) | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/apps/{object-id}?{ts-query-params}&#x60; |  &#x60;{ts-query-params}&#x60; is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.      
      * @param updateLinkCustomizationsRequest  (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -30178,7 +30178,7 @@ public class ThoughtSpotRestApi {
 
     /**
      *  (asynchronously)
-     *   Version: 26.11.0.cl or later   Updates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.  Requires &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) or &#x60;DEVELOPER&#x60; (**Has developer privilege**) privilege.  #### Usage guidelines  - &#x60;scope: CLUSTER&#x60; changes the defaults inherited by all Orgs, and is available only to callers in the primary Org. - &#x60;scope: ORG&#x60; (default) changes the Org the caller is signed in to, and requires Orgs to be enabled. - This is a partial update. Only the types listed in &#x60;templates&#x60; change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected. - **REPLACE** (default) sets each listed type to the &#x60;value&#x60; provided in the request. - **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only &#x60;type&#x60;; a &#x60;value&#x60; alongside &#x60;RESET&#x60; is rejected. To clear every override, list all types with &#x60;RESET&#x60;. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.  #### Placeholders  A template is rejected unless it contains the placeholders its type requires. The exception is &#x60;CONVERSATION_SHARE_URL&#x60; and &#x60;DATA_APP_SHARE_URL&#x60;, which also accept an empty value; an empty &#x60;DATA_APP_SHARE_URL&#x60; makes App links follow &#x60;GENERIC_URL&#x60;.  | Link type | Required | Example | | --- | --- | --- | | &#x60;LIVEBOARD_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}&#x60; | | &#x60;VISUALIZATION_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{sub-object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}&#x60; | | &#x60;ANSWER_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/answers/{object-id}?{ts-query-params}&#x60; | | &#x60;SPOTIQ_ANALYSIS_URL&#x60; | &#x60;{object-id}&#x60; | &#x60;https://analytics.acme.com/insights/{object-id}&#x60; | | &#x60;UNSUBSCRIBE_URL&#x60; | none | &#x60;https://analytics.acme.com/account/email-preferences&#x60; | | &#x60;GENERIC_URL&#x60; | &#x60;{path}&#x60; | &#x60;https://analytics.acme.com/{path}&#x60; | | &#x60;CONVERSATION_SHARE_URL&#x60; | &#x60;{conversation-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}&#x60; | | &#x60;DATA_APP_SHARE_URL&#x60; (27.2.0.cl or later) | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/apps/{object-id}?{ts-query-params}&#x60; |  &#x60;{ts-query-params}&#x60; is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.      
+     *   Version: 26.11.0.cl or later   Updates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.  Requires &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) or &#x60;DEVELOPER&#x60; (**Has developer privilege**) privilege.  #### Usage guidelines  - &#x60;scope: CLUSTER&#x60; changes the defaults inherited by all Orgs, and is available only to callers in the primary Org. - &#x60;scope: ORG&#x60; (default) changes the Org the caller is signed in to, and requires Orgs to be enabled. - This is a partial update. Only the types listed in &#x60;templates&#x60; change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected. - **REPLACE** (default) sets each listed type to the &#x60;value&#x60; provided in the request. - **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only &#x60;type&#x60;; a &#x60;value&#x60; alongside &#x60;RESET&#x60; is rejected. To clear every override, list all types with &#x60;RESET&#x60;. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.  #### Placeholders  A template is rejected unless it contains the placeholders its type requires. The exception is &#x60;CONVERSATION_SHARE_URL&#x60; and &#x60;DATA_APP_SHARE_URL&#x60;, which also accept an empty value; an empty &#x60;DATA_APP_SHARE_URL&#x60; makes App links follow &#x60;GENERIC_URL&#x60;.  A template must also be an absolute &#x60;http&#x60; or &#x60;https&#x60; URL with a host.  | Link type | Required | Example | | --- | --- | --- | | &#x60;LIVEBOARD_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}&#x60; | | &#x60;VISUALIZATION_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{sub-object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}&#x60; | | &#x60;ANSWER_SHARE_URL&#x60; | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/answers/{object-id}?{ts-query-params}&#x60; | | &#x60;SPOTIQ_ANALYSIS_URL&#x60; | &#x60;{object-id}&#x60; | &#x60;https://analytics.acme.com/insights/{object-id}&#x60; | | &#x60;UNSUBSCRIBE_URL&#x60; | none | &#x60;https://analytics.acme.com/account/email-preferences&#x60; | | &#x60;GENERIC_URL&#x60; | &#x60;{path}&#x60; | &#x60;https://analytics.acme.com/{path}&#x60; | | &#x60;CONVERSATION_SHARE_URL&#x60; | &#x60;{conversation-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}&#x60; | | &#x60;DATA_APP_SHARE_URL&#x60; (27.2.0.cl or later) | &#x60;{object-id}&#x60;, &#x60;{ts-query-params}&#x60; | &#x60;https://analytics.acme.com/apps/{object-id}?{ts-query-params}&#x60; |  &#x60;{ts-query-params}&#x60; is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.      
      * @param updateLinkCustomizationsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -30258,7 +30258,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -30397,7 +30397,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -30538,7 +30538,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -30687,7 +30687,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -30840,7 +30840,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -31036,7 +31036,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -31204,7 +31204,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -31351,7 +31351,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -31492,7 +31492,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -31788,7 +31788,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -31937,7 +31937,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -32087,7 +32087,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -32239,7 +32239,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -32385,7 +32385,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -32526,7 +32526,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -32702,7 +32702,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -32865,7 +32865,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -33005,7 +33005,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -33133,7 +33133,7 @@ public class ThoughtSpotRestApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 

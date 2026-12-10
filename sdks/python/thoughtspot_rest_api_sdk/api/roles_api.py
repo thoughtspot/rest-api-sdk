@@ -431,6 +431,7 @@ class RolesApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -806,6 +807,7 @@ class RolesApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -1194,6 +1196,7 @@ class RolesApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -1603,6 +1606,7 @@ class RolesApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 

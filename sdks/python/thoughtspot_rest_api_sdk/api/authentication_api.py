@@ -437,6 +437,7 @@ class AuthenticationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -791,6 +792,7 @@ class AuthenticationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -2703,6 +2705,7 @@ class AuthenticationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -3057,6 +3060,7 @@ class AuthenticationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -3833,6 +3837,7 @@ class AuthenticationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 

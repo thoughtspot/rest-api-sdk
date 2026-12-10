@@ -215,7 +215,9 @@ public class CreateConnectionConfigurationRequest implements Serializable {
     
     ROW_COUNT_STATS("ROW_COUNT_STATS"),
     
-    SCHEDULED_LIVEBOARDS("SCHEDULED_LIVEBOARDS");
+    SCHEDULED_LIVEBOARDS("SCHEDULED_LIVEBOARDS"),
+    
+    SPOTTER("SPOTTER");
 
     private String value;
 
@@ -461,7 +463,7 @@ public class CreateConnectionConfigurationRequest implements Serializable {
   }
 
   /**
-   * Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.
+   * Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.
    * @return policyProcesses
    */
   @javax.annotation.Nullable

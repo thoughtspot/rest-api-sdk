@@ -54,7 +54,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum SCHEDULEDLIVEBOARDS for value: SCHEDULED_LIVEBOARDS
             /// </summary>
             [EnumMember(Value = "SCHEDULED_LIVEBOARDS")]
-            SCHEDULEDLIVEBOARDS = 3
+            SCHEDULEDLIVEBOARDS = 3,
+
+            /// <summary>
+            /// Enum SPOTTER for value: SPOTTER
+            /// </summary>
+            [EnumMember(Value = "SPOTTER")]
+            SPOTTER = 4
         }
 
         /// <summary>

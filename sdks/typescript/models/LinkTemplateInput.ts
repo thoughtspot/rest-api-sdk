@@ -21,7 +21,7 @@ export class LinkTemplateInput {
     */
     'type': LinkTemplateInputTypeEnum;
     /**
-    * URL template to set, including the placeholders this type requires. Required under REPLACE; supplying it with RESET is rejected.
+    * URL template to set, including the placeholders this type requires. Must be an absolute http or https URL. Required under REPLACE; supplying it with RESET is rejected.
     */
     'value'?: string | null;
 

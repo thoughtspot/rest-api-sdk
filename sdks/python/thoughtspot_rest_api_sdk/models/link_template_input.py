@@ -26,7 +26,7 @@ class LinkTemplateInput(BaseModel):
     One link type to act on, and the URL template to set for it under REPLACE.
     """ # noqa: E501
     type: StrictStr = Field(description="The link type this entry applies to.")
-    value: Optional[StrictStr] = Field(default=None, description="URL template to set, including the placeholders this type requires. Required under REPLACE; supplying it with RESET is rejected.")
+    value: Optional[StrictStr] = Field(default=None, description="URL template to set, including the placeholders this type requires. Must be an absolute http or https URL. Required under REPLACE; supplying it with RESET is rejected.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "value"]
 

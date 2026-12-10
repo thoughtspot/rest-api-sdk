@@ -218,7 +218,7 @@ public class ImportOntologyResponse implements Serializable {
   }
 
   /**
-   * Warnings and failure causes, grouped by &#x60;sub_status&#x60;. Warnings include a selected model or analyst left with no ontology entities, an analyst&#39;s entities deleted on a model the file doesn&#39;t name, analysts outside the selection whose answers change through a replaced model&#39;s entities, and references into the replaced entities that break because their targets get new IDs.
+   * Warnings and failure causes, grouped by &#x60;sub_status&#x60;. Warnings include a selected model or analyst left with no ontology entities, and an analyst&#39;s entities deleted on a model the file doesn&#39;t name.
    * @return diagnostics
    */
   @javax.annotation.Nullable

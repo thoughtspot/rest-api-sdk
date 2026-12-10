@@ -2973,24 +2973,24 @@ paths:
         \ Org's whole ontology, including entities on models and analysts that exist\
         \ only in the target.\n\nOther analysts' entities on a selected model are\
         \ kept. A model's own entities also apply inside every analyst that uses it,\
-        \ so replacing them changes those analysts' answers too; the import's dry\
-        \ run lists them.\n\n#### Limits\n\nAn export fails rather than truncating\
-        \ when the selection is over the limits: 10,000 entities or a 10 MiB file.\
-        \ Export a smaller selection instead.\n\n#### Error responses\n\n| Code |\
-        \ Description |\n|------|-------------|\n| 400  | Bad request — nothing is\
-        \ selected, `export_all_org_ontology` is combined with other fields, a model\
-        \ or analyst is unknown, the selection covers no ontology entities, the Org\
-        \ doesn't use the ontology layer, or the selection is over the export limits.\
-        \ |\n| 401  | Unauthorized — authentication token is missing, expired, or\
-        \ invalid. |\n| 403  | Forbidden — the user doesn't have Spotter access, or\
-        \ doesn't have the right to write a selected model, analyst, the org-level\
-        \ ontology or the whole Org, as listed above. |\n| 500  | Unexpected error\
-        \ — include the `incident_id_guid` from the error response when contacting\
-        \ support. |\n\n> ###### Note:\n> - Available from version 27.1.0.cl and later,\
-        \ for Orgs that use the ontology layer. Orgs that store Spotter memory instead\
-        \ use the `exportMemory` and `importMemory` APIs (deprecated from 27.1.0.cl).\n\
-        > - This endpoint requires Spotter — please contact ThoughtSpot Support to\
-        \ enable Spotter on your cluster.\n\n\n\n\n\n"
+        \ so replacing them changes those analysts' answers too.\n\n#### Limits\n\n\
+        An export fails rather than truncating when the selection is over the limits:\
+        \ 10,000 entities or a 10 MiB file. Export a smaller selection instead.\n\n\
+        #### Error responses\n\n| Code | Description |\n|------|-------------|\n|\
+        \ 400  | Bad request — nothing is selected, `export_all_org_ontology` is combined\
+        \ with other fields, a model or analyst is unknown, the selection covers no\
+        \ ontology entities, the Org doesn't use the ontology layer, or the selection\
+        \ is over the export limits. |\n| 401  | Unauthorized — authentication token\
+        \ is missing, expired, or invalid. |\n| 403  | Forbidden — the user doesn't\
+        \ have Spotter access, or doesn't have the right to write a selected model,\
+        \ analyst, the org-level ontology or the whole Org, as listed above. |\n|\
+        \ 500  | Unexpected error — include the `incident_id_guid` from the error\
+        \ response when contacting support. |\n\n> ###### Note:\n> - Available from\
+        \ version 27.1.0.cl and later, for Orgs that use the ontology layer. Orgs\
+        \ that store Spotter memory instead use the `exportMemory` and `importMemory`\
+        \ APIs (deprecated from 27.1.0.cl).\n> - This endpoint requires Spotter —\
+        \ please contact ThoughtSpot Support to enable Spotter on your cluster.\n\n\
+        \n\n\n\n"
       operationId: exportOntology
       parameters: []
       requestBody:
@@ -4598,44 +4598,41 @@ paths:
         \ and `message`, so you can fix the file in one pass.\n- `diagnostics`: warnings\
         \ and failure causes, grouped by `sub_status` (`WARNING`, `FAILURE` or `ROLLED_BACK`).\
         \ Warnings include a selected model or analyst left with no ontology entities,\
-        \ an analyst's entities deleted on a model the file doesn't name, analysts\
-        \ outside the selection whose answers change through a replaced model's entities,\
-        \ and entities outside the import whose references or relationships into the\
-        \ replaced part break, because the entities they point at get new IDs.\n-\
-        \ `operation_id`: include it when contacting support.\n\n#### What is replaced\n\
-        \nOnly the file's selection decides what is replaced; the entities in the\
-        \ file neither widen nor narrow it. Each entity belongs to exactly one owner,\
-        \ decided by the names in its scope:\n\n- An entity that names analysts belongs\
-        \ to those analysts.\n- Otherwise, an entity that names models belongs to\
-        \ those models.\n- Otherwise, it is part of the org-level ontology.\n\nAn\
-        \ entity is replaced when the selection includes every part of its owner.\
-        \ For example, a file that selects analyst A and model M1 replaces M1's own\
-        \ entities and all of A's entities, including A's entities on models the file\
-        \ never names. It keeps analyst B's entities on M1, and entities that also\
-        \ name an unselected model or analyst.\n\n#### File format\n\nThe file is\
-        \ YAML with the file's `selection`, the `models` and `analysts` it refers\
-        \ to by alias, and its `entities`:\n\n```yaml\nselection: { models: [gtm],\
-        \ analysts: [sales] }\nmodels:\n  gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model\
-        \ }    # used to find the model; not stored\nanalysts:\n  sales: { id: 9b7d41c0-…\
-        , name: Sales analyst }  # used to find the analyst; not stored\nentities:\n\
-        - id: ctx_2a7c11                                 # a key within this file;\
-        \ not stored\n  type: BUSINESS_DEFINITION\n  title: Region\n  scope: { models:\
-        \ [gtm] }\n  definition: Region means sales territory, not billing country.\n\
-        - id: ctx_51c3d0\n  type: NON_SEMANTIC_INSTRUCTION\n  title: Answer format\n\
-        \  scope: { analysts: [sales] }\n  instruction: Lead with a short table, then\
-        \ one sentence.\n```\n\nThe identifiers in the file are for reference only\
-        \ and aren't stored as written:\n\n- Entity `id`s are keys within the file,\
-        \ which references and relationships use to point at each other. The target\
-        \ gives every entity a new ID.\n- The aliases (`gtm`, `sales`) only link the\
-        \ entities' scopes to the `models` and `analysts` entries.\n- The `guid`,\
-        \ `obj_id`, `id` and `name` values under `models` and `analysts` are only\
-        \ used to find each model and analyst in the target: models by obj_id, then\
-        \ by GUID; analysts by ID, then by name. Stored entities point at the target's\
-        \ own objects.\n\n#### Validations\n\nThe whole file is validated before anything\
-        \ is written, in a dry run and a real import alike. If anything fails, nothing\
-        \ is written and every failure is returned together.\n\nEach failure has one\
-        \ of these reasons:\n\n| Reason | Meaning |\n|--------|---------|\n| `SCHEMA`\
-        \ | The YAML is invalid, or has an unknown field or a bad value. |\n| `VALIDATION`\
+        \ and an analyst's entities deleted on a model the file doesn't name.\n- `operation_id`:\
+        \ include it when contacting support.\n\n#### What is replaced\n\nOnly the\
+        \ file's selection decides what is replaced; the entities in the file neither\
+        \ widen nor narrow it. Each entity belongs to exactly one owner, decided by\
+        \ the names in its scope:\n\n- An entity that names analysts belongs to those\
+        \ analysts.\n- Otherwise, an entity that names models belongs to those models.\n\
+        - Otherwise, it is part of the org-level ontology.\n\nAn entity is replaced\
+        \ when the selection includes every part of its owner. For example, a file\
+        \ that selects analyst A and model M1 replaces M1's own entities and all of\
+        \ A's entities, including A's entities on models the file never names. It\
+        \ keeps analyst B's entities on M1, and entities that also name an unselected\
+        \ model or analyst.\n\n#### File format\n\nThe file is YAML with the file's\
+        \ `selection`, the `models` and `analysts` it refers to by alias, and its\
+        \ `entities`:\n\n```yaml\nselection: { models: [gtm], analysts: [sales] }\n\
+        models:\n  gtm: { guid: 3f1c0e2a-…, obj_id: gtm_model }    # used to find\
+        \ the model; not stored\nanalysts:\n  sales: { id: 9b7d41c0-…, name: Sales\
+        \ analyst }  # used to find the analyst; not stored\nentities:\n- id: ctx_2a7c11\
+        \                                 # a key within this file; not stored\n \
+        \ type: BUSINESS_DEFINITION\n  title: Region\n  scope: { models: [gtm] }\n\
+        \  definition: Region means sales territory, not billing country.\n- id: ctx_51c3d0\n\
+        \  type: NON_SEMANTIC_INSTRUCTION\n  title: Answer format\n  scope: { analysts:\
+        \ [sales] }\n  instruction: Lead with a short table, then one sentence.\n\
+        ```\n\nThe identifiers in the file are for reference only and aren't stored\
+        \ as written:\n\n- Entity `id`s are keys within the file, which references\
+        \ and relationships use to point at each other. The target gives every entity\
+        \ a new ID.\n- The aliases (`gtm`, `sales`) only link the entities' scopes\
+        \ to the `models` and `analysts` entries.\n- The `guid`, `obj_id`, `id` and\
+        \ `name` values under `models` and `analysts` are only used to find each model\
+        \ and analyst in the target: models by obj_id, then by GUID; analysts by ID,\
+        \ then by name. Stored entities point at the target's own objects.\n\n####\
+        \ Validations\n\nThe whole file is validated before anything is written, in\
+        \ a dry run and a real import alike. If anything fails, nothing is written\
+        \ and every failure is returned together.\n\nEach failure has one of these\
+        \ reasons:\n\n| Reason | Meaning |\n|--------|---------|\n| `SCHEMA` | The\
+        \ YAML is invalid, or has an unknown field or a bad value. |\n| `VALIDATION`\
         \ | A required field is missing, a key is duplicated, the file has no entities,\
         \ or a limit is passed. |\n| `CHAR_LIMIT` | A field is longer than its limit.\
         \ |\n| `CHAR_BUDGET` | A scope's non-semantic instructions or guardrails together\
@@ -4716,8 +4713,8 @@ paths:
                     diagnostics: []
                     operation_id: 66666666-6666-6666-6666-666666666668
                 example_3:
-                  summary: "Dry run with a warning: an analyst outside the selection\
-                    \ is affected"
+                  summary: "Dry run with a warning: a selected model is left with\
+                    \ no entities"
                   value:
                     status: SUCCESS
                     summary:
@@ -4728,12 +4725,19 @@ paths:
                       existing_record_count: 4
                       deleted_record_count: 4
                       inserted_record_count: 2
+                    - scope:
+                        type: DATA_MODEL
+                        identifiers:
+                        - 7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d
+                      existing_record_count: 3
+                      deleted_record_count: 3
+                      inserted_record_count: 0
                     validation_failures: []
                     diagnostics:
                     - sub_status: WARNING
                       messages:
-                      - "Analyst Pricing uses model gtm_model, whose context is replaced;\
-                        \ its answers on gtm_model change"
+                      - "data model finance is left with no context: the import deletes\
+                        \ its 3 entities and the file has none for it"
                     operation_id: 66666666-6666-6666-6666-666666666669
                 example_4:
                   summary: "Validation failures: nothing was written"
@@ -5429,6 +5433,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -5692,6 +5700,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -6120,15 +6132,15 @@ paths:
                     valid_for_username: tsadmin
                 example_4:
                   description: "Full-access token authorized for all member Orgs (Tenant\
-                    \ Admin). The token is not bound to one Org, so org_id is -1 and\
-                    \ org_ids is omitted."
+                    \ Admin). org_id is the Primary Org (0), where requests without\
+                    \ X-Org-Selector run; org_ids is omitted."
                   value:
                     token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.example_all_orgs_token.signature
                     creation_time_in_millis: 1724277430000
                     expiration_time_in_millis: 1724277730000
                     scope:
                       access_type: FULL
-                      org_id: -1
+                      org_id: 0
                       org_scope: ALL_MEMBER_ORGS
                     valid_for_user_id: 59481331-ee53-42be-a548-bd87be6ddd4a
                     valid_for_username: tsadmin
@@ -6525,6 +6537,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -6596,6 +6612,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -6832,6 +6852,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -7058,6 +7082,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Collections
       - ThoughtSpotRest
@@ -7135,6 +7163,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Collections
       - ThoughtSpotRest
@@ -7207,6 +7239,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Collections
       - ThoughtSpotRest
@@ -7295,6 +7331,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Collections
       - ThoughtSpotRest
@@ -7385,6 +7425,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connection Configurations
       - ThoughtSpotRest
@@ -7472,6 +7516,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connection Configurations
       - ThoughtSpotRest
@@ -7532,6 +7580,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connection Configurations
       - ThoughtSpotRest
@@ -7614,6 +7666,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connection Configurations
       - ThoughtSpotRest
@@ -7839,6 +7895,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -7895,6 +7955,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -7958,6 +8022,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8018,6 +8086,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8090,6 +8162,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8188,6 +8264,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8390,6 +8470,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8499,6 +8583,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8559,6 +8647,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8639,6 +8731,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8812,6 +8908,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8934,6 +9034,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Action
       - ThoughtSpotRest
@@ -9037,6 +9141,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Action
       - ThoughtSpotRest
@@ -9142,6 +9250,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Action
       - ThoughtSpotRest
@@ -9262,6 +9374,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Action
       - ThoughtSpotRest
@@ -9359,6 +9475,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9411,6 +9531,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9487,6 +9611,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9558,6 +9686,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9642,6 +9774,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9744,6 +9880,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Data
       - ThoughtSpotRest
@@ -9850,6 +9990,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Data
       - ThoughtSpotRest
@@ -9956,6 +10100,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Data
       - ThoughtSpotRest
@@ -10030,6 +10178,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10130,6 +10282,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10228,6 +10384,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10292,6 +10452,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10354,6 +10518,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10420,6 +10588,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10526,6 +10698,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10591,6 +10767,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10656,6 +10836,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10762,6 +10946,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10833,6 +11021,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10882,6 +11074,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -11035,6 +11231,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Feature Delegation
       - ThoughtSpotRest
@@ -11181,6 +11381,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Feature Delegation
       - ThoughtSpotRest
@@ -11338,6 +11542,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Feature Delegation
       - ThoughtSpotRest
@@ -11453,6 +11661,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11512,6 +11724,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11582,6 +11798,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11730,6 +11950,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11807,6 +12031,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11933,6 +12161,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -12038,6 +12270,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -12144,6 +12380,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -12270,6 +12510,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -12389,6 +12633,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -12558,6 +12806,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Jobs
       - ThoughtSpotRest
@@ -12734,6 +12986,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Link Customization
       - ThoughtSpotRest
@@ -12762,6 +13018,8 @@ paths:
         #### Placeholders
 
         A template is rejected unless it contains the placeholders its type requires. The exception is `CONVERSATION_SHARE_URL` and `DATA_APP_SHARE_URL`, which also accept an empty value; an empty `DATA_APP_SHARE_URL` makes App links follow `GENERIC_URL`.
+
+        A template must also be an absolute `http` or `https` URL with a host.
 
         | Link type | Required | Example |
         | --- | --- | --- |
@@ -12806,6 +13064,17 @@ paths:
                           trace_id_guid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
                           debug: "[\"Invalid template for GENERIC_URL: value must\
                             \ contain {path}.\"]"
+                invalid_url:
+                  summary: Template is not an absolute http or https URL
+                  value:
+                    error:
+                      message:
+                        debug:
+                          code: 10002
+                          incident_id_guid: f6789012-3456-7890-fabc-678901234567
+                          trace_id_guid: f6789012-3456-7890-fabc-678901234567
+                          debug: "[\"Invalid template for GENERIC_URL: value must\
+                            \ be an absolute http or https URL.\"]"
                 value_with_reset:
                   summary: Value supplied alongside RESET
                   value:
@@ -12874,6 +13143,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Link Customization
       - ThoughtSpotRest
@@ -12936,6 +13209,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Log
       - ThoughtSpotRest
@@ -12987,6 +13264,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -13055,6 +13336,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -13149,6 +13434,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -13222,6 +13511,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -13278,6 +13571,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -13350,6 +13647,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13434,6 +13735,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13493,6 +13798,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13550,6 +13859,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13597,6 +13910,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13667,6 +13984,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13829,6 +14150,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13973,6 +14298,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14049,6 +14378,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14164,6 +14497,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14242,6 +14579,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14354,6 +14695,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14533,6 +14878,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14613,6 +14962,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14715,6 +15068,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14820,6 +15177,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14877,6 +15238,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14934,6 +15299,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -18802,6 +19171,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -18873,6 +19246,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -18955,6 +19332,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -19035,6 +19416,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -19108,6 +19493,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Orgs
       - ThoughtSpotRest
@@ -19171,6 +19560,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Orgs
       - ThoughtSpotRest
@@ -19250,6 +19643,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Orgs
       - ThoughtSpotRest
@@ -19317,6 +19714,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Orgs
       - ThoughtSpotRest
@@ -19386,6 +19787,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Reports
       - ThoughtSpotRest
@@ -19469,6 +19874,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Reports
       - ThoughtSpotRest
@@ -19532,6 +19941,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Internal error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Roles
       - ThoughtSpotRest
@@ -19590,6 +20003,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Internal error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Roles
       - ThoughtSpotRest
@@ -19657,6 +20074,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Internal error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Roles
       - ThoughtSpotRest
@@ -19727,6 +20148,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Roles
       - ThoughtSpotRest
@@ -19806,6 +20231,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Schedules
       - ThoughtSpotRest
@@ -19858,6 +20287,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Schedules
       - ThoughtSpotRest
@@ -19913,6 +20346,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Schedules
       - ThoughtSpotRest
@@ -19981,6 +20418,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Schedules
       - ThoughtSpotRest
@@ -20041,6 +20482,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20117,6 +20562,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Internal server error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20249,6 +20698,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20357,6 +20810,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20494,6 +20951,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20561,6 +21022,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20634,6 +21099,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20907,6 +21376,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20972,6 +21445,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -21063,6 +21540,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Internal server error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -21150,6 +21631,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Semantic Integrations
       - ThoughtSpotRest
@@ -21219,6 +21704,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Semantic Integrations
       - ThoughtSpotRest
@@ -21300,6 +21789,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Semantic Integrations
       - ThoughtSpotRest
@@ -21376,6 +21869,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Semantic Integrations
       - ThoughtSpotRest
@@ -21501,6 +21998,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -21610,6 +22111,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -21903,6 +22408,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -22044,6 +22553,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -22201,6 +22714,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -22313,6 +22830,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -22429,6 +22950,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -22532,6 +23057,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22662,6 +23191,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22756,6 +23289,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22895,6 +23432,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -23025,6 +23566,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -23147,6 +23692,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -23329,6 +23878,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -23430,6 +23983,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -23624,6 +24181,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -23682,6 +24243,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -23760,6 +24325,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -23821,6 +24390,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -23911,6 +24484,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -23969,6 +24546,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -24026,6 +24607,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -24200,6 +24785,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24257,6 +24846,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24427,6 +25020,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24494,6 +25091,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24555,6 +25156,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24606,6 +25211,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24673,6 +25282,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24730,6 +25343,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24904,6 +25521,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24971,6 +25592,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -25044,6 +25669,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -25102,6 +25731,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -25158,6 +25791,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -25248,6 +25885,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -25313,6 +25954,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -25382,6 +26027,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -25461,6 +26110,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -25528,6 +26181,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -25603,6 +26260,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -25663,6 +26324,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -25731,6 +26396,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -25807,6 +26476,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -25873,6 +26546,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -25937,6 +26614,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -26001,6 +26682,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -26069,6 +26754,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -26166,6 +26855,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -26260,6 +26953,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -26312,6 +27009,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -26399,6 +27100,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -26542,6 +27247,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -26630,6 +27339,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -26710,6 +27423,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -26835,6 +27552,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -26894,6 +27615,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -27141,6 +27866,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -27353,6 +28082,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -27542,6 +28275,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -27814,6 +28551,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -27923,6 +28664,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -35181,6 +35926,7 @@ components:
             - SAGE_INDEXING
             - ROW_COUNT_STATS
             - SCHEDULED_LIVEBOARDS
+            - SPOTTER
             type: string
           nullable: true
           type: array
@@ -41994,11 +42740,8 @@ components:
         diagnostics:
           description: |-
             Warnings and failure causes, grouped by `sub_status`. Warnings include a
-            selected model or analyst left with no ontology entities, an analyst's
-            entities deleted on a model the file doesn't name, analysts outside the
-            selection whose answers change through a replaced model's entities, and
-            references into the replaced entities that break because their targets
-            get new IDs.
+            selected model or analyst left with no ontology entities, and an analyst's
+            entities deleted on a model the file doesn't name.
           items:
             $ref: '#/components/schemas/ImportDiagnostic'
           nullable: true
@@ -43293,8 +44036,9 @@ components:
           type: string
         value:
           description: |-
-            URL template to set, including the placeholders this type requires. Required under
-            REPLACE; supplying it with RESET is rejected.
+            URL template to set, including the placeholders this type requires. Must be an
+            absolute http or https URL. Required under REPLACE; supplying it with RESET is
+            rejected.
           nullable: true
           type: string
       required:
@@ -44987,8 +45731,8 @@ components:
         persist_option: REPLACE
         password: ""
         reset_option:
-        - FILTER_RULES
-        - FILTER_RULES
+        - PARAMETERS
+        - PARAMETERS
         scope: ""
         variable_values:
         - values:
@@ -45064,10 +45808,9 @@ components:
             <div>Beta
             </div>
 
-            The attributes to clear when `persist_option` is `RESET`. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the groups, filter rules, parameters and `variable_values`. If empty, all of them except `variable_values` are cleared. `FILTER_RULES` and `PARAMETERS` are deprecated.
+            The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.
           items:
             enum:
-            - FILTER_RULES
             - PARAMETERS
             - GROUPS
             - VARIABLE_VALUES
@@ -45652,12 +46395,13 @@ components:
           type: array
         policy_processes:
           description: "Action that the query performed on the data warehouse, such\
-            \ as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS."
+            \ as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER."
           items:
             enum:
             - SAGE_INDEXING
             - ROW_COUNT_STATS
             - SCHEDULED_LIVEBOARDS
+            - SPOTTER
             type: string
           type: array
       required:
@@ -45755,12 +46499,13 @@ components:
           type: array
         policy_processes:
           description: "Action that the query performed on the data warehouse, such\
-            \ as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS."
+            \ as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER."
           items:
             enum:
             - SAGE_INDEXING
             - ROW_COUNT_STATS
             - SCHEDULED_LIVEBOARDS
+            - SPOTTER
             type: string
           type: array
         disable:
@@ -53700,6 +54445,13 @@ components:
     bearerAuth:
       scheme: bearer
       type: http
+    orgSelector:
+      description: Per-request target Org selector (Org id or name) within the calling
+        token's scope. Selects one Org from the token's authorized set for this request.
+        Optional; not an authentication credential.
+      in: header
+      name: X-Org-Selector
+      type: apiKey
 x-roles:
 - name: 26.10.0.cl
   id: 26.10.0.cl

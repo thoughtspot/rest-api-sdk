@@ -82,7 +82,9 @@ public class ConnectionConfigurationResponse implements Serializable {
     
     ROW_COUNT_STATS("ROW_COUNT_STATS"),
     
-    SCHEDULED_LIVEBOARDS("SCHEDULED_LIVEBOARDS");
+    SCHEDULED_LIVEBOARDS("SCHEDULED_LIVEBOARDS"),
+    
+    SPOTTER("SPOTTER");
 
     private String value;
 
