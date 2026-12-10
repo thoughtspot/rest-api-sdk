@@ -39,6 +39,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -95,7 +99,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -139,6 +143,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -195,7 +203,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -220,7 +228,7 @@ catch (ApiException e)
 
 
 
-  Version: 9.2.0.cl or later   Deletes Git repository configuration from your ThoughtSpot instance.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.  If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_SETUP_VERSION_CONTROL` (**Can set up version control**) privilege.      
+  Version: 9.2.0.cl or later   Deletes Git repository configuration from your ThoughtSpot instance.  Use this to disconnect a Git repository from ThoughtSpot.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.  If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_SETUP_VERSION_CONTROL` (**Can set up version control**) privilege.      
 
 ### Example
 ```csharp
@@ -239,6 +247,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -291,7 +303,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -316,7 +328,7 @@ void (empty response body)
 
 
 
-  Version: 9.2.0.cl or later   Allows you to deploy a commit and publish TML content to your ThoughtSpot instance.  Requires at least edit access to the objects used in the deploy operation.  The API deploys the head of the branch unless a `commit_id` is specified in the API request. If the branch name is not defined in the request, the default branch is considered for deploying commits.  For more information, see [Git integration documentation](https://developers.thoughtspot.com/docs/git-integration).      
+  Version: 9.2.0.cl or later   Allows you to deploy a commit and publish TML content to your ThoughtSpot instance.  Use this to move changes between environments, for example from development to production.  Requires at least edit access to the objects used in the deploy operation.  The API deploys the head of the branch unless a `commit_id` is specified in the API request. If the branch name is not defined in the request, the default branch is considered for deploying commits.  For more information, see [Git integration documentation](https://developers.thoughtspot.com/docs/git-integration).      
 
 ### Example
 ```csharp
@@ -335,6 +347,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -391,7 +407,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -416,7 +432,7 @@ catch (ApiException e)
 
 
 
-  Version: 9.2.0.cl or later   Reverts TML objects to a previous commit specified in the API request.  Requires at least edit access to objects.  In the API request, specify the `commit_id`. If the branch name is not specified in the request, the API will consider the default branch configured on your instance.  By default, the API reverts all objects. If the revert operation fails for one of the objects provided in the commit, the API returns an error and does not revert any object.  For more information, see [Git integration documentation](https://developers.thoughtspot.com/docs/git-integration).      
+  Version: 9.2.0.cl or later   Reverts TML objects to a previous commit specified in the API request.  Use this to roll back objects, such as a Liveboard (dashboard), to an earlier version.  Requires at least edit access to objects.  In the API request, specify the `commit_id`. If the branch name is not specified in the request, the API will consider the default branch configured on your instance.  By default, the API reverts all objects. If the revert operation fails for one of the objects provided in the commit, the API returns an error and does not revert any object.  For more information, see [Git integration documentation](https://developers.thoughtspot.com/docs/git-integration).      
 
 ### Example
 ```csharp
@@ -435,6 +451,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -493,7 +513,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -518,7 +538,7 @@ catch (ApiException e)
 
 
 
-  Version: 9.2.0.cl or later   Gets a list of commits for a given metadata object.  Requires `DATAMANAGEMENT` (**Can manage data**) privilege.  If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_MANAGE_WORKSHEET_VIEWS_TABLES` (**Can manage data models**) privilege and edit access to the metadata objects.      
+  Version: 9.2.0.cl or later   Gets a list of commits for a given metadata object.  Use this to see the change history of a Liveboard (dashboard) or another object.  Requires `DATAMANAGEMENT` (**Can manage data**) privilege.  If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_MANAGE_WORKSHEET_VIEWS_TABLES` (**Can manage data models**) privilege and edit access to the metadata objects.      
 
 ### Example
 ```csharp
@@ -537,6 +557,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -593,7 +617,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -637,6 +661,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -693,7 +721,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -718,7 +746,7 @@ catch (ApiException e)
 
 
 
-  Version: 9.2.0.cl or later   Updates Git repository configuration settings.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.  If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_SETUP_VERSION_CONTROL` (**Can set up version control**) privilege.      
+  Version: 9.2.0.cl or later   Updates Git repository configuration settings.  Use this to change the repository settings, for example to replace an expired access token.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.  If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_SETUP_VERSION_CONTROL` (**Can set up version control**) privilege.      
 
 ### Example
 ```csharp
@@ -737,6 +765,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -793,7 +825,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -818,7 +850,7 @@ catch (ApiException e)
 
 
 
-  Version: 9.2.0.cl or later   Validates the content of your source branch against the objects in your destination environment.  Before merging content from your source branch to the destination branch, run this API operation from your destination environment and ensure that the changes from the source branch function in the destination environment.  Requires `DATAMANAGEMENT` (**Can manage data**) privilege.  If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_MANAGE_WORKSHEET_VIEWS_TABLES` (**Can manage data models**) privilege and edit access to the metadata objects.      
+  Version: 9.2.0.cl or later   Validates the content of your source branch against the objects in your destination environment.  Use this to check, before you merge, whether changes will work in the destination environment, for example when you move them from development to production.  Before merging content from your source branch to the destination branch, run this API operation from your destination environment and ensure that the changes from the source branch function in the destination environment.  Requires `DATAMANAGEMENT` (**Can manage data**) privilege.  If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance on your instance, the `CAN_MANAGE_WORKSHEET_VIEWS_TABLES` (**Can manage data models**) privilege and edit access to the metadata objects.      
 
 ### Example
 ```csharp
@@ -837,6 +869,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -893,7 +929,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 

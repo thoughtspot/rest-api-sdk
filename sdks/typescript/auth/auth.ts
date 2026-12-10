@@ -41,9 +41,30 @@ export class BearerAuthAuthentication implements SecurityAuthentication {
     }
 }
 
+/**
+ * Applies apiKey authentication to the request context.
+ */
+export class OrgSelectorAuthentication implements SecurityAuthentication {
+    /**
+     * Configures this api key authentication with the necessary properties
+     *
+     * @param apiKey: The api key to be used for every request
+     */
+    public constructor(private apiKey: string) {}
+
+    public getName(): string {
+        return "orgSelector";
+    }
+
+    public applySecurityAuthentication(context: RequestContext) {
+        context.setHeaderParam("X-Org-Selector", this.apiKey);
+    }
+}
+
 export type AuthMethods = {
     "default"?: SecurityAuthentication,
-    "bearerAuth"?: SecurityAuthentication
+    "bearerAuth"?: SecurityAuthentication,
+    "orgSelector"?: SecurityAuthentication
 }
 
 export type ApiKeyConfiguration = string;
@@ -54,7 +75,8 @@ export type HttpSignatureConfiguration = unknown; // TODO: Implement
 
 export type AuthMethodsConfiguration = {
     "default"?: SecurityAuthentication,
-    "bearerAuth"?: HttpBearerConfiguration
+    "bearerAuth"?: HttpBearerConfiguration,
+    "orgSelector"?: ApiKeyConfiguration
 }
 
 /**
@@ -72,6 +94,12 @@ export function configureAuthMethods(config: AuthMethodsConfiguration | undefine
     if (config["bearerAuth"]) {
         authMethods["bearerAuth"] = new BearerAuthAuthentication(
             config["bearerAuth"]["tokenProvider"]
+        );
+    }
+
+    if (config["orgSelector"]) {
+        authMethods["orgSelector"] = new OrgSelectorAuthentication(
+            config["orgSelector"]
         );
     }
 

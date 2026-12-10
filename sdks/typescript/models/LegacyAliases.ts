@@ -35,6 +35,13 @@ import { VersionControlCredentialInput } from './VersionControlCredentialInput';
 import { VersionControlPromoteSourceInput } from './VersionControlPromoteSourceInput';
 import { VersionControlPromoteStrategyInput } from './VersionControlPromoteStrategyInput';
 import { WebhookAuthenticationInput } from './WebhookAuthenticationInput';
+import { WebhookEventActor } from './WebhookEventActor';
+import { WebhookEventMetadataObject } from './WebhookEventMetadataObject';
+import { WebhookEventSource } from './WebhookEventSource';
+import { WebhookLiveboardScheduleData } from './WebhookLiveboardScheduleData';
+import { WebhookLiveboardScheduleDetails } from './WebhookLiveboardScheduleDetails';
+import { WebhookLiveboardScheduleExportRequest } from './WebhookLiveboardScheduleExportRequest';
+import { WebhookLiveboardScheduleViewInfo } from './WebhookLiveboardScheduleViewInfo';
 import { WebhookSignatureVerificationInput } from './WebhookSignatureVerificationInput';
 import { WebhookSortOptionsInput } from './WebhookSortOptionsInput';
 
@@ -89,3 +96,11 @@ export type UpdateVersionControlConfigRequestCredential = VersionControlCredenti
 export type UpdateWebhookConfigurationRequestAuthentication = WebhookAuthenticationInput;
 export type UpdateWebhookConfigurationRequestSignatureVerification = WebhookSignatureVerificationInput;
 export type UpdateWebhookConfigurationRequestStorageDestination = StorageDestinationInput;
+export type WebhookLiveboardScheduleDataScheduleDetails = WebhookLiveboardScheduleDetails;
+export type WebhookLiveboardScheduleDataViewInfo = WebhookLiveboardScheduleViewInfo;
+export type WebhookLiveboardScheduleDetailsExportRequest = WebhookLiveboardScheduleExportRequest;
+export type WebhookLiveboardScheduleDetailsViewInfo = WebhookLiveboardScheduleViewInfo;
+export type WebhookLiveboardScheduleEventActor = WebhookEventActor;
+export type WebhookLiveboardScheduleEventData = WebhookLiveboardScheduleData;
+export type WebhookLiveboardScheduleEventMetadataObject = WebhookEventMetadataObject;
+export type WebhookLiveboardScheduleEventSource = WebhookEventSource;

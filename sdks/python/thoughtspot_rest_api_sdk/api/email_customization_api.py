@@ -428,6 +428,7 @@ class EmailCustomizationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -468,7 +469,7 @@ class EmailCustomizationApi:
     ) -> None:
         """(Deprecated) delete_email_customization
 
-         Version: 10.10.0.cl or later   Deletes the configuration for the email customization.  #### Pre-requisites  Requires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.  **NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.  #### Usage guidelines  - Call the search API endpoint to get the `template_identifier` from the response. - Use that `template_identifier` as a parameter in this API request.      
+         Version: 10.10.0.cl or later   **Note:** This API endpoint is deprecated from 10.12.0.cl. Use [POST /api/rest/2.0/customization/email/delete](/api/rest/2.0/customization/email/delete) instead.  Deletes the configuration for the email customization.  #### Pre-requisites  Requires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.  **NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.  #### Usage guidelines  - Call the search API endpoint to get the `template_identifier` from the response. - Use that `template_identifier` as a parameter in this API request.      
 
         :param template_identifier: Unique ID or name of the email customization. (required)
         :type template_identifier: str
@@ -539,7 +540,7 @@ class EmailCustomizationApi:
     ) -> ApiResponse[None]:
         """(Deprecated) delete_email_customization
 
-         Version: 10.10.0.cl or later   Deletes the configuration for the email customization.  #### Pre-requisites  Requires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.  **NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.  #### Usage guidelines  - Call the search API endpoint to get the `template_identifier` from the response. - Use that `template_identifier` as a parameter in this API request.      
+         Version: 10.10.0.cl or later   **Note:** This API endpoint is deprecated from 10.12.0.cl. Use [POST /api/rest/2.0/customization/email/delete](/api/rest/2.0/customization/email/delete) instead.  Deletes the configuration for the email customization.  #### Pre-requisites  Requires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.  **NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.  #### Usage guidelines  - Call the search API endpoint to get the `template_identifier` from the response. - Use that `template_identifier` as a parameter in this API request.      
 
         :param template_identifier: Unique ID or name of the email customization. (required)
         :type template_identifier: str
@@ -610,7 +611,7 @@ class EmailCustomizationApi:
     ) -> RESTResponseType:
         """(Deprecated) delete_email_customization
 
-         Version: 10.10.0.cl or later   Deletes the configuration for the email customization.  #### Pre-requisites  Requires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.  **NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.  #### Usage guidelines  - Call the search API endpoint to get the `template_identifier` from the response. - Use that `template_identifier` as a parameter in this API request.      
+         Version: 10.10.0.cl or later   **Note:** This API endpoint is deprecated from 10.12.0.cl. Use [POST /api/rest/2.0/customization/email/delete](/api/rest/2.0/customization/email/delete) instead.  Deletes the configuration for the email customization.  #### Pre-requisites  Requires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.  **NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.  #### Usage guidelines  - Call the search API endpoint to get the `template_identifier` from the response. - Use that `template_identifier` as a parameter in this API request.      
 
         :param template_identifier: Unique ID or name of the email customization. (required)
         :type template_identifier: str
@@ -803,6 +804,7 @@ class EmailCustomizationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -1191,6 +1193,7 @@ class EmailCustomizationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -1576,6 +1579,7 @@ class EmailCustomizationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -1964,6 +1968,7 @@ class EmailCustomizationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 
@@ -2315,6 +2320,7 @@ class EmailCustomizationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'orgSelector', 
             'bearerAuth'
         ]
 

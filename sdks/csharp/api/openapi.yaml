@@ -3049,16 +3049,17 @@ paths:
         \ for\nthe specified data-models as a single YAML payload. The payload can\n\
         be edited locally and re-submitted through `importMemory`.\nRequires Spotter\
         \ access (use/manage) and either edit or memory\naccess on corresponding data\
-        \ model sources. \n Version: 26.8.0.cl or later\n\n\nThis API allows users\
-        \ to export data-model memories for a given list of data-models. This exported\
-        \ yaml file can then be modified and used as input to the import API in target\
-        \ env.\n\nThis API enables customers to migrate memories from a source env\
-        \ to a target env. This improves memory adoption for Spotter by giving the\
-        \ users a chance to develop their memories in one env and replicate the same\
-        \ in another env.\n\n#### Usage guidelines\n\nTo export memory for one or\
-        \ more data-models, the request may include:\n- `sources`: A list of typed\
-        \ scope groups identifying which data-models to export memory for. Each group\
-        \ contains:\n  - `type`: The source object type for this group — `DATA_MODEL`.\n\
+        \ model sources. \n Version: 26.8.0.cl or later\n\n\n**Deprecated** — Use\
+        \ `exportOntology` instead in Orgs that use the ontology layer.\n\nThis API\
+        \ allows users to export data-model memories for a given list of data-models.\
+        \ This exported yaml file can then be modified and used as input to the import\
+        \ API in target env.\n\nThis API enables customers to migrate memories from\
+        \ a source env to a target env. This improves memory adoption for Spotter\
+        \ by giving the users a chance to develop their memories in one env and replicate\
+        \ the same in another env.\n\n#### Usage guidelines\n\nTo export memory for\
+        \ one or more data-models, the request may include:\n- `sources`: A list of\
+        \ typed scope groups identifying which data-models to export memory for. Each\
+        \ group contains:\n  - `type`: The source object type for this group — `DATA_MODEL`.\n\
         \  - `identifiers`: An array of GUIDs or human-readable `obj_id`s of the data-models\
         \ to export memory for. obj_ids are resolved server-side before forwarding.\n\
         \nThe API returns a response object with:\n- `content`: The serialized memory\
@@ -3081,14 +3082,17 @@ paths:
         \                                                 |\n| 403  | Forbidden —\
         \ the authenticated user does not have necessary permissions, or lacks read\
         \ access on a referenced data-model, or the bearer token does not correspond\
-        \ to the data-model's org. |\n\n> ###### Note:\n> - To use this API, the user\
-        \ needs Spotter access (use/manage) and either edit or memory access on the\
-        \ data-model and they must use corresponding org related bearerToken where\
-        \ the data-model exists.\n> - This endpoint is currently in Beta. Breaking\
-        \ changes may be introduced before the endpoint is made Generally Available.\n\
-        > - Available from version 26.8.0.cl and later.\n> - This endpoint requires\
-        \ Spotter — please contact ThoughtSpot Support to enable Spotter on your cluster.\n\
-        \n\n\n\n\n"
+        \ to the data-model's org. |\n\n> ###### Note:\n> - This endpoint is deprecated\
+        \ from 27.1.0.cl. In Orgs that use the ontology layer, Spotter answers from\
+        \ the ontology rather than memory, so use `exportOntology` there. Orgs that\
+        \ still store Spotter memory can keep using this endpoint until they move\
+        \ to the ontology layer.\n> - To use this API, the user needs Spotter access\
+        \ (use/manage) and either edit or memory access on the data-model and they\
+        \ must use corresponding org related bearerToken where the data-model exists.\n\
+        > - This endpoint is currently in Beta. Breaking changes may be introduced\
+        \ before the endpoint is made Generally Available.\n> - Available from version\
+        \ 26.8.0.cl and later.\n> - This endpoint requires Spotter — please contact\
+        \ ThoughtSpot Support to enable Spotter on your cluster.\n\n\n\n\n\n"
       operationId: exportMemory
       parameters: []
       requestBody:
@@ -4397,8 +4401,9 @@ paths:
         \ failures without making\nchanges, then re-run with `dry_run = false` to\
         \ apply the import. An\nimport is not applied if any row fails validation.\n\
         Requires Spotter access (use/manage) and either edit or memory\naccess on\
-        \ corresponding data model sources. \n Version: 26.8.0.cl or later\n\n\nThis\
-        \ API allows users to import data-model memories using a given yaml file.\
+        \ corresponding data model sources. \n Version: 26.8.0.cl or later\n\n\n**Deprecated**\
+        \ — Use `importOntology` instead in Orgs that use the ontology layer.\n\n\
+        This API allows users to import data-model memories using a given yaml file.\
         \ This yaml file can be obtained from the export memory API in source env\
         \ and can be modified and used as input to the import API in target env.\n\
         \nThis API enables customers to migrate memories from a source env to a target\
@@ -4570,13 +4575,17 @@ paths:
         : [\n                \"Validation failures present; fix them and re-run to\
         \ see the DRY_RUN preview.\"\n            ]\n        }\n    ],\n    \"operation_id\"\
         : \"66666666-6666-6666-6666-666666666666\"\n}\n```\n\n> ###### Note:\n> -\
-        \ To use this API, the user needs Spotter access (use/manage) and either edit\
-        \ or memory access on the data-model and they must use corresponding org related\
-        \ bearerToken where the data-model exists.\n> - This endpoint is currently\
-        \ in Beta. Breaking changes may be introduced before the endpoint is made\
-        \ Generally Available.\n> - Available from version 26.8.0.cl and later.\n\
-        > - This endpoint requires Spotter — please contact ThoughtSpot Support to\
-        \ enable Spotter on your cluster.\n\n\n\n\n\n"
+        \ This endpoint is deprecated from 27.1.0.cl. In Orgs that use the ontology\
+        \ layer, Spotter answers from the ontology rather than memory, so use `importOntology`\
+        \ there. Orgs that still store Spotter memory can keep using this endpoint\
+        \ until they move to the ontology layer.\n> - To use this API, the user needs\
+        \ Spotter access (use/manage) and either edit or memory access on the data-model\
+        \ and they must use corresponding org related bearerToken where the data-model\
+        \ exists.\n> - This endpoint is currently in Beta. Breaking changes may be\
+        \ introduced before the endpoint is made Generally Available.\n> - Available\
+        \ from version 26.8.0.cl and later.\n> - This endpoint requires Spotter —\
+        \ please contact ThoughtSpot Support to enable Spotter on your cluster.\n\n\
+        \n\n\n\n"
       operationId: importMemory
       parameters: []
       requestBody:
@@ -5311,6 +5320,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -5571,6 +5584,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -5695,6 +5712,8 @@ paths:
 
         To add a new user and assign privileges during auto-creation, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege is required. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled, the `CONTROL_TRUSTED_AUTH` (**Can Enable or Disable Trusted Authentication**) privilege and edit access to the data source are required.
 
+        With JWT RBAC, a caller that uses `password` and changes the groups of an existing user needs the `ADMINISTRATION`, `CONTROL_TRUSTED_AUTH`, `GROUP_ADMINISTRATION`, `USER_ADMINISTRATION` or `USERMANAGEMENT` privilege, else the API returns 403. A `secret_key` caller does not need these privileges.
+
         To configure formula variables for all Orgs on your instance or the Primary Org, cluster administration privileges are required. Org administrators can configure formula variables for their respective Orgs. If Role-Based Access Control (RBAC) is enabled, users with the `CAN_MANAGE_VARIABLES` (**Can manage variables**) role privilege can also create and manage variables for their Org context.
 
         #### Usage guidelines
@@ -5720,7 +5739,7 @@ paths:
 
         The API doesn't support `"persist_option": "RESET"` and `"persist_option": "NONE"` when `variable_values` are defined  in the request. If you are using `variable_values` for token generation, you must use other supported persist options such as `APPEND` or `REPLACE`.
 
-        If you want to use `RESET` or `NONE`, do not pass any `variable_values`. In such cases, `variable_values` will remain unaffected.
+        With `RESET`, the user's `variable_values` in the Org are cleared only when `reset_option` is `VARIABLE_VALUES` or `ALL`. With `NONE`, `variable_values` remain unaffected.
 
         #### Supported objects
 
@@ -5736,7 +5755,7 @@ paths:
         * `email`
         * `groups`
 
-        Set `auto_create` to `true` if the username does not exist in ThoughtSpot. If the username already exists in ThoughtSpot and `auto_create` is set to `true`, user properties such as display name, email, Org and group entitlements will not be updated with new values. Setting `auto_create` to `true` does not create formula variables. Hence, this setting will not be applicable to `variable_values`.
+        Set `auto_create` to `true` if the username does not exist in ThoughtSpot. If the username already exists in ThoughtSpot and `auto_create` is set to `true`, user properties such as display name, email and Org entitlements are not updated. With JWT RBAC, `persist_option` `APPEND` or `REPLACE` updates the user's groups; see `groups`. Setting `auto_create` to `true` does not create formula variables. Hence, this setting will not be applicable to `variable_values`.
 
         #### Important point to note
         All options in the token creation APIs that define user access to data in ThoughtSpot will take effect during token creation, not when the token is used for authentication. For example, `auto_create:true` will create the user when the authentication token is created. Persist options such as `APPEND` and `REPLACE` will persist `variable_values` on the user profile when the token is created.
@@ -5901,6 +5920,8 @@ paths:
 
         Generates an authentication token for creating a full session in ThoughtSpot for a given user. Recommended for use cases that do not require Attribute-based access control (ABAC) via Row Level Security (RLS).
 
+        For example, with trusted authentication you can sign in users who are already signed in to your app, without a second login.
+
         #### Usage guidelines
 
         You can generate a token for a user by providing a `username` and `password`, or by using the `secret_key` generated for your instance. To generate a `secret_key`, the administrator must enable [Trusted authentication](https://developers.thoughtspot.com/docs/trusted-auth-secret-key) in the **Develop** > **Customizations** > **Security Settings** page.
@@ -5988,15 +6009,15 @@ paths:
                     valid_for_username: tsadmin
                 example_4:
                   description: "Full-access token authorized for all member Orgs (Tenant\
-                    \ Admin). The token is not bound to one Org, so org_id is -1 and\
-                    \ org_ids is omitted."
+                    \ Admin). org_id is the Primary Org (0), where requests without\
+                    \ X-Org-Selector run; org_ids is omitted."
                   value:
                     token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.example_all_orgs_token.signature
                     creation_time_in_millis: 1724277430000
                     expiration_time_in_millis: 1724277730000
                     scope:
                       access_type: FULL
-                      org_id: -1
+                      org_id: 0
                       org_scope: ALL_MEMBER_ORGS
                     valid_for_user_id: 59481331-ee53-42be-a548-bd87be6ddd4a
                     valid_for_username: tsadmin
@@ -6386,6 +6407,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -6398,6 +6423,8 @@ paths:
 
 
         Logs out a user from their current session.
+
+        Use this to sign the user out and end their ThoughtSpot session. To stop a bearer token from working, revoke it with the `POST /api/rest/2.0/auth/token/revoke` endpoint.
 
 
 
@@ -6452,6 +6479,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -6464,6 +6495,8 @@ paths:
 
 
         Revokes the authentication token issued for current user session.
+
+        Use this to take away the access a token gives, for example when a user's or partner's access should end.
 
         The token of your current session expires when you make a call to the `/api/rest/2.0/auth/token/revoke` endpoint.
         the users will not be able to access ThoughtSpot objects until a new token is obtained.
@@ -6561,6 +6594,8 @@ paths:
 
 
         Returns the authentication configuration for the specified auth type at cluster and org level. Currently supports `TRUSTED_AUTH`.
+
+        Use this to see whether trusted authentication, which signs in embedded users without a password, is turned on for the instance or for each Org.
 
         #### Required privileges
 
@@ -6679,6 +6714,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Authentication
       - ThoughtSpotRest
@@ -6844,6 +6883,8 @@ paths:
 
         Creates a new collection in ThoughtSpot.
 
+        A collection works like a folder for Liveboards (dashboards), Answers, and other objects.
+
         Collections allow you to organize and group related metadata objects such as Liveboards, Answers, worksheets, and other data objects. You can also create nested collections (sub-collections) to build a hierarchical structure.
 
         #### Supported operations
@@ -6897,6 +6938,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Collections
       - ThoughtSpotRest
@@ -6908,6 +6953,8 @@ paths:
 
 
         Deletes one or more collections from ThoughtSpot.
+
+        A collection works like a folder for Liveboards (dashboards), Answers, and other objects.
 
         #### Delete options
 
@@ -6969,6 +7016,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Collections
       - ThoughtSpotRest
@@ -6980,6 +7031,8 @@ paths:
 
 
         Gets a list of collections available in ThoughtSpot.
+
+        A collection works like a folder for Liveboards (dashboards), Answers, and other objects.
 
         To get details of a specific collection, specify the collection GUID or name. You can also filter the API response based on the collection name pattern, author, and other criteria.
 
@@ -7036,6 +7089,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Collections
       - ThoughtSpotRest
@@ -7047,6 +7104,8 @@ paths:
 
 
         Updates an existing collection in ThoughtSpot.
+
+        A collection works like a folder for Liveboards (dashboards), Answers, and other objects. Use this to add Liveboards or Answers to a collection, or to remove them.
 
         #### Supported operations
 
@@ -7119,6 +7178,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Collections
       - ThoughtSpotRest
@@ -7130,6 +7193,8 @@ paths:
 
 
         Gets connection configuration objects.
+
+        A connection configuration lets chosen users or groups use different warehouse credentials, such as their own login, role, or warehouse, on the same connection. Use this to list the configurations of a connection.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) and edit permissions to the connection object, or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
@@ -7204,15 +7269,22 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connection Configurations
       - ThoughtSpotRest
   /api/rest/2.0/connection-configurations/create:
     post:
       description: "\n Version: 10.12.0.cl or later\n\n\nCreates an additional configuration\
-        \ to an existing connection to a data warehouse.  \n\nRequires `DATAMANAGEMENT`\
-        \ (**Can manage data**) or `ADMINISTRATION` (**Can administer ThoughtSpot**)\
-        \ privilege.\n\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ to an existing connection to a data warehouse.  \n\nA connection configuration\
+        \ lets chosen users or groups use different warehouse credentials, such as\
+        \ their own login, role, or warehouse, on the same connection. Use this to\
+        \ give a team its own warehouse login or service account on an existing connection.\n\
+        \nRequires `DATAMANAGEMENT` (**Can manage data**) or `ADMINISTRATION` (**Can\
+        \ administer ThoughtSpot**) privilege.\n\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
         \ is enabled on your instance, the `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can\
         \ create/edit Connections**) privilege is required.\n\n#### Usage guidelines\n\
         \n * A JSON map of configuration attributes in `configuration`. The following\
@@ -7285,6 +7357,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connection Configurations
       - ThoughtSpotRest
@@ -7296,6 +7372,8 @@ paths:
 
 
         Deletes connection configuration objects.
+
+        A connection configuration lets chosen users or groups use different warehouse credentials, such as their own login, role, or warehouse, on the same connection. Use this to remove a configuration, such as one team's separate login.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) and edit permissions to the connection object, or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
@@ -7340,6 +7418,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connection Configurations
       - ThoughtSpotRest
@@ -7351,6 +7433,8 @@ paths:
 
 
         Updates a connection configuration object.
+
+        A connection configuration lets chosen users or groups use different warehouse credentials, such as their own login, role, or warehouse, on the same connection. Use this to change a configuration, for example to rotate its password or key.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) and edit permissions to the connection object, or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
@@ -7417,6 +7501,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connection Configurations
       - ThoughtSpotRest
@@ -7428,6 +7516,8 @@ paths:
 
 
         Creates a connection to a data warehouse for live query services.
+
+        Use this to connect ThoughtSpot to your cloud data warehouse, for example Snowflake.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**) privilege is required.
@@ -7637,6 +7727,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -7690,6 +7784,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -7701,6 +7799,8 @@ paths:
 
 
         Deletes a connection object.
+
+        Use this to remove a connection to a data warehouse you no longer use.
 
         **Note**: If a connection has dependent objects, make sure you remove its associations before the delete operation.
 
@@ -7748,14 +7848,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
   /api/rest/2.0/connections/download-connection-metadata-changes/{connection_identifier}:
     post:
       description: "\n Version: 9.9.0.cl or later\n\n\nExports the difference in connection\
-        \ metadata between CDW and ThoughtSpot\n\nRequires `DATAMANAGEMENT` (**Can\
-        \ manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ metadata between CDW and ThoughtSpot\n\nUse this to download the list of\
+        \ schema changes, such as added or removed tables and columns, between your\
+        \ cloud data warehouse (CDW) and ThoughtSpot.\n\nRequires `DATAMANAGEMENT`\
+        \ (**Can manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
         \ is enabled on your instance, the following Data control privileges may be\
         \ required:  \n- `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**)\n\
         - `CAN_MANAGE_WORKSHEET_VIEWS_TABLES` (**Can manage data models**)\n\nTo download\
@@ -7804,6 +7910,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -7815,6 +7925,8 @@ paths:
 
 
         Validates the difference in connection metadata between CDW and ThoughtSpot.
+
+        Use this to check whether the tables or columns in your cloud data warehouse (CDW) differ from what ThoughtSpot has for the connection, for example after a schema change.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the following Data control privileges may be required:
@@ -7871,6 +7983,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -7883,6 +7999,8 @@ paths:
 
         Revokes OAuth refresh tokens for users who no longer require access to a data warehouse connection.
         When a token is revoked, the affected user's session for that connection is terminated, and they must re-authenticate to regain access.
+
+        Use this to end a user's saved sign-in to the warehouse, for example when they leave your company.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DATAMANAGEMENT` (**Can manage data**) privileges.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on the ThoughtSpot instance, users with `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**) privilege can also make API requests to revoke tokens for connection users.
@@ -7965,6 +8083,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8164,6 +8286,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8270,6 +8396,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8327,6 +8457,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8338,6 +8472,8 @@ paths:
 
 
         Activates or deactivates a connection. A deactivated connection cannot be used for queries or operations until it is activated again.
+
+        Use this to pause a connection, for example during warehouse maintenance, and turn it back on afterward.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**) privilege is required. Only the connection owner or an administrator can perform this operation.
 
@@ -8402,6 +8538,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8572,6 +8712,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Connections
       - ThoughtSpotRest
@@ -8691,6 +8835,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Action
       - ThoughtSpotRest
@@ -8791,6 +8939,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Action
       - ThoughtSpotRest
@@ -8894,6 +9046,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Action
       - ThoughtSpotRest
@@ -9011,6 +9167,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Action
       - ThoughtSpotRest
@@ -9105,6 +9265,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9154,6 +9318,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9228,6 +9396,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9296,6 +9468,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9377,6 +9553,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Custom Calendars
       - ThoughtSpotRest
@@ -9476,6 +9656,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Data
       - ThoughtSpotRest
@@ -9579,6 +9763,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Data
       - ThoughtSpotRest
@@ -9682,6 +9870,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Data
       - ThoughtSpotRest
@@ -9753,6 +9945,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -9850,6 +10046,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -9945,6 +10145,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10006,6 +10210,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10066,6 +10274,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10130,6 +10342,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - DBT
       - ThoughtSpotRest
@@ -10233,6 +10449,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10243,6 +10463,8 @@ paths:
 
         Version: 10.10.0.cl or later
 
+
+        **Note:** This API endpoint is deprecated from 10.12.0.cl. Use [POST /api/rest/2.0/customization/email/delete](/api/rest/2.0/customization/email/delete) instead.
 
         Deletes the configuration for the email customization.
 
@@ -10293,6 +10515,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10356,6 +10582,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10459,6 +10689,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10527,6 +10761,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10573,6 +10811,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Email Customization
       - ThoughtSpotRest
@@ -10724,6 +10966,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Feature Delegation
       - ThoughtSpotRest
@@ -10867,6 +11113,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Feature Delegation
       - ThoughtSpotRest
@@ -11021,6 +11271,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Feature Delegation
       - ThoughtSpotRest
@@ -11032,6 +11286,8 @@ paths:
 
 
         Creates a group object in ThoughtSpot.
+
+        A group is a team of users, such as a department, who share the same access and privileges.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `GROUP_ADMINISTRATION` (**Can manage groups**) privilege is required.
@@ -11131,6 +11387,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11187,6 +11447,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11198,6 +11462,8 @@ paths:
 
 
         Imports group objects from external databases into ThoughtSpot.
+
+        A group is a team of users, such as a department, who share the same access and privileges. Use this to keep ThoughtSpot groups in sync with an external system, such as your identity provider (IdP).
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `GROUP_ADMINISTRATION` (**Can manage groups**) privilege is required.
@@ -11253,6 +11519,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11264,6 +11534,8 @@ paths:
 
 
         Gets a list of user group objects from the ThoughtSpot system.
+
+        A group is a team of users, such as a department, who share the same access and privileges.
 
         To get details of a specific user group, specify the user group GUID or name. You can also filter the API response based on User ID, Org ID, Role ID, type of group, sharing visibility, privileges assigned to the group, and the Liveboard IDs assigned to the users in the group.
 
@@ -11396,6 +11668,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11407,6 +11683,8 @@ paths:
 
 
         Updates the properties of a group object in ThoughtSpot.
+
+        A group is a team of users, such as a department, who share the same access and privileges.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `GROUP_ADMINISTRATION` (**Can manage groups**) privilege is required.
@@ -11468,6 +11746,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Groups
       - ThoughtSpotRest
@@ -11591,6 +11873,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -11693,6 +11979,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -11796,6 +12086,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -11920,6 +12214,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -12037,6 +12335,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Input Tables
       - ThoughtSpotRest
@@ -12048,6 +12350,8 @@ paths:
 
 
         Searches delivery history for communication channels such as webhooks. Returns channel-level delivery status for each job execution record. Use this to monitor channel health and delivery success rates across events.
+
+        For example, use it to check whether webhook deliveries for Liveboard schedules succeeded.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, users with `CAN_MANAGE_WEBHOOKS` (**Can manage webhooks**) privilege are also authorized to perform this action.
 
@@ -12201,6 +12505,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Jobs
       - ThoughtSpotRest
@@ -12266,6 +12574,9 @@ paths:
                     - type: CONVERSATION_SHARE_URL
                       value: "https://acme.thoughtspot.cloud/#/insights/conv-assist/s/{conversation-id}?{ts-query-params}"
                       is_overridden: false
+                    - type: DATA_APP_SHARE_URL
+                      value: ""
+                      is_overridden: false
                   - scope: ORG
                     org:
                       id: 1234567890
@@ -12291,6 +12602,9 @@ paths:
                       is_overridden: false
                     - type: CONVERSATION_SHARE_URL
                       value: "https://acme.thoughtspot.cloud/#/insights/conv-assist/s/{conversation-id}?{ts-query-params}"
+                      is_overridden: false
+                    - type: DATA_APP_SHARE_URL
+                      value: ""
                       is_overridden: false
               schema:
                 items:
@@ -12368,6 +12682,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Link Customization
       - ThoughtSpotRest
@@ -12392,7 +12710,9 @@ paths:
 
         #### Placeholders
 
-        A template is rejected unless it contains the placeholders its type requires.
+        A template is rejected unless it contains the placeholders its type requires. The exception is `CONVERSATION_SHARE_URL` and `DATA_APP_SHARE_URL`, which also accept an empty value; an empty `DATA_APP_SHARE_URL` makes App links follow `GENERIC_URL`.
+
+        A template must also be an absolute `http` or `https` URL with a host.
 
         | Link type | Required | Example |
         | --- | --- | --- |
@@ -12403,6 +12723,7 @@ paths:
         | `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |
         | `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |
         | `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |
+        | `DATA_APP_SHARE_URL` (27.2.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |
 
         `{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.
 
@@ -12436,6 +12757,17 @@ paths:
                           trace_id_guid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
                           debug: "[\"Invalid template for GENERIC_URL: value must\
                             \ contain {path}.\"]"
+                invalid_url:
+                  summary: Template is not an absolute http or https URL
+                  value:
+                    error:
+                      message:
+                        debug:
+                          code: 10002
+                          incident_id_guid: f6789012-3456-7890-fabc-678901234567
+                          trace_id_guid: f6789012-3456-7890-fabc-678901234567
+                          debug: "[\"Invalid template for GENERIC_URL: value must\
+                            \ be an absolute http or https URL.\"]"
                 value_with_reset:
                   summary: Value supplied alongside RESET
                   value:
@@ -12504,6 +12836,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Link Customization
       - ThoughtSpotRest
@@ -12563,6 +12899,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Log
       - ThoughtSpotRest
@@ -12611,6 +12951,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -12676,6 +13020,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -12766,6 +13114,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -12835,6 +13187,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -12889,6 +13245,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Manual Translation
       - ThoughtSpotRest
@@ -12958,6 +13318,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13039,16 +13403,21 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
   /api/rest/2.0/metadata/copyobject:
     post:
       description: "\nMakes a copy of an Answer or Liveboard \n  Version: 10.3.0.cl\
-        \ or later\n\n\nCreates a copy of a metadata object.\n\nRequires at least\
-        \ view access to the metadata object being copied.\n\nUpon successful execution,\
-        \ the API creates a copy of the metadata object specified in the API request\
-        \ and returns the ID of the new object.\n\n\n\n\n\n"
+        \ or later\n\n\nCreates a copy of a metadata object.\n\nUse this to duplicate\
+        \ a Liveboard (dashboard) or Answer.\n\nRequires at least view access to the\
+        \ metadata object being copied.\n\nUpon successful execution, the API creates\
+        \ a copy of the metadata object specified in the API request and returns the\
+        \ ID of the new object.\n\n\n\n\n\n"
       operationId: copyObject
       parameters: []
       requestBody:
@@ -13094,14 +13463,77 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
+      tags:
+      - Metadata
+      - ThoughtSpotRest
+  /api/rest/2.0/metadata/column-aliases/delete:
+    post:
+      description: "\nDelete all column aliases of one or more models. \n  Version:\
+        \ 27.1.0.cl or later\n\n\nDeletes all column aliases of one or more models.\
+        \ Use it to clear a model's column aliases before importing a new set, or\
+        \ to remove them altogether.\n\nRequires edit access to each model and the\
+        \ `DATAMANAGEMENT` (**Can manage data**), **Can manage data models** or `ADMINISTRATION`\
+        \ (**Can administer ThoughtSpot**) privilege.\n\n#### Usage guidelines\n\n\
+        - This deletes **all** column aliases of the specified models, for every locale,\
+        \ Org and group. The operation cannot be undone. To keep a copy, export the\
+        \ column aliases first.\n- All models are checked first. If any model is not\
+        \ found (`400`) or you lack edit access to it (`403`), the request fails and\
+        \ no column aliases are deleted.\n- The column aliases of every Org and group\
+        \ on the model are deleted, not only those of your current Org.\n- To delete\
+        \ only some column aliases, import a file with the `DELTA` import policy and\
+        \ set `operation` to `DELETE` on the rows to delete.\n\n\n\n\n\n"
+      operationId: deleteColumnAliases
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeleteColumnAliasesRequest"
+        required: true
+      responses:
+        "204":
+          description: Successfully deleted the column aliases.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Operation failed
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
   /api/rest/2.0/metadata/delete:
     post:
       description: "\n Version: 9.0.0.cl or later\n\n\nRemoves the specified metadata\
-        \ object from the ThoughtSpot system.\n\nRequires edit access to the metadata\
-        \ object. \n\n\n\n\n\n"
+        \ object from the ThoughtSpot system.\n\nUse this to delete a Liveboard (dashboard),\
+        \ Answer, or another object.\n\nRequires edit access to the metadata object.\
+        \ \n\n\n\n\n\n"
       operationId: deleteMetadata
       parameters: []
       requestBody:
@@ -13137,6 +13569,81 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
+      tags:
+      - Metadata
+      - ThoughtSpotRest
+  /api/rest/2.0/metadata/column-aliases/export:
+    post:
+      description: "\nExport the column aliases of a model as a CSV file. \n  Version:\
+        \ 27.1.0.cl or later\n\n\nExports the column aliases of a model as a CSV file.\
+        \ Use it to check the result of an import, or as the starting point for a\
+        \ file to import with the `DELTA` import policy.\n\nRequires edit access to\
+        \ the model and the `DATAMANAGEMENT` (**Can manage data**), **Can manage data\
+        \ models** or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\
+        \n#### Usage guidelines\n\n- The response is a CSV file in the format that\
+        \ the import accepts, with the columns `column`, `locale`, `alias` and `description`.\
+        \ When Org- and group-level column aliases are enabled on the instance, the\
+        \ file also has `org_name` and `group_name` columns.\n- If the model name\
+        \ contains a slash (/), use the model's GUID or custom object ID.\n- The file\
+        \ has no `operation` column. Importing it unchanged with the `ALL_OR_NONE`\
+        \ policy restores the model's column aliases to the exported state. Importing\
+        \ it with `DELTA` does not delete column aliases added after the export.\n\
+        \n\n\n\n\n"
+      operationId: exportColumnAliases
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExportColumnAliasesRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            text/csv: {}
+          description: Successful export of translations as a CSV file.
+          headers:
+            Content-Disposition:
+              description: Indicates that the response is a file attachment.
+              explode: false
+              schema:
+                example: attachment; filename="table_name.translations.csv"
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Bad Request. Unable to fetch table for the given identifiers
+            or other input issues.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Forbidden. User lacks permission to download translations for
+            the specified table.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13148,6 +13655,8 @@ paths:
 
 
         Exports the [TML](https://docs.thoughtspot.com/cloud/latest/tml) representation of metadata objects in JSON or YAML format.
+
+        TML is the text definition of an object, such as a Liveboard (dashboard), which you can edit and import elsewhere.
 
         Requires `DATADOWNLOADING` (**Can download Data**) and at least view access to the metadata object.
 
@@ -13293,6 +13802,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13434,6 +13947,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13507,6 +14024,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13619,6 +14140,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13694,6 +14219,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13803,6 +14332,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -13980,6 +14513,91 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
+      tags:
+      - Metadata
+      - ThoughtSpotRest
+  /api/rest/2.0/metadata/column-aliases/import:
+    post:
+      description: "\nImport column aliases for a model from a CSV file. \n  Version:\
+        \ 27.1.0.cl or later\n\n\nImports column aliases for a model from a CSV file.\
+        \ Column aliases set the column name and description that users see, per locale\
+        \ and optionally per Org and group, without changing the model.\n\nRequires\
+        \ edit access to the model and the `DATAMANAGEMENT` (**Can manage data**),\
+        \ **Can manage data models** or `ADMINISTRATION` (**Can administer ThoughtSpot**)\
+        \ privilege.\n\n#### Usage guidelines\n\n- Send the request as `multipart/form-data`,\
+        \ with the CSV file in `column_aliases_file`.\n- The CSV file must have a\
+        \ header row with the columns `column`, `locale`, `alias` and `description`.\
+        \ A row's `alias` or `description` can be empty. With `DELTA`, either the\
+        \ `alias` or the `description` column can be left out.\n- When Org and group\
+        \ targeting is enabled on the instance, the `org_name` and `group_name` columns\
+        \ are also required. Otherwise they are optional.\n- The `operation` column\
+        \ is optional and is used only with `DELTA`.\n- Use `TS_WILDCARD_ALL` in `locale`,\
+        \ `org_name` or `group_name` to apply an alias to every locale, Org or group.\n\
+        - Each column alias is identified by its `column`, `locale`, `org_name` and\
+        \ `group_name`.\n- Requests must include a `Content-Length` header; a request\
+        \ without one is rejected with a `411` error.\n- Files of up to **25 MB**\
+        \ are supported; a larger request is rejected with a `413` error. To import\
+        \ more column aliases, split them into several files and import them one after\
+        \ another with `import_policy` set to `DELTA`.\n\n#### Import policies\n\n\
+        - `ALL_OR_NONE` (default): replaces all of the model's column aliases with\
+        \ the contents of the file. Column aliases that are not in the file are deleted.\n\
+        - `DELTA`: applies only the rows in the file and leaves every other column\
+        \ alias unchanged. A row whose `operation` is `UPSERT` or blank adds the column\
+        \ alias or updates the existing one. A row whose `operation` is `DELETE` deletes\
+        \ that column alias; its `alias` and `description` can be empty. Deleting\
+        \ a column alias that does not exist is not an error.\n\n`DELTA` is available\
+        \ only when it is enabled on the instance. Otherwise the request returns a\
+        \ `400` error.\n\nWith either policy, the whole file is validated before anything\
+        \ is written. If any row is invalid, no column alias is changed, and the error\
+        \ lists the invalid rows.\n\n#### Errors and retries\n\n- `409`: another `DELTA`\
+        \ import is running on the same model. Retry after it finishes.\n- `500` during\
+        \ a `DELTA` import: some rows may already be applied. Importing the same file\
+        \ again is safe and completes the import.\n- With `DELTA`, two columns can\
+        \ be given the same alias in the same locale, Org and group. Keeping aliases\
+        \ unique is the caller's responsibility.\n\n\n\n\n\n"
+      operationId: importColumnAliases
+      parameters: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/importColumnAliases_request"
+        required: true
+      responses:
+        "204":
+          description: Successfully imported the column aliases.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Operation failed
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14079,6 +14697,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14181,6 +14803,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14235,6 +14861,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14289,6 +14919,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -14300,6 +14934,8 @@ paths:
 
 
         Gets a list of metadata objects available on the ThoughtSpot system.
+
+        Metadata objects include Liveboards (dashboards), Answers, models, and tables. You can filter by tag, for example to list all Liveboards tagged Finance.
 
         This API endpoint is available to all users who have view access to the object. Users with `ADMINISTRATION` (**Can administer ThoughtSpot**) privileges can view data for all metadata objects, including users and groups.
 
@@ -15459,7 +16095,8 @@ paths:
                       isPublished: false
                       csrProtected: false
                     visualization_headers:
-                    - size: xs
+                    - objId: total-partial-revenue-00000005
+                      size: xs
                       vizType: CHART
                       title:
                         value:
@@ -18151,6 +18788,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -18219,6 +18860,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -18298,6 +18943,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -18312,28 +18961,34 @@ paths:
         \ IDs.\n   - **Usage:**\n      - Use either `current_obj_id` alone OR use\
         \ `metadata_identifier` with `type` (when needed).\n      - When using `metadata_identifier`,\
         \ the `type` field is required if using a name instead of a GUID.\n      -\
-        \ The `new_obj_id` field is always required.\n\n---\n\n## Note\nThis API is\
-        \ specifically designed for updating object IDs of metadata objects. It internally\
-        \ uses the header update mechanism to perform the changes.\n\n## Best Practices\n\
-        \n1. **Backup Before Update:**  \n   Always export metadata as a backup before\
-        \ initiating the update process.\n\n2. **Validation:**\n   - When using `current_obj_id`,\
-        \ ensure it matches the existing object ID exactly.\n   - When using `metadata_identifier`\
-        \ with a name, ensure the `type` is specified correctly.\n   - Verify that\
-        \ the `new_obj_id` follows your naming conventions and is unique within your\
-        \ system.\n\n---\n\n## Examples\n\n### Using current_obj_id\n```json\n{\n\
-        \  \"metadata\": [\n    {\n      \"current_obj_id\": \"existing_object_id\"\
-        ,\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using\
-        \ metadata_identifier with GUID\n```json\n{\n  \"metadata\": [\n    {\n  \
-        \    \"metadata_identifier\": \"01234567-89ab-cdef-0123-456789abcdef\",\n\
-        \      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using\
-        \ metadata_identifier with name and type\n```json\n{\n  \"metadata\": [\n\
-        \    {\n      \"metadata_identifier\": \"My Answer\",\n      \"type\": \"\
-        ANSWER\",\n      \"new_obj_id\": \"new_object_id\"\n    }\n  ]\n}\n```\n\n\
-        ### Multiple objects update\n```json\n{\n  \"metadata\": [\n    {\n      \"\
-        current_obj_id\": \"existing_object_id_1\",\n      \"new_obj_id\": \"new_object_id_1\"\
-        \n    },\n    {\n      \"metadata_identifier\": \"My Worksheet\",\n      \"\
-        type\": \"LOGICAL_TABLE\",\n      \"new_obj_id\": \"new_object_id_2\"\n  \
-        \  }\n  ]\n}\n```\n\n\n\n\n\n"
+        \ The `new_obj_id` field is always required.\n      - For a Liveboard visualization\
+        \ (`type` `VISUALIZATION`), use its GUID as `metadata_identifier`, or its\
+        \ `current_obj_id`. Visualizations cannot be identified by name. Only users\
+        \ who can modify the Liveboard can update the object ID of its visualizations.\n\
+        \n---\n\n## Note\nThis API is specifically designed for updating object IDs\
+        \ of metadata objects. It internally uses the header update mechanism to perform\
+        \ the changes.\n\n## Best Practices\n\n1. **Backup Before Update:**  \n  \
+        \ Always export metadata as a backup before initiating the update process.\n\
+        \n2. **Validation:**\n   - When using `current_obj_id`, ensure it matches\
+        \ the existing object ID exactly.\n   - When using `metadata_identifier` with\
+        \ a name, ensure the `type` is specified correctly.\n   - Verify that the\
+        \ `new_obj_id` follows your naming conventions and is unique within your system.\n\
+        \n---\n\n## Examples\n\n### Using current_obj_id\n```json\n{\n  \"metadata\"\
+        : [\n    {\n      \"current_obj_id\": \"existing_object_id\",\n      \"new_obj_id\"\
+        : \"new_object_id\"\n    }\n  ]\n}\n```\n\n### Using metadata_identifier with\
+        \ GUID\n```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\"\
+        : \"01234567-89ab-cdef-0123-456789abcdef\",\n      \"new_obj_id\": \"new_object_id\"\
+        \n    }\n  ]\n}\n```\n\n### Using metadata_identifier with name and type\n\
+        ```json\n{\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"My\
+        \ Answer\",\n      \"type\": \"ANSWER\",\n      \"new_obj_id\": \"new_object_id\"\
+        \n    }\n  ]\n}\n```\n\n### Updating a Liveboard visualization\n```json\n\
+        {\n  \"metadata\": [\n    {\n      \"metadata_identifier\": \"fedcba98-7654-3210-fedc-ba9876543210\"\
+        ,\n      \"type\": \"VISUALIZATION\",\n      \"new_obj_id\": \"revenue-by-region\"\
+        \n    }\n  ]\n}\n```\n\n### Multiple objects update\n```json\n{\n  \"metadata\"\
+        : [\n    {\n      \"current_obj_id\": \"existing_object_id_1\",\n      \"\
+        new_obj_id\": \"new_object_id_1\"\n    },\n    {\n      \"metadata_identifier\"\
+        : \"My Worksheet\",\n      \"type\": \"LOGICAL_TABLE\",\n      \"new_obj_id\"\
+        : \"new_object_id_2\"\n    }\n  ]\n}\n```\n\n\n\n\n\n"
       operationId: updateMetadataObjId
       parameters: []
       requestBody:
@@ -18369,6 +19024,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Metadata
       - ThoughtSpotRest
@@ -18380,6 +19039,8 @@ paths:
 
 
         Creates an Org object.
+
+        An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
 
         To use this API, the [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview) feature must be enabled in your cluster.
 
@@ -18437,6 +19098,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Orgs
       - ThoughtSpotRest
@@ -18448,6 +19113,8 @@ paths:
 
 
         Deletes an Org object from the ThoughtSpot system.
+
+        An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
 
         Requires cluster administration (**Can administer Org**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `ORG_ADMINISTRATION` (**Can manage Orgs**) privilege is required.
@@ -18495,6 +19162,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Orgs
       - ThoughtSpotRest
@@ -18506,6 +19177,8 @@ paths:
 
 
         Gets a list of Orgs configured on the ThoughtSpot system. To get details of a specific Org, specify the Org ID or name. You can also pass parameters such as status, visibility, and user identifiers to get a specific list of Orgs.
+
+        An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
 
         Results are paginated: `record_size` (default `10`) sets the number of Orgs returned and `record_offset` (default `0`) sets the starting record. To retrieve all Orgs, increase `record_offset` by `record_size` until a page returns fewer than `record_size` Orgs.
 
@@ -18570,6 +19243,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Orgs
       - ThoughtSpotRest
@@ -18581,6 +19258,8 @@ paths:
 
 
         Updates an Org object. You can modify Org properties such as name, description, and user associations.
+
+        An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
 
         Requires cluster administration (**Can administer Org**) privileges.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `ORG_ADMINISTRATION` (**Can manage Orgs**) privilege is required.
@@ -18632,6 +19311,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Orgs
       - ThoughtSpotRest
@@ -18698,6 +19381,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Reports
       - ThoughtSpotRest
@@ -18777,6 +19464,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Reports
       - ThoughtSpotRest
@@ -18788,6 +19479,8 @@ paths:
 
 
         Creates a Role object in ThoughtSpot.
+
+        A Role is a named set of privileges that you assign to groups.
 
         Available only if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance. To create a Role, the `ROLE_ADMINISTRATION` (**Can manage roles**) privilege is required.
 
@@ -18834,6 +19527,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Internal error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Roles
       - ThoughtSpotRest
@@ -18889,6 +19586,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Internal error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Roles
       - ThoughtSpotRest
@@ -18900,6 +19601,8 @@ paths:
 
 
         Gets a list of Role objects from the ThoughtSpot system.
+
+        A Role is a named set of privileges that you assign to groups.
 
         Available if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance. To search for Roles, the `ROLE_ADMINISTRATION` (**Can manage roles**) privilege is required.
 
@@ -18952,6 +19655,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Internal error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Roles
       - ThoughtSpotRest
@@ -18963,6 +19670,8 @@ paths:
 
 
         Updates the properties of a Role object.
+
+        A Role is a named set of privileges that you assign to groups.
 
         Available only if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance. To update a Role, the `ROLE_ADMINISTRATION` (**Can manage roles**) privilege is required.
 
@@ -19017,40 +19726,46 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Roles
       - ThoughtSpotRest
   /api/rest/2.0/schedules/create:
     post:
       description: "\nCreate schedule. \n  Version: 9.4.0.cl or later\n\n\nCreates\
-        \ a Liveboard schedule job.\n\nRequires at least edit access to Liveboards.\
-        \ To create a schedule on behalf of another user, you need  `ADMINISTRATION`\
-        \ (**Can administer Org**) or `JOBSCHEDULING` (**Can schedule for others**)\
-        \ privilege and edit access to the Liveboard.\nIf [Role-Based Access Control\
-        \ (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your\
-        \ instance, the `JOBSCHEDULING` (**Can schedule for others**) privilege is\
-        \ required.\n\nIf RBAC is enabled, creating a schedule also requires the download\
-        \ privilege that corresponds to the selected `file_format`: `CSV` and `XLSX`\
-        \ require the `CAN_DOWNLOAD_DETAILED_DATA` (**Can download detailed data**)\
-        \ privilege, and `PDF` requires the `CAN_DOWNLOAD_VISUALS` (**Can download\
-        \ visuals**) privilege.\n\n#### Usage guidelines\n\n* The description text\
-        \ is mandatory.  The description text appears as **Description: <your content>**\
-        \ in the Liveboard schedule email notifications.\n* For Liveboards with both\
-        \ charts and tables, schedule creation is only supported in PDF and XLS formats.\
-        \ Schedules created in CSV formats for such Liveboards will fail to run. If\
-        \ `PDF` is set as the `file_format`, enable `pdf_options` to get the correct\
-        \ attachment. Not doing so may cause the attachment to be rendered empty.\n\
-        * To include only specific visualizations, specify the visualization GUIDs\
-        \ in the `visualization_identifiers` array.\n* You can schedule a Liveboard\
-        \ job to run periodically by setting frequency parameters. You can set the\
-        \ schedule to run daily, weekly, monthly or every n minutes or hours. The\
-        \ scheduled job can also be configured to run at a specific time of the day\
-        \ or on specific days of the week or month. Please ensure that when setting\
-        \ the schedule frequency for _minute of the object_, only values that are\
-        \ multiples of 5 are included.\n* If the `frequency` parameters are defined,\
-        \ you can set the time zone to a value that matches your server's time zone.\
-        \ For example, `US/Central`, `Etc/UTC`, `CET`. The default time zone is `America/Los_Angeles`.\n\
-        \nFor more information about Liveboard jobs, see [ThoughtSpot Product Documentation](https://docs.thoughtspot.com/cloud/latest/liveboard-schedule).\n\
+        \ a Liveboard schedule job.\n\nA schedule emails a Liveboard (dashboard) to\
+        \ users, groups, or email addresses on a recurring basis, for example as a\
+        \ weekly PDF report.\n\nRequires at least edit access to Liveboards. To create\
+        \ a schedule on behalf of another user, you need  `ADMINISTRATION` (**Can\
+        \ administer Org**) or `JOBSCHEDULING` (**Can schedule for others**) privilege\
+        \ and edit access to the Liveboard.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ is enabled on your instance, the `JOBSCHEDULING` (**Can schedule for others**)\
+        \ privilege is required.\n\nIf RBAC is enabled, creating a schedule also requires\
+        \ the download privilege that corresponds to the selected `file_format`: `CSV`\
+        \ and `XLSX` require the `CAN_DOWNLOAD_DETAILED_DATA` (**Can download detailed\
+        \ data**) privilege, and `PDF` requires the `CAN_DOWNLOAD_VISUALS` (**Can\
+        \ download visuals**) privilege.\n\n#### Usage guidelines\n\n* The description\
+        \ text is mandatory.  The description text appears as **Description: <your\
+        \ content>** in the Liveboard schedule email notifications.\n* For Liveboards\
+        \ with both charts and tables, schedule creation is only supported in PDF\
+        \ and XLS formats. Schedules created in CSV formats for such Liveboards will\
+        \ fail to run. If `PDF` is set as the `file_format`, enable `pdf_options`\
+        \ to get the correct attachment. Not doing so may cause the attachment to\
+        \ be rendered empty.\n* To include only specific visualizations, specify the\
+        \ visualization GUIDs in the `visualization_identifiers` array.\n* You can\
+        \ schedule a Liveboard job to run periodically by setting frequency parameters.\
+        \ You can set the schedule to run daily, weekly, monthly or every n minutes\
+        \ or hours. The scheduled job can also be configured to run at a specific\
+        \ time of the day or on specific days of the week or month. Please ensure\
+        \ that when setting the schedule frequency for _minute of the object_, only\
+        \ values that are multiples of 5 are included.\n* If the `frequency` parameters\
+        \ are defined, you can set the time zone to a value that matches your server's\
+        \ time zone. For example, `US/Central`, `Etc/UTC`, `CET`. The default time\
+        \ zone is `America/Los_Angeles`.\n\nFor more information about Liveboard jobs,\
+        \ see [ThoughtSpot Product Documentation](https://docs.thoughtspot.com/cloud/latest/liveboard-schedule).\n\
         \n\n\n\n"
       operationId: createSchedule
       parameters: []
@@ -19091,16 +19806,21 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Schedules
       - ThoughtSpotRest
   /api/rest/2.0/schedules/{schedule_identifier}/delete:
     post:
       description: "\nDeletes a scheduled job. \n  Version: 9.4.0.cl or later\n\n\n\
-        Deletes a scheduled Liveboard job.\n\nRequires at least edit access to Liveboard\
-        \ or `ADMINISTRATION` (**Can administer Org**) privilege.   \nIf [Role-Based\
-        \ Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is\
-        \ enabled on your instance, the `JOBSCHEDULING` (**Can schedule for others**)\
+        Deletes a scheduled Liveboard job.\n\nUse this to remove a recurring email\
+        \ of a Liveboard (dashboard) that is no longer needed.\n\nRequires at least\
+        \ edit access to Liveboard or `ADMINISTRATION` (**Can administer Org**) privilege.\
+        \   \nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ is enabled on your instance, the `JOBSCHEDULING` (**Can schedule for others**)\
         \ privilege is required.\n\n\n\n\n\n"
       operationId: deleteSchedule
       parameters:
@@ -19139,13 +19859,18 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Schedules
       - ThoughtSpotRest
   /api/rest/2.0/schedules/search:
     post:
       description: "\nSearch Schedules \n  Version: 9.4.0.cl or later\n\n\nGets a\
-        \ list of scheduled jobs configured for a Liveboard.\n\nTo get details of\
+        \ list of scheduled jobs configured for a Liveboard.\n\nUse this to list the\
+        \ recurring emails set up for a Liveboard (dashboard).\n\nTo get details of\
         \ a specific scheduled job, specify the name or GUID of the scheduled job.\n\
         \nRequires at least view access to Liveboards.\n\n**NOTE**: When filtering\
         \ schedules by parameters other than `metadata`, set `record_size` to `-1`\
@@ -19191,20 +19916,25 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Schedules
       - ThoughtSpotRest
   /api/rest/2.0/schedules/{schedule_identifier}/update:
     post:
       description: "\nUpdate schedule. \n  Version: 9.4.0.cl or later\n\n\nUpdates\
-        \ a scheduled Liveboard job.\n\nRequires at least edit access to Liveboards.\
-        \ To update a schedule on behalf of another user, you need `ADMINISTRATION`\
-        \ (**Can administer Org**) or `JOBSCHEDULING` (**Can schedule for others**)\
-        \ privilege and edit access to the Liveboard.\nIf [Role-Based Access Control\
-        \ (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your\
-        \ instance, the `JOBSCHEDULING` (**Can schedule for others**) privilege is\
-        \ required.\n\nIf RBAC is enabled, changing a schedule's `file_format` also\
-        \ requires the download privilege that corresponds to the selected format:\
+        \ a scheduled Liveboard job.\n\nTo pause a schedule, set `status` to `PAUSE`.\
+        \ To resume it, set `status` to `ACTIVE`.\n\nRequires at least edit access\
+        \ to Liveboards. To update a schedule on behalf of another user, you need\
+        \ `ADMINISTRATION` (**Can administer Org**) or `JOBSCHEDULING` (**Can schedule\
+        \ for others**) privilege and edit access to the Liveboard.\nIf [Role-Based\
+        \ Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is\
+        \ enabled on your instance, the `JOBSCHEDULING` (**Can schedule for others**)\
+        \ privilege is required.\n\nIf RBAC is enabled, changing a schedule's `file_format`\
+        \ also requires the download privilege that corresponds to the selected format:\
         \ `CSV` and `XLSX` require the `CAN_DOWNLOAD_DETAILED_DATA` (**Can download\
         \ detailed data**) privilege, and `PDF` requires the `CAN_DOWNLOAD_VISUALS`\
         \ (**Can download visuals**) privilege.\n\nThe API endpoint allows you to\
@@ -19255,6 +19985,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Schedules
       - ThoughtSpotRest
@@ -19312,6 +20046,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -19385,6 +20123,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Internal server error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -19514,22 +20256,28 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
   /api/rest/2.0/security/principals/fetch-permissions:
     post:
       description: "\n Version: 9.0.0.cl or later\n\n\nFetches object permission details\
-        \ for a given principal object such as a user and group.\n\nRequires view\
-        \ access to the metadata object. \n\n#### Usage guidelines\n\n* To get a list\
-        \ of all metadata objects that a user or group can access, specify the `type`\
-        \ and GUID or name of the principal.\n* To get permission details for a specific\
-        \ object, add the `type` and GUID or name of the metadata object to your API\
-        \ request.\n* To get permission details for a personalized view of a Liveboard,\
-        \ set `type` to `PERSONALISED_VIEW` and specify the view in `identifier`.\n\
-        \nUpon successful execution, the API returns a list of metadata objects and\
-        \ permission details for each object.  \n\n**Warning**: This API sets `record_size`\
-        \ to `-1` by default, which fetches all records in a single response. On ThoughtSpot\
+        \ for a given principal object such as a user and group.\n\nUse this to list\
+        \ everything a user or group can access, and whether they can view or edit\
+        \ it, for example for an access review.\n\nRequires view access to the metadata\
+        \ object. \n\n#### Usage guidelines\n\n* To get a list of all metadata objects\
+        \ that a user or group can access, specify the `type` and GUID or name of\
+        \ the principal.\n* To get permission details for a specific object, add the\
+        \ `type` and GUID or name of the metadata object to your API request.\n* To\
+        \ get permission details for a personalized view of a Liveboard, set `type`\
+        \ to `PERSONALISED_VIEW` and specify the view in `identifier`.\n\nUpon successful\
+        \ execution, the API returns a list of metadata objects and permission details\
+        \ for each object.  \n\n**Warning**: This API sets `record_size` to `-1` by\
+        \ default, which fetches all records in a single response. On ThoughtSpot\
         \ instances with a large number of objects or users, this can lead to slow\
         \ responses, excessive logging, and out-of-memory failures. If the object\
         \ or principal count is high, set `record_size` to a smaller value and iterate\
@@ -19617,6 +20365,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -19628,6 +20380,8 @@ paths:
 
 
         Fetches permission details for a given metadata object.
+
+        Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.
 
         Requires view access to the metadata object.
 
@@ -19749,6 +20503,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -19813,6 +20571,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -19874,6 +20636,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20144,6 +20910,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20206,6 +20976,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20294,6 +21068,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Internal server error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Security
       - ThoughtSpotRest
@@ -20378,6 +21156,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Semantic Integrations
       - ThoughtSpotRest
@@ -20444,6 +21226,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Semantic Integrations
       - ThoughtSpotRest
@@ -20523,6 +21309,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Semantic Integrations
       - ThoughtSpotRest
@@ -20597,6 +21387,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Semantic Integrations
       - ThoughtSpotRest
@@ -20719,6 +21513,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -20825,6 +21623,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -21114,6 +21916,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -21252,6 +22058,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -21406,6 +22216,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -21515,6 +22329,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error.
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -21628,6 +22446,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Style Customization
       - ThoughtSpotRest
@@ -21639,6 +22461,8 @@ paths:
 
 
         Configure communication channel preferences.
+
+        Communication channels decide how ThoughtSpot sends event notifications, such as Liveboard schedule notifications: by email or to a webhook. Use this to choose the channel for the whole instance or for one Org.
         - Use `cluster_preferences` to update the default preferences for your ThoughtSpot application instance.
         - If your instance has [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview), use `org_preferences` to specify Org-specific preferences that override the defaults.
 
@@ -21726,6 +22550,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -21741,6 +22569,7 @@ paths:
         - Use `org_preferences` to configure Org-specific security settings. If your instance has [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview), this allows configuring CORS and non-embed access settings specific to the Org.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. Cluster-level SAML and script-src settings require `ADMINISTRATION` privilege.
+        The API is available only when ThoughtSpot Embedded is enabled on the instance, and returns `403` to non-administrators when embed settings are locked. `org_preferences` is accepted only when per-Org security settings are enabled and the **Develop** tab is available to Orgs; otherwise the request returns `403`.
         See [Security Settings](https://developers.thoughtspot.com/docs/security-settings) for more details.
 
         #### Usage guidelines
@@ -21852,6 +22681,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -21943,6 +22776,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22080,6 +22917,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22208,6 +23049,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22219,6 +23064,8 @@ paths:
 
 
         Fetch communication channel preferences.
+
+        Use this to see where event notifications, such as Liveboard schedule notifications, are sent (by email or to a webhook), for the whole instance or for each Org.
         - Use `cluster_preferences` to fetch the default preferences for your ThoughtSpot application instance.
         - If your instance has [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview), use `org_preferences` to fetch any Org-specific preferences that override the defaults.
 
@@ -22326,6 +23173,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22337,11 +23188,14 @@ paths:
 
 
         Fetch security settings for your ThoughtSpot application instance.
+
+        Use this to see which websites (domains) are allowed to embed ThoughtSpot, through the CORS and CSP allowlists.
         - Use `scope: CLUSTER` to retrieve cluster-level security settings, including CORS and CSP allowlists, SAML redirect URLs, and settings that control access to non-embedded pages.
         - Use `scope: ORG` to retrieve Org-level security settings. If your instance has [Orgs](https://docs.thoughtspot.com/cloud/latest/orgs-overview), this returns CORS and non-embed access settings specific to the Org.
         - If `scope` is not specified, returns both cluster and Org-specific settings based on user privileges.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege.
+        The API is available only when ThoughtSpot Embedded is enabled on the instance, and returns `403` to non-administrators when embed settings are locked. `scope: ORG` returns `403` unless per-Org security settings are enabled and the **Develop** tab is available to Orgs. When they are not, a request without `scope` omits Org-specific settings, or returns `403` if Org-specific settings are all it could return.
         See [Security Settings](https://developers.thoughtspot.com/docs/security-settings) for more details.
 
 
@@ -22502,6 +23356,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22600,6 +23458,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22611,6 +23473,8 @@ paths:
 
 
         Validates a communication channel configuration to ensure it is properly set up and can receive events.
+
+        Use this to check that ThoughtSpot can reach your webhook and deliver Liveboard schedule notifications to it.
         - Use `channel_type` to specify the type of communication channel to validate (e.g., WEBHOOK).
         - Use `channel_identifier` to provide the unique identifier or name for the communication channel.
         - Use `event_type` to specify the event type to validate for this channel.
@@ -22789,6 +23653,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - System
       - ThoughtSpotRest
@@ -22800,6 +23668,8 @@ paths:
 
 
         Assigns tags to Liveboards, Answers, Tables, and Worksheets.
+
+        Use this to label objects, for example to mark the Liveboards (dashboards) that belong to Finance.
 
         Requires edit access to the metadata object.
 
@@ -22842,6 +23712,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -22917,6 +23791,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -22928,6 +23806,8 @@ paths:
 
 
         Deletes a tag object from the ThoughtSpot system
+
+        Tags are labels that identify a metadata object.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `TAGMANAGEMENT` (**Can manage tags**) privilege is required to create, edit, and delete tags.
@@ -22973,6 +23853,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -22984,6 +23868,8 @@ paths:
 
 
         Gets a list of tag objects available on the ThoughtSpot system. To get details of a specific tag object, specify the GUID or name.
+
+        Tags are labels, such as Finance or HR, that you apply to Liveboards (dashboards), Answers, and other objects.
 
         Any authenticated user can search for tag objects.
 
@@ -23059,6 +23945,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -23070,6 +23960,8 @@ paths:
 
 
         Removes the tags applied to a Liveboard, Answer, Table, or Worksheet.
+
+        Use this to remove a label from an object.
 
         Requires edit access to the metadata object.
 
@@ -23112,16 +24004,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
   /api/rest/2.0/tags/{tag_identifier}/update:
     post:
-      description: "\n Version: 9.0.0.cl or later\n\n\nUpdates a tag object.\n\nYou\
-        \ can modify the `name` and `color` properties of a tag object.  \n\nRequires\
-        \ `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\nIf [Role-Based\
-        \ Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is\
-        \ enabled on your instance, the `TAGMANAGEMENT` (**Can manage tags**) privilege\
+      description: "\n Version: 9.0.0.cl or later\n\n\nUpdates a tag object.\n\nTags\
+        \ are labels that identify a metadata object.\n\nYou can modify the `name`\
+        \ and `color` properties of a tag object.  \n\nRequires `ADMINISTRATION` (**Can\
+        \ administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ is enabled on your instance, the `TAGMANAGEMENT` (**Can manage tags**) privilege\
         \ is required to create, edit, and delete tags.\n\n\n\n\n\n"
       operationId: updateTag
       parameters:
@@ -23166,6 +24062,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Tags
       - ThoughtSpotRest
@@ -23337,6 +24237,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -23391,6 +24295,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -23558,6 +24466,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -23622,6 +24534,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -23680,6 +24596,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -23729,6 +24649,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -23793,6 +24717,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -23847,6 +24775,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24018,6 +24950,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24082,6 +25018,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Users
       - ThoughtSpotRest
@@ -24090,18 +25030,21 @@ paths:
       description: "\nCreate a variable which can be used for parameterizing metadata\
         \ objects \n  Version: 26.4.0.cl or later\n\n\nAllows creating a variable\
         \ which can be used for parameterizing metadata objects in ThoughtSpot.\n\n\
-        Requires ADMINISTRATION role and TENANT scope.\nThe CAN_MANAGE_VARIABLES permission\
-        \ allows you to manage Formula Variables in the current organization scope.\n\
-        \nThe API endpoint supports the following types of variables:\n* CONNECTION_PROPERTY\
-        \ - For connection properties\n* TABLE_MAPPING - For table mappings\n* CONNECTION_PROPERTY_PER_PRINCIPAL\
-        \ - For connection properties per principal. In order to use this please contact\
-        \ support to enable this.\n* FORMULA_VARIABLE - For Formula variables, introduced\
-        \ in 10.15.0.cl\n\nWhen creating a variable, you need to specify:\n* The variable\
-        \ type\n* A unique name for the variable\n* Whether the variable contains\
-        \ sensitive values (defaults to false)\n* The data type of the variable, only\
-        \ specify for formula variables (defaults to null)\n\nThe operation will fail\
-        \ if:\n* The user lacks required permissions\n* The variable name already\
-        \ exists\n* The variable type is invalid\n\n\n\n\n"
+        Variables hold values that can differ by user, group, Org, or model, such\
+        \ as each user's region, which row-level security (RLS) rules and formulas\
+        \ can use.\n\nRequires ADMINISTRATION role and TENANT scope.\nThe CAN_MANAGE_VARIABLES\
+        \ permission allows you to manage Formula Variables in the current organization\
+        \ scope.\n\nThe API endpoint supports the following types of variables:\n\
+        * CONNECTION_PROPERTY - For connection properties\n* TABLE_MAPPING - For table\
+        \ mappings\n* CONNECTION_PROPERTY_PER_PRINCIPAL - For connection properties\
+        \ per principal. In order to use this please contact support to enable this.\n\
+        * FORMULA_VARIABLE - For Formula variables, introduced in 10.15.0.cl\n\nWhen\
+        \ creating a variable, you need to specify:\n* The variable type\n* A unique\
+        \ name for the variable\n* Whether the variable contains sensitive values\
+        \ (defaults to false)\n* The data type of the variable, only specify for formula\
+        \ variables (defaults to null)\n\nThe operation will fail if:\n* The user\
+        \ lacks required permissions\n* The variable name already exists\n* The variable\
+        \ type is invalid\n\n\n\n\n"
       operationId: createVariable
       parameters: []
       requestBody:
@@ -24147,6 +25090,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -24199,13 +25146,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
   /api/rest/2.0/template/variables/delete:
     post:
       description: "\nDelete variable(s) \n  Version: 26.4.0.cl or later\n\n\nAllows\
-        \ deleting multiple variables from ThoughtSpot.\n\nRequires ADMINISTRATION\
+        \ deleting multiple variables from ThoughtSpot.\n\nVariables hold values that\
+        \ can differ by user, group, Org, or model, such as each user's region, which\
+        \ row-level security (RLS) rules and formulas can use.\n\nRequires ADMINISTRATION\
         \ role and TENANT scope.\nThe CAN_MANAGE_VARIABLES permission allows you to\
         \ manage Formula Variables in the current organization scope.\n\nThe API endpoint\
         \ requires:\n* The variable identifiers (IDs or names)\n\nThe operation will\
@@ -24247,25 +25200,38 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
   /api/rest/2.0/template/variables/{identifier}/update-values:
     post:
       description: "\nUpdate values for a variable \n  Version: 26.4.0.cl or later\n\
-        \n\nAllows updating values for a specific variable in ThoughtSpot.\n\nRequires\
-        \ ADMINISTRATION role.\nThe CAN_MANAGE_VARIABLES permission allows you to\
-        \ manage Formula Variables in the current organization scope.\n\nThe API endpoint\
-        \ allows:\n* Adding new values to the variable\n* Replacing existing values\n\
-        * Deleting values from the variable\n* Resetting all values\n\nWhen updating\
-        \ variable values, you need to specify:\n* The variable identifier (ID or\
-        \ name)\n* The values to add/replace/remove\n* The operation to perform (ADD,\
-        \ REPLACE, REMOVE, RESET)\n\nBehaviour based on operation type:\n* ADD - Adds\
-        \ values to the variable if this is a list type variable, else same as replace.\n\
-        * REPLACE - Replaces all values of a given set of constraints with the current\
-        \ set of values.\n* REMOVE - Removes any values which match the set of conditions\
-        \ of the variables if this is a list type variable, else clears value.\n*\
-        \ RESET - Removes all constraints for the given variable, scope is ignored\n\
+        \n\nAllows updating values for a specific variable in ThoughtSpot.\n\nVariables\
+        \ hold values that can differ by user, group, Org, or model, such as each\
+        \ user's region, which row-level security (RLS) rules and formulas can use.\
+        \ Use this to set or change a user's values, for example the regions they\
+        \ can see.\n\nRequires ADMINISTRATION role.\nThe CAN_MANAGE_VARIABLES permission\
+        \ allows you to manage Formula Variables in the current organization scope.\n\
+        \nThe API endpoint allows:\n* Adding new values to the variable\n* Replacing\
+        \ existing values\n* Deleting values from the variable\n* Resetting the values\
+        \ in a scope\n\nWhen updating variable values, you need to specify:\n* The\
+        \ variable identifier (ID or name)\n* The values to add/replace/remove\n*\
+        \ The operation to perform (ADD, REPLACE, REMOVE, RESET)\n\nBehaviour based\
+        \ on operation type:\n* ADD - Adds values to the variable if this is a list\
+        \ type variable, else same as replace.\n* REPLACE - Replaces all values of\
+        \ a given set of constraints with the current set of values.\n* REMOVE - Removes\
+        \ any values which match the set of conditions of the variables if this is\
+        \ a list type variable, else clears value.\n* RESET - Deletes every value\
+        \ in the scope the assignment names: all of that org's values, narrowed to\
+        \ the principal, the model, or both, when given. An assignment naming no org\
+        \ applies to the caller's org; in the all-orgs context, specify org_identifier.\
+        \ The values sent do not change what is deleted, but they are still required\
+        \ and validated against the variable type. From 27.2.0.cl, RESET applies only\
+        \ to the named scope; earlier releases cleared every value of the variable.\n\
         \nRe-sending values that already match the stored values for the targeted\
         \ scope is a no-op: the request succeeds without modifying any data. This\
         \ does not apply to the RESET operation or to sensitive variables, which are\
@@ -24313,25 +25279,31 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
   /api/rest/2.0/template/variables/search:
     post:
       description: "\nSearch variables \n  Version: 26.4.0.cl or later\n\n\nAllows\
-        \ searching for variables in ThoughtSpot.\n\nRequires ADMINISTRATION role.\n\
-        The CAN_MANAGE_VARIABLES permission allows you to manage Formula Variables\
-        \ in the current organization scope.\n\nThe API endpoint supports searching\
-        \ variables by:\n* Variable identifier (ID or name)\n* Variable type\n* Name\
-        \ pattern (case-insensitive, supports % for wildcard)\n\nThe search results\
-        \ can be formatted in three ways:\n* METADATA - Returns only variable metadata\
-        \ (default)\n* METADATA_AND_VALUES - Returns variable metadata and values\n\
-        \nThe values can be filtered by scope:\n* org_identifier\n* principal_identifier\n\
-        * model_identifier\n\n\n**Warning**: Do not set `record_size` to `-1`. On\
-        \ ThoughtSpot instances with a large number of objects or users, this can\
-        \ lead to slow responses, excessive logging, and out-of-memory failures. Specify\
-        \ an explicit `record_size` and iterate through pages programmatically.\n\n\
-        \n\n\n\n"
+        \ searching for variables in ThoughtSpot.\n\nVariables hold values that can\
+        \ differ by user, group, Org, or model, such as each user's region, which\
+        \ row-level security (RLS) rules and formulas can use.\n\nRequires ADMINISTRATION\
+        \ role.\nThe CAN_MANAGE_VARIABLES permission allows you to manage Formula\
+        \ Variables in the current organization scope.\n\nThe API endpoint supports\
+        \ searching variables by:\n* Variable identifier (ID or name)\n* Variable\
+        \ type\n* Name pattern (case-insensitive, supports % for wildcard)\n\nThe\
+        \ search results can be formatted in three ways:\n* METADATA - Returns only\
+        \ variable metadata (default)\n* METADATA_AND_VALUES - Returns variable metadata\
+        \ and values\n\nThe values can be filtered by scope:\n* org_identifier\n*\
+        \ principal_identifier\n* model_identifier\n\n\n**Warning**: Do not set `record_size`\
+        \ to `-1`. On ThoughtSpot instances with a large number of objects or users,\
+        \ this can lead to slow responses, excessive logging, and out-of-memory failures.\
+        \ Specify an explicit `record_size` and iterate through pages programmatically.\n\
+        \n\n\n\n\n"
       operationId: searchVariables
       parameters: []
       requestBody:
@@ -24373,13 +25345,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
   /api/rest/2.0/template/variables/{identifier}/update:
     post:
       description: "\nUpdate a variable's name \n  Version: 26.4.0.cl or later\n\n\
-        \nAllows updating a variable's name in ThoughtSpot.\n\nRequires ADMINISTRATION\
+        \nAllows updating a variable's name in ThoughtSpot.\n\nVariables hold values\
+        \ that can differ by user, group, Org, or model, such as each user's region,\
+        \ which row-level security (RLS) rules and formulas can use.\n\nRequires ADMINISTRATION\
         \ role and TENANT scope.\nThe CAN_MANAGE_VARIABLES permission allows you to\
         \ manage Formula Variables in the current organization scope.\n\nThe API endpoint\
         \ allows updating:\n* The variable name\n\n\n\n\n"
@@ -24432,6 +25410,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -24452,11 +25434,16 @@ paths:
         \ if this is a list type variable, else same as replace.\n* REPLACE - Replaces\
         \ all values of a given set of constraints with the current set of values.\n\
         * REMOVE - Removes any values which match the set of conditions of the variables\
-        \ if this is a list type variable, else clears value.\n* RESET - Removes all\
-        \ constrains for a given variable, scope is ignored\n\nRe-sending values that\
-        \ already match the stored values for the targeted scope is a no-op: the request\
-        \ succeeds without modifying any data. This does not apply to the RESET operation\
-        \ or to sensitive variables, which are always written.\n\n\n\n\n\n"
+        \ if this is a list type variable, else clears value.\n* RESET - Deletes every\
+        \ value in the scope each entry of variable_value_scope names: all of that\
+        \ org's values, narrowed to the principal, the model, or both, when given.\
+        \ The values sent do not change what is deleted, but they are still required\
+        \ and validated against the variable type. From 27.2.0.cl, RESET applies only\
+        \ to the named scope; earlier releases cleared every value of the variable.\n\
+        \nRe-sending values that already match the stored values for the targeted\
+        \ scope is a no-op: the request succeeds without modifying any data. This\
+        \ does not apply to the RESET operation or to sensitive variables, which are\
+        \ always written.\n\n\n\n\n\n"
       operationId: updateVariableValues
       parameters: []
       requestBody:
@@ -24492,6 +25479,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Variable
       - ThoughtSpotRest
@@ -24556,6 +25547,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -24628,6 +25623,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -24639,6 +25638,8 @@ paths:
 
 
         Deletes Git repository configuration from your ThoughtSpot instance.
+
+        Use this to disconnect a Git repository from ThoughtSpot.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
@@ -24683,6 +25684,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -24694,6 +25699,8 @@ paths:
 
 
         Allows you to deploy a commit and publish TML content to your ThoughtSpot instance.
+
+        Use this to move changes between environments, for example from development to production.
 
         Requires at least edit access to the objects used in the deploy operation.
 
@@ -24746,6 +25753,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -24757,6 +25768,8 @@ paths:
 
 
         Reverts TML objects to a previous commit specified in the API request.
+
+        Use this to roll back objects, such as a Liveboard (dashboard), to an earlier version.
 
         Requires at least edit access to objects.
 
@@ -24817,6 +25830,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -24828,6 +25845,8 @@ paths:
 
 
         Gets a list of commits for a given metadata object.
+
+        Use this to see the change history of a Liveboard (dashboard) or another object.
 
         Requires `DATAMANAGEMENT` (**Can manage data**) privilege.
 
@@ -24878,6 +25897,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -24939,6 +25962,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -24950,6 +25977,8 @@ paths:
 
 
         Updates Git repository configuration settings.
+
+        Use this to change the repository settings, for example to replace an expired access token.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
@@ -24998,6 +26027,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -25009,6 +26042,8 @@ paths:
 
 
         Validates the content of your source branch against the objects in your destination environment.
+
+        Use this to check, before you merge, whether changes will work in the destination environment, for example when you move them from development to production.
 
         Before merging content from your source branch to the destination branch, run this API operation from your destination environment and ensure that the changes from the source branch function in the destination environment.
 
@@ -25061,6 +26096,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control
       - ThoughtSpotRest
@@ -25072,6 +26111,10 @@ paths:
 
 
         Starts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.
+
+        The run also checks the files already on the branch. If this commit renames or removes a column, or deletes a Model or table, that other files on the branch still use, or adds a join, in a table, Model, view or SQL view, to a table that is neither on the branch nor in the commit, `broken_reference_policy` decides what happens: `WARN`, the default, pushes the commit, and `FAIL` fails the run, not the request, so nothing is committed or pushed. Either way the run's `broken_references` in run search names those files, to commit along with this one: it lists at most 100 issues, and `issue_count` holds the total. A file committed before this check existed, from an older cluster, or edited by hand has no record of the columns it uses, so it is counted in `unchecked_count` rather than checked until it is committed again.
+
+        A refused commit shows in run search as a `FAILED` run with no `revision`, whose `message` is the refusal, starting with "Not committed:". Every object the commit would have written is `FAILED` with that message, while an object that had already failed export or was skipped keeps its own outcome, and `broken_references` has `policy` `FAIL` and `status` `ISSUES_FOUND`. `FAIL` refuses only what the check finds: a check that does not finish (`NOT_CHECKED`) lets the commit through, and files counted in `unchecked_count` are not checked.
 
         Admission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.
 
@@ -25149,6 +26192,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25240,6 +26287,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25289,6 +26340,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25300,6 +26355,8 @@ paths:
 
 
         Starts a run that imports repository content from the branch your Org versions to into the Org itself. The run is asynchronous: the response is an admission receipt carrying a `run_id` and the pinned revision.
+
+        Use this to publish changes to the Org, for example after you promote them from development to production.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
@@ -25372,6 +26429,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25383,6 +26444,8 @@ paths:
 
 
         Merges content from another Org's branch, or from a branch named directly, into the branch your Org versions to, and pushes the result. This is a repository-only operation: no Org's live content changes until a deploy.
+
+        Use this to move changes from development to production: promote them into the production Org's branch, then deploy them.
 
         `dry_run` defaults to true, so a request that omits it reports what would change and writes nothing. Name the source by Org or by branch; a branch must be the one some Org in your repository versions to, and the source Org must use the same repository as yours. Promoting from any Org other than your own also requires tenant administration privilege, or `ADMINISTRATION` privilege in the source Org.
 
@@ -25510,6 +26573,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25595,6 +26662,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25672,6 +26743,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25685,6 +26760,8 @@ paths:
         Returns the commit, deploy and restore runs for your Org, newest first, each with its current state and its per-object outcomes. This is the only place per-object results are reported: a commit, deploy or restore receipt carries only a `run_id`.
 
         Use this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org's commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.
+
+        A commit run that checked the branch for broken references also carries `broken_references`: the policy it used, whether the check found any issues, and the files the commit would leave referring to removed columns or missing tables: at most 100 issues, with `issue_count` holding the total. A commit that `broken_reference_policy` `FAIL` refused ends `FAILED` with no `revision`, and its `message` is the refusal, starting with "Not committed:".
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.
 
@@ -25739,6 +26816,26 @@ paths:
                         action: UPDATE
                         status: SUCCESS
                         is_dependency: true
+                      broken_references:
+                        policy: WARN
+                        status: ISSUES_FOUND
+                        message: 1 file on the branch now refers to removed columns
+                          or missing tables.
+                        unchecked_count: 0
+                        issue_count: 1
+                        issues:
+                        - kind: STALE_DEPENDENT
+                          obj_id: Revenue-by-Region-c3e5a7b9
+                          type: ANSWER
+                          file_name: answer/Revenue-by-Region-c3e5a7b9.answer.tml
+                          in_commit: false
+                          referenced_object:
+                            obj_id: Sales-Model-a4e6c8d0
+                            type: LOGICAL_TABLE
+                            name: Sales Model
+                            file_name: model/Sales-Model-a4e6c8d0.model.tml
+                          missing_names:
+                          - Region
                     last_batch: true
               schema:
                 $ref: "#/components/schemas/VersionControlRunList"
@@ -25773,6 +26870,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25829,6 +26930,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Operation failed
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Version Control V2
       - ThoughtSpotRest
@@ -25840,6 +26945,8 @@ paths:
 
 
         Creates a new webhook configuration to receive notifications for specified events. The webhook will be triggered when the configured events occur in the system.
+
+        A webhook is a URL in your system that ThoughtSpot calls when an event occurs, such as a Liveboard (dashboard) schedule running. Use this to register that URL.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, users with `CAN_MANAGE_WEBHOOKS` (**Can manage webhooks**) privilege are also authorized to perform this action.
 
@@ -26071,6 +27178,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -26082,6 +27193,8 @@ paths:
 
 
         Deletes one or more webhook configurations by their unique id or name. Returns status of each deletion operation, including successfully deleted webhooks and any failures with error details.
+
+        A webhook is a URL in your system that ThoughtSpot calls when an event occurs, such as a Liveboard (dashboard) schedule running. Use this to remove webhooks you no longer need.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, users with `CAN_MANAGE_WEBHOOKS` (**Can manage webhooks**) privilege are also authorized to perform this action.
 
@@ -26278,6 +27391,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -26464,6 +27581,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -26475,6 +27596,8 @@ paths:
 
 
         Searches for webhook configurations based on various criteria such as Org, webhook identifier, event type, with support for pagination and sorting. Returns matching webhook configurations with their complete details.
+
+        A webhook is a URL in your system that ThoughtSpot calls when an event occurs, such as a Liveboard (dashboard) schedule running. Use this to list your webhooks and the events they receive.
 
         Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, users with `CAN_MANAGE_WEBHOOKS` (**Can manage webhooks**) privilege are also authorized to perform this action.
 
@@ -26732,6 +27855,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -26743,6 +27870,8 @@ paths:
 
 
         Updates an existing webhook configuration by its unique id or name. With the default `REPLACE` operation, only the provided fields are updated.
+
+        A webhook is a URL in your system that ThoughtSpot calls when an event occurs, such as a Liveboard (dashboard) schedule running. Use this to change a webhook's URL, events, or authentication, for example when your endpoint moves.
 
         Use the `RESET` operation with `reset_options` to clear an optional configuration section, such as authentication or the storage destination. A `RESET` request cannot carry any other field.
 
@@ -26836,6 +27965,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
       tags:
       - Webhooks
       - ThoughtSpotRest
@@ -42387,6 +43520,383 @@ components:
         runtime_param_override:
           description: Runtime param override type in JWT.
       type: object
+    WebhookLiveboardScheduleEvent:
+      description: |
+        Event that ThoughtSpot sends to a webhook subscribed to `LIVEBOARD_SCHEDULE` each time a scheduled Liveboard runs. ThoughtSpot sends one event for each ThoughtSpot user on the schedule and one event for all external email recipients together.
+
+        How the event arrives depends on the webhook configuration and the run:
+        - No storage destination, no files: the request body is this object, sent as `application/json`.
+        - No storage destination, with files: a `multipart/form-data` request. The `payload` field holds this object as JSON, and each file is a part named after its extension: `pdf_files`, `csv_files`, `xlsx_files` or `other_files`.
+        - Storage destination (AWS S3 or GCP GCS) configured: always a `multipart/form-data` request, even when the run has no files. The `payload` field holds this object and the `file_attachments` field holds a `WebhookLiveboardScheduleFileAttachments` object as JSON. The files are written to the bucket and are not in the request.
+
+        If signature verification is configured, the request has a header (default `X-Webhook-Signature`) with the value `sha256=<signature>,t=<timestamp>`. `signature` is the hex-encoded HMAC-SHA256, keyed with the webhook secret, of `<timestamp>.` followed by the raw request body.
+          Version: 10.14.0.cl or later
+      properties:
+        eventId:
+          description: Unique identifier of the event.
+          type: string
+        timestamp:
+          description: "Time ThoughtSpot sent the event, as an RFC 3339 string in\
+            \ UTC."
+          type: string
+        eventType:
+          description: Type of the event. Always `LIVEBOARD_SCHEDULE` for this payload.
+          enum:
+          - LIVEBOARD_SCHEDULE
+          type: string
+        schemaVersion:
+          description: Version of the payload format. Currently `1.0`.
+          type: string
+        source:
+          allOf:
+          - $ref: "#/components/schemas/WebhookEventSource"
+          description: ThoughtSpot instance and Org that sent the event.
+        actor:
+          allOf:
+          - $ref: "#/components/schemas/WebhookEventActor"
+          description: Who triggered the event. Always the system for schedules.
+        metadataObject:
+          allOf:
+          - $ref: "#/components/schemas/WebhookEventMetadataObject"
+          description: Liveboard the schedule exported.
+        data:
+          allOf:
+          - $ref: "#/components/schemas/WebhookLiveboardScheduleData"
+          description: Details of the schedule run and its recipients.
+      required:
+      - actor
+      - data
+      - eventId
+      - eventType
+      - metadataObject
+      - schemaVersion
+      - source
+      - timestamp
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookEventSource:
+      description: ThoughtSpot instance and Org that sent a webhook event.
+      properties:
+        applicationName:
+          description: Name of the sending application. Always `ThoughtSpot`.
+          type: string
+        applicationUrl:
+          description: URL of the ThoughtSpot instance. Omitted when it is not known.
+          type: string
+        instanceId:
+          description: Identifier of the ThoughtSpot instance that sent the event.
+          type: string
+        orgId:
+          description: Identifier of the Org the event belongs to.
+          type: string
+      required:
+      - applicationName
+      - instanceId
+      - orgId
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookEventActor:
+      description: Who or what triggered a webhook event.
+      properties:
+        actorType:
+          description: "Type of actor. `SYSTEM` for events that ThoughtSpot triggers,\
+            \ such as schedules."
+          enum:
+          - SYSTEM
+          type: string
+        id:
+          description: Identifier of the actor. Not sent for `SYSTEM` events.
+          type: string
+        name:
+          description: Name of the actor. Not sent for `SYSTEM` events.
+          type: string
+        email:
+          description: Email address of the actor. Not sent for `SYSTEM` events.
+          type: string
+      required:
+      - actorType
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookEventMetadataObject:
+      description: ThoughtSpot object that a webhook event is about.
+      properties:
+        objectType:
+          description: Type of the object. Always `LIVEBOARD` for Liveboard schedule
+            events.
+          enum:
+          - LIVEBOARD
+          type: string
+        id:
+          description: GUID of the object. Omitted when ThoughtSpot cannot determine
+            it.
+          type: string
+        name:
+          description: Name of the object as shown in the notification.
+          type: string
+        url:
+          description: Link to the object in ThoughtSpot.
+          type: string
+      required:
+      - name
+      - objectType
+      - url
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookLiveboardScheduleData:
+      description: "Details of a scheduled Liveboard run, sent in the `data` field\
+        \ of the event."
+      properties:
+        scheduleDetails:
+          allOf:
+          - $ref: "#/components/schemas/WebhookLiveboardScheduleDetails"
+          description: Schedule that ran and the settings of this run.
+        recipients:
+          description: Recipients this event is for.
+          items:
+            $ref: "#/components/schemas/WebhookLiveboardScheduleRecipient"
+          type: array
+        aiHighlights:
+          description: "AI-generated highlights of the Liveboard, when AI highlights\
+            \ are enabled for the schedule. Otherwise an empty string."
+          type: string
+        msgUniqueId:
+          description: "Unique identifier of the message, for tracing and de-duplicating\
+            \ deliveries."
+          type: string
+        channelID:
+          description: Identifier of the webhook configuration that received the event.
+          type: string
+        channelType:
+          description: Delivery channel. Always `webhook`.
+          type: string
+        communicationType:
+          description: Internal notification type. Always `LiveboardSchedules` for
+            this event.
+          type: string
+        viewInfo:
+          allOf:
+          - $ref: "#/components/schemas/WebhookLiveboardScheduleViewInfo"
+          description: "Personalized view the schedule runs on. Usually not sent here;\
+            \ read `scheduleDetails.viewInfo` instead, which is always present."
+          nullable: true
+      required:
+      - aiHighlights
+      - channelID
+      - channelType
+      - communicationType
+      - msgUniqueId
+      - recipients
+      - scheduleDetails
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookLiveboardScheduleDetails:
+      description: Schedule that ran and the settings of this run. Every field is
+        always sent; text fields that have no value are empty strings.
+      properties:
+        scheduleId:
+          description: GUID of the schedule.
+          type: string
+        name:
+          description: Name of the schedule.
+          type: string
+        description:
+          description: "Description of the schedule, or an empty string."
+          type: string
+        authorId:
+          description: GUID of the user who created the schedule.
+          type: string
+        creationTime:
+          description: "When the schedule was created, as an RFC 3339 string in UTC.\
+            \ Empty when not known."
+          type: string
+        runId:
+          description: Identifier of this run of the schedule.
+          type: string
+        fileFormat:
+          description: "Format of the exported files as set on the schedule, such\
+            \ as `pdf`, `csv` or `xlsx`."
+          type: string
+        status:
+          description: Status of the schedule. Currently always `SCHEDULED`.
+          type: string
+        userIds:
+          description: GUIDs of the users the schedule sends to.
+          items:
+            type: string
+          type: array
+        groupIds:
+          description: GUIDs of the groups the schedule sends to.
+          items:
+            type: string
+          type: array
+        emailIds:
+          description: Email addresses added to the schedule as recipients.
+          items:
+            type: string
+          type: array
+        exportRequest:
+          allOf:
+          - $ref: "#/components/schemas/WebhookLiveboardScheduleExportRequest"
+          description: "Export settings used to produce the files, or `null` when\
+            \ not available."
+          nullable: true
+        viewInfo:
+          allOf:
+          - $ref: "#/components/schemas/WebhookLiveboardScheduleViewInfo"
+          description: "Personalized view the schedule runs on, or `null` for the\
+            \ default view."
+          nullable: true
+      required:
+      - authorId
+      - creationTime
+      - description
+      - emailIds
+      - exportRequest
+      - fileFormat
+      - groupIds
+      - name
+      - runId
+      - scheduleId
+      - status
+      - userIds
+      - viewInfo
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookLiveboardScheduleExportRequest:
+      description: "Export settings of the schedule. Only the top-level fields are\
+        \ typed: the nested parameter objects follow ThoughtSpot export options and\
+        \ can gain fields between releases."
+      properties:
+        object_type:
+          description: Type of object exported. `LIVEBOARD` for Liveboard schedules.
+          type: string
+        request_type:
+          description: Type of export request. `SCHEDULE` for scheduled exports.
+          type: string
+        output_type:
+          description: "Format of the exported files, such as `PDF`, `CSV` or `XLSX`.\
+            \ More values may be added as ThoughtSpot supports more export formats."
+          type: string
+        pdf_params:
+          description: "PDF options, such as `orientation` and `page_size`. Sent for\
+            \ PDF exports."
+        liveboard_params:
+          description: "Liveboard options, such as `layout_type`, `liveboard_viz_selection`\
+            \ and `print_document_params`."
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookLiveboardScheduleViewInfo:
+      description: Personalized view of a Liveboard.
+      properties:
+        viewId:
+          description: GUID of the personalized view.
+          type: string
+        viewName:
+          description: Name of the personalized view.
+          type: string
+      required:
+      - viewId
+      - viewName
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookLiveboardScheduleRecipient:
+      description: Recipient of a scheduled Liveboard event.
+      properties:
+        type:
+          description: "Kind of recipient: `USER` for a ThoughtSpot user, `EXTERNAL_EMAIL`\
+            \ for an email address that is not a ThoughtSpot user."
+          enum:
+          - USER
+          - EXTERNAL_EMAIL
+          type: string
+        id:
+          description: GUID of the ThoughtSpot user. Sent only when `type` is `USER`.
+          type: string
+        name:
+          description: Display name of the recipient. Sent only when known.
+          type: string
+        email:
+          description: Email address of the recipient.
+          type: string
+        locale:
+          description: "Locale of the recipient, such as `en_US`. May be an empty\
+            \ string."
+          type: string
+      required:
+      - email
+      - locale
+      - type
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookLiveboardScheduleFileAttachments:
+      description: |
+        Where ThoughtSpot stored the files of a Liveboard schedule run, sent as JSON in the `file_attachments` field of the request when the webhook has a storage destination. If some files fail to upload, the event is still sent: check `uploadStatus` on each file.
+          Version: 26.3.0.cl or later
+      properties:
+        files:
+          description: One entry per file. Empty when the run has no files or the
+            storage destination could not be used.
+          items:
+            $ref: "#/components/schemas/WebhookLiveboardScheduleStoredFile"
+          type: array
+        error:
+          description: Sent when every upload failed or the storage destination could
+            not be used.
+          type: string
+      required:
+      - files
+      type: object
+      x-thoughtspot-outbound-payload: true
+    WebhookLiveboardScheduleStoredFile:
+      description: A file of a Liveboard schedule run and where it was stored.
+      properties:
+        filename:
+          description: Name of the file.
+          type: string
+        contentType:
+          description: "MIME type of the file, such as `application/pdf`."
+          type: string
+        size:
+          description: Size of the file in bytes.
+          format: int64
+          type: integer
+        provider:
+          description: Storage provider of the destination. Currently `AWS_S3` or
+            `GCP_GCS`; more values may be added as ThoughtSpot supports more storage
+            providers.
+          type: string
+        bucketName:
+          description: Bucket the file was written to. Sent only for successful uploads.
+          type: string
+        region:
+          description: AWS region of the bucket. Sent only for successful AWS S3 uploads.
+          type: string
+        objectKey:
+          description: Object key of the file in the bucket. Sent only for successful
+            uploads.
+          type: string
+        uploadStatus:
+          description: Whether the file was uploaded.
+          enum:
+          - SUCCESS
+          - FAILED
+          type: string
+        errorMessage:
+          description: Why the upload failed. Sent only when `uploadStatus` is `FAILED`.
+          type: string
+        uploadedAt:
+          description: "When the file was uploaded, as an RFC 3339 string in UTC.\
+            \ For failed uploads this is `0001-01-01T00:00:00Z`."
+          type: string
+      required:
+      - contentType
+      - filename
+      - provider
+      - size
+      - uploadStatus
+      - uploadedAt
+      type: object
+      x-thoughtspot-outbound-payload: true
     ExportContextRequest:
       example:
         model_identifiers:
@@ -43215,6 +44725,9 @@ components:
         org_identifier: org_identifier
         scope: ""
         persist_option: REPLACE
+        reset_option:
+        - FILTER_RULES
+        - FILTER_RULES
         filter_rules:
         - column_name: column_name
           operator: EQ
@@ -43300,6 +44813,19 @@ components:
           - NONE
           - RESET
           type: string
+        reset_option:
+          description: |-
+            <div>Beta
+            </div>
+
+            The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.
+          items:
+            enum:
+            - FILTER_RULES
+            - PARAMETERS
+            - GROUPS
+            type: string
+          type: array
         filter_rules:
           description: Filter rules.
           items:
@@ -43338,9 +44864,13 @@ components:
             the user. Specify this attribute when creating a new user.
           type: string
         groups:
-          description: (just-in-time (JIT) provisioning) ID or name of the groups
-            to which the newly created user belongs. Specify this attribute when creating
-            a new user.
+          description: "ID or name of the groups to assign to the user. A new user\
+            \ is created in these groups. For an existing user, `APPEND` adds the\
+            \ groups, `REPLACE` replaces them, and `NONE` and `RESET` ignore them.\
+            \ `REPLACE` with an empty list removes all groups except the All group.\
+            \ If `auto_create` is true, `APPEND` and `REPLACE` create missing groups.\
+            \ If it is false, a missing group returns 400. Group changes for an existing\
+            \ user require JWT RBAC. Without it, the groups are ignored."
           items:
             $ref: "#/components/schemas/Group_Object"
           type: array
@@ -45961,6 +47491,22 @@ components:
       required:
       - identifier
       type: object
+    DeleteColumnAliasesRequest:
+      example:
+        model_identifiers:
+        - model_identifiers
+        - model_identifiers
+      properties:
+        model_identifiers:
+          description: |-
+            GUIDs, names or custom object IDs of the models whose column aliases are
+            deleted. Names and IDs are matched exactly and are case-sensitive.
+          items:
+            type: string
+          type: array
+      required:
+      - model_identifiers
+      type: object
     DeleteMetadataRequest:
       example:
         metadata:
@@ -45999,6 +47545,18 @@ components:
           type: string
       required:
       - metadata
+      type: object
+    ExportColumnAliasesRequest:
+      example:
+        model_identifier: model_identifier
+      properties:
+        model_identifier:
+          description: |-
+            GUID, name or custom object ID of the model whose column aliases are
+            exported. Names and IDs are matched exactly and are case-sensitive.
+          type: string
+      required:
+      - model_identifier
       type: object
     ExportMetadataTMLRequest:
       example:
@@ -51697,6 +53255,45 @@ components:
       required:
       - translations_file
       type: object
+    importColumnAliases_request:
+      properties:
+        model_identifier:
+          description: |-
+            GUID, name or custom object ID of the model whose column aliases are
+            imported. Names and IDs are matched exactly and are case-sensitive.
+          type: string
+        column_aliases_file:
+          description: |-
+            CSV file with one column alias per row. Required columns: `column` (the
+            column name in the model), `locale` (for example `fr-FR`, or
+            `TS_WILDCARD_ALL` for every locale), `alias` and `description`; a row's
+            `alias` or `description` can be empty, and with `DELTA` either column can
+            be left out. `org_name` and `group_name` target an alias at an Org or a
+            group; they are required when Org and group targeting is enabled on the
+            instance. Optional column: `operation` (`UPSERT` or `DELETE`, used only
+            when `import_policy` is `DELTA`). Files of up to 25 MB are supported.
+          format: binary
+          type: string
+        separator:
+          default: ","
+          description: Character that separates columns in the CSV file. Defaults
+            to a comma.
+          type: string
+        import_policy:
+          default: ALL_OR_NONE
+          description: |-
+            How the file is applied to the model's existing column aliases. `ALL_OR_NONE`
+            (default) replaces all of them with the file's contents. `DELTA` adds,
+            updates or deletes only the rows in the file and leaves every other column
+            alias unchanged.
+          enum:
+          - ALL_OR_NONE
+          - DELTA
+          type: string
+      required:
+      - column_aliases_file
+      - model_identifier
+      type: object
     updateStyleCustomization_request:
       properties:
         scope:
@@ -51828,6 +53425,13 @@ components:
     bearerAuth:
       scheme: bearer
       type: http
+    orgSelector:
+      description: Per-request target Org selector (Org id or name) within the calling
+        token's scope. Selects one Org from the token's authorized set for this request.
+        Optional; not an authentication credential.
+      in: header
+      name: X-Org-Selector
+      type: apiKey
 x-roles:
 - name: 27.1.0.cl
   id: 27.1.0.cl
