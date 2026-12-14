@@ -344,6 +344,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -427,6 +430,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -510,6 +516,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -603,6 +612,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -696,6 +708,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -818,6 +833,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -902,6 +920,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -986,6 +1007,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1070,6 +1094,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1204,6 +1231,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1288,6 +1318,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1547,6 +1580,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1817,7 +1853,10 @@
             }
           }
         },
-        "x-streaming": true
+        "x-streaming": true,
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
+        }
       }
     },
     "/api/rest/2.0/ai/agent/{conversation_identifier}/converse": {
@@ -1911,6 +1950,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1975,6 +2017,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2075,6 +2120,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2159,6 +2207,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2235,6 +2286,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2315,6 +2369,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2398,6 +2455,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2496,6 +2556,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2699,6 +2762,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2772,6 +2838,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3026,6 +3095,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3146,6 +3218,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3229,6 +3304,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3444,6 +3522,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3577,6 +3658,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3660,6 +3744,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3834,6 +3921,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4028,6 +4118,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4111,6 +4204,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4194,6 +4290,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4277,6 +4376,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4353,6 +4455,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4430,6 +4535,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4513,6 +4621,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4639,16 +4750,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/auth/session/user": {
@@ -4997,16 +5099,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/auth/session/token": {
@@ -5137,6 +5230,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -5347,7 +5443,10 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
+        }
       }
     },
     "/api/rest/2.0/auth/token/full": {
@@ -5551,7 +5650,10 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
+        }
       }
     },
     "/api/rest/2.0/auth/token/object": {
@@ -5744,7 +5846,10 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
+        }
       }
     },
     "/api/rest/2.0/auth/session/login": {
@@ -5889,16 +5994,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/auth/session/logout": {
@@ -5984,16 +6080,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/auth/token/revoke": {
@@ -6119,6 +6206,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -6281,16 +6371,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/auth/token/validate": {
@@ -6489,6 +6570,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -6562,16 +6646,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/collections/delete": {
@@ -6654,16 +6729,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/collections/search": {
@@ -6736,16 +6802,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/collections/{collection_identifier}/update": {
@@ -6831,16 +6888,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connection-configurations/search": {
@@ -6942,16 +6990,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connection-configurations/create": {
@@ -7048,16 +7087,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connection-configurations/delete": {
@@ -7123,16 +7153,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connection-configurations/{configuration_identifier}/update": {
@@ -7208,16 +7229,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connection/create": {
@@ -7360,16 +7372,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connection/delete": {
@@ -7436,16 +7439,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/delete": {
@@ -7511,16 +7505,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connections/download-connection-metadata-changes/{connection_identifier}": {
@@ -7589,16 +7574,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connections/fetch-connection-diff-status/{connection_identifier}": {
@@ -7671,16 +7647,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/revoke-refresh-tokens": {
@@ -7783,16 +7750,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connection/search": {
@@ -7999,16 +7957,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/resync-metadata": {
@@ -8101,16 +8050,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connection/update": {
@@ -8177,16 +8117,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/status": {
@@ -8272,16 +8203,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/update": {
@@ -8357,16 +8279,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/custom-actions": {
@@ -8518,16 +8431,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/custom-actions/{custom_action_identifier}/delete": {
@@ -8654,16 +8558,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/custom-actions/search": {
@@ -8803,16 +8698,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/custom-actions/{custom_action_identifier}/update": {
@@ -8949,16 +8835,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/calendars/create": {
@@ -9031,16 +8908,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/calendars/{calendar_identifier}/delete": {
@@ -9106,16 +8974,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/calendars/generate-csv": {
@@ -9197,16 +9056,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/calendars/search": {
@@ -9282,16 +9132,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/calendars/{calendar_identifier}/update": {
@@ -9367,16 +9208,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/answer/data": {
@@ -9511,16 +9343,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/liveboard/data": {
@@ -9659,16 +9482,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/searchdata": {
@@ -9799,16 +9613,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/dbt/dbt-connection": {
@@ -9944,16 +9749,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/dbt/generate-sync-tml": {
@@ -10095,16 +9891,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/dbt/generate-tml": {
@@ -10262,16 +10049,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/dbt/search": {
@@ -10337,16 +10115,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/dbt/{dbt_connection_identifier}/delete": {
@@ -10412,16 +10181,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/dbt/update-dbt-connection": {
@@ -10549,16 +10309,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/email": {
@@ -10663,16 +10414,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/email/{template_identifier}/delete": {
@@ -10729,16 +10471,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/email/delete": {
@@ -10804,16 +10537,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/email/search": {
@@ -10935,16 +10659,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/email/update": {
@@ -11010,16 +10725,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/email/validate": {
@@ -11065,16 +10771,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/configurations/features/search": {
@@ -11241,16 +10938,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/configurations/features/assignments/update": {
@@ -11405,16 +11093,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/configurations/features/values/update": {
@@ -11573,16 +11252,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/groups/create": {
@@ -11702,16 +11372,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/groups/{group_identifier}/delete": {
@@ -11777,16 +11438,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/groups/import": {
@@ -11859,16 +11511,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/groups/search": {
@@ -12040,16 +11683,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/groups/{group_identifier}/update": {
@@ -12125,16 +11759,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/input-tables/create": {
@@ -12254,16 +11879,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/columns/create": {
@@ -12384,16 +12000,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/delete": {
@@ -12519,16 +12126,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/columns/{column_identifier}/delete": {
@@ -12663,16 +12261,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/update": {
@@ -12773,16 +12362,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/jobs/history/communication-channels/search": {
@@ -12994,16 +12574,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/links/search": {
@@ -13247,16 +12818,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/links/update": {
@@ -13420,16 +12982,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/logs/fetch": {
@@ -13505,16 +13058,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/localizations/manual-translation/delete": {
@@ -13580,16 +13124,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/localizations/manual-translation/export": {
@@ -13667,16 +13202,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/localizations/manual-translation/template/export": {
@@ -13771,16 +13297,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/localizations/manual-translation/locales/{locale}/export": {
@@ -13874,16 +13391,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/localizations/manual-translation/import": {
@@ -13968,16 +13476,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/{logical_table_identifier}/build-index": {
@@ -14053,16 +13552,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/worksheets/convert": {
@@ -14135,16 +13625,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/copyobject": {
@@ -14227,16 +13708,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/column-aliases/delete": {
@@ -14302,16 +13774,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/delete": {
@@ -14377,16 +13840,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/column-aliases/export": {
@@ -14464,16 +13918,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/tml/export": {
@@ -14638,16 +14083,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/tml/export/batch": {
@@ -14801,16 +14237,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/answer/sql": {
@@ -14883,16 +14310,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/tml/async/status": {
@@ -15045,16 +14463,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/liveboard/sql": {
@@ -15127,16 +14536,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/{guid}/search-readiness": {
@@ -15247,16 +14647,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/sql/fetch": {
@@ -15391,16 +14782,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/column-aliases/import": {
@@ -15495,16 +14877,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/tml/import": {
@@ -15616,16 +14989,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/tml/async/import": {
@@ -15741,16 +15105,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/parameterize": {
@@ -15817,16 +15172,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/parameterize-fields": {
@@ -15892,16 +15238,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/search": {
@@ -20608,16 +19945,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/unparameterize": {
@@ -20683,16 +20011,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/headers/update": {
@@ -20758,16 +20077,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/metadata/update-obj-id": {
@@ -20833,16 +20143,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/orgs/create": {
@@ -20926,16 +20227,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/orgs/{org_identifier}/delete": {
@@ -21001,16 +20293,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/orgs/search": {
@@ -21106,16 +20389,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/orgs/{org_identifier}/update": {
@@ -21191,16 +20465,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/report/answer": {
@@ -21269,16 +20534,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/report/liveboard": {
@@ -21347,16 +20603,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/roles/create": {
@@ -21429,16 +20676,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/roles/{role_identifier}/delete": {
@@ -21504,16 +20742,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/roles/search": {
@@ -21589,16 +20818,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/roles/{role_identifier}/update": {
@@ -21681,16 +20901,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/schedules/create": {
@@ -21763,16 +20974,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/schedules/{schedule_identifier}/delete": {
@@ -21838,16 +21040,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/schedules/search": {
@@ -21923,16 +21116,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/schedules/{schedule_identifier}/update": {
@@ -22008,16 +21192,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/metadata/assign": {
@@ -22083,16 +21258,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/column/rules/fetch": {
@@ -22168,16 +21334,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/metadata/fetch-object-privileges": {
@@ -22287,16 +21444,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/principals/fetch-permissions": {
@@ -22439,16 +21587,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/metadata/fetch-permissions": {
@@ -22624,16 +21763,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/metadata/manage-object-privilege": {
@@ -22699,16 +21829,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/metadata/publish": {
@@ -22784,16 +21905,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/metadata/share": {
@@ -22859,16 +21971,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/metadata/unpublish": {
@@ -22934,16 +22037,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/security/column/rules/update": {
@@ -23009,16 +22103,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/semantic-integrations/create": {
@@ -23111,16 +22196,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/semantic-integrations/{semantic_integration_identifier}/delete": {
@@ -23186,16 +22262,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/semantic-integrations/{semantic_integration_identifier}/import": {
@@ -23278,16 +22345,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/semantic-integrations/search": {
@@ -23363,16 +22421,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/styles/fonts/delete": {
@@ -23530,16 +22579,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/styles/logos/export": {
@@ -23665,16 +22705,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/styles/search": {
@@ -24081,16 +23112,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/styles/fonts/search": {
@@ -24267,16 +23289,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/styles/update": {
@@ -24496,16 +23509,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/styles/fonts/{font_identifier}/update": {
@@ -24641,16 +23645,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/customization/styles/fonts/upload": {
@@ -24839,16 +23834,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system/preferences/communication-channels/configure": {
@@ -24974,16 +23960,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system/security-settings/configure": {
@@ -25109,16 +24086,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system/config": {
@@ -25235,16 +24203,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system": {
@@ -25416,16 +24375,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system/config-overrides": {
@@ -25590,16 +24540,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system/preferences/communication-channels/search": {
@@ -25762,16 +24703,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system/security-settings/search": {
@@ -26022,16 +24954,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system/config-update": {
@@ -26157,16 +25080,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/system/communication-channels/validate": {
@@ -26411,16 +25325,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/tags/assign": {
@@ -26486,16 +25391,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/tags/create": {
@@ -26586,16 +25482,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/tags/{tag_identifier}/delete": {
@@ -26661,16 +25548,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/tags/search": {
@@ -26780,16 +25658,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/tags/unassign": {
@@ -26855,16 +25724,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/tags/{tag_identifier}/update": {
@@ -26940,16 +25800,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/activate": {
@@ -27187,16 +26038,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/change-password": {
@@ -27262,16 +26104,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/create": {
@@ -27506,16 +26339,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/deactivate": {
@@ -27588,16 +26412,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/{user_identifier}/delete": {
@@ -27663,16 +26478,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/force-logout": {
@@ -27738,16 +26544,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/import": {
@@ -27820,16 +26617,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/reset-password": {
@@ -27895,16 +26683,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/search": {
@@ -28149,16 +26928,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/users/{user_identifier}/update": {
@@ -28234,16 +27004,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/template/variables/create": {
@@ -28326,16 +27087,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/delete": {
@@ -28402,16 +27154,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/template/variables/delete": {
@@ -28477,16 +27220,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/update-values": {
@@ -28562,16 +27296,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/template/variables/search": {
@@ -28647,16 +27372,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/update": {
@@ -28742,16 +27458,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/template/variables/update-values": {
@@ -28818,16 +27525,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/branches/commit": {
@@ -28900,16 +27598,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/config/create": {
@@ -28982,16 +27671,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/config/delete": {
@@ -29057,16 +27737,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/commits/deploy": {
@@ -29142,16 +27813,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/commits/{commit_id}/revert": {
@@ -29234,16 +27896,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/commits/search": {
@@ -29319,16 +27972,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/config/search": {
@@ -29404,16 +28048,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/config/update": {
@@ -29486,16 +28121,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/vcs/git/branches/validate": {
@@ -29571,16 +28197,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/commit": {
@@ -29686,16 +28303,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/config/create": {
@@ -29808,16 +28416,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/config/delete": {
@@ -29873,16 +28472,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/deploy": {
@@ -29986,16 +28576,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/branch/promote": {
@@ -30161,16 +28742,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/commit/restore": {
@@ -30273,16 +28845,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/config/search": {
@@ -30379,16 +28942,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/runs/search": {
@@ -30535,16 +29089,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/version-control/config/update": {
@@ -30610,16 +29155,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/webhooks/create": {
@@ -30940,16 +29476,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/webhooks/delete": {
@@ -31239,16 +29766,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/webhooks/storage-config": {
@@ -31490,16 +30008,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/webhooks/search": {
@@ -31867,16 +30376,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     },
     "/api/rest/2.0/webhooks/{webhook_identifier}/update": {
@@ -32012,16 +30512,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "bearerAuth": [],
-            "orgSelector": []
-          }
-        ]
+        }
       }
     }
   },
@@ -69575,13 +68066,13 @@
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "scheme": "bearer"
-      },
-      "orgSelector": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "X-Org-Selector",
-        "description": "Per-request target Org selector (Org id or name) within the calling token's scope. Selects one Org from the token's authorized set for this request. Optional; not an authentication credential."
+        "scheme": "bearer",
+        "x-additional-headers": [
+          {
+            "name": "X-Org-Selector",
+            "description": "Optional. Org id or name to run this request in, within the Orgs the access token is authorized for. Leave empty to use the token's default Org. Not an authentication credential."
+          }
+        ]
       }
     }
   },
