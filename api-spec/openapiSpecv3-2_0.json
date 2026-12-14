@@ -6874,8 +6874,7 @@
                   }
                 },
                 "examples": {
-                  "example_1": {
-                    "summary": "Configuration with service account (password) authentication",
+                  "example": {
                     "value": [
                       {
                         "configuration_identifier": "7d6c5b4a-3e2f-4a1b-9c8d-7e6f5a4b3c2d",
@@ -6883,32 +6882,6 @@
                         "description": "Routes queries for sales analysts to a dedicated warehouse",
                         "configuration": {
                           "password": "******",
-                          "user": "<username>",
-                          "role": "<role>",
-                          "warehouse": "<warehouse>"
-                        },
-                        "policy_principals": [],
-                        "policy_processes": [],
-                        "policy_process_options": {
-                          "impersonate_user": "<username>"
-                        },
-                        "disabled": false,
-                        "data_warehouse_type": "SNOWFLAKE",
-                        "policy_type": "NO_POLICY",
-                        "same_as_parent": false
-                      }
-                    ]
-                  },
-                  "example_2": {
-                    "summary": "Configuration with key pair authentication",
-                    "value": [
-                      {
-                        "configuration_identifier": "8e7d6c5b-4f3a-4b2c-8d9e-0f1a2b3c4d5e",
-                        "name": "Finance Team Warehouse",
-                        "description": "Routes queries for the finance group to a dedicated warehouse",
-                        "configuration": {
-                          "private_key": "******",
-                          "passphrase": "******",
                           "user": "<username>",
                           "role": "<role>",
                           "warehouse": "<warehouse>"
@@ -7853,8 +7826,7 @@
                   }
                 },
                 "examples": {
-                  "example_1": {
-                    "summary": "Connection with service account (password) authentication",
+                  "example": {
                     "value": [
                       {
                         "id": "5e6b4a3c-2f1d-4e8a-9b7c-0d1e2f3a4b5c",
@@ -7922,136 +7894,6 @@
                           "scheduled": false,
                           "connectionType": "",
                           "configuration": "{\"password\":\"******\",\"accountName\":\"<account_name>\",\"user\":\"<username>\",\"role\":\"<role>\",\"warehouse\":\"<warehouse>\"}",
-                          "isExternal": false,
-                          "isDeprecated": false,
-                          "isDeleted": false,
-                          "isHidden": false,
-                          "complete": true,
-                          "indexVersion": 2,
-                          "generationNum": 2,
-                          "created": "2025-10-11T09:00:00.000-07:00",
-                          "modified": "2025-10-11T09:01:00.000-07:00",
-                          "author": {
-                            "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-                            "name": "<username>"
-                          },
-                          "modifiedBy": {
-                            "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-                            "name": "<username>"
-                          },
-                          "owner": {
-                            "id": "5e6b4a3c-2f1d-4e8a-9b7c-0d1e2f3a4b5c",
-                            "name": "Snowflake Sales"
-                          },
-                          "tags": [
-                            {
-                              "id": "3f2a1b0c-9d8e-4f7a-8b6c-5d4e3f2a1b0c",
-                              "name": "Finance"
-                            }
-                          ],
-                          "tables": [
-                            {
-                              "name": "ORDERS",
-                              "type": "ONE_TO_ONE_LOGICAL",
-                              "id": "8c7b6a5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d",
-                              "schemaStripe": "PUBLIC",
-                              "databaseStripe": "SALES_DB",
-                              "isExternal": true,
-                              "isDeprecated": false,
-                              "isDeleted": false,
-                              "isHidden": false,
-                              "indexVersion": 1,
-                              "generationNum": 1,
-                              "created": 1760198460000,
-                              "modified": 1760198460000,
-                              "author": {
-                                "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-                                "name": "<username>"
-                              },
-                              "modifiedBy": {
-                                "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-                                "name": "<username>"
-                              },
-                              "owner": {
-                                "id": "8c7b6a5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d",
-                                "name": "ORDERS"
-                              },
-                              "tags": []
-                            }
-                          ]
-                        }
-                      }
-                    ]
-                  },
-                  "example_2": {
-                    "summary": "Connection with key pair authentication",
-                    "value": [
-                      {
-                        "id": "5e6b4a3c-2f1d-4e8a-9b7c-0d1e2f3a4b5c",
-                        "obj_id": "Snowflake-Sales-5e6b4a3c",
-                        "name": "Snowflake Sales",
-                        "description": "Snowflake connection for the sales warehouse",
-                        "data_warehouse_type": "SNOWFLAKE",
-                        "data_warehouse_objects": {
-                          "databases": [
-                            {
-                              "name": "SALES_DB",
-                              "auto_created": false,
-                              "schemas": [
-                                {
-                                  "name": "PUBLIC",
-                                  "tables": [
-                                    {
-                                      "name": "ORDERS",
-                                      "type": "TABLE",
-                                      "description": "",
-                                      "selected": true,
-                                      "linked": true,
-                                      "columns": [
-                                        {
-                                          "name": "ORDER_ID",
-                                          "data_type": "INT64",
-                                          "can_import": true,
-                                          "selected": true,
-                                          "is_linked_active": true
-                                        },
-                                        {
-                                          "name": "CUSTOMER_ID",
-                                          "data_type": "INT64",
-                                          "can_import": true,
-                                          "selected": true,
-                                          "is_linked_active": true
-                                        }
-                                      ],
-                                      "relationships": [
-                                        {
-                                          "name": "FK_ORDERS_CUSTOMERS",
-                                          "destDatabase": "SALES_DB",
-                                          "destSchema": "PUBLIC",
-                                          "destTable": "CUSTOMERS",
-                                          "relationshipKeys": [
-                                            {
-                                              "sourceColumnName": "CUSTOMER_ID",
-                                              "destColumnName": "CUSTOMER_ID"
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        "details": {
-                          "name": "Snowflake Sales",
-                          "description": "Snowflake connection for the sales warehouse",
-                          "type": "RDBMS_SNOWFLAKE",
-                          "id": "5e6b4a3c-2f1d-4e8a-9b7c-0d1e2f3a4b5c",
-                          "scheduled": false,
-                          "connectionType": "",
-                          "configuration": "{\"private_key\":\"******\",\"passphrase\":\"******\",\"accountName\":\"<account_name>\",\"user\":\"<username>\",\"role\":\"<role>\",\"warehouse\":\"<warehouse>\"}",
                           "isExternal": false,
                           "isDeprecated": false,
                           "isDeleted": false,
