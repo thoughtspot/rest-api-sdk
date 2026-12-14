@@ -167,6 +167,7 @@ import { ResponseActivationURL } from '../models/ResponseActivationURL';
 import { ResponseCopyObject } from '../models/ResponseCopyObject';
 import { ResponseCustomAction } from '../models/ResponseCustomAction';
 import { ResponseMessage } from '../models/ResponseMessage';
+import { ResponseRunSchedules } from '../models/ResponseRunSchedules';
 import { ResponseSchedule } from '../models/ResponseSchedule';
 import { ResponseWorksheetToModelConversion } from '../models/ResponseWorksheetToModelConversion';
 import { RestoreRevisionRequest } from '../models/RestoreRevisionRequest';
@@ -176,6 +177,7 @@ import { RevokeRefreshTokensRequest } from '../models/RevokeRefreshTokensRequest
 import { RevokeRefreshTokensResponse } from '../models/RevokeRefreshTokensResponse';
 import { RevokeTokenRequest } from '../models/RevokeTokenRequest';
 import { RoleResponse } from '../models/RoleResponse';
+import { RunSchedulesRequest } from '../models/RunSchedulesRequest';
 import { SearchAnalystsRequest } from '../models/SearchAnalystsRequest';
 import { SearchAuthSettingsRequest } from '../models/SearchAuthSettingsRequest';
 import { SearchAuthSettingsResponse } from '../models/SearchAuthSettingsResponse';
@@ -7636,6 +7638,60 @@ export class ThoughtSpotRestApiRequestFactory extends BaseAPIRequestFactory {
         requestContext.setBody(serializedBody);
 
         let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["bearerAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     *  Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule\'s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_ADMINISTER_SCHEDULES` (**Can administer schedules**) privilege is required.  #### Usage guidelines  - `schedule_identifiers` — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason `AMBIGUOUS_NAME`; use the schedule\'s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in `rejected_schedules` with the reason `LIMIT_EXCEEDED`, and can be sent in another request.  The response lists the schedules whose run was queued in `accepted_schedules`, each with its `schedule_id`. A schedule that could not be queued is listed in `rejected_schedules` with a `reason`, and, when the reason is `RUN_FAILED`, with its `schedule_id`; the other schedules are still queued.  To check the results, search the schedules with `include_history_runs` set to `true`, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  ``` {   \"schedule_identifiers\": [     \"0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\",     \"Weekly sales report\"   ] } ```      
+     * @param runSchedulesRequest 
+     */
+    public async runSchedules(runSchedulesRequest: RunSchedulesRequest, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'runSchedulesRequest' is not null or undefined
+        if (runSchedulesRequest === null || runSchedulesRequest === undefined) {
+            throw new RequiredError("ThoughtSpotRestApi", "runSchedules", "runSchedulesRequest");
+        }
+
+
+        // Path Params
+        const localVarPath = '/api/rest/2.0/schedules/run';
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+        requestContext.setHeaderParam("User-Agent", "ThoughtSpot-Client/typescript/2.33.0")
+        requestContext.setHeaderParam("X-ThoughtSpot-Client", "ThoughtSpot-ts-client/2.33.0")
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(runSchedulesRequest, "RunSchedulesRequest", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["orgSelector"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
         // Apply auth methods
         authMethod = _config.authMethods["bearerAuth"]
         if (authMethod?.applySecurityAuthentication) {
@@ -20619,6 +20675,63 @@ export class ThoughtSpotRestApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "void", ""
             ) as void;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to runSchedules
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async runSchedulesWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ResponseRunSchedules >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: ResponseRunSchedules = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ResponseRunSchedules", ""
+            ) as ResponseRunSchedules;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Invalid request.", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Unauthorized access.", body, response.headers);
+        }
+        if (isCodeInRange("403", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Forbidden access.", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Unexpected error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: ResponseRunSchedules = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ResponseRunSchedules", ""
+            ) as ResponseRunSchedules;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

@@ -21,7 +21,9 @@ import java.io.IOException;
 
 import com.thoughtspot.client.model.CreateScheduleRequest;
 import com.thoughtspot.client.model.ErrorResponse;
+import com.thoughtspot.client.model.ResponseRunSchedules;
 import com.thoughtspot.client.model.ResponseSchedule;
+import com.thoughtspot.client.model.RunSchedulesRequest;
 import com.thoughtspot.client.model.SearchSchedulesRequest;
 import com.thoughtspot.client.model.UpdateScheduleRequest;
 
@@ -369,6 +371,149 @@ public class SchedulesApi {
 
         okhttp3.Call localVarCall = deleteScheduleValidateBeforeCall(scheduleIdentifier, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for runSchedules
+     * @param runSchedulesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Runs queued for the accepted schedules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized access. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden access. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call runSchedulesCall(RunSchedulesRequest runSchedulesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runSchedulesRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/rest/2.0/schedules/run";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "orgSelector", "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call runSchedulesValidateBeforeCall(RunSchedulesRequest runSchedulesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'runSchedulesRequest' is set
+        if (runSchedulesRequest == null) {
+            throw new ApiException("Missing the required parameter 'runSchedulesRequest' when calling runSchedules(Async)");
+        }
+
+        return runSchedulesCall(runSchedulesRequest, _callback);
+
+    }
+
+    /**
+     * 
+     *  Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule&#39;s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the &#x60;CAN_ADMINISTER_SCHEDULES&#x60; (**Can administer schedules**) privilege is required.  #### Usage guidelines  - &#x60;schedule_identifiers&#x60; — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason &#x60;AMBIGUOUS_NAME&#x60;; use the schedule&#39;s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in &#x60;rejected_schedules&#x60; with the reason &#x60;LIMIT_EXCEEDED&#x60;, and can be sent in another request.  The response lists the schedules whose run was queued in &#x60;accepted_schedules&#x60;, each with its &#x60;schedule_id&#x60;. A schedule that could not be queued is listed in &#x60;rejected_schedules&#x60; with a &#x60;reason&#x60;, and, when the reason is &#x60;RUN_FAILED&#x60;, with its &#x60;schedule_id&#x60;; the other schedules are still queued.  To check the results, search the schedules with &#x60;include_history_runs&#x60; set to &#x60;true&#x60;, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  &#x60;&#x60;&#x60; {   \&quot;schedule_identifiers\&quot;: [     \&quot;0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\&quot;,     \&quot;Weekly sales report\&quot;   ] } &#x60;&#x60;&#x60;      
+     * @param runSchedulesRequest  (required)
+     * @return ResponseRunSchedules
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Runs queued for the accepted schedules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized access. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden access. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ResponseRunSchedules runSchedules(RunSchedulesRequest runSchedulesRequest) throws ApiException {
+        ApiResponse<ResponseRunSchedules> localVarResp = runSchedulesWithHttpInfo(runSchedulesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     *  Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule&#39;s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the &#x60;CAN_ADMINISTER_SCHEDULES&#x60; (**Can administer schedules**) privilege is required.  #### Usage guidelines  - &#x60;schedule_identifiers&#x60; — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason &#x60;AMBIGUOUS_NAME&#x60;; use the schedule&#39;s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in &#x60;rejected_schedules&#x60; with the reason &#x60;LIMIT_EXCEEDED&#x60;, and can be sent in another request.  The response lists the schedules whose run was queued in &#x60;accepted_schedules&#x60;, each with its &#x60;schedule_id&#x60;. A schedule that could not be queued is listed in &#x60;rejected_schedules&#x60; with a &#x60;reason&#x60;, and, when the reason is &#x60;RUN_FAILED&#x60;, with its &#x60;schedule_id&#x60;; the other schedules are still queued.  To check the results, search the schedules with &#x60;include_history_runs&#x60; set to &#x60;true&#x60;, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  &#x60;&#x60;&#x60; {   \&quot;schedule_identifiers\&quot;: [     \&quot;0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\&quot;,     \&quot;Weekly sales report\&quot;   ] } &#x60;&#x60;&#x60;      
+     * @param runSchedulesRequest  (required)
+     * @return ApiResponse&lt;ResponseRunSchedules&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Runs queued for the accepted schedules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized access. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden access. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ResponseRunSchedules> runSchedulesWithHttpInfo(RunSchedulesRequest runSchedulesRequest) throws ApiException {
+        okhttp3.Call localVarCall = runSchedulesValidateBeforeCall(runSchedulesRequest, null);
+        Type localVarReturnType = new TypeToken<ResponseRunSchedules>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     *  Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule&#39;s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the &#x60;CAN_ADMINISTER_SCHEDULES&#x60; (**Can administer schedules**) privilege is required.  #### Usage guidelines  - &#x60;schedule_identifiers&#x60; — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason &#x60;AMBIGUOUS_NAME&#x60;; use the schedule&#39;s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in &#x60;rejected_schedules&#x60; with the reason &#x60;LIMIT_EXCEEDED&#x60;, and can be sent in another request.  The response lists the schedules whose run was queued in &#x60;accepted_schedules&#x60;, each with its &#x60;schedule_id&#x60;. A schedule that could not be queued is listed in &#x60;rejected_schedules&#x60; with a &#x60;reason&#x60;, and, when the reason is &#x60;RUN_FAILED&#x60;, with its &#x60;schedule_id&#x60;; the other schedules are still queued.  To check the results, search the schedules with &#x60;include_history_runs&#x60; set to &#x60;true&#x60;, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  &#x60;&#x60;&#x60; {   \&quot;schedule_identifiers\&quot;: [     \&quot;0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\&quot;,     \&quot;Weekly sales report\&quot;   ] } &#x60;&#x60;&#x60;      
+     * @param runSchedulesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Runs queued for the accepted schedules. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized access. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden access. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call runSchedulesAsync(RunSchedulesRequest runSchedulesRequest, final ApiCallback<ResponseRunSchedules> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = runSchedulesValidateBeforeCall(runSchedulesRequest, _callback);
+        Type localVarReturnType = new TypeToken<ResponseRunSchedules>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**

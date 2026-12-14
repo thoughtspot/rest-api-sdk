@@ -145,6 +145,7 @@ All URIs are relative to *CLUSTER_URL*
 | [**revertCommit**](ThoughtSpotRestApi.md#revertCommit) | **POST** /api/rest/2.0/vcs/git/commits/{commit_id}/revert |
 | [**revokeRefreshTokens**](ThoughtSpotRestApi.md#revokeRefreshTokens) | **POST** /api/rest/2.0/connections/{connection_identifier}/revoke-refresh-tokens |
 | [**revokeToken**](ThoughtSpotRestApi.md#revokeToken) | **POST** /api/rest/2.0/auth/token/revoke |
+| [**runSchedules**](ThoughtSpotRestApi.md#runSchedules) | **POST** /api/rest/2.0/schedules/run |
 | [**searchAnalysts**](ThoughtSpotRestApi.md#searchAnalysts) | **POST** /api/rest/2.0/ai/agent/analysts/search |
 | [**searchAuthSettings**](ThoughtSpotRestApi.md#searchAuthSettings) | **POST** /api/rest/2.0/auth/search |
 | [**searchCalendars**](ThoughtSpotRestApi.md#searchCalendars) | **POST** /api/rest/2.0/calendars/search |
@@ -5345,6 +5346,42 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Token successfully revoked. |  -  |
+| **400** | Invalid request. |  -  |
+| **401** | Unauthorized access. |  -  |
+| **403** | Forbidden access. |  -  |
+| **500** | Unexpected error |  -  |
+
+<a id="runSchedules"></a>
+# **runSchedules**
+> ResponseRunSchedules runSchedules(runSchedulesRequest)
+
+
+
+ Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule&#39;s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the &#x60;ADMINISTRATION&#x60; (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the &#x60;CAN_ADMINISTER_SCHEDULES&#x60; (**Can administer schedules**) privilege is required.  #### Usage guidelines  - &#x60;schedule_identifiers&#x60; — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason &#x60;AMBIGUOUS_NAME&#x60;; use the schedule&#39;s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in &#x60;rejected_schedules&#x60; with the reason &#x60;LIMIT_EXCEEDED&#x60;, and can be sent in another request.  The response lists the schedules whose run was queued in &#x60;accepted_schedules&#x60;, each with its &#x60;schedule_id&#x60;. A schedule that could not be queued is listed in &#x60;rejected_schedules&#x60; with a &#x60;reason&#x60;, and, when the reason is &#x60;RUN_FAILED&#x60;, with its &#x60;schedule_id&#x60;; the other schedules are still queued.  To check the results, search the schedules with &#x60;include_history_runs&#x60; set to &#x60;true&#x60;, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  &#x60;&#x60;&#x60; {   \&quot;schedule_identifiers\&quot;: [     \&quot;0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\&quot;,     \&quot;Weekly sales report\&quot;   ] } &#x60;&#x60;&#x60;      
+
+### Parameters
+
+| Name | Type |
+|------------- | ------------- |
+| **runSchedulesRequest** | [**RunSchedulesRequest**](RunSchedulesRequest.md)
+
+### Return type
+
+[**ResponseRunSchedules**](ResponseRunSchedules.md)
+
+### Authorization
+
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Runs queued for the accepted schedules. |  -  |
 | **400** | Invalid request. |  -  |
 | **401** | Unauthorized access. |  -  |
 | **403** | Forbidden access. |  -  |

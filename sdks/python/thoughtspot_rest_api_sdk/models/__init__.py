@@ -381,6 +381,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.response_message import ResponseMessage
     from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entities import ResponsePostUpgradeFailedEntities
     from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entity import ResponsePostUpgradeFailedEntity
+    from thoughtspot_rest_api_sdk.models.response_run_schedules import ResponseRunSchedules
+    from thoughtspot_rest_api_sdk.models.response_run_schedules_accepted import ResponseRunSchedulesAccepted
+    from thoughtspot_rest_api_sdk.models.response_run_schedules_rejected import ResponseRunSchedulesRejected
     from thoughtspot_rest_api_sdk.models.response_schedule import ResponseSchedule
     from thoughtspot_rest_api_sdk.models.response_schedule_run import ResponseScheduleRun
     from thoughtspot_rest_api_sdk.models.response_successful_entities import ResponseSuccessfulEntities
@@ -397,6 +400,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.rise_setter import RiseSetter
     from thoughtspot_rest_api_sdk.models.role import Role
     from thoughtspot_rest_api_sdk.models.role_response import RoleResponse
+    from thoughtspot_rest_api_sdk.models.run_schedules_request import RunSchedulesRequest
     from thoughtspot_rest_api_sdk.models.runtime_filter import RuntimeFilter
     from thoughtspot_rest_api_sdk.models.runtime_filters import RuntimeFilters
     from thoughtspot_rest_api_sdk.models.runtime_param_override import RuntimeParamOverride
@@ -1022,6 +1026,9 @@ from thoughtspot_rest_api_sdk.models.response_incomplete_entity import ResponseI
 from thoughtspot_rest_api_sdk.models.response_message import ResponseMessage
 from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entities import ResponsePostUpgradeFailedEntities
 from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entity import ResponsePostUpgradeFailedEntity
+from thoughtspot_rest_api_sdk.models.response_run_schedules import ResponseRunSchedules
+from thoughtspot_rest_api_sdk.models.response_run_schedules_accepted import ResponseRunSchedulesAccepted
+from thoughtspot_rest_api_sdk.models.response_run_schedules_rejected import ResponseRunSchedulesRejected
 from thoughtspot_rest_api_sdk.models.response_schedule import ResponseSchedule
 from thoughtspot_rest_api_sdk.models.response_schedule_run import ResponseScheduleRun
 from thoughtspot_rest_api_sdk.models.response_successful_entities import ResponseSuccessfulEntities
@@ -1038,6 +1045,7 @@ from thoughtspot_rest_api_sdk.models.rise_gql_arg_wrapper import RiseGQLArgWrapp
 from thoughtspot_rest_api_sdk.models.rise_setter import RiseSetter
 from thoughtspot_rest_api_sdk.models.role import Role
 from thoughtspot_rest_api_sdk.models.role_response import RoleResponse
+from thoughtspot_rest_api_sdk.models.run_schedules_request import RunSchedulesRequest
 from thoughtspot_rest_api_sdk.models.runtime_filter import RuntimeFilter
 from thoughtspot_rest_api_sdk.models.runtime_filters import RuntimeFilters
 from thoughtspot_rest_api_sdk.models.runtime_param_override import RuntimeParamOverride
