@@ -344,6 +344,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -427,6 +430,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -510,6 +516,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -603,6 +612,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -696,6 +708,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -818,6 +833,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -902,6 +920,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -986,6 +1007,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1070,6 +1094,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1204,6 +1231,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1288,6 +1318,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1547,6 +1580,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1817,7 +1853,10 @@
             }
           }
         },
-        "x-streaming": true
+        "x-streaming": true,
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
+        }
       }
     },
     "/api/rest/2.0/ai/agent/{conversation_identifier}/converse": {
@@ -1911,6 +1950,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -1975,6 +2017,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2075,6 +2120,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2159,6 +2207,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2235,6 +2286,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2315,6 +2369,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2398,6 +2455,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2496,6 +2556,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2699,6 +2762,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -2772,6 +2838,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3026,6 +3095,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3146,6 +3218,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3229,6 +3304,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3444,6 +3522,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3577,6 +3658,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3660,6 +3744,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -3834,6 +3921,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4028,6 +4118,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4111,6 +4204,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4194,6 +4290,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4277,6 +4376,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4353,6 +4455,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4430,6 +4535,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4513,6 +4621,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -4534,11 +4645,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Trusted authentication settings configured successfully."
@@ -4654,11 +4761,7 @@
           "Authentication",
           "9.0.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetch current session user detail successful.",
@@ -5127,6 +5230,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -5337,7 +5443,10 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
+        }
       }
     },
     "/api/rest/2.0/auth/token/full": {
@@ -5541,7 +5650,10 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
+        }
       }
     },
     "/api/rest/2.0/auth/token/object": {
@@ -5734,7 +5846,10 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
+        }
       }
     },
     "/api/rest/2.0/auth/session/login": {
@@ -5755,11 +5870,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "User login successful. Carries the location header when redirect_url was supplied with no_url_redirection",
@@ -5894,11 +6005,7 @@
           "Authentication",
           "9.0.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "User logout successful."
@@ -6099,6 +6206,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -6120,11 +6230,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Authentication settings retrieved successfully.",
@@ -6464,6 +6570,9 @@
               }
             }
           }
+        },
+        "x-operation-settings": {
+          "skipAdditionalHeaders": true
         }
       }
     },
@@ -6485,11 +6594,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Collection created successfully",
@@ -6562,11 +6667,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Collections deleted successfully.",
@@ -6649,11 +6750,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successfully retrieved list of collections",
@@ -6735,9 +6832,6 @@
               "type": "string"
             },
             "description": "Unique GUID of the collection. Note: Collection names cannot be used as\nidentifiers since duplicate names are allowed."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -6815,11 +6909,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Configuration fetched successfully.",
@@ -6921,11 +7011,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Connection configuration successfully created.",
@@ -7022,11 +7108,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Connection Configurations successfully deleted."
@@ -7101,9 +7183,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the configuration."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -7171,11 +7250,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Connection to the datasource successfully created.",
@@ -7319,11 +7394,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Connection successfully deleted."
@@ -7388,9 +7459,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the connection."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -7457,9 +7525,6 @@
               "type": "string"
             },
             "description": "GUID of the connection"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -7529,9 +7594,6 @@
               "type": "string"
             },
             "description": "GUID of the connection"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -7615,9 +7677,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the connection whose refresh tokens need to be revoked. All the users associated with the connection will have their refresh tokens revoked except the author."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -7712,11 +7771,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "List of connections to the datasource.",
@@ -7932,9 +7987,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the connection."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -8020,11 +8072,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Connection successfully updated."
@@ -8099,9 +8147,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the connection."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -8188,9 +8233,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the connection."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -8259,11 +8301,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Custom action created successfully.",
@@ -8414,9 +8452,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the custom action."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -8545,11 +8580,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Custom action search is successful.",
@@ -8698,9 +8729,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the custom action."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -8828,11 +8856,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Custom calendar created successfully.",
@@ -8904,9 +8928,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the Calendar."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -8974,11 +8995,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Generate custom calendar data based on specifications, as a CSV file.",
@@ -9060,11 +9077,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Custom calendar fetched successfully.",
@@ -9149,9 +9162,6 @@
               "type": "string"
             },
             "description": "Unique Id or name of the calendar."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -9219,11 +9229,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching data of specified metadata object is successful.",
@@ -9358,11 +9364,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching data of specified metadata object is successful.",
@@ -9501,11 +9503,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching data of specified metadata object is successful.",
@@ -9688,11 +9686,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Succesfully created DBT Connection.",
@@ -9795,11 +9789,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Sync Table and Worksheet TML's are successfully generated.",
@@ -9962,11 +9952,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Required Table and Worksheet TML's are successfully generated.",
@@ -10074,11 +10060,7 @@
           "DBT",
           "9.9.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Retrieved list of DBT connections successfully.",
@@ -10153,9 +10135,6 @@
               "type": "string"
             },
             "description": "Unique ID of the DBT Connection."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -10278,11 +10257,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "DBT Connection successfully updated.",
@@ -10355,11 +10330,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK",
@@ -10464,9 +10435,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the email customization."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -10524,11 +10492,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Email Customization configuration successfully deleted."
@@ -10594,11 +10558,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK",
@@ -10720,11 +10680,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Email Customization configuration successfully updated."
@@ -10780,11 +10736,7 @@
           "Email Customization",
           "10.10.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Triggered test email for customization configuration"
@@ -10840,11 +10792,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Feature groups returned.",
@@ -11011,11 +10959,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Assignments updated.",
@@ -11170,11 +11114,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Value updated.",
@@ -11333,11 +11273,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "User group successfully created.",
@@ -11456,9 +11392,6 @@
               "type": "string"
             },
             "description": "GUID or name of the group."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -11526,11 +11459,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Import user groups operation successful.",
@@ -11603,11 +11532,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "User group search result.",
@@ -11788,9 +11713,6 @@
               "type": "string"
             },
             "description": "GUID or name of the group."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -11858,11 +11780,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Input table created successfully.",
@@ -11991,9 +11909,6 @@
               "type": "string"
             },
             "description": "Unique ID of the input table to add columns to."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -12105,9 +12020,6 @@
               "type": "string"
             },
             "description": "Unique ID of the input table to delete."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -12243,9 +12155,6 @@
               "type": "string"
             },
             "description": "Unique ID of the column to delete."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -12382,9 +12291,6 @@
               "type": "string"
             },
             "description": "Unique ID of the input table to update."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -12477,11 +12383,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Channel status logs retrieved successfully.",
@@ -12693,11 +12595,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Link preferences retrieved successfully.",
@@ -12941,11 +12839,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Link preferences updated successfully."
@@ -13109,11 +13003,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Log fetched successfully.",
@@ -13189,11 +13079,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully deleted manual translations."
@@ -13259,11 +13145,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "CSV file downloaded successfully.",
@@ -13341,11 +13223,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Translation template downloaded successfully.",
@@ -13439,9 +13317,6 @@
               "type": "string"
             },
             "description": "Locale code for which to retrieve translations.  For example, `fr-fr`, `de-de`, `JA-JP`."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -13556,11 +13431,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully imported manual translations."
@@ -13635,9 +13506,6 @@
               "type": "string"
             },
             "description": "GUID, name, or custom object ID of the logical table (such as a table or view) whose search index to rebuild."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -13705,11 +13573,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Conversion of worksheets to model done successfully.",
@@ -13782,11 +13646,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successfully created a copy of the object",
@@ -13869,11 +13729,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully deleted the column aliases."
@@ -13939,11 +13795,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Metadata objects successfully deleted."
@@ -14009,11 +13861,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successful export of translations as a CSV file.",
@@ -14091,11 +13939,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Export TMLs of specified metadata objects is successful.",
@@ -14260,11 +14104,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Export TMLs of specified metadata objects is successful.",
@@ -14418,11 +14258,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching SQL query of specified metadata object is successful.",
@@ -14495,11 +14331,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Async TML Import Task statuses fetched successfully.",
@@ -14652,11 +14484,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching SQL query of specified metadata object is successful.",
@@ -14728,9 +14556,6 @@
               "type": "string"
             },
             "description": "GUID of the metadata object to check. Supported object types are Tables and\nModels (LOGICAL_TABLE), users (USER), and groups (USER_GROUP); the type is\ndetected automatically from the GUID."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -14843,11 +14668,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching SQL query of specified metadata object is successful.",
@@ -15011,11 +14832,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully imported the column aliases."
@@ -15081,11 +14898,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Import metadata objects using specified TMLs is successful.",
@@ -15197,11 +15010,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Async TML Import Task submitted successfully.",
@@ -15318,11 +15127,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Parameterize successful."
@@ -15388,11 +15193,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Parameterize successful."
@@ -15458,11 +15259,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Metadata objects search result.",
@@ -20169,11 +19966,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfuly removed parameters."
@@ -20239,11 +20032,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Headers update was successful."
@@ -20309,11 +20098,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Headers update was successful."
@@ -20379,11 +20164,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Organization successfully created.",
@@ -20466,9 +20247,6 @@
               "type": "string"
             },
             "description": "ID or name of the Org"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -20536,11 +20314,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Organization search result.",
@@ -20645,9 +20419,6 @@
               "type": "string"
             },
             "description": "ID or name of the Org"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -20715,11 +20486,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Export report file of specified metadata object is successful.",
@@ -20788,11 +20555,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Export report file of specified metadata object is successful.",
@@ -20861,11 +20624,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Role successfully created.",
@@ -20937,9 +20696,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the Role. ReadOnly roles cannot be deleted."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -21007,11 +20763,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Roles search result.",
@@ -21096,9 +20848,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the Role."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -21173,11 +20922,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Schedule successfully created.",
@@ -21249,9 +20994,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the scheduled job."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -21319,11 +21061,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Schedule search result.",
@@ -21408,9 +21146,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the schedule."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -21478,11 +21213,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Author assignment for given metadata objects is successful."
@@ -21548,11 +21279,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successfully fetched column security rules",
@@ -21628,11 +21355,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching defined object privileges of metadata objects is successful.",
@@ -21742,11 +21465,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching permissions of principals is successful.",
@@ -21889,11 +21608,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Fetching permissions of metadata objects is successful.",
@@ -22069,11 +21784,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Object privileges added/removed successfully"
@@ -22139,11 +21850,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Publishing metadata objects is successful."
@@ -22219,11 +21926,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Sharing metadata objects is successful."
@@ -22289,11 +21992,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Unpublishing metadata objects is successful."
@@ -22359,11 +22058,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully updated column security rules"
@@ -22429,11 +22124,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Semantic integration created successfully.",
@@ -22525,9 +22216,6 @@
               "type": "string"
             },
             "description": "ID or name of the semantic integration to delete."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -22594,9 +22282,6 @@
               "type": "string"
             },
             "description": "ID or name of the semantic integration to import updates for."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -22681,11 +22366,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Semantic integrations retrieved successfully.",
@@ -22761,11 +22442,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Font deleted successfully.",
@@ -22934,9 +22611,6 @@
               ],
               "default": "application/zip"
             }
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -23052,11 +22726,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Style preferences retrieved successfully.",
@@ -23463,11 +23133,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Custom fonts retrieved successfully.",
@@ -23738,11 +23404,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Style preferences updated successfully."
@@ -23877,9 +23539,6 @@
               "type": "string"
             },
             "description": "UUID or name of the font to update."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -24055,11 +23714,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Font uploaded successfully.",
@@ -24200,11 +23855,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Communication channel preferences successfully updated."
@@ -24330,11 +23981,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully configured the security settings."
@@ -24450,11 +24097,7 @@
           "System",
           "9.0.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Cluster config information.",
@@ -24571,11 +24214,7 @@
           "System",
           "9.0.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Cluster information.",
@@ -24747,11 +24386,7 @@
           "System",
           "9.2.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Cluster configuration which can be overridden.",
@@ -24926,11 +24561,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Communication channel preferences retrieved successfully.",
@@ -25093,11 +24724,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successfully retrieved the list of security settings.",
@@ -25348,11 +24975,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Configuration successfully updated."
@@ -25478,11 +25101,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "communication channel configuration validated successfully.",
@@ -25727,11 +25346,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Tags successfully assigned."
@@ -25797,11 +25412,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Tag successfully created.",
@@ -25891,9 +25502,6 @@
               "type": "string"
             },
             "description": "Tag identifier Tag name or Tag id."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -25961,11 +25569,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Tags search result.",
@@ -26075,11 +25679,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Tags successfully unassigned."
@@ -26154,9 +25754,6 @@
               "type": "string"
             },
             "description": "Name or Id of the tag."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -26224,11 +25821,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "User activated successfully.",
@@ -26466,11 +26059,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "User password change operation successful."
@@ -26536,11 +26125,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "User successfully created.",
@@ -26775,11 +26360,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "User deactivated successfully.",
@@ -26851,9 +26432,6 @@
               "type": "string"
             },
             "description": "GUID / name of the user"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -26921,11 +26499,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Force logging out of users operation successful."
@@ -26991,11 +26565,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Import users operation successful.",
@@ -27068,11 +26638,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "User password reset operation successful."
@@ -27138,11 +26704,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "User search result.",
@@ -27396,9 +26958,6 @@
               "type": "string"
             },
             "description": "GUID / name of the user"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -27466,11 +27025,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Create variable is successful.",
@@ -27553,9 +27108,6 @@
               "type": "string"
             },
             "description": "Unique id, name, or object id of the variable"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -27623,11 +27175,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Deletion of variable(s) is successful."
@@ -27702,9 +27250,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the variable"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -27772,11 +27317,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "List of variables is successful.",
@@ -27861,9 +27402,6 @@
               "type": "string"
             },
             "description": "Unique id, name, or object id of the variable to update."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -27942,11 +27480,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Variable values updated successfully."
@@ -28012,11 +27546,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successfully committed the metadata objects",
@@ -28089,11 +27619,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successfully configured local repository",
@@ -28166,11 +27692,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully deleted local repository configuration"
@@ -28236,11 +27758,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successfully deployed the changes",
@@ -28325,9 +27843,6 @@
               "type": "string"
             },
             "description": "Commit id to which the object should be reverted"
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -28402,11 +27917,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Commit history of the metadata object",
@@ -28482,11 +27993,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Details of local repository configuration",
@@ -28562,11 +28069,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Successfully updated local repository configuration",
@@ -28639,11 +28142,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "validation done successfully",
@@ -28719,11 +28218,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "The request was admitted and the versioning run has started. The body is a receipt, not a result: nothing is committed or pushed yet.",
@@ -28829,11 +28324,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "The stored configuration.",
@@ -28936,11 +28427,7 @@
           "Version Control V2",
           "26.12.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully revoked version control for the Org."
@@ -29006,11 +28493,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "The request was admitted and the deploy run has started. The body is a receipt, not a result: nothing is imported yet.",
@@ -29114,11 +28597,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "The promotion was carried out, or with dry_run true would have been. Conflicting content appears here only when conflict_policy resolved it.",
@@ -29284,11 +28763,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "The request was admitted and the restore run has started. The body is a receipt, not a result: nothing is committed or imported yet.",
@@ -29381,11 +28856,7 @@
           "Version Control V2",
           "26.12.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Zero or one configuration.",
@@ -29492,11 +28963,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "The runs' current outcomes. A run identifier that does not exist in the caller's org is left out, not reported as an error.",
@@ -29643,11 +29110,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "204": {
             "description": "Successfully updated the version control configuration for the Org."
@@ -29713,11 +29176,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Webhook configuration created successfully",
@@ -30038,11 +29497,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Webhook configurations deleted successfully",
@@ -30322,11 +29777,7 @@
           "Webhooks",
           "26.7.0.cl"
         ],
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Storage setup information retrieved successfully",
@@ -30578,11 +30029,7 @@
           },
           "required": true
         },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/OrgSelector"
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "Webhook configurations retrieved successfully",
@@ -30959,9 +30406,6 @@
               "type": "string"
             },
             "description": "Unique ID or name of the webhook configuration."
-          },
-          {
-            "$ref": "#/components/parameters/OrgSelector"
           }
         ],
         "responses": {
@@ -68622,18 +68066,17 @@
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "scheme": "bearer"
-      }
-    },
-    "parameters": {
-      "OrgSelector": {
-        "name": "X-Org-Selector",
-        "in": "header",
-        "required": false,
-        "description": "Optional. Org id or name to run this request in, within the Orgs the access token is authorized for. Leave empty to use the token's default Org. Not an authentication credential.",
-        "schema": {
-          "type": "string"
-        }
+        "scheme": "bearer",
+        "x-additional-headers": [
+          {
+            "name": "X-Org-Selector",
+            "description": "Optional. Org id or name to run this request in, within the Orgs the access token is authorized for. Leave empty to use the token's default Org. Not an authentication credential.",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ]
       }
     }
   },
