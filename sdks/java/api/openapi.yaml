@@ -13030,7 +13030,7 @@ paths:
         | `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |
         | `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |
         | `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |
-        | `DATA_APP_SHARE_URL` (27.2.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |
+        | `DATA_APP_SHARE_URL` (26.12.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |
 
         `{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.
 
