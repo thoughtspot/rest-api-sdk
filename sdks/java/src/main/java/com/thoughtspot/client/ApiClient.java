@@ -137,6 +137,7 @@ public class ApiClient {
 
         // Setup authentications (key: authentication name, value: authentication).
         authentications.put("bearerAuth", new HttpBearerAuth("bearer"));
+        authentications.put("orgSelector", new ApiKeyAuth("header", "X-Org-Selector"));
         // Prevent the authentications from being modified.
         authentications = Collections.unmodifiableMap(authentications);
 

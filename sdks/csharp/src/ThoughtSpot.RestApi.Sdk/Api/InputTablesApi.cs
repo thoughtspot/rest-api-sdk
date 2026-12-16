@@ -881,6 +881,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = createInputTableRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -947,6 +952,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = createInputTableRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1018,6 +1028,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             localVarRequestOptions.PathParameters.Add("input_table_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(inputTableIdentifier)); // path parameter
             localVarRequestOptions.Data = createInputTableColumnRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1091,6 +1106,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             localVarRequestOptions.PathParameters.Add("input_table_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(inputTableIdentifier)); // path parameter
             localVarRequestOptions.Data = createInputTableColumnRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1153,6 +1173,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.PathParameters.Add("input_table_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(inputTableIdentifier)); // path parameter
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1217,6 +1242,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.PathParameters.Add("input_table_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(inputTableIdentifier)); // path parameter
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1286,6 +1316,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             localVarRequestOptions.PathParameters.Add("input_table_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(inputTableIdentifier)); // path parameter
             localVarRequestOptions.PathParameters.Add("column_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(columnIdentifier)); // path parameter
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1357,6 +1392,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             localVarRequestOptions.PathParameters.Add("input_table_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(inputTableIdentifier)); // path parameter
             localVarRequestOptions.PathParameters.Add("column_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(columnIdentifier)); // path parameter
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1428,6 +1468,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             localVarRequestOptions.PathParameters.Add("input_table_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(inputTableIdentifier)); // path parameter
             localVarRequestOptions.Data = updateInputTableRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1501,6 +1546,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             localVarRequestOptions.PathParameters.Add("input_table_identifier", ThoughtSpot.RestApi.Sdk.Client.ClientUtils.ParameterToString(inputTableIdentifier)); // path parameter
             localVarRequestOptions.Data = updateInputTableRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))

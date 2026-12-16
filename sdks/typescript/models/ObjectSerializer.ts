@@ -338,6 +338,9 @@ export * from '../models/ResponseIncompleteEntity';
 export * from '../models/ResponseMessage';
 export * from '../models/ResponsePostUpgradeFailedEntities';
 export * from '../models/ResponsePostUpgradeFailedEntity';
+export * from '../models/ResponseRunSchedules';
+export * from '../models/ResponseRunSchedulesAccepted';
+export * from '../models/ResponseRunSchedulesRejected';
 export * from '../models/ResponseSchedule';
 export * from '../models/ResponseScheduleRun';
 export * from '../models/ResponseSuccessfulEntities';
@@ -353,6 +356,7 @@ export * from '../models/RiseGQLArgWrapper';
 export * from '../models/RiseSetter';
 export * from '../models/Role';
 export * from '../models/RoleResponse';
+export * from '../models/RunSchedulesRequest';
 export * from '../models/RuntimeFilter';
 export * from '../models/RuntimeFilters';
 export * from '../models/RuntimeParamOverride';
@@ -360,6 +364,7 @@ export * from '../models/RuntimeParameters';
 export * from '../models/RuntimeSort';
 export * from '../models/RuntimeSorts';
 export * from '../models/ScheduleHistoryRunsOptionsInput';
+export * from '../models/ScheduleRunFilterInput';
 export * from '../models/SchedulesPdfOptionsInput';
 export * from '../models/SchemaObject';
 export * from '../models/Scope';
@@ -548,8 +553,19 @@ export * from '../models/WebhookAuthentication';
 export * from '../models/WebhookAuthenticationInput';
 export * from '../models/WebhookDeleteFailure';
 export * from '../models/WebhookDeleteResponse';
+export * from '../models/WebhookEventActor';
+export * from '../models/WebhookEventMetadataObject';
+export * from '../models/WebhookEventSource';
 export * from '../models/WebhookKeyValuePair';
 export * from '../models/WebhookKeyValuePairInput';
+export * from '../models/WebhookLiveboardScheduleData';
+export * from '../models/WebhookLiveboardScheduleDetails';
+export * from '../models/WebhookLiveboardScheduleEvent';
+export * from '../models/WebhookLiveboardScheduleExportRequest';
+export * from '../models/WebhookLiveboardScheduleFileAttachments';
+export * from '../models/WebhookLiveboardScheduleRecipient';
+export * from '../models/WebhookLiveboardScheduleStoredFile';
+export * from '../models/WebhookLiveboardScheduleViewInfo';
 export * from '../models/WebhookOrg';
 export * from '../models/WebhookPagination';
 export * from '../models/WebhookResponse';
@@ -782,7 +798,7 @@ import { GcpGcsConfigInput } from '../models/GcpGcsConfigInput';
 import { GenerateCSVRequest  , GenerateCSVRequestCalendarTypeEnum  , GenerateCSVRequestMonthOffsetEnum  , GenerateCSVRequestStartDayOfWeekEnum     } from '../models/GenerateCSVRequest';
 import { GenericInfo } from '../models/GenericInfo';
 import { GetAsyncImportStatusResponse } from '../models/GetAsyncImportStatusResponse';
-import { GetCustomAccessTokenRequest      , GetCustomAccessTokenRequestPersistOptionEnum           } from '../models/GetCustomAccessTokenRequest';
+import { GetCustomAccessTokenRequest      , GetCustomAccessTokenRequestPersistOptionEnum  , GetCustomAccessTokenRequestResetOptionEnum           } from '../models/GetCustomAccessTokenRequest';
 import { GetDataSourceSuggestionsRequest } from '../models/GetDataSourceSuggestionsRequest';
 import { GetFullAccessTokenRequest } from '../models/GetFullAccessTokenRequest';
 import { GetNLInstructionsRequest } from '../models/GetNLInstructionsRequest';
@@ -901,6 +917,9 @@ import { ResponseIncompleteEntity } from '../models/ResponseIncompleteEntity';
 import { ResponseMessage  , ResponseMessageMessageTypeEnum  , ResponseMessageVisualizationTypeEnum     } from '../models/ResponseMessage';
 import { ResponsePostUpgradeFailedEntities } from '../models/ResponsePostUpgradeFailedEntities';
 import { ResponsePostUpgradeFailedEntity } from '../models/ResponsePostUpgradeFailedEntity';
+import { ResponseRunSchedules } from '../models/ResponseRunSchedules';
+import { ResponseRunSchedulesAccepted } from '../models/ResponseRunSchedulesAccepted';
+import { ResponseRunSchedulesRejected  , ResponseRunSchedulesRejectedReasonEnum    } from '../models/ResponseRunSchedulesRejected';
 import { ResponseSchedule } from '../models/ResponseSchedule';
 import { ResponseScheduleRun } from '../models/ResponseScheduleRun';
 import { ResponseSuccessfulEntities } from '../models/ResponseSuccessfulEntities';
@@ -916,6 +935,7 @@ import { RiseGQLArgWrapper } from '../models/RiseGQLArgWrapper';
 import { RiseSetter } from '../models/RiseSetter';
 import { Role } from '../models/Role';
 import { RoleResponse      , RoleResponsePrivilegesEnum  , RoleResponsePermissionEnum            } from '../models/RoleResponse';
+import { RunSchedulesRequest } from '../models/RunSchedulesRequest';
 import { RuntimeFilter } from '../models/RuntimeFilter';
 import { RuntimeFilters  , RuntimeFiltersOperatorEnum     } from '../models/RuntimeFilters';
 import { RuntimeParamOverride } from '../models/RuntimeParamOverride';
@@ -923,6 +943,7 @@ import { RuntimeParameters } from '../models/RuntimeParameters';
 import { RuntimeSort } from '../models/RuntimeSort';
 import { RuntimeSorts , RuntimeSortsOrderEnum     } from '../models/RuntimeSorts';
 import { ScheduleHistoryRunsOptionsInput } from '../models/ScheduleHistoryRunsOptionsInput';
+import { ScheduleRunFilterInput  , ScheduleRunFilterInputConditionEnum   } from '../models/ScheduleRunFilterInput';
 import { SchedulesPdfOptionsInput       , SchedulesPdfOptionsInputPageSizeEnum    } from '../models/SchedulesPdfOptionsInput';
 import { SchemaObject } from '../models/SchemaObject';
 import { Scope   , ScopeOrgScopeEnum    } from '../models/Scope';
@@ -1111,8 +1132,19 @@ import { WebhookAuthentication } from '../models/WebhookAuthentication';
 import { WebhookAuthenticationInput } from '../models/WebhookAuthenticationInput';
 import { WebhookDeleteFailure } from '../models/WebhookDeleteFailure';
 import { WebhookDeleteResponse } from '../models/WebhookDeleteResponse';
+import { WebhookEventActor, WebhookEventActorActorTypeEnum      } from '../models/WebhookEventActor';
+import { WebhookEventMetadataObject, WebhookEventMetadataObjectObjectTypeEnum      } from '../models/WebhookEventMetadataObject';
+import { WebhookEventSource } from '../models/WebhookEventSource';
 import { WebhookKeyValuePair } from '../models/WebhookKeyValuePair';
 import { WebhookKeyValuePairInput } from '../models/WebhookKeyValuePairInput';
+import { WebhookLiveboardScheduleData } from '../models/WebhookLiveboardScheduleData';
+import { WebhookLiveboardScheduleDetails } from '../models/WebhookLiveboardScheduleDetails';
+import { WebhookLiveboardScheduleEvent  , WebhookLiveboardScheduleEventEventTypeEnum        } from '../models/WebhookLiveboardScheduleEvent';
+import { WebhookLiveboardScheduleExportRequest } from '../models/WebhookLiveboardScheduleExportRequest';
+import { WebhookLiveboardScheduleFileAttachments } from '../models/WebhookLiveboardScheduleFileAttachments';
+import { WebhookLiveboardScheduleRecipient, WebhookLiveboardScheduleRecipientTypeEnum       } from '../models/WebhookLiveboardScheduleRecipient';
+import { WebhookLiveboardScheduleStoredFile       , WebhookLiveboardScheduleStoredFileUploadStatusEnum     } from '../models/WebhookLiveboardScheduleStoredFile';
+import { WebhookLiveboardScheduleViewInfo } from '../models/WebhookLiveboardScheduleViewInfo';
 import { WebhookOrg } from '../models/WebhookOrg';
 import { WebhookPagination } from '../models/WebhookPagination';
 import { WebhookResponse      , WebhookResponseEventsEnum          , WebhookResponseStatusEnum   } from '../models/WebhookResponse';
@@ -1232,6 +1264,7 @@ let enumsMap: Set<string> = new Set<string>([
     "GenerateCSVRequestMonthOffsetEnum",
     "GenerateCSVRequestStartDayOfWeekEnum",
     "GetCustomAccessTokenRequestPersistOptionEnum",
+    "GetCustomAccessTokenRequestResetOptionEnum",
     "GroupsImportListInputPrivilegesEnum",
     "GroupsImportListInputTypeEnum",
     "GroupsImportListInputVisibilityEnum",
@@ -1299,11 +1332,13 @@ let enumsMap: Set<string> = new Set<string>([
     "ResourceResponseItemTransportTypeEnum",
     "ResponseMessageMessageTypeEnum",
     "ResponseMessageVisualizationTypeEnum",
+    "ResponseRunSchedulesRejectedReasonEnum",
     "RevertCommitRequestRevertPolicyEnum",
     "RoleResponsePrivilegesEnum",
     "RoleResponsePermissionEnum",
     "RuntimeFiltersOperatorEnum",
     "RuntimeSortsOrderEnum",
+    "ScheduleRunFilterInputConditionEnum",
     "SchedulesPdfOptionsInputPageSizeEnum",
     "ScopeOrgScopeEnum",
     "SearchAnalystsRequestTypeEnum",
@@ -1441,6 +1476,11 @@ let enumsMap: Set<string> = new Set<string>([
     "VariableUpdateAssignmentInputOperationEnum",
     "VariableUpdateScopeInputPrincipalTypeEnum",
     "VariableValuePrincipalTypeEnum",
+    "WebhookEventActorActorTypeEnum",
+    "WebhookEventMetadataObjectObjectTypeEnum",
+    "WebhookLiveboardScheduleEventEventTypeEnum",
+    "WebhookLiveboardScheduleRecipientTypeEnum",
+    "WebhookLiveboardScheduleStoredFileUploadStatusEnum",
     "WebhookResponseEventsEnum",
     "WebhookResponseStatusEnum",
     "WebhookSignatureVerificationTypeEnum",
@@ -1795,6 +1835,9 @@ let typeMap: {[index: string]: any} = {
     "ResponseMessage": ResponseMessage,
     "ResponsePostUpgradeFailedEntities": ResponsePostUpgradeFailedEntities,
     "ResponsePostUpgradeFailedEntity": ResponsePostUpgradeFailedEntity,
+    "ResponseRunSchedules": ResponseRunSchedules,
+    "ResponseRunSchedulesAccepted": ResponseRunSchedulesAccepted,
+    "ResponseRunSchedulesRejected": ResponseRunSchedulesRejected,
     "ResponseSchedule": ResponseSchedule,
     "ResponseScheduleRun": ResponseScheduleRun,
     "ResponseSuccessfulEntities": ResponseSuccessfulEntities,
@@ -1810,6 +1853,7 @@ let typeMap: {[index: string]: any} = {
     "RiseSetter": RiseSetter,
     "Role": Role,
     "RoleResponse": RoleResponse,
+    "RunSchedulesRequest": RunSchedulesRequest,
     "RuntimeFilter": RuntimeFilter,
     "RuntimeFilters": RuntimeFilters,
     "RuntimeParamOverride": RuntimeParamOverride,
@@ -1817,6 +1861,7 @@ let typeMap: {[index: string]: any} = {
     "RuntimeSort": RuntimeSort,
     "RuntimeSorts": RuntimeSorts,
     "ScheduleHistoryRunsOptionsInput": ScheduleHistoryRunsOptionsInput,
+    "ScheduleRunFilterInput": ScheduleRunFilterInput,
     "SchedulesPdfOptionsInput": SchedulesPdfOptionsInput,
     "SchemaObject": SchemaObject,
     "Scope": Scope,
@@ -2005,8 +2050,19 @@ let typeMap: {[index: string]: any} = {
     "WebhookAuthenticationInput": WebhookAuthenticationInput,
     "WebhookDeleteFailure": WebhookDeleteFailure,
     "WebhookDeleteResponse": WebhookDeleteResponse,
+    "WebhookEventActor": WebhookEventActor,
+    "WebhookEventMetadataObject": WebhookEventMetadataObject,
+    "WebhookEventSource": WebhookEventSource,
     "WebhookKeyValuePair": WebhookKeyValuePair,
     "WebhookKeyValuePairInput": WebhookKeyValuePairInput,
+    "WebhookLiveboardScheduleData": WebhookLiveboardScheduleData,
+    "WebhookLiveboardScheduleDetails": WebhookLiveboardScheduleDetails,
+    "WebhookLiveboardScheduleEvent": WebhookLiveboardScheduleEvent,
+    "WebhookLiveboardScheduleExportRequest": WebhookLiveboardScheduleExportRequest,
+    "WebhookLiveboardScheduleFileAttachments": WebhookLiveboardScheduleFileAttachments,
+    "WebhookLiveboardScheduleRecipient": WebhookLiveboardScheduleRecipient,
+    "WebhookLiveboardScheduleStoredFile": WebhookLiveboardScheduleStoredFile,
+    "WebhookLiveboardScheduleViewInfo": WebhookLiveboardScheduleViewInfo,
     "WebhookOrg": WebhookOrg,
     "WebhookPagination": WebhookPagination,
     "WebhookResponse": WebhookResponse,

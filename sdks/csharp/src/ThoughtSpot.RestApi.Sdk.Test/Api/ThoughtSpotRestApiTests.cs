@@ -1543,6 +1543,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test RunSchedules
+        /// </summary>
+        [Fact]
+        public void RunSchedulesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //RunSchedulesRequest runSchedulesRequest = null;
+            //var response = instance.RunSchedules(runSchedulesRequest);
+            //Assert.IsType<ResponseRunSchedules>(response);
+        }
+
+        /// <summary>
         /// Test SearchAnalysts
         /// </summary>
         [Fact]

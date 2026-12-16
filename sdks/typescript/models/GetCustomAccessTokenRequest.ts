@@ -48,6 +48,10 @@ export class GetCustomAccessTokenRequest {
     */
     'persist_option': GetCustomAccessTokenRequestPersistOptionEnum;
     /**
+    * <div>Beta </div>  The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user\'s `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.
+    */
+    'reset_option'?: Array<GetCustomAccessTokenRequestResetOptionEnum>;
+    /**
     * Filter rules.
     */
     'filter_rules'?: Array<FilterRules>;
@@ -72,7 +76,7 @@ export class GetCustomAccessTokenRequest {
     */
     'display_name'?: string;
     /**
-    * (just-in-time (JIT) provisioning) ID or name of the groups to which the newly created user belongs. Specify this attribute when creating a new user.
+    * ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, `APPEND` adds the groups, `REPLACE` replaces them, and `NONE` and `RESET` ignore them. `REPLACE` with an empty list removes all groups except the All group. If `auto_create` is true, `APPEND` and `REPLACE` create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.
     */
     'groups'?: Array<GroupObject>;
     /**
@@ -125,6 +129,12 @@ export class GetCustomAccessTokenRequest {
             "name": "persist_option",
             "baseName": "persist_option",
             "type": "GetCustomAccessTokenRequestPersistOptionEnum",
+            "format": ""
+        },
+        {
+            "name": "reset_option",
+            "baseName": "reset_option",
+            "type": "Array<GetCustomAccessTokenRequestResetOptionEnum>",
             "format": ""
         },
         {
@@ -185,4 +195,5 @@ export class GetCustomAccessTokenRequest {
 }
 
     export type GetCustomAccessTokenRequestPersistOptionEnum = "REPLACE" | "APPEND" | "NONE" | "RESET" ;
+    export type GetCustomAccessTokenRequestResetOptionEnum = "FILTER_RULES" | "PARAMETERS" | "GROUPS" ;
 
