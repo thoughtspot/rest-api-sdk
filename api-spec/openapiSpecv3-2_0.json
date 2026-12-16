@@ -21935,7 +21935,7 @@
     "/api/rest/2.0/schedules/search": {
       "post": {
         "operationId": "searchSchedules",
-        "description": "\nSearch Schedules <br/>  <span class=\"since-beta-tag\">Version: 9.4.0.cl or later</span>\n\nGets a list of scheduled jobs configured for a Liveboard.\n\nUse this to list the recurring emails set up for a Liveboard (dashboard).\n\nTo get details of a specific scheduled job, specify the name or GUID of the scheduled job.\n\nRequires at least view access to Liveboards.\n\n**NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.\n\n#### Filtering runs\n\nAvailable from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:\n\n- `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded).\n- `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.\n\nWith a run filter set, schedules that have no matching run are left out.\n\nRun history is kept for a limited time (two days by default), so older runs cannot be found.\n\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\nSearch Schedules <br/>  <span class=\"since-beta-tag\">Version: 9.4.0.cl or later</span>\n\nGets a list of scheduled jobs configured for a Liveboard.\n\nUse this to list the recurring emails set up for a Liveboard (dashboard).\n\nTo get details of a specific scheduled job, specify the name or GUID of the scheduled job.\n\nRequires at least view access to Liveboards.\n\n**NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.\n\n#### Filtering schedules by their runs\n\nAvailable from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:\n\n- `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded).\n- `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.\n\nThe history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.\n\nRun history is kept for a limited time (two days by default), so older runs cannot be found.\n\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Schedules",
           "9.4.0.cl"
@@ -56682,6 +56682,34 @@
           }
         }
       },
+      "ScheduleRunFilterInput": {
+        "type": "object",
+        "properties": {
+          "start_time_from": {
+            "type": "integer",
+            "description": "Only schedules with a run that started at or after this time, in milliseconds since epoch.",
+            "nullable": true,
+            "format": "int64"
+          },
+          "start_time_to": {
+            "type": "integer",
+            "description": "Only schedules with a run that started before this time, in milliseconds since epoch. Must be later than start_time_from; otherwise the request fails with a 400 error.",
+            "nullable": true,
+            "format": "int64"
+          },
+          "condition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "HAS_FAILED_RUNS"
+              ]
+            },
+            "description": "HAS_FAILED_RUNS: only schedules with at least one failed run, including runs that hit their deadline.",
+            "nullable": true
+          }
+        }
+      },
       "ResponseRunSchedules": {
         "type": "object",
         "required": [
@@ -65989,6 +66017,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "run_filter": {
+            "description": "Only schedules that have a run matching this filter. History runs are not filtered. <br/>  <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleRunFilterInput"
+              }
+            ]
           }
         }
       },
