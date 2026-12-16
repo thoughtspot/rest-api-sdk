@@ -21,6 +21,7 @@ import { PolicyProcessOptionsInput } from './PolicyProcessOptionsInput';
 import { RecipientDetailsInput } from './RecipientDetailsInput';
 import { RegionalSettingsInput } from './RegionalSettingsInput';
 import { ScheduleHistoryRunsOptionsInput } from './ScheduleHistoryRunsOptionsInput';
+import { ScheduleRunFilterInput } from './ScheduleRunFilterInput';
 import { SchedulesPdfOptionsInput } from './SchedulesPdfOptionsInput';
 import { SecuritySettingsClusterPreferencesInput } from './SecuritySettingsClusterPreferencesInput';
 import { SemanticIntegrationSortOptions } from './SemanticIntegrationSortOptions';
@@ -81,6 +82,7 @@ export type SearchMetadataRequestFavoriteObjectOptions = FavoriteObjectOptionsIn
 export type SearchMetadataRequestLiveboardDetails = LiveboardDetailsInput;
 export type SearchMetadataRequestSortOptions = MetadataSearchSortOptions;
 export type SearchSchedulesRequestHistoryRunsOptions = ScheduleHistoryRunsOptionsInput;
+export type SearchSchedulesRequestRunFilter = ScheduleRunFilterInput;
 export type SearchSchedulesRequestSortOptions = SortingOptions;
 export type SearchSemanticIntegrationsRequestSortOptions = SemanticIntegrationSortOptions;
 export type SearchUserGroupsRequestSortOptions = SortOptions;

@@ -83,6 +83,10 @@
 -  endpoint added
 
 
+### POST /api/rest/2.0/schedules/search
+-  added the new optional request property `run_filter`
+
+
 ### POST /api/rest/2.0/security/metadata/publish
 -  added the non-success response with the status `409`
 

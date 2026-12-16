@@ -394,6 +394,7 @@ export * from '../models/RuntimeParameters';
 export * from '../models/RuntimeSort';
 export * from '../models/RuntimeSorts';
 export * from '../models/ScheduleHistoryRunsOptionsInput';
+export * from '../models/ScheduleRunFilterInput';
 export * from '../models/SchedulesPdfOptionsInput';
 export * from '../models/SchemaObject';
 export * from '../models/Scope';
@@ -1032,6 +1033,7 @@ import { RuntimeParameters } from '../models/RuntimeParameters';
 import { RuntimeSort } from '../models/RuntimeSort';
 import { RuntimeSorts , RuntimeSortsOrderEnum     } from '../models/RuntimeSorts';
 import { ScheduleHistoryRunsOptionsInput } from '../models/ScheduleHistoryRunsOptionsInput';
+import { ScheduleRunFilterInput  , ScheduleRunFilterInputConditionEnum   } from '../models/ScheduleRunFilterInput';
 import { SchedulesPdfOptionsInput       , SchedulesPdfOptionsInputPageSizeEnum    } from '../models/SchedulesPdfOptionsInput';
 import { SchemaObject } from '../models/SchemaObject';
 import { Scope   , ScopeOrgScopeEnum    } from '../models/Scope';
@@ -1467,6 +1469,7 @@ let enumsMap: Set<string> = new Set<string>([
     "RoleResponsePermissionEnum",
     "RuntimeFiltersOperatorEnum",
     "RuntimeSortsOrderEnum",
+    "ScheduleRunFilterInputConditionEnum",
     "SchedulesPdfOptionsInputPageSizeEnum",
     "ScopeOrgScopeEnum",
     "SearchAnalystsRequestTypeEnum",
@@ -2044,6 +2047,7 @@ let typeMap: {[index: string]: any} = {
     "RuntimeSort": RuntimeSort,
     "RuntimeSorts": RuntimeSorts,
     "ScheduleHistoryRunsOptionsInput": ScheduleHistoryRunsOptionsInput,
+    "ScheduleRunFilterInput": ScheduleRunFilterInput,
     "SchedulesPdfOptionsInput": SchedulesPdfOptionsInput,
     "SchemaObject": SchemaObject,
     "Scope": Scope,

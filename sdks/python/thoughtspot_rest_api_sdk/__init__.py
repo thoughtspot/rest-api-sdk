@@ -468,6 +468,7 @@ __all__ = [
     "RuntimeSort",
     "RuntimeSorts",
     "ScheduleHistoryRunsOptionsInput",
+    "ScheduleRunFilterInput",
     "SchedulesPdfOptionsInput",
     "SchemaObject",
     "Scope",
@@ -1160,6 +1161,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort as RuntimeSort
     from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts as RuntimeSorts
     from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput as ScheduleHistoryRunsOptionsInput
+    from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput as ScheduleRunFilterInput
     from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput as SchedulesPdfOptionsInput
     from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject as SchemaObject
     from thoughtspot_rest_api_sdk.models.scope import Scope as Scope
@@ -1858,6 +1860,7 @@ from thoughtspot_rest_api_sdk.models.runtime_parameters import RuntimeParameters
 from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort as RuntimeSort
 from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts as RuntimeSorts
 from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput as ScheduleHistoryRunsOptionsInput
+from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput as ScheduleRunFilterInput
 from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput as SchedulesPdfOptionsInput
 from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject as SchemaObject
 from thoughtspot_rest_api_sdk.models.scope import Scope as Scope

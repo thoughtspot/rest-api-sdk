@@ -14496,6 +14496,38 @@ _ScheduleHistoryRunsOptionsInput.attributeTypeMap = [
 ];
 var ScheduleHistoryRunsOptionsInput = _ScheduleHistoryRunsOptionsInput;
 
+// models/ScheduleRunFilterInput.ts
+var _ScheduleRunFilterInput = class _ScheduleRunFilterInput {
+  static getAttributeTypeMap() {
+    return _ScheduleRunFilterInput.attributeTypeMap;
+  }
+  constructor() {
+  }
+};
+_ScheduleRunFilterInput.discriminator = void 0;
+_ScheduleRunFilterInput.mapping = void 0;
+_ScheduleRunFilterInput.attributeTypeMap = [
+  {
+    "name": "start_time_from",
+    "baseName": "start_time_from",
+    "type": "any",
+    "format": ""
+  },
+  {
+    "name": "start_time_to",
+    "baseName": "start_time_to",
+    "type": "any",
+    "format": ""
+  },
+  {
+    "name": "condition",
+    "baseName": "condition",
+    "type": "Array<ScheduleRunFilterInputConditionEnum>",
+    "format": ""
+  }
+];
+var ScheduleRunFilterInput = _ScheduleRunFilterInput;
+
 // models/SchedulesPdfOptionsInput.ts
 var _SchedulesPdfOptionsInput = class _SchedulesPdfOptionsInput {
   static getAttributeTypeMap() {
@@ -15923,6 +15955,12 @@ _SearchSchedulesRequest.attributeTypeMap = [
     "name": "schedule_identifiers",
     "baseName": "schedule_identifiers",
     "type": "Array<string>",
+    "format": ""
+  },
+  {
+    "name": "run_filter",
+    "baseName": "run_filter",
+    "type": "ScheduleRunFilterInput",
     "format": ""
   }
 ];
@@ -25034,6 +25072,7 @@ var enumsMap = /* @__PURE__ */ new Set([
   "RoleResponsePermissionEnum",
   "RuntimeFiltersOperatorEnum",
   "RuntimeSortsOrderEnum",
+  "ScheduleRunFilterInputConditionEnum",
   "SchedulesPdfOptionsInputPageSizeEnum",
   "ScopeOrgScopeEnum",
   "SearchAnalystsRequestTypeEnum",
@@ -25610,6 +25649,7 @@ var typeMap = {
   "RuntimeSort": RuntimeSort,
   "RuntimeSorts": RuntimeSorts,
   "ScheduleHistoryRunsOptionsInput": ScheduleHistoryRunsOptionsInput,
+  "ScheduleRunFilterInput": ScheduleRunFilterInput,
   "SchedulesPdfOptionsInput": SchedulesPdfOptionsInput,
   "SchemaObject": SchemaObject,
   "Scope": Scope,
@@ -44101,7 +44141,7 @@ var SchedulesApiRequestFactory = class extends BaseAPIRequestFactory {
     return requestContext;
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest 
    */
   async searchSchedules(searchSchedulesRequest, _options) {
@@ -53742,7 +53782,7 @@ var ThoughtSpotRestApiRequestFactory = class extends BaseAPIRequestFactory {
     return requestContext;
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest 
    */
   async searchSchedules(searchSchedulesRequest, _options) {
@@ -78843,7 +78883,7 @@ var ObservableSchedulesApi = class {
     return this.runSchedulesWithHttpInfo(runSchedulesRequest, _options).pipe(map((apiResponse) => apiResponse.data));
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest
    */
   searchSchedulesWithHttpInfo(searchSchedulesRequest, _options) {
@@ -78862,7 +78902,7 @@ var ObservableSchedulesApi = class {
     }));
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest
    */
   searchSchedules(searchSchedulesRequest, _options) {
@@ -84081,7 +84121,7 @@ var ObservableThoughtSpotRestApi = class {
     return this.searchRolesWithHttpInfo(searchRolesRequest, _options).pipe(map((apiResponse) => apiResponse.data));
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest
    */
   searchSchedulesWithHttpInfo(searchSchedulesRequest, _options) {
@@ -84100,7 +84140,7 @@ var ObservableThoughtSpotRestApi = class {
     }));
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest
    */
   searchSchedules(searchSchedulesRequest, _options) {
@@ -90587,7 +90627,7 @@ var PromiseSchedulesApi = class {
     return result.toPromise();
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest
    */
   searchSchedulesWithHttpInfo(searchSchedulesRequest, _options) {
@@ -90596,7 +90636,7 @@ var PromiseSchedulesApi = class {
     return result.toPromise();
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest
    */
   searchSchedules(searchSchedulesRequest, _options) {
@@ -94237,7 +94277,7 @@ var PromiseThoughtSpotRestApi = class {
     return result.toPromise();
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest
    */
   searchSchedulesWithHttpInfo(searchSchedulesRequest, _options) {
@@ -94246,7 +94286,7 @@ var PromiseThoughtSpotRestApi = class {
     return result.toPromise();
   }
   /**
-   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering runs  Available from 26.11.0.cl. With `include_history_runs` set to `true`, `history_runs_options` can filter the runs of each schedule:  - `start_time_from` and `start_time_to` — only runs that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `status` — only runs in these statuses. `FAILED` also matches runs that hit their deadline.  With a run filter set, schedules that have no matching run are left out.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
+   *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
    * @param searchSchedulesRequest
    */
   searchSchedules(searchSchedulesRequest, _options) {
@@ -96974,6 +97014,7 @@ export {
   RuntimeSort,
   RuntimeSorts,
   ScheduleHistoryRunsOptionsInput,
+  ScheduleRunFilterInput,
   PromiseSchedulesApi as SchedulesApi,
   SchedulesPdfOptionsInput,
   SchemaObject,

@@ -408,6 +408,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort
     from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts
     from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput
+    from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput
     from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput
     from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject
     from thoughtspot_rest_api_sdk.models.scope import Scope
@@ -1053,6 +1054,7 @@ from thoughtspot_rest_api_sdk.models.runtime_parameters import RuntimeParameters
 from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort
 from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts
 from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput
+from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput
 from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput
 from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject
 from thoughtspot_rest_api_sdk.models.scope import Scope
