@@ -372,6 +372,9 @@ import { ResponseIncompleteEntity } from '../models/ResponseIncompleteEntity';
 import { ResponseMessage } from '../models/ResponseMessage';
 import { ResponsePostUpgradeFailedEntities } from '../models/ResponsePostUpgradeFailedEntities';
 import { ResponsePostUpgradeFailedEntity } from '../models/ResponsePostUpgradeFailedEntity';
+import { ResponseRunSchedules } from '../models/ResponseRunSchedules';
+import { ResponseRunSchedulesAccepted } from '../models/ResponseRunSchedulesAccepted';
+import { ResponseRunSchedulesRejected } from '../models/ResponseRunSchedulesRejected';
 import { ResponseSchedule } from '../models/ResponseSchedule';
 import { ResponseScheduleRun } from '../models/ResponseScheduleRun';
 import { ResponseSuccessfulEntities } from '../models/ResponseSuccessfulEntities';
@@ -388,6 +391,7 @@ import { RiseGQLArgWrapper } from '../models/RiseGQLArgWrapper';
 import { RiseSetter } from '../models/RiseSetter';
 import { Role } from '../models/Role';
 import { RoleResponse } from '../models/RoleResponse';
+import { RunSchedulesRequest } from '../models/RunSchedulesRequest';
 import { RuntimeFilter } from '../models/RuntimeFilter';
 import { RuntimeFilters } from '../models/RuntimeFilters';
 import { RuntimeParamOverride } from '../models/RuntimeParamOverride';
@@ -395,6 +399,7 @@ import { RuntimeParameters } from '../models/RuntimeParameters';
 import { RuntimeSort } from '../models/RuntimeSort';
 import { RuntimeSorts } from '../models/RuntimeSorts';
 import { ScheduleHistoryRunsOptionsInput } from '../models/ScheduleHistoryRunsOptionsInput';
+import { ScheduleRunFilterInput } from '../models/ScheduleRunFilterInput';
 import { SchedulesPdfOptionsInput } from '../models/SchedulesPdfOptionsInput';
 import { SchemaObject } from '../models/SchemaObject';
 import { Scope } from '../models/Scope';
@@ -7039,6 +7044,38 @@ export class ObservableSchedulesApi {
     }
 
     /**
+     *  Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. The runs start 20 seconds apart, in request order. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule\'s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_ADMINISTER_SCHEDULES` (**Can administer schedules**) privilege is required.  #### Usage guidelines  - `schedule_identifiers` — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason `AMBIGUOUS_NAME`; use the schedule\'s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in `rejected_schedules` with the reason `LIMIT_EXCEEDED`, and can be sent in another request. If queueing takes longer than 30 seconds, the schedules not yet queued are also rejected with `LIMIT_EXCEEDED`; the runs already queued still run.  The response lists the schedules whose run was queued in `accepted_schedules`, each with its `schedule_id`. A schedule that could not be queued is listed in `rejected_schedules` with a `reason`, and, when the reason is `RUN_FAILED`, with its `schedule_id`; the other schedules are still queued.  To check the results, search the schedules with `include_history_runs` set to `true`, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  ``` {   \"schedule_identifiers\": [     \"0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\",     \"Weekly sales report\"   ] } ```      
+     * @param runSchedulesRequest
+     */
+    public runSchedulesWithHttpInfo(runSchedulesRequest: RunSchedulesRequest, _options?: ConfigurationOptions): Observable<HttpInfo<ResponseRunSchedules>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.runSchedules(runSchedulesRequest, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.runSchedulesWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     *  Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. The runs start 20 seconds apart, in request order. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule\'s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_ADMINISTER_SCHEDULES` (**Can administer schedules**) privilege is required.  #### Usage guidelines  - `schedule_identifiers` — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason `AMBIGUOUS_NAME`; use the schedule\'s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in `rejected_schedules` with the reason `LIMIT_EXCEEDED`, and can be sent in another request. If queueing takes longer than 30 seconds, the schedules not yet queued are also rejected with `LIMIT_EXCEEDED`; the runs already queued still run.  The response lists the schedules whose run was queued in `accepted_schedules`, each with its `schedule_id`. A schedule that could not be queued is listed in `rejected_schedules` with a `reason`, and, when the reason is `RUN_FAILED`, with its `schedule_id`; the other schedules are still queued.  To check the results, search the schedules with `include_history_runs` set to `true`, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  ``` {   \"schedule_identifiers\": [     \"0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\",     \"Weekly sales report\"   ] } ```      
+     * @param runSchedulesRequest
+     */
+    public runSchedules(runSchedulesRequest: RunSchedulesRequest, _options?: ConfigurationOptions): Observable<ResponseRunSchedules> {
+        return this.runSchedulesWithHttpInfo(runSchedulesRequest, _options).pipe(map((apiResponse: HttpInfo<ResponseRunSchedules>) => apiResponse.data));
+    }
+
+    /**
      *  Search Schedules    Version: 9.4.0.cl or later   Gets a list of scheduled jobs configured for a Liveboard.  Use this to list the recurring emails set up for a Liveboard (dashboard).  To get details of a specific scheduled job, specify the name or GUID of the scheduled job.  Requires at least view access to Liveboards.  **NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.  #### Filtering schedules by their runs  Available from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:  - `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded). - `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.  The history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.  Run history is kept for a limited time (two days by default), so older runs cannot be found.       
      * @param searchSchedulesRequest
      */
@@ -12946,6 +12983,38 @@ export class ObservableThoughtSpotRestApi {
      */
     public revokeToken(revokeTokenRequest: RevokeTokenRequest, _options?: ConfigurationOptions): Observable<void> {
         return this.revokeTokenWithHttpInfo(revokeTokenRequest, _options).pipe(map((apiResponse: HttpInfo<void>) => apiResponse.data));
+    }
+
+    /**
+     *  Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. The runs start 20 seconds apart, in request order. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule\'s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_ADMINISTER_SCHEDULES` (**Can administer schedules**) privilege is required.  #### Usage guidelines  - `schedule_identifiers` — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason `AMBIGUOUS_NAME`; use the schedule\'s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in `rejected_schedules` with the reason `LIMIT_EXCEEDED`, and can be sent in another request. If queueing takes longer than 30 seconds, the schedules not yet queued are also rejected with `LIMIT_EXCEEDED`; the runs already queued still run.  The response lists the schedules whose run was queued in `accepted_schedules`, each with its `schedule_id`. A schedule that could not be queued is listed in `rejected_schedules` with a `reason`, and, when the reason is `RUN_FAILED`, with its `schedule_id`; the other schedules are still queued.  To check the results, search the schedules with `include_history_runs` set to `true`, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  ``` {   \"schedule_identifiers\": [     \"0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\",     \"Weekly sales report\"   ] } ```      
+     * @param runSchedulesRequest
+     */
+    public runSchedulesWithHttpInfo(runSchedulesRequest: RunSchedulesRequest, _options?: ConfigurationOptions): Observable<HttpInfo<ResponseRunSchedules>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.runSchedules(runSchedulesRequest, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.runSchedulesWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     *  Run schedules.    Version: 26.11.0.cl or later   Runs each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.  The API queues the runs and returns at once; it does not wait for the exports. The runs start 20 seconds apart, in request order. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule\'s run history. The schedule itself is not changed, and paused schedules are also run.  #### Pre-requisites  Requires no additional privileges to run schedules you created. To run schedules created by other users, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_ADMINISTER_SCHEDULES` (**Can administer schedules**) privilege is required.  #### Usage guidelines  - `schedule_identifiers` — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason `AMBIGUOUS_NAME`; use the schedule\'s GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in `rejected_schedules` with the reason `LIMIT_EXCEEDED`, and can be sent in another request. If queueing takes longer than 30 seconds, the schedules not yet queued are also rejected with `LIMIT_EXCEEDED`; the runs already queued still run.  The response lists the schedules whose run was queued in `accepted_schedules`, each with its `schedule_id`. A schedule that could not be queued is listed in `rejected_schedules` with a `reason`, and, when the reason is `RUN_FAILED`, with its `schedule_id`; the other schedules are still queued.  To check the results, search the schedules with `include_history_runs` set to `true`, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).  ``` {   \"schedule_identifiers\": [     \"0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\",     \"Weekly sales report\"   ] } ```      
+     * @param runSchedulesRequest
+     */
+    public runSchedules(runSchedulesRequest: RunSchedulesRequest, _options?: ConfigurationOptions): Observable<ResponseRunSchedules> {
+        return this.runSchedulesWithHttpInfo(runSchedulesRequest, _options).pipe(map((apiResponse: HttpInfo<ResponseRunSchedules>) => apiResponse.data));
     }
 
     /**

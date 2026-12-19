@@ -20297,6 +20297,84 @@ paths:
       - ThoughtSpotRest
       x-accepts:
       - application/json
+  /api/rest/2.0/schedules/run:
+    post:
+      description: "\nRun schedules. \n  Version: 26.11.0.cl or later\n\n\nRuns each\
+        \ given Liveboard schedule once, now, like **Send now** for many schedules\
+        \ at once. For example, to resend exports that failed during a maintenance\
+        \ window.\n\nThe API queues the runs and returns at once; it does not wait\
+        \ for the exports. The runs start 20 seconds apart, in request order. Each\
+        \ run uses the saved schedule as it is (Liveboard, recipients, format and\
+        \ filters) and appears in that schedule's run history. The schedule itself\
+        \ is not changed, and paused schedules are also run.\n\n#### Pre-requisites\n\
+        \nRequires no additional privileges to run schedules you created. To run schedules\
+        \ created by other users, the `ADMINISTRATION` (**Can administer ThoughtSpot**)\
+        \ privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
+        \ is enabled on your instance, the `CAN_ADMINISTER_SCHEDULES` (**Can administer\
+        \ schedules**) privilege is required.\n\n#### Usage guidelines\n\n- `schedule_identifiers`\
+        \ — GUIDs or names of the schedules. A name shared by more than one schedule\
+        \ is rejected with the reason `AMBIGUOUS_NAME`; use the schedule's GUID instead.\
+        \ Up to 200 schedules are run per request by default; any further schedules\
+        \ are listed in `rejected_schedules` with the reason `LIMIT_EXCEEDED`, and\
+        \ can be sent in another request. If queueing takes longer than 30 seconds,\
+        \ the schedules not yet queued are also rejected with `LIMIT_EXCEEDED`; the\
+        \ runs already queued still run.\n\nThe response lists the schedules whose\
+        \ run was queued in `accepted_schedules`, each with its `schedule_id`. A schedule\
+        \ that could not be queued is listed in `rejected_schedules` with a `reason`,\
+        \ and, when the reason is `RUN_FAILED`, with its `schedule_id`; the other\
+        \ schedules are still queued.\n\nTo check the results, search the schedules\
+        \ with `include_history_runs` set to `true`, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).\n\
+        \n```\n{\n  \"schedule_identifiers\": [\n    \"0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\"\
+        ,\n    \"Weekly sales report\"\n  ]\n}\n```\n\n\n\n\n\n"
+      operationId: runSchedules
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunSchedulesRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseRunSchedules'
+          description: Runs queued for the accepted schedules.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Invalid request.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized access.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Forbidden access.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unexpected error
+      security:
+      - bearerAuth: []
+      - bearerAuth: []
+        orgSelector: []
+      tags:
+      - Schedules
+      - ThoughtSpotRest
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /api/rest/2.0/schedules/search:
     post:
       description: "\nSearch Schedules \n  Version: 9.4.0.cl or later\n\n\nGets a\
@@ -41066,6 +41144,110 @@ components:
           nullable: true
           type: integer
       type: object
+    ScheduleRunFilterInput:
+      properties:
+        start_time_from:
+          description: "Only schedules with a run that started at or after this time,\
+            \ in milliseconds since epoch."
+          nullable: true
+        start_time_to:
+          description: "Only schedules with a run that started before this time, in\
+            \ milliseconds since epoch. Must be later than start_time_from; otherwise\
+            \ the request fails with a 400 error."
+          nullable: true
+        condition:
+          description: "HAS_FAILED_RUNS: only schedules with at least one failed run,\
+            \ including runs that hit their deadline."
+          items:
+            enum:
+            - HAS_FAILED_RUNS
+            type: string
+          nullable: true
+          type: array
+      type: object
+    ResponseRunSchedules:
+      description: Result of a run schedules request.
+      example:
+        accepted_schedules:
+        - schedule_identifier: schedule_identifier
+          schedule_id: schedule_id
+        - schedule_identifier: schedule_identifier
+          schedule_id: schedule_id
+        rejected_schedules:
+        - reason: SCHEDULE_NOT_FOUND
+          schedule_identifier: schedule_identifier
+          message: message
+          schedule_id: schedule_id
+        - reason: SCHEDULE_NOT_FOUND
+          schedule_identifier: schedule_identifier
+          message: message
+          schedule_id: schedule_id
+      properties:
+        accepted_schedules:
+          description: Schedules for which a run was queued. Each run appears in its
+            schedule's run history.
+          items:
+            $ref: '#/components/schemas/ResponseRunSchedulesAccepted'
+          type: array
+        rejected_schedules:
+          description: "Schedules for which no run was queued, with the reason."
+          items:
+            $ref: '#/components/schemas/ResponseRunSchedulesRejected'
+          type: array
+      required:
+      - accepted_schedules
+      - rejected_schedules
+      type: object
+    ResponseRunSchedulesAccepted:
+      description: Schedule for which a run was queued.
+      example:
+        schedule_identifier: schedule_identifier
+        schedule_id: schedule_id
+      properties:
+        schedule_identifier:
+          description: Schedule identifier as given in the request.
+          type: string
+        schedule_id:
+          description: GUID of the schedule that was run.
+          type: string
+      required:
+      - schedule_id
+      - schedule_identifier
+      type: object
+    ResponseRunSchedulesRejected:
+      description: Schedule for which no run was queued.
+      example:
+        reason: SCHEDULE_NOT_FOUND
+        schedule_identifier: schedule_identifier
+        message: message
+        schedule_id: schedule_id
+      properties:
+        schedule_identifier:
+          description: Schedule identifier as given in the request.
+          type: string
+        schedule_id:
+          description: |-
+            GUID of the schedule. Returned only with reason RUN_FAILED, for a schedule you can run
+            whose run could not be queued.
+          nullable: true
+          type: string
+        reason:
+          description: Reason the run was not queued.
+          enum:
+          - SCHEDULE_NOT_FOUND
+          - AMBIGUOUS_NAME
+          - ACCESS_DENIED
+          - RUN_FAILED
+          - LIMIT_EXCEEDED
+          type: string
+        message:
+          description: Details of the reason.
+          nullable: true
+          type: string
+      required:
+      - reason
+      - schedule_identifier
+      type: object
     Action_Details_Input_Create:
       description: |-
         Action details includes Type and Configuration for Custom Actions, either Callback or URL is required.
@@ -50326,6 +50508,21 @@ components:
       - recipient_details
       - time_zone
       type: object
+    RunSchedulesRequest:
+      example:
+        schedule_identifiers:
+        - schedule_identifiers
+        - schedule_identifiers
+      properties:
+        schedule_identifiers:
+          description: Unique IDs or names of the Liveboard schedules to run once
+            now.
+          items:
+            type: string
+          type: array
+      required:
+      - schedule_identifiers
+      type: object
     SearchSchedulesRequest:
       example:
         metadata:
@@ -50334,6 +50531,7 @@ components:
         - identifier: identifier
           type: LIVEBOARD
         record_size: 6
+        run_filter: ""
         history_runs_options: ""
         sort_options: ""
         record_offset: 0
@@ -50368,6 +50566,11 @@ components:
           items:
             type: string
           type: array
+        run_filter:
+          allOf:
+          - $ref: '#/components/schemas/ScheduleRunFilterInput'
+          description: "Only schedules that have a run matching this filter. History\
+            \ runs are not filtered. \n  Version: 26.11.0.cl or later\n"
       type: object
     UpdateScheduleRequest:
       example:

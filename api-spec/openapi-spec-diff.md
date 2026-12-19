@@ -634,9 +634,14 @@
 -  the endpoint scheme security `bearerAuth AND orgSelector` was added to the API
 
 
+### POST /api/rest/2.0/schedules/run
+-  endpoint added
+
+
 ### POST /api/rest/2.0/schedules/search
 -  the endpoint scheme security `bearerAuth` was added to the API
 -  the endpoint scheme security `bearerAuth AND orgSelector` was added to the API
+-  added the new optional request property `run_filter`
 
 
 ### POST /api/rest/2.0/schedules/{schedule_identifier}/delete

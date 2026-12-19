@@ -441,6 +441,9 @@ __all__ = [
     "ResponseMessage",
     "ResponsePostUpgradeFailedEntities",
     "ResponsePostUpgradeFailedEntity",
+    "ResponseRunSchedules",
+    "ResponseRunSchedulesAccepted",
+    "ResponseRunSchedulesRejected",
     "ResponseSchedule",
     "ResponseScheduleRun",
     "ResponseSuccessfulEntities",
@@ -457,6 +460,7 @@ __all__ = [
     "RiseSetter",
     "Role",
     "RoleResponse",
+    "RunSchedulesRequest",
     "RuntimeFilter",
     "RuntimeFilters",
     "RuntimeParamOverride",
@@ -464,6 +468,7 @@ __all__ = [
     "RuntimeSort",
     "RuntimeSorts",
     "ScheduleHistoryRunsOptionsInput",
+    "ScheduleRunFilterInput",
     "SchedulesPdfOptionsInput",
     "SchemaObject",
     "Scope",
@@ -1126,6 +1131,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.response_message import ResponseMessage as ResponseMessage
     from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entities import ResponsePostUpgradeFailedEntities as ResponsePostUpgradeFailedEntities
     from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entity import ResponsePostUpgradeFailedEntity as ResponsePostUpgradeFailedEntity
+    from thoughtspot_rest_api_sdk.models.response_run_schedules import ResponseRunSchedules as ResponseRunSchedules
+    from thoughtspot_rest_api_sdk.models.response_run_schedules_accepted import ResponseRunSchedulesAccepted as ResponseRunSchedulesAccepted
+    from thoughtspot_rest_api_sdk.models.response_run_schedules_rejected import ResponseRunSchedulesRejected as ResponseRunSchedulesRejected
     from thoughtspot_rest_api_sdk.models.response_schedule import ResponseSchedule as ResponseSchedule
     from thoughtspot_rest_api_sdk.models.response_schedule_run import ResponseScheduleRun as ResponseScheduleRun
     from thoughtspot_rest_api_sdk.models.response_successful_entities import ResponseSuccessfulEntities as ResponseSuccessfulEntities
@@ -1142,6 +1150,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.rise_setter import RiseSetter as RiseSetter
     from thoughtspot_rest_api_sdk.models.role import Role as Role
     from thoughtspot_rest_api_sdk.models.role_response import RoleResponse as RoleResponse
+    from thoughtspot_rest_api_sdk.models.run_schedules_request import RunSchedulesRequest as RunSchedulesRequest
     from thoughtspot_rest_api_sdk.models.runtime_filter import RuntimeFilter as RuntimeFilter
     from thoughtspot_rest_api_sdk.models.runtime_filters import RuntimeFilters as RuntimeFilters
     from thoughtspot_rest_api_sdk.models.runtime_param_override import RuntimeParamOverride as RuntimeParamOverride
@@ -1149,6 +1158,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort as RuntimeSort
     from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts as RuntimeSorts
     from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput as ScheduleHistoryRunsOptionsInput
+    from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput as ScheduleRunFilterInput
     from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput as SchedulesPdfOptionsInput
     from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject as SchemaObject
     from thoughtspot_rest_api_sdk.models.scope import Scope as Scope
@@ -1817,6 +1827,9 @@ from thoughtspot_rest_api_sdk.models.response_incomplete_entity import ResponseI
 from thoughtspot_rest_api_sdk.models.response_message import ResponseMessage as ResponseMessage
 from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entities import ResponsePostUpgradeFailedEntities as ResponsePostUpgradeFailedEntities
 from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entity import ResponsePostUpgradeFailedEntity as ResponsePostUpgradeFailedEntity
+from thoughtspot_rest_api_sdk.models.response_run_schedules import ResponseRunSchedules as ResponseRunSchedules
+from thoughtspot_rest_api_sdk.models.response_run_schedules_accepted import ResponseRunSchedulesAccepted as ResponseRunSchedulesAccepted
+from thoughtspot_rest_api_sdk.models.response_run_schedules_rejected import ResponseRunSchedulesRejected as ResponseRunSchedulesRejected
 from thoughtspot_rest_api_sdk.models.response_schedule import ResponseSchedule as ResponseSchedule
 from thoughtspot_rest_api_sdk.models.response_schedule_run import ResponseScheduleRun as ResponseScheduleRun
 from thoughtspot_rest_api_sdk.models.response_successful_entities import ResponseSuccessfulEntities as ResponseSuccessfulEntities
@@ -1833,6 +1846,7 @@ from thoughtspot_rest_api_sdk.models.rise_gql_arg_wrapper import RiseGQLArgWrapp
 from thoughtspot_rest_api_sdk.models.rise_setter import RiseSetter as RiseSetter
 from thoughtspot_rest_api_sdk.models.role import Role as Role
 from thoughtspot_rest_api_sdk.models.role_response import RoleResponse as RoleResponse
+from thoughtspot_rest_api_sdk.models.run_schedules_request import RunSchedulesRequest as RunSchedulesRequest
 from thoughtspot_rest_api_sdk.models.runtime_filter import RuntimeFilter as RuntimeFilter
 from thoughtspot_rest_api_sdk.models.runtime_filters import RuntimeFilters as RuntimeFilters
 from thoughtspot_rest_api_sdk.models.runtime_param_override import RuntimeParamOverride as RuntimeParamOverride
@@ -1840,6 +1854,7 @@ from thoughtspot_rest_api_sdk.models.runtime_parameters import RuntimeParameters
 from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort as RuntimeSort
 from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts as RuntimeSorts
 from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput as ScheduleHistoryRunsOptionsInput
+from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput as ScheduleRunFilterInput
 from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput as SchedulesPdfOptionsInput
 from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject as SchemaObject
 from thoughtspot_rest_api_sdk.models.scope import Scope as Scope

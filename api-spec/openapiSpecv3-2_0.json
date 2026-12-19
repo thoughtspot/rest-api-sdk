@@ -21851,6 +21851,88 @@
         ]
       }
     },
+    "/api/rest/2.0/schedules/run": {
+      "post": {
+        "operationId": "runSchedules",
+        "description": "\nRun schedules. <br/>  <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nRuns each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.\n\nThe API queues the runs and returns at once; it does not wait for the exports. The runs start 20 seconds apart, in request order. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule's run history. The schedule itself is not changed, and paused schedules are also run.\n\n#### Pre-requisites\n\nRequires no additional privileges to run schedules you created. To run schedules created by other users, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_ADMINISTER_SCHEDULES` (**Can administer schedules**) privilege is required.\n\n#### Usage guidelines\n\n- `schedule_identifiers` — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason `AMBIGUOUS_NAME`; use the schedule's GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in `rejected_schedules` with the reason `LIMIT_EXCEEDED`, and can be sent in another request. If queueing takes longer than 30 seconds, the schedules not yet queued are also rejected with `LIMIT_EXCEEDED`; the runs already queued still run.\n\nThe response lists the schedules whose run was queued in `accepted_schedules`, each with its `schedule_id`. A schedule that could not be queued is listed in `rejected_schedules` with a `reason`, and, when the reason is `RUN_FAILED`, with its `schedule_id`; the other schedules are still queued.\n\nTo check the results, search the schedules with `include_history_runs` set to `true`, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).\n\n```\n{\n  \"schedule_identifiers\": [\n    \"0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\",\n    \"Weekly sales report\"\n  ]\n}\n```\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "Schedules",
+          "26.11.0.cl"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunSchedulesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Runs queued for the accepted schedules.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRunSchedules"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
+      }
+    },
     "/api/rest/2.0/schedules/search": {
       "post": {
         "operationId": "searchSchedules",
@@ -56435,6 +56517,111 @@
           }
         }
       },
+      "ScheduleRunFilterInput": {
+        "type": "object",
+        "properties": {
+          "start_time_from": {
+            "type": "integer",
+            "description": "Only schedules with a run that started at or after this time, in milliseconds since epoch.",
+            "nullable": true,
+            "format": "int64"
+          },
+          "start_time_to": {
+            "type": "integer",
+            "description": "Only schedules with a run that started before this time, in milliseconds since epoch. Must be later than start_time_from; otherwise the request fails with a 400 error.",
+            "nullable": true,
+            "format": "int64"
+          },
+          "condition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "HAS_FAILED_RUNS"
+              ]
+            },
+            "description": "HAS_FAILED_RUNS: only schedules with at least one failed run, including runs that hit their deadline.",
+            "nullable": true
+          }
+        }
+      },
+      "ResponseRunSchedules": {
+        "type": "object",
+        "required": [
+          "accepted_schedules",
+          "rejected_schedules"
+        ],
+        "properties": {
+          "accepted_schedules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResponseRunSchedulesAccepted"
+            },
+            "description": "Schedules for which a run was queued. Each run appears in its schedule's run history."
+          },
+          "rejected_schedules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResponseRunSchedulesRejected"
+            },
+            "description": "Schedules for which no run was queued, with the reason."
+          }
+        },
+        "description": "Result of a run schedules request."
+      },
+      "ResponseRunSchedulesAccepted": {
+        "type": "object",
+        "required": [
+          "schedule_identifier",
+          "schedule_id"
+        ],
+        "properties": {
+          "schedule_identifier": {
+            "type": "string",
+            "description": "Schedule identifier as given in the request."
+          },
+          "schedule_id": {
+            "type": "string",
+            "description": "GUID of the schedule that was run."
+          }
+        },
+        "description": "Schedule for which a run was queued."
+      },
+      "ResponseRunSchedulesRejected": {
+        "type": "object",
+        "required": [
+          "schedule_identifier",
+          "reason"
+        ],
+        "properties": {
+          "schedule_identifier": {
+            "type": "string",
+            "description": "Schedule identifier as given in the request."
+          },
+          "schedule_id": {
+            "type": "string",
+            "description": "GUID of the schedule. Returned only with reason RUN_FAILED, for a schedule you can run\nwhose run could not be queued.",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "SCHEDULE_NOT_FOUND",
+              "AMBIGUOUS_NAME",
+              "ACCESS_DENIED",
+              "RUN_FAILED",
+              "LIMIT_EXCEEDED"
+            ],
+            "description": "Reason the run was not queued."
+          },
+          "message": {
+            "type": "string",
+            "description": "Details of the reason.",
+            "nullable": true
+          }
+        },
+        "description": "Schedule for which no run was queued."
+      },
       "Action_Details_Input_Create": {
         "type": "object",
         "properties": {
@@ -65612,6 +65799,21 @@
           "recipient_details"
         ]
       },
+      "RunSchedulesRequest": {
+        "type": "object",
+        "properties": {
+          "schedule_identifiers": {
+            "description": "Unique IDs or names of the Liveboard schedules to run once now.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schedule_identifiers"
+        ]
+      },
       "SearchSchedulesRequest": {
         "type": "object",
         "properties": {
@@ -65654,6 +65856,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "run_filter": {
+            "description": "Only schedules that have a run matching this filter. History runs are not filtered. <br/>  <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleRunFilterInput"
+              }
+            ]
           }
         }
       },
