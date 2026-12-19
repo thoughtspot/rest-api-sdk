@@ -12,7 +12,7 @@ One per-item import failure surfaced by importMemory. `line_number` is the best-
 |**reason** | [**ReasonEnum**](#ReasonEnum) | Machine-readable category for the failure (e.g. &#x60;VALIDATION&#x60;, &#x60;ACCESS_DENIED&#x60;, &#x60;CHAR_LIMIT&#x60;). |  [optional] |
 |**fieldName** | **String** | Dotted path to the offending field within the item (e.g. &#x60;content.rule_definition&#x60;) for inline highlighting. Absent when the failure is item-level rather than field-level. |  [optional] |
 |**message** | **String** | Human-readable description of the failure. |  [optional] |
-|**entityKey** | **String** | Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importContext only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later  |  [optional] |
+|**entityKey** | **String** | Key of the entity in the imported file that failed, as written in its &#x60;id&#x60; field. Set by importOntology only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later  |  [optional] |
 
 
 

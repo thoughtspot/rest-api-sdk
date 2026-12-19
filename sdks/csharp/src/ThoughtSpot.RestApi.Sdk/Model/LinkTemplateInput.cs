@@ -79,7 +79,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum CONVERSATIONSHAREURL for value: CONVERSATION_SHARE_URL
             /// </summary>
             [EnumMember(Value = "CONVERSATION_SHARE_URL")]
-            CONVERSATIONSHAREURL = 7
+            CONVERSATIONSHAREURL = 7,
+
+            /// <summary>
+            /// Enum DATAAPPSHAREURL for value: DATA_APP_SHARE_URL
+            /// </summary>
+            [EnumMember(Value = "DATA_APP_SHARE_URL")]
+            DATAAPPSHAREURL = 8
         }
 
 

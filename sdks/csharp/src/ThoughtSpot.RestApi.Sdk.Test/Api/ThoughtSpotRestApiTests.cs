@@ -939,18 +939,6 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
-        /// Test ExportContext
-        /// </summary>
-        [Fact]
-        public void ExportContextTest()
-        {
-            // TODO uncomment below to test the method and replace null with proper value
-            //ExportContextRequest exportContextRequest = null;
-            //var response = instance.ExportContext(exportContextRequest);
-            //Assert.IsType<ExportContextResponse>(response);
-        }
-
-        /// <summary>
         /// Test ExportLiveboardReport
         /// </summary>
         [Fact]
@@ -1019,6 +1007,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
             //ExportMetadataTMLBatchedRequest exportMetadataTMLBatchedRequest = null;
             //var response = instance.ExportMetadataTMLBatched(exportMetadataTMLBatchedRequest);
             //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test ExportOntology
+        /// </summary>
+        [Fact]
+        public void ExportOntologyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ExportOntologyRequest exportOntologyRequest = null;
+            //var response = instance.ExportOntology(exportOntologyRequest);
+            //Assert.IsType<ExportOntologyResponse>(response);
         }
 
         /// <summary>
@@ -1452,18 +1452,6 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
-        /// Test ImportContext
-        /// </summary>
-        [Fact]
-        public void ImportContextTest()
-        {
-            // TODO uncomment below to test the method and replace null with proper value
-            //ImportContextRequest importContextRequest = null;
-            //var response = instance.ImportContext(importContextRequest);
-            //Assert.IsType<ImportContextResponse>(response);
-        }
-
-        /// <summary>
         /// Test ImportManualTranslations
         /// </summary>
         [Fact]
@@ -1509,6 +1497,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
             //ImportMetadataTMLAsyncRequest importMetadataTMLAsyncRequest = null;
             //var response = instance.ImportMetadataTMLAsync(importMetadataTMLAsyncRequest);
             //Assert.IsType<ImportEPackAsyncTaskStatus>(response);
+        }
+
+        /// <summary>
+        /// Test ImportOntology
+        /// </summary>
+        [Fact]
+        public void ImportOntologyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ImportOntologyRequest importOntologyRequest = null;
+            //var response = instance.ImportOntology(importOntologyRequest);
+            //Assert.IsType<ImportOntologyResponse>(response);
         }
 
         /// <summary>

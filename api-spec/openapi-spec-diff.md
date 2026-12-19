@@ -27,14 +27,6 @@
 -  endpoint deprecated
 
 
-### POST /api/rest/2.0/ai/context/export
--  endpoint added
-
-
-### POST /api/rest/2.0/ai/context/import
--  endpoint added
-
-
 ### POST /api/rest/2.0/ai/conversation/create
 -  endpoint deprecated
 
@@ -60,6 +52,14 @@
 - :warning: added the new `UNRESOLVED_REFERENCE` enum value to the `validation_failures/items/reason` response property for the response status `201`
 -  added the optional property `validation_failures/items/entity_key` to the response with the `200` status
 -  added the optional property `validation_failures/items/entity_key` to the response with the `201` status
+
+
+### POST /api/rest/2.0/ai/ontology/export
+-  endpoint added
+
+
+### POST /api/rest/2.0/ai/ontology/import
+-  endpoint added
 
 
 ### POST /api/rest/2.0/ai/relevant-questions/
@@ -256,6 +256,8 @@
 ### POST /api/rest/2.0/customization/email
 -  the endpoint scheme security `bearerAuth` was added to the API
 -  the endpoint scheme security `bearerAuth AND orgSelector` was added to the API
+-  added the optional property `template_properties/replacement_value_for_analyst` to the response with the `200` status
+-  added the optional property `template_properties/replacement_value_for_spotter` to the response with the `200` status
 
 
 ### POST /api/rest/2.0/customization/email/delete
@@ -266,6 +268,8 @@
 ### POST /api/rest/2.0/customization/email/search
 -  the endpoint scheme security `bearerAuth` was added to the API
 -  the endpoint scheme security `bearerAuth AND orgSelector` was added to the API
+-  added the optional property `items/template_properties/replacement_value_for_analyst` to the response with the `200` status
+-  added the optional property `items/template_properties/replacement_value_for_spotter` to the response with the `200` status
 
 
 ### POST /api/rest/2.0/customization/email/update
@@ -284,6 +288,7 @@
 
 
 ### POST /api/rest/2.0/customization/links/search
+- :warning: added the new `DATA_APP_SHARE_URL` enum value to the `items/templates/items/type` response property for the response status `200`
 -  the endpoint scheme security `bearerAuth` was added to the API
 -  the endpoint scheme security `bearerAuth AND orgSelector` was added to the API
 
@@ -291,6 +296,7 @@
 ### POST /api/rest/2.0/customization/links/update
 -  the endpoint scheme security `bearerAuth` was added to the API
 -  the endpoint scheme security `bearerAuth AND orgSelector` was added to the API
+-  added the new `DATA_APP_SHARE_URL` enum value to the request property `templates/items/type`
 
 
 ### POST /api/rest/2.0/customization/styles/fonts/delete

@@ -29,7 +29,7 @@ class ImportFailure(BaseModel):
     reason: Optional[StrictStr] = Field(default=None, description="Machine-readable category for the failure (e.g. `VALIDATION`, `ACCESS_DENIED`, `CHAR_LIMIT`).")
     field_name: Optional[StrictStr] = Field(default=None, description="Dotted path to the offending field within the item (e.g. `content.rule_definition`) for inline highlighting. Absent when the failure is item-level rather than field-level.")
     message: Optional[StrictStr] = Field(default=None, description="Human-readable description of the failure.")
-    entity_key: Optional[StrictStr] = Field(default=None, description="Key of the entity in the imported file that failed, as written in its `id` field. Set by importContext only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later ")
+    entity_key: Optional[StrictStr] = Field(default=None, description="Key of the entity in the imported file that failed, as written in its `id` field. Set by importOntology only; empty when the failure concerns the file as a whole.    Version: 27.1.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["line_number", "reason", "field_name", "message", "entity_key"]
 

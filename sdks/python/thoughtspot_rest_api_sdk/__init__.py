@@ -184,10 +184,7 @@ __all__ = [
     "ConnectionConfigurationResponse",
     "ConnectionConfigurationSearchRequest",
     "ConnectionInput",
-    "ContextExportSummary",
-    "ContextImportSummary",
     "ContextPayloadV2Input",
-    "ContextScope",
     "Conversation",
     "ConversationMessage",
     "ConversationMessageResponse",
@@ -274,8 +271,6 @@ __all__ = [
     "ExcludeMetadataListItemInput",
     "ExportAnswerReportRequest",
     "ExportColumnAliasesRequest",
-    "ExportContextRequest",
-    "ExportContextResponse",
     "ExportLiveboardReportRequest",
     "ExportManualTranslationTemplateRequest",
     "ExportManualTranslationsRequest",
@@ -284,6 +279,8 @@ __all__ = [
     "ExportMetadataTMLBatchedRequest",
     "ExportMetadataTMLRequest",
     "ExportMetadataTypeInput",
+    "ExportOntologyRequest",
+    "ExportOntologyResponse",
     "ExportOptions",
     "ExportStyleLogosRequest",
     "ExternalTableInput",
@@ -330,8 +327,6 @@ __all__ = [
     "GroupsImportListInput",
     "HeaderAttributeInput",
     "HeaderUpdateInput",
-    "ImportContextRequest",
-    "ImportContextResponse",
     "ImportDiagnostic",
     "ImportEPackAsyncTaskStatus",
     "ImportFailure",
@@ -339,6 +334,8 @@ __all__ = [
     "ImportMemoryResponse",
     "ImportMetadataTMLAsyncRequest",
     "ImportMetadataTMLRequest",
+    "ImportOntologyRequest",
+    "ImportOntologyResponse",
     "ImportSummary",
     "ImportTargetSource",
     "ImportUser",
@@ -390,6 +387,9 @@ __all__ = [
     "ObjectIDAndName",
     "ObjectPrivilegesMetadataInput",
     "ObjectPrivilegesOfMetadataResponse",
+    "OntologyExportSummary",
+    "OntologyImportSummary",
+    "OntologyScope",
     "Org",
     "OrgChannelConfigInput",
     "OrgChannelConfigResponse",
@@ -869,10 +869,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.connection_configuration_response import ConnectionConfigurationResponse as ConnectionConfigurationResponse
     from thoughtspot_rest_api_sdk.models.connection_configuration_search_request import ConnectionConfigurationSearchRequest as ConnectionConfigurationSearchRequest
     from thoughtspot_rest_api_sdk.models.connection_input import ConnectionInput as ConnectionInput
-    from thoughtspot_rest_api_sdk.models.context_export_summary import ContextExportSummary as ContextExportSummary
-    from thoughtspot_rest_api_sdk.models.context_import_summary import ContextImportSummary as ContextImportSummary
     from thoughtspot_rest_api_sdk.models.context_payload_v2_input import ContextPayloadV2Input as ContextPayloadV2Input
-    from thoughtspot_rest_api_sdk.models.context_scope import ContextScope as ContextScope
     from thoughtspot_rest_api_sdk.models.conversation import Conversation as Conversation
     from thoughtspot_rest_api_sdk.models.conversation_message import ConversationMessage as ConversationMessage
     from thoughtspot_rest_api_sdk.models.conversation_message_response import ConversationMessageResponse as ConversationMessageResponse
@@ -959,8 +956,6 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.exclude_metadata_list_item_input import ExcludeMetadataListItemInput as ExcludeMetadataListItemInput
     from thoughtspot_rest_api_sdk.models.export_answer_report_request import ExportAnswerReportRequest as ExportAnswerReportRequest
     from thoughtspot_rest_api_sdk.models.export_column_aliases_request import ExportColumnAliasesRequest as ExportColumnAliasesRequest
-    from thoughtspot_rest_api_sdk.models.export_context_request import ExportContextRequest as ExportContextRequest
-    from thoughtspot_rest_api_sdk.models.export_context_response import ExportContextResponse as ExportContextResponse
     from thoughtspot_rest_api_sdk.models.export_liveboard_report_request import ExportLiveboardReportRequest as ExportLiveboardReportRequest
     from thoughtspot_rest_api_sdk.models.export_manual_translation_template_request import ExportManualTranslationTemplateRequest as ExportManualTranslationTemplateRequest
     from thoughtspot_rest_api_sdk.models.export_manual_translations_request import ExportManualTranslationsRequest as ExportManualTranslationsRequest
@@ -969,6 +964,8 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.export_metadata_tml_batched_request import ExportMetadataTMLBatchedRequest as ExportMetadataTMLBatchedRequest
     from thoughtspot_rest_api_sdk.models.export_metadata_tml_request import ExportMetadataTMLRequest as ExportMetadataTMLRequest
     from thoughtspot_rest_api_sdk.models.export_metadata_type_input import ExportMetadataTypeInput as ExportMetadataTypeInput
+    from thoughtspot_rest_api_sdk.models.export_ontology_request import ExportOntologyRequest as ExportOntologyRequest
+    from thoughtspot_rest_api_sdk.models.export_ontology_response import ExportOntologyResponse as ExportOntologyResponse
     from thoughtspot_rest_api_sdk.models.export_options import ExportOptions as ExportOptions
     from thoughtspot_rest_api_sdk.models.export_style_logos_request import ExportStyleLogosRequest as ExportStyleLogosRequest
     from thoughtspot_rest_api_sdk.models.external_table_input import ExternalTableInput as ExternalTableInput
@@ -1015,8 +1012,6 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.groups_import_list_input import GroupsImportListInput as GroupsImportListInput
     from thoughtspot_rest_api_sdk.models.header_attribute_input import HeaderAttributeInput as HeaderAttributeInput
     from thoughtspot_rest_api_sdk.models.header_update_input import HeaderUpdateInput as HeaderUpdateInput
-    from thoughtspot_rest_api_sdk.models.import_context_request import ImportContextRequest as ImportContextRequest
-    from thoughtspot_rest_api_sdk.models.import_context_response import ImportContextResponse as ImportContextResponse
     from thoughtspot_rest_api_sdk.models.import_diagnostic import ImportDiagnostic as ImportDiagnostic
     from thoughtspot_rest_api_sdk.models.import_e_pack_async_task_status import ImportEPackAsyncTaskStatus as ImportEPackAsyncTaskStatus
     from thoughtspot_rest_api_sdk.models.import_failure import ImportFailure as ImportFailure
@@ -1024,6 +1019,8 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.import_memory_response import ImportMemoryResponse as ImportMemoryResponse
     from thoughtspot_rest_api_sdk.models.import_metadata_tml_async_request import ImportMetadataTMLAsyncRequest as ImportMetadataTMLAsyncRequest
     from thoughtspot_rest_api_sdk.models.import_metadata_tml_request import ImportMetadataTMLRequest as ImportMetadataTMLRequest
+    from thoughtspot_rest_api_sdk.models.import_ontology_request import ImportOntologyRequest as ImportOntologyRequest
+    from thoughtspot_rest_api_sdk.models.import_ontology_response import ImportOntologyResponse as ImportOntologyResponse
     from thoughtspot_rest_api_sdk.models.import_summary import ImportSummary as ImportSummary
     from thoughtspot_rest_api_sdk.models.import_target_source import ImportTargetSource as ImportTargetSource
     from thoughtspot_rest_api_sdk.models.import_user import ImportUser as ImportUser
@@ -1075,6 +1072,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.object_id_and_name import ObjectIDAndName as ObjectIDAndName
     from thoughtspot_rest_api_sdk.models.object_privileges_metadata_input import ObjectPrivilegesMetadataInput as ObjectPrivilegesMetadataInput
     from thoughtspot_rest_api_sdk.models.object_privileges_of_metadata_response import ObjectPrivilegesOfMetadataResponse as ObjectPrivilegesOfMetadataResponse
+    from thoughtspot_rest_api_sdk.models.ontology_export_summary import OntologyExportSummary as OntologyExportSummary
+    from thoughtspot_rest_api_sdk.models.ontology_import_summary import OntologyImportSummary as OntologyImportSummary
+    from thoughtspot_rest_api_sdk.models.ontology_scope import OntologyScope as OntologyScope
     from thoughtspot_rest_api_sdk.models.org import Org as Org
     from thoughtspot_rest_api_sdk.models.org_channel_config_input import OrgChannelConfigInput as OrgChannelConfigInput
     from thoughtspot_rest_api_sdk.models.org_channel_config_response import OrgChannelConfigResponse as OrgChannelConfigResponse
@@ -1560,10 +1560,7 @@ from thoughtspot_rest_api_sdk.models.configure_security_settings_request import 
 from thoughtspot_rest_api_sdk.models.connection_configuration_response import ConnectionConfigurationResponse as ConnectionConfigurationResponse
 from thoughtspot_rest_api_sdk.models.connection_configuration_search_request import ConnectionConfigurationSearchRequest as ConnectionConfigurationSearchRequest
 from thoughtspot_rest_api_sdk.models.connection_input import ConnectionInput as ConnectionInput
-from thoughtspot_rest_api_sdk.models.context_export_summary import ContextExportSummary as ContextExportSummary
-from thoughtspot_rest_api_sdk.models.context_import_summary import ContextImportSummary as ContextImportSummary
 from thoughtspot_rest_api_sdk.models.context_payload_v2_input import ContextPayloadV2Input as ContextPayloadV2Input
-from thoughtspot_rest_api_sdk.models.context_scope import ContextScope as ContextScope
 from thoughtspot_rest_api_sdk.models.conversation import Conversation as Conversation
 from thoughtspot_rest_api_sdk.models.conversation_message import ConversationMessage as ConversationMessage
 from thoughtspot_rest_api_sdk.models.conversation_message_response import ConversationMessageResponse as ConversationMessageResponse
@@ -1650,8 +1647,6 @@ from thoughtspot_rest_api_sdk.models.event_channel_config_input import EventChan
 from thoughtspot_rest_api_sdk.models.exclude_metadata_list_item_input import ExcludeMetadataListItemInput as ExcludeMetadataListItemInput
 from thoughtspot_rest_api_sdk.models.export_answer_report_request import ExportAnswerReportRequest as ExportAnswerReportRequest
 from thoughtspot_rest_api_sdk.models.export_column_aliases_request import ExportColumnAliasesRequest as ExportColumnAliasesRequest
-from thoughtspot_rest_api_sdk.models.export_context_request import ExportContextRequest as ExportContextRequest
-from thoughtspot_rest_api_sdk.models.export_context_response import ExportContextResponse as ExportContextResponse
 from thoughtspot_rest_api_sdk.models.export_liveboard_report_request import ExportLiveboardReportRequest as ExportLiveboardReportRequest
 from thoughtspot_rest_api_sdk.models.export_manual_translation_template_request import ExportManualTranslationTemplateRequest as ExportManualTranslationTemplateRequest
 from thoughtspot_rest_api_sdk.models.export_manual_translations_request import ExportManualTranslationsRequest as ExportManualTranslationsRequest
@@ -1660,6 +1655,8 @@ from thoughtspot_rest_api_sdk.models.export_memory_response import ExportMemoryR
 from thoughtspot_rest_api_sdk.models.export_metadata_tml_batched_request import ExportMetadataTMLBatchedRequest as ExportMetadataTMLBatchedRequest
 from thoughtspot_rest_api_sdk.models.export_metadata_tml_request import ExportMetadataTMLRequest as ExportMetadataTMLRequest
 from thoughtspot_rest_api_sdk.models.export_metadata_type_input import ExportMetadataTypeInput as ExportMetadataTypeInput
+from thoughtspot_rest_api_sdk.models.export_ontology_request import ExportOntologyRequest as ExportOntologyRequest
+from thoughtspot_rest_api_sdk.models.export_ontology_response import ExportOntologyResponse as ExportOntologyResponse
 from thoughtspot_rest_api_sdk.models.export_options import ExportOptions as ExportOptions
 from thoughtspot_rest_api_sdk.models.export_style_logos_request import ExportStyleLogosRequest as ExportStyleLogosRequest
 from thoughtspot_rest_api_sdk.models.external_table_input import ExternalTableInput as ExternalTableInput
@@ -1706,8 +1703,6 @@ from thoughtspot_rest_api_sdk.models.group_object import GroupObject as GroupObj
 from thoughtspot_rest_api_sdk.models.groups_import_list_input import GroupsImportListInput as GroupsImportListInput
 from thoughtspot_rest_api_sdk.models.header_attribute_input import HeaderAttributeInput as HeaderAttributeInput
 from thoughtspot_rest_api_sdk.models.header_update_input import HeaderUpdateInput as HeaderUpdateInput
-from thoughtspot_rest_api_sdk.models.import_context_request import ImportContextRequest as ImportContextRequest
-from thoughtspot_rest_api_sdk.models.import_context_response import ImportContextResponse as ImportContextResponse
 from thoughtspot_rest_api_sdk.models.import_diagnostic import ImportDiagnostic as ImportDiagnostic
 from thoughtspot_rest_api_sdk.models.import_e_pack_async_task_status import ImportEPackAsyncTaskStatus as ImportEPackAsyncTaskStatus
 from thoughtspot_rest_api_sdk.models.import_failure import ImportFailure as ImportFailure
@@ -1715,6 +1710,8 @@ from thoughtspot_rest_api_sdk.models.import_memory_request import ImportMemoryRe
 from thoughtspot_rest_api_sdk.models.import_memory_response import ImportMemoryResponse as ImportMemoryResponse
 from thoughtspot_rest_api_sdk.models.import_metadata_tml_async_request import ImportMetadataTMLAsyncRequest as ImportMetadataTMLAsyncRequest
 from thoughtspot_rest_api_sdk.models.import_metadata_tml_request import ImportMetadataTMLRequest as ImportMetadataTMLRequest
+from thoughtspot_rest_api_sdk.models.import_ontology_request import ImportOntologyRequest as ImportOntologyRequest
+from thoughtspot_rest_api_sdk.models.import_ontology_response import ImportOntologyResponse as ImportOntologyResponse
 from thoughtspot_rest_api_sdk.models.import_summary import ImportSummary as ImportSummary
 from thoughtspot_rest_api_sdk.models.import_target_source import ImportTargetSource as ImportTargetSource
 from thoughtspot_rest_api_sdk.models.import_user import ImportUser as ImportUser
@@ -1766,6 +1763,9 @@ from thoughtspot_rest_api_sdk.models.navigation_panel_input import NavigationPan
 from thoughtspot_rest_api_sdk.models.object_id_and_name import ObjectIDAndName as ObjectIDAndName
 from thoughtspot_rest_api_sdk.models.object_privileges_metadata_input import ObjectPrivilegesMetadataInput as ObjectPrivilegesMetadataInput
 from thoughtspot_rest_api_sdk.models.object_privileges_of_metadata_response import ObjectPrivilegesOfMetadataResponse as ObjectPrivilegesOfMetadataResponse
+from thoughtspot_rest_api_sdk.models.ontology_export_summary import OntologyExportSummary as OntologyExportSummary
+from thoughtspot_rest_api_sdk.models.ontology_import_summary import OntologyImportSummary as OntologyImportSummary
+from thoughtspot_rest_api_sdk.models.ontology_scope import OntologyScope as OntologyScope
 from thoughtspot_rest_api_sdk.models.org import Org as Org
 from thoughtspot_rest_api_sdk.models.org_channel_config_input import OrgChannelConfigInput as OrgChannelConfigInput
 from thoughtspot_rest_api_sdk.models.org_channel_config_response import OrgChannelConfigResponse as OrgChannelConfigResponse
