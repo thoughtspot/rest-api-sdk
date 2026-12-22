@@ -345,9 +345,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/analysts/{analyst_identifier}/delete": {
@@ -431,9 +437,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/analysts/search": {
@@ -517,9 +529,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/analysts/{analyst_identifier}/share": {
@@ -613,9 +631,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/analysts/{analyst_identifier}/update": {
@@ -709,9 +733,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversation/create": {
@@ -834,9 +864,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/conversation/create": {
@@ -921,9 +957,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/data-source-suggestions": {
@@ -1008,9 +1050,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/relevant-questions/": {
@@ -1095,9 +1143,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversations/{conversation_identifier}/answers/{answer_identifier}/details": {
@@ -1232,9 +1286,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/analytical-questions": {
@@ -1319,9 +1379,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversation/{conversation_identifier}/send": {
@@ -1581,9 +1647,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversation/{conversation_identifier}/send/stream": {
@@ -1854,9 +1926,15 @@
           }
         },
         "x-streaming": true,
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/{conversation_identifier}/converse": {
@@ -1951,9 +2029,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/converse/sse": {
@@ -2018,9 +2102,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/conversation/{conversation_identifier}/converse": {
@@ -2121,9 +2211,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/answer/create": {
@@ -2208,9 +2304,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversation/{conversation_identifier}/stop-response": {
@@ -2287,9 +2389,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversations/{conversation_identifier}/delete": {
@@ -2370,9 +2478,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/usage-data/delete": {
@@ -2456,9 +2570,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/memory/export": {
@@ -2557,9 +2677,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/ontology/export": {
@@ -2763,9 +2889,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/instructions/get": {
@@ -2839,9 +2971,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversations/{conversation_identifier}/messages": {
@@ -3096,9 +3234,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversations": {
@@ -3219,9 +3363,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/instructions/get": {
@@ -3305,9 +3455,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversations/{conversation_identifier}/get-shared-content": {
@@ -3523,9 +3679,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversations/{conversation_identifier}/get-share-info": {
@@ -3659,9 +3821,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/usage-data/user": {
@@ -3745,9 +3913,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/memory/import": {
@@ -3922,9 +4096,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/ontology/import": {
@@ -4119,9 +4299,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/usage-data/search": {
@@ -4205,9 +4391,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/instructions/set": {
@@ -4291,9 +4483,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/instructions/set": {
@@ -4377,9 +4575,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversations/{conversation_identifier}/share": {
@@ -4456,9 +4660,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/agent/conversations/{conversation_identifier}/update": {
@@ -4536,9 +4746,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/ai/usage-data/update": {
@@ -4622,9 +4838,15 @@
             }
           }
         },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/configure": {
@@ -4750,7 +4972,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/session/user": {
@@ -5099,7 +5330,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/session/token": {
@@ -5230,9 +5470,6 @@
               }
             }
           }
-        },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
         }
       }
     },
@@ -5443,10 +5680,7 @@
             }
           }
         },
-        "security": [],
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": []
       }
     },
     "/api/rest/2.0/auth/token/full": {
@@ -5650,10 +5884,7 @@
             }
           }
         },
-        "security": [],
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": []
       }
     },
     "/api/rest/2.0/auth/token/object": {
@@ -5846,10 +6077,7 @@
             }
           }
         },
-        "security": [],
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
-        }
+        "security": []
       }
     },
     "/api/rest/2.0/auth/session/login": {
@@ -5994,7 +6222,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/session/logout": {
@@ -6080,7 +6317,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/token/revoke": {
@@ -6206,9 +6452,6 @@
               }
             }
           }
-        },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
         }
       }
     },
@@ -6371,7 +6614,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/auth/token/validate": {
@@ -6570,9 +6822,6 @@
               }
             }
           }
-        },
-        "x-operation-settings": {
-          "skipAdditionalHeaders": true
         }
       }
     },
@@ -6646,7 +6895,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/collections/delete": {
@@ -6729,7 +6987,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/collections/search": {
@@ -6802,7 +7069,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/collections/{collection_identifier}/update": {
@@ -6888,7 +7164,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection-configurations/search": {
@@ -6990,7 +7275,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection-configurations/create": {
@@ -7087,7 +7381,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection-configurations/delete": {
@@ -7153,7 +7456,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection-configurations/{configuration_identifier}/update": {
@@ -7229,7 +7541,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection/create": {
@@ -7372,7 +7693,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection/delete": {
@@ -7439,7 +7769,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/delete": {
@@ -7505,7 +7844,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/download-connection-metadata-changes/{connection_identifier}": {
@@ -7574,7 +7922,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/fetch-connection-diff-status/{connection_identifier}": {
@@ -7647,7 +8004,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/revoke-refresh-tokens": {
@@ -7750,7 +8116,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection/search": {
@@ -7957,7 +8332,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/resync-metadata": {
@@ -8050,7 +8434,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connection/update": {
@@ -8117,7 +8510,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/status": {
@@ -8203,7 +8605,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/connections/{connection_identifier}/update": {
@@ -8279,7 +8690,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/custom-actions": {
@@ -8431,7 +8851,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/custom-actions/{custom_action_identifier}/delete": {
@@ -8558,7 +8987,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/custom-actions/search": {
@@ -8698,7 +9136,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/custom-actions/{custom_action_identifier}/update": {
@@ -8835,7 +9282,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/create": {
@@ -8908,7 +9364,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/{calendar_identifier}/delete": {
@@ -8974,7 +9439,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/generate-csv": {
@@ -9056,7 +9530,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/search": {
@@ -9132,7 +9615,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/calendars/{calendar_identifier}/update": {
@@ -9208,7 +9700,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/answer/data": {
@@ -9343,7 +9844,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/liveboard/data": {
@@ -9482,7 +9992,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/searchdata": {
@@ -9613,7 +10132,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/dbt-connection": {
@@ -9749,7 +10277,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/generate-sync-tml": {
@@ -9891,7 +10428,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/generate-tml": {
@@ -10049,7 +10595,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/search": {
@@ -10115,7 +10670,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/{dbt_connection_identifier}/delete": {
@@ -10181,7 +10745,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/dbt/update-dbt-connection": {
@@ -10309,13 +10882,22 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email": {
       "post": {
         "operationId": "createEmailCustomization",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 10.10.0.cl or later</span>\n\nCreates a customization configuration for the notification email.\n\n#### Pre-requisites\n\nRequires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.\n\n**NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.\n\n#### Usage guidelines\n\nTo create a custom configuration pass these parameters in your API request:\n\n- A JSON map of configuration attributes `template_properties`. The following example shows a sample set of customization configuration:\n\n```\n{\n  {\n      \"cta_button_bg_color\": \"#444DEA\",\n      \"cta_text_font_color\": \"#FFFFFF\",\n      \"primary_bg_color\": \"#D3DEF0\",\n      \"logo_url\": \"https://storage.pardot.com/710713/1642089901EbkRibJq/TS_fullworkmark_darkmode.png\",\n  \t  \"font_family\": \"\",\n      \"product_name\": \"ThoughtSpot\",\n      \"footer_address\": \"444 Castro St, Suite 1000 Mountain View, CA 94041\",\n\t  \"footer_phone\": \"(800) 508-7008\",\n      \"replacement_value_for_liveboard\": \"Dashboard\",\n      \"replacement_value_for_answer\": \"Chart\",\n      \"replacement_value_for_spot_iq\": \"AI Insights\",\n   \t  \"hide_footer_phone\": false,\n      \"hide_footer_address\": false,\n      \"hide_product_name\": false,\n      \"hide_manage_notification\": false,\n      \"hide_mobile_app_nudge\": false,\n      \"hide_privacy_policy\": false,\n      \"hide_ts_vocabulary_definitions\": false,\n      \"hide_error_message\": false,\n      \"hide_unsubscribe_link\": false,\n      \"hide_notification_status\": false,\n      \"hide_modify_alert\": false,\n      \"company_website_url\": \"https://your-website.com/\",\n      \"company_privacy_policy_url\" : \"https://link-to-privacy-policy.com/\",\n      \"contact_support_url\": \"https://link-to-contact-support.com/\",\n      \"hide_contact_support_url\": false,\n\t  \"hide_logo_url\" : false\n  }\n}\n```\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 10.10.0.cl or later</span>\n\nCreates a customization configuration for the notification email.\n\n#### Pre-requisites\n\nRequires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.\n\n**NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.\n\n#### Usage guidelines\n\nTo create a custom configuration pass these parameters in your API request:\n\n- A JSON map of configuration attributes `template_properties`. The following example shows a sample set of customization configuration:\n\n```\n{\n  {\n      \"cta_button_bg_color\": \"#444DEA\",\n      \"cta_text_font_color\": \"#FFFFFF\",\n      \"primary_bg_color\": \"#D3DEF0\",\n      \"logo_url\": \"https://storage.pardot.com/710713/1642089901EbkRibJq/TS_fullworkmark_darkmode.png\",\n  \t  \"font_family\": \"\",\n      \"product_name\": \"ThoughtSpot\",\n      \"footer_address\": \"444 Castro St, Suite 1000 Mountain View, CA 94041\",\n\t  \"footer_phone\": \"(800) 508-7008\",\n      \"replacement_value_for_liveboard\": \"Dashboard\",\n      \"replacement_value_for_answer\": \"Chart\",\n      \"replacement_value_for_spot_iq\": \"AI Insights\",\n      \"replacement_value_for_spotter\": \"Assistant\",\n      \"replacement_value_for_analyst\": \"Agent\",\n   \t  \"hide_footer_phone\": false,\n      \"hide_footer_address\": false,\n      \"hide_product_name\": false,\n      \"hide_manage_notification\": false,\n      \"hide_mobile_app_nudge\": false,\n      \"hide_privacy_policy\": false,\n      \"hide_ts_vocabulary_definitions\": false,\n      \"hide_error_message\": false,\n      \"hide_unsubscribe_link\": false,\n      \"hide_notification_status\": false,\n      \"hide_modify_alert\": false,\n      \"company_website_url\": \"https://your-website.com/\",\n      \"company_privacy_policy_url\" : \"https://link-to-privacy-policy.com/\",\n      \"contact_support_url\": \"https://link-to-contact-support.com/\",\n      \"hide_contact_support_url\": false,\n\t  \"hide_logo_url\" : false\n  }\n}\n```\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Email Customization",
           "10.10.0.cl"
@@ -10361,6 +10943,8 @@
                         "replacement_value_for_liveboard": "Dashboard",
                         "replacement_value_for_answer": "Chart",
                         "replacement_value_for_spot_iq": "AI Insights",
+                        "replacement_value_for_spotter": "Assistant",
+                        "replacement_value_for_analyst": "Agent",
                         "hide_footer_address": false,
                         "hide_footer_phone": false,
                         "hide_manage_notification": false,
@@ -10414,7 +10998,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/{template_identifier}/delete": {
@@ -10471,7 +11064,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/delete": {
@@ -10537,7 +11139,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/search": {
@@ -10593,6 +11204,8 @@
                           "replacement_value_for_liveboard": "Dashboard",
                           "replacement_value_for_answer": "Chart",
                           "replacement_value_for_spot_iq": "AI Insights",
+                          "replacement_value_for_spotter": "Assistant",
+                          "replacement_value_for_analyst": "Agent",
                           "hide_footer_address": false,
                           "hide_footer_phone": false,
                           "hide_manage_notification": false,
@@ -10659,13 +11272,22 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/update": {
       "post": {
         "operationId": "updateEmailCustomization",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 10.12.0.cl or later</span>\n\nUpdates a customization configuration for the notification email.\n\n#### Pre-requisites\n\nRequires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.\n\n**NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.\n\n#### Usage guidelines\n\nTo update a custom configuration pass these parameters in your API request:\n\n- A JSON map of configuration attributes `template_properties`. The following example shows a sample set of customization configuration:\n\n```\n{\n  {\n      \"cta_button_bg_color\": \"#444DEA\",\n    \t\"cta_text_font_color\": \"#FFFFFF\",\n    \t\"primary_bg_color\": \"#D3DEF0\",\n        \"logo_url\": \"https://storage.pardot.com/710713/1642089901EbkRibJq/TS_fullworkmark_darkmode.png\",\n  \t    \"font_family\": \"\",\n    \t\"product_name\": \"ThoughtSpot\",\n    \t\"footer_address\": \"444 Castro St, Suite 1000 Mountain View, CA 94041\",\n\t    \"footer_phone\": \"(800) 508-7008\",\n        \"replacement_value_for_liveboard\": \"Dashboard\",\n    \t\"replacement_value_for_answer\": \"Chart\",\n    \t\"replacement_value_for_spot_iq\": \"AI Insights\",\n   \t    \"hide_footer_phone\": false,\n        \"hide_footer_address\": false,\n        \"hide_product_name\": false,\n    \t\"hide_manage_notification\": false,\n    \t\"hide_mobile_app_nudge\": false,\n    \t\"hide_privacy_policy\": false,\n     \t\"hide_ts_vocabulary_definitions\": false,\n    \t\"hide_error_message\": false,\n    \t\"hide_unsubscribe_link\": false,\n        \"hide_notification_status\": false,\n    \t\"hide_modify_alert\": false,\n    \t\"company_website_url\": \"https://your-website.com/\",\n    \t\"company_privacy_policy_url\" : \"https://link-to-privacy-policy.com/\",\n        \"contact_support_url\": \"https://link-to-contact-support.com/\",\n        \"hide_contact_support_url\": false,\n\t    \"hide_logo_url\" : false\n  }\n}\n```\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 10.12.0.cl or later</span>\n\nUpdates a customization configuration for the notification email.\n\n#### Pre-requisites\n\nRequires `DEVELOPER` (**has developer privilege**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `DEVELOPER` (**Has developer privilege**) privilege is required.\n\n**NOTE**:This endpoint in currently in beta. Contact ThoughtSpot support to enable this on your instance.\n\n#### Usage guidelines\n\nTo update a custom configuration pass these parameters in your API request:\n\n- A JSON map of configuration attributes `template_properties`. The following example shows a sample set of customization configuration:\n\n```\n{\n  {\n      \"cta_button_bg_color\": \"#444DEA\",\n    \t\"cta_text_font_color\": \"#FFFFFF\",\n    \t\"primary_bg_color\": \"#D3DEF0\",\n        \"logo_url\": \"https://storage.pardot.com/710713/1642089901EbkRibJq/TS_fullworkmark_darkmode.png\",\n  \t    \"font_family\": \"\",\n    \t\"product_name\": \"ThoughtSpot\",\n    \t\"footer_address\": \"444 Castro St, Suite 1000 Mountain View, CA 94041\",\n\t    \"footer_phone\": \"(800) 508-7008\",\n        \"replacement_value_for_liveboard\": \"Dashboard\",\n    \t\"replacement_value_for_answer\": \"Chart\",\n    \t\"replacement_value_for_spot_iq\": \"AI Insights\",\n    \t\"replacement_value_for_spotter\": \"Assistant\",\n    \t\"replacement_value_for_analyst\": \"Agent\",\n   \t    \"hide_footer_phone\": false,\n        \"hide_footer_address\": false,\n        \"hide_product_name\": false,\n    \t\"hide_manage_notification\": false,\n    \t\"hide_mobile_app_nudge\": false,\n    \t\"hide_privacy_policy\": false,\n     \t\"hide_ts_vocabulary_definitions\": false,\n    \t\"hide_error_message\": false,\n    \t\"hide_unsubscribe_link\": false,\n        \"hide_notification_status\": false,\n    \t\"hide_modify_alert\": false,\n    \t\"company_website_url\": \"https://your-website.com/\",\n    \t\"company_privacy_policy_url\" : \"https://link-to-privacy-policy.com/\",\n        \"contact_support_url\": \"https://link-to-contact-support.com/\",\n        \"hide_contact_support_url\": false,\n\t    \"hide_logo_url\" : false\n  }\n}\n```\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Email Customization",
           "10.12.0.cl"
@@ -10725,7 +11347,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/email/validate": {
@@ -10771,7 +11402,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/configurations/features/search": {
@@ -10938,7 +11578,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/configurations/features/assignments/update": {
@@ -11093,7 +11742,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/configurations/features/values/update": {
@@ -11252,7 +11910,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/create": {
@@ -11372,7 +12039,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/{group_identifier}/delete": {
@@ -11438,7 +12114,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/import": {
@@ -11511,7 +12196,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/search": {
@@ -11683,7 +12377,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/groups/{group_identifier}/update": {
@@ -11759,7 +12462,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/create": {
@@ -11879,7 +12591,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/columns/create": {
@@ -12000,7 +12721,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/delete": {
@@ -12126,7 +12856,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/columns/{column_identifier}/delete": {
@@ -12261,13 +13000,22 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/input-tables/{input_table_identifier}/update": {
       "post": {
         "operationId": "updateInputTable",
-        "description": "\n <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nWrites rows into an existing input table. Each call performs a keyed upsert (MERGE): rows are matched against the input table's existing rows on its key columns — the columns mapped to the linked model (its join-key columns). A matched row is updated in place; a row whose key is not found is inserted.\n\nRequires `DATAMANAGEMENT` (**Can manage data**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your ThoughtSpot instance, the `CAN_MANAGE_INPUT_TABLES` (**Can manage input tables**) privilege is required. The caller must also have `MODIFY` permission on the input table object.\n\n#### Usage guidelines\n\nSpecify the input table GUID as the `input_table_identifier` path parameter and provide the row data in the request body:\n\n* **`columns`** — Ordered list of column names to write. Column names must exactly match the names defined when the input table was created. The payload **must include every key column** (the columns mapped from the linked model), because rows are matched on those columns, and **must also name at least one non-key column** — the key columns identify a row but are never assigned to, so a payload of key columns alone has nothing to write and is rejected. Beyond that you may include any subset of the non-key columns.\n* **`rows`** — List of rows to write. Each row is an array of string values in the same order as `columns`, and must contain exactly one value per column. All cell values are passed as strings regardless of the column's underlying data type. An empty value writes `NULL` into that cell.\n\n#### Date values\n\nPass a `DATE` cell as an **ISO calendar date** — `yyyy-MM-dd`, for example `2025-01-01`. The value is stored exactly as written, with no time-zone conversion.\n\nAn epoch number (seconds or milliseconds) is also accepted, but it is resolved in the cluster's local time zone, so a UTC-midnight epoch can land on the previous day on a cluster west of UTC. Use the ISO form.\n\nThe date format is declared once per column, so every row must use the same form for a given column: a `DATE` column carrying an ISO date in one row and an epoch number in another is rejected.\n\nThe ISO form applies to `DATE` columns only. `DATE_TIME` and `TIME` columns accept an epoch number only, and an ISO value in one of them is rejected.\n\nA date value in neither accepted form for its column — including a calendar-invalid ISO date such as `2026-02-30` — is rejected with a validation error.\n\n#### Write semantics\n\n* **Matched rows** (the key already exists): only the non-key columns present in `columns` are overwritten. Columns you do not include keep their existing values — this is how you update a subset of columns without disturbing the rest. At least one non-key column must be present for there to be anything to overwrite.\n* **New rows** (the key does not exist): a new row is inserted. Any non-key column you did not include is set to `NULL`.\n* This is **not** a full-table replace. Rows already in the table whose keys are not present in the payload are left untouched.\n* The `rows` array must contain at least one row; an empty `rows` array is rejected.\n\nThe request is rejected with a validation error when a column name does not match the table schema, a row's value count does not match the number of `columns`, a required key column is omitted, no non-key column is named, a value is not compatible with its column's data type (including a date value in neither accepted form for its column), or two rows carry the same key. Keys are compared exactly as sent, so `999` and `0999` are different keys; the same key text may appear only once per payload.\n\n#### Response\n\nThe response returns `rows_loaded` — the number of rows actually written, the\nsum of rows updated (matched) and rows inserted (new).\n\n`rows_loaded` is the count the warehouse itself reports, so it reflects what\nwas written rather than what was submitted. If the warehouse completes the load\nbut reports no count, the call fails with `500` rather than returning a count it\ncannot stand behind. The write is a MERGE keyed on the input table's key\ncolumns, so it is idempotent — retrying the same payload is safe.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nWrites rows into an existing input table. Each call performs a keyed upsert (MERGE): rows are matched against the input table's existing rows on its key columns — the columns mapped to the linked model (its join-key columns). A matched row is updated in place; a row whose key is not found is inserted.\n\nRequires `DATAMANAGEMENT` (**Can manage data**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your ThoughtSpot instance, the `CAN_MANAGE_INPUT_TABLES` (**Can manage input tables**) privilege is required. The caller must also have `MODIFY` permission on the input table object.\n\n#### Usage guidelines\n\nSpecify the input table GUID as the `input_table_identifier` path parameter and provide the row data in the request body:\n\n* **`columns`** — Ordered list of column names to write. Column names must exactly match the names defined when the input table was created. The payload **must include every key column** (the columns mapped from the linked model), because rows are matched on those columns, and **must also name at least one non-key column** — the key columns identify a row but are never assigned to, so a payload of key columns alone has nothing to write and is rejected. Beyond that you may include any subset of the non-key columns.\n* **`rows`** — List of rows to write. Each row is an array of string values in the same order as `columns`, and must contain exactly one value per column. All cell values are passed as strings regardless of the column's underlying data type. An empty value writes `NULL` into that cell.\n\n#### Date values\n\nPass a `DATE` cell as an **ISO calendar date** — `yyyy-MM-dd`, for example `2025-01-01`. The value is stored exactly as written, with no time-zone conversion.\n\nAn epoch number (seconds or milliseconds) is also accepted, but it is resolved in the cluster's local time zone, so a UTC-midnight epoch can land on the previous day on a cluster west of UTC. Use the ISO form.\n\nThe date format is declared once per column, so every row must use the same form for a given column: a `DATE` column carrying an ISO date in one row and an epoch number in another is rejected.\n\nThe ISO form applies to `DATE` columns only. `DATE_TIME` and `TIME` columns accept an epoch number only, and an ISO value in one of them is rejected.\n\nA date value in neither accepted form for its column — including a calendar-invalid ISO date such as `2026-02-30` — is rejected with a validation error.\n\n#### Write semantics\n\n* **Matched rows** (the key already exists): only the non-key columns present in `columns` are overwritten. Columns you do not include keep their existing values — this is how you update a subset of columns without disturbing the rest. At least one non-key column must be present for there to be anything to overwrite.\n* **New rows** (the key does not exist): a new row is inserted. Any non-key column you did not include is set to `NULL`.\n* This is **not** a full-table replace. Rows already in the table whose keys are not present in the payload are left untouched.\n* The `rows` array must contain at least one row; an empty `rows` array is rejected.\n\nThe request is rejected with a validation error when a column name does not match the table schema, a row's value count does not match the number of `columns`, a required key column is omitted, no non-key column is named, a value is not compatible with its column's data type (including a date value in neither accepted form for its column), or two rows carry the same key. Keys are compared exactly as sent, so `999` and `0999` are different keys; the same key text may appear only once per payload.\n\n#### Key validation\n\nEvery row's key must exist in the linked model and be accessible to the calling user. The check runs in the warehouse as part of the write and applies the model's joins, filters, and row-level security (RLS) rules, so a key that RLS hides from the caller is treated the same as a key that does not exist.\n\n* The write is **all or nothing**: the check and the write are a single warehouse statement, so if the key of any row fails the check, no row is written and the request is rejected with `400`. The error does not identify which key failed.\n* Keys are compared exactly. A value that differs from the model's value in letter case or surrounding whitespace, such as `tokyo` for `Tokyo`, is a different key and is rejected.\n* A date key must be the first day of the period the key column stores. On a key column stored at monthly granularity, `2026-03-01` is accepted and `2026-03-17` is rejected.\n\n**Note**: Earlier releases accepted these rows and stored them, although they never joined back to the model. A request that relied on that behavior now returns `400`.\n\n#### Response\n\nThe response returns `rows_loaded` — the number of rows actually written, the\nsum of rows updated (matched) and rows inserted (new).\n\n`rows_loaded` is the count the warehouse itself reports, so it reflects what\nwas written rather than what was submitted. If the warehouse completes the load\nbut reports no count, the call fails with `500` rather than returning a count it\ncannot stand behind. The write is a MERGE keyed on the input table's key\ncolumns, so it is idempotent — retrying the same payload is safe.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Input Tables",
           "26.11.0.cl"
@@ -12313,7 +13061,7 @@
             }
           },
           "400": {
-            "description": "Malformed request or unknown column name.",
+            "description": "Malformed request, unknown column name, or a row whose key doesn't exist in the linked model or isn't accessible to the caller. No row is written.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12362,7 +13110,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/jobs/history/communication-channels/search": {
@@ -12574,7 +13331,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/links/search": {
@@ -12818,13 +13584,22 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/links/update": {
       "post": {
         "operationId": "updateLinkCustomizations",
-        "description": "\n <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nUpdates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege.\n\n#### Usage guidelines\n\n- `scope: CLUSTER` changes the defaults inherited by all Orgs, and is available only to callers in the primary Org.\n- `scope: ORG` (default) changes the Org the caller is signed in to, and requires Orgs to be enabled.\n- This is a partial update. Only the types listed in `templates` change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected.\n- **REPLACE** (default) sets each listed type to the `value` provided in the request.\n- **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only `type`; a `value` alongside `RESET` is rejected. To clear every override, list all types with `RESET`. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.\n\n#### Placeholders\n\nA template is rejected unless it contains the placeholders its type requires. The exception is `CONVERSATION_SHARE_URL` and `DATA_APP_SHARE_URL`, which also accept an empty value; an empty `DATA_APP_SHARE_URL` makes App links follow `GENERIC_URL`.\n\nA template must also be an absolute `http` or `https` URL with a host.\n\n| Link type | Required | Example |\n| --- | --- | --- |\n| `LIVEBOARD_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}` |\n| `VISUALIZATION_SHARE_URL` | `{object-id}`, `{sub-object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}` |\n| `ANSWER_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/answers/{object-id}?{ts-query-params}` |\n| `SPOTIQ_ANALYSIS_URL` | `{object-id}` | `https://analytics.acme.com/insights/{object-id}` |\n| `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |\n| `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |\n| `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |\n| `DATA_APP_SHARE_URL` (27.2.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |\n\n`{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nUpdates the URL templates ThoughtSpot uses when it generates a shareable link, at the cluster level or for the Org the caller is signed in to. Use this endpoint to point shared links at your own embedding application, so a link in a scheduled email or a Share dialog opens your page instead of the ThoughtSpot application.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) or `DEVELOPER` (**Has developer privilege**) privilege.\n\n#### Usage guidelines\n\n- `scope: CLUSTER` changes the defaults inherited by all Orgs, and is available only to callers in the primary Org.\n- `scope: ORG` (default) changes the Org the caller is signed in to, and requires Orgs to be enabled.\n- This is a partial update. Only the types listed in `templates` change; every other type keeps its current value, whether set at this scope or inherited. A repeated type is rejected.\n- **REPLACE** (default) sets each listed type to the `value` provided in the request.\n- **RESET** clears each listed type, so an Org falls back to the cluster template and the cluster falls back to the ThoughtSpot default. Supply only `type`; a `value` alongside `RESET` is rejected. To clear every override, list all types with `RESET`. Resetting at cluster level changes only the cluster default: an Org that has set its own value keeps it.\n\n#### Placeholders\n\nA template is rejected unless it contains the placeholders its type requires. The exception is `CONVERSATION_SHARE_URL` and `DATA_APP_SHARE_URL`, which also accept an empty value; an empty `DATA_APP_SHARE_URL` makes App links follow `GENERIC_URL`.\n\nA template must also be an absolute `http` or `https` URL with a host.\n\n| Link type | Required | Example |\n| --- | --- | --- |\n| `LIVEBOARD_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}?{ts-query-params}` |\n| `VISUALIZATION_SHARE_URL` | `{object-id}`, `{sub-object-id}`, `{ts-query-params}` | `https://analytics.acme.com/dashboards/{object-id}/charts/{sub-object-id}?{ts-query-params}` |\n| `ANSWER_SHARE_URL` | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/answers/{object-id}?{ts-query-params}` |\n| `SPOTIQ_ANALYSIS_URL` | `{object-id}` | `https://analytics.acme.com/insights/{object-id}` |\n| `UNSUBSCRIBE_URL` | none | `https://analytics.acme.com/account/email-preferences` |\n| `GENERIC_URL` | `{path}` | `https://analytics.acme.com/{path}` |\n| `CONVERSATION_SHARE_URL` | `{conversation-id}`, `{ts-query-params}` | `https://analytics.acme.com/spotter/{conversation-id}?{ts-query-params}` |\n| `DATA_APP_SHARE_URL` (26.12.0.cl or later) | `{object-id}`, `{ts-query-params}` | `https://analytics.acme.com/apps/{object-id}?{ts-query-params}` |\n\n`{ts-query-params}` is optional on any type that does not require it: it is substituted wherever it appears and removed when there is nothing to substitute, so it never reaches a generated link.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Link Customization",
           "26.11.0.cl"
@@ -12982,7 +13757,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/logs/fetch": {
@@ -13058,7 +13842,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/delete": {
@@ -13124,7 +13917,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/export": {
@@ -13202,7 +14004,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/template/export": {
@@ -13297,7 +14108,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/locales/{locale}/export": {
@@ -13391,7 +14211,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/localizations/manual-translation/import": {
@@ -13476,7 +14305,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/{logical_table_identifier}/build-index": {
@@ -13552,7 +14390,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/worksheets/convert": {
@@ -13625,7 +14472,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/copyobject": {
@@ -13708,7 +14564,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/column-aliases/delete": {
@@ -13774,7 +14639,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/delete": {
@@ -13840,7 +14714,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/column-aliases/export": {
@@ -13918,7 +14801,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/export": {
@@ -14083,7 +14975,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/export/batch": {
@@ -14237,7 +15138,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/answer/sql": {
@@ -14310,7 +15220,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/async/status": {
@@ -14463,7 +15382,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/liveboard/sql": {
@@ -14536,7 +15464,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/{guid}/search-readiness": {
@@ -14647,7 +15584,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/sql/fetch": {
@@ -14782,7 +15728,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/column-aliases/import": {
@@ -14877,7 +15832,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/import": {
@@ -14989,7 +15953,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/tml/async/import": {
@@ -15105,7 +16078,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/parameterize": {
@@ -15172,7 +16154,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/parameterize-fields": {
@@ -15238,7 +16229,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/search": {
@@ -19945,7 +20945,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/unparameterize": {
@@ -20011,7 +21020,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/headers/update": {
@@ -20077,7 +21095,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/metadata/update-obj-id": {
@@ -20143,7 +21170,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/orgs/create": {
@@ -20227,7 +21263,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/orgs/{org_identifier}/delete": {
@@ -20293,7 +21338,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/orgs/search": {
@@ -20389,7 +21443,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/orgs/{org_identifier}/update": {
@@ -20465,7 +21528,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/report/answer": {
@@ -20534,7 +21606,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/report/liveboard": {
@@ -20603,7 +21684,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/roles/create": {
@@ -20676,7 +21766,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/roles/{role_identifier}/delete": {
@@ -20742,7 +21841,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/roles/search": {
@@ -20818,7 +21926,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/roles/{role_identifier}/update": {
@@ -20901,7 +22018,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/schedules/create": {
@@ -20974,7 +22100,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/schedules/{schedule_identifier}/delete": {
@@ -21040,13 +22175,104 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
+      }
+    },
+    "/api/rest/2.0/schedules/run": {
+      "post": {
+        "operationId": "runSchedules",
+        "description": "\nRun schedules. <br/>  <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\n<span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>\n\nRuns each given Liveboard schedule once, now, like **Send now** for many schedules at once. For example, to resend exports that failed during a maintenance window.\n\nThe API queues the runs and returns at once; it does not wait for the exports. The runs start 20 seconds apart, in request order. Each run uses the saved schedule as it is (Liveboard, recipients, format and filters) and appears in that schedule's run history. The schedule itself is not changed, and paused schedules are also run.\n\n#### Pre-requisites\n\nRequires no additional privileges to run schedules you created. To run schedules created by other users, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or, if [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `CAN_ADMINISTER_SCHEDULES` (**Can administer schedules**) privilege is required.\n\n#### Usage guidelines\n\n- `schedule_identifiers` — GUIDs or names of the schedules. A name shared by more than one schedule is rejected with the reason `AMBIGUOUS_NAME`; use the schedule's GUID instead. Up to 200 schedules are run per request by default; any further schedules are listed in `rejected_schedules` with the reason `LIMIT_EXCEEDED`, and can be sent in another request. If queueing takes longer than 30 seconds, the schedules not yet queued are also rejected with `LIMIT_EXCEEDED`; the runs already queued still run.\n\nThe response lists the schedules whose run was queued in `accepted_schedules`, each with its `schedule_id`. A schedule that could not be queued is listed in `rejected_schedules` with a `reason`, and, when the reason is `RUN_FAILED`, with its `schedule_id`; the other schedules are still queued.\n\nTo check the results, search the schedules with `include_history_runs` set to `true`, using the [schedule search API](#/http/api-endpoints/schedules/search-schedules).\n\n```\n{\n  \"schedule_identifiers\": [\n    \"0b6b2e1c-7f4d-4c55-9d8e-0f6d6b3f1a21\",\n    \"Weekly sales report\"\n  ]\n}\n```\n\n\n\n\n#### Endpoint URL\n",
+        "tags": [
+          "Schedules",
+          "26.11.0.cl"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunSchedulesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Runs queued for the accepted schedules.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseRunSchedules"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/schedules/search": {
       "post": {
         "operationId": "searchSchedules",
-        "description": "\nSearch Schedules <br/>  <span class=\"since-beta-tag\">Version: 9.4.0.cl or later</span>\n\nGets a list of scheduled jobs configured for a Liveboard.\n\nUse this to list the recurring emails set up for a Liveboard (dashboard).\n\nTo get details of a specific scheduled job, specify the name or GUID of the scheduled job.\n\nRequires at least view access to Liveboards.\n\n**NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\nSearch Schedules <br/>  <span class=\"since-beta-tag\">Version: 9.4.0.cl or later</span>\n\nGets a list of scheduled jobs configured for a Liveboard.\n\nUse this to list the recurring emails set up for a Liveboard (dashboard).\n\nTo get details of a specific scheduled job, specify the name or GUID of the scheduled job.\n\nRequires at least view access to Liveboards.\n\n**NOTE**: When filtering schedules by parameters other than `metadata`, set `record_size` to `-1` and `record_offset` to `0` for accurate results.\n\n#### Filtering schedules by their runs\n\nAvailable from 26.11.0.cl. `run_filter` returns only the schedules that have a matching run:\n\n- `start_time_from` and `start_time_to` — the schedule has a run that started in this window, in milliseconds since epoch (`start_time_to` excluded).\n- `condition` — `HAS_FAILED_RUNS`: the schedule has a failed run, including runs that hit their deadline.\n\nThe history runs returned with `include_history_runs` are not filtered, so a schedule that failed once still shows its successful runs.\n\nRun history is kept for a limited time (two days by default), so older runs cannot be found.\n\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Schedules",
           "9.4.0.cl"
@@ -21116,7 +22342,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/schedules/{schedule_identifier}/update": {
@@ -21192,7 +22427,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/assign": {
@@ -21258,7 +22502,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/column/rules/fetch": {
@@ -21334,7 +22587,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/fetch-object-privileges": {
@@ -21444,7 +22706,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/principals/fetch-permissions": {
@@ -21587,7 +22858,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/fetch-permissions": {
@@ -21763,7 +23043,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/manage-object-privilege": {
@@ -21829,7 +23118,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/publish": {
@@ -21905,7 +23203,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/share": {
@@ -21971,7 +23278,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/metadata/unpublish": {
@@ -22037,7 +23353,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/security/column/rules/update": {
@@ -22103,13 +23428,22 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/semantic-integrations/create": {
       "post": {
         "operationId": "createSemanticIntegration",
-        "description": "\n <span class=\"since-beta-tag\">Version: 26.9.0.cl or later</span>\n\nCreates a new semantic integration in ThoughtSpot from a CDW semantic view.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or `DATAMANAGEMENT` (**Can manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the following Data control privileges may be required:\n\n- `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**)\n- **Can manage data models**\n\n#### About create semantic integration\n\nA semantic integration imports an externally defined semantic view from a Cloud Data Warehouse (CDW) into ThoughtSpot. The API resolves the source semantic view from the specified `connection_identifier`, `database_name`, `schema_name`, and `semantic_view_name`, generates a ThoughtSpot model from it, and returns the model GUID along with a per-formula import report (`semantic_report`) summarizing how many formulas were successfully imported, failed, or skipped.\n\n- `connection_identifier`, `name`, `database_name`, `schema_name`, `semantic_view_name`, and `type` are required.\n- `name` must be unique across the user's organization. The integration's display name is also used as the generated model name.\n- Supported `type` values are listed in the `SemanticIntegrationType` enum.\n- The response includes a `semantic_report.summary` with `total`, `imported`, `failed`, and `skipped` counts, and a `formulas` array with the per-formula translation details.\n\n> **Note:** Creating a semantic integration using a YAML file upload is not supported through the public API.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n <span class=\"since-beta-tag\">Version: 26.9.0.cl or later</span>\n\nCreates a new semantic integration in ThoughtSpot from a CDW semantic view.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or `DATAMANAGEMENT` (**Can manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the following Data control privileges may be required:\n\n- `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**)\n- **Can manage data models**\n\n#### About create semantic integration\n\nA semantic integration imports an externally defined semantic view from a Cloud Data Warehouse (CDW) into ThoughtSpot. The API resolves the source semantic view from the specified `connection_identifier`, `database_name`, `schema_name`, and `semantic_view_name`, generates a ThoughtSpot model from it, and returns the model GUID along with a per-formula import report (`semantic_report`) summarizing how many formulas were successfully imported, failed, or skipped.\n\n- `connection_identifier`, `name`, `database_name`, `schema_name`, `semantic_view_name`, and `type` are required.\n- `name` must be unique across the user's organization. The integration's display name is also used as the generated model name.\n- Supported `type` values are listed in the `SemanticIntegrationType` enum.\n- `conversion_type` is optional and defaults to `CONVERT`. `CONVERT` creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. `DIRECT_QUERY` (from 27.3.0.cl) creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL.\n- The response includes a `semantic_report.summary` with `total`, `imported`, `failed`, and `skipped` counts, and a `formulas` array with the per-formula translation details. For `DIRECT_QUERY` integrations no formulas are created, so the summary counts are 0 and `formulas` is empty.\n\n> **Note:** Creating a semantic integration using a YAML file upload is not supported through the public API.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Semantic Integrations",
           "26.9.0.cl"
@@ -22196,7 +23530,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/semantic-integrations/{semantic_integration_identifier}/delete": {
@@ -22262,13 +23605,22 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/semantic-integrations/{semantic_integration_identifier}/import": {
       "post": {
         "operationId": "importSemanticIntegration",
-        "description": "\n <span class=\"since-beta-tag\">Version: 26.9.0.cl or later</span>\n\nImports semantic updates for an existing semantic integration from its CDW source and refreshes the associated ThoughtSpot model.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or `DATAMANAGEMENT` (**Can manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the following Data control privileges may be required:\n\n- `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**)\n- **Can manage data models**\n\n#### About import semantic integration\n\nRe-imports the semantic view from the CDW for the specified integration and rebuilds the corresponding ThoughtSpot model. Use this after the source semantic view has been updated in the CDW (added, removed, or modified formulas, dimensions, or measures) to bring the ThoughtSpot model back in line.\n\n- `semantic_integration_identifier` is the GUID or name of the integration to import updates for.\n- Import preserves the integration's GUID, name, and `model_id`; only the underlying formula set is refreshed.\n- The response includes the same `semantic_report` as create, with an additional `change_status` per formula indicating whether each formula is `NEW`, `UPDATED`, or `UNCHANGED` since the previous import.\n\n> **Note:** Importing updates for a semantic integration that was created using the file upload option in the ThoughtSpot UI is not supported. To refresh a file-upload-based integration, use the ThoughtSpot UI.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n <span class=\"since-beta-tag\">Version: 26.9.0.cl or later</span>\n\nImports semantic updates for an existing semantic integration from its CDW source and refreshes the associated ThoughtSpot model.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or `DATAMANAGEMENT` (**Can manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the following Data control privileges may be required:\n\n- `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**)\n- **Can manage data models**\n\n#### About import semantic integration\n\nRe-imports the semantic view from the CDW for the specified integration and rebuilds the corresponding ThoughtSpot model. Use this after the source semantic view has been updated in the CDW (added, removed, or modified formulas, dimensions, or measures) to bring the ThoughtSpot model back in line.\n\n- `semantic_integration_identifier` is the GUID or name of the integration to import updates for.\n- Import preserves the integration's GUID, name, and `model_id`; only the underlying formula set is refreshed.\n- The response includes `conversion_type` (from 27.3.0.cl). For `DIRECT_QUERY` integrations no formulas are created, so the `semantic_report` summary counts are 0 and `formulas` is empty.\n- Otherwise, the response includes the same `semantic_report` as create, with an additional `change_status` per formula indicating whether each formula is `NEW`, `UPDATED`, or `UNCHANGED` since the previous import.\n\n> **Note:** Importing updates for a semantic integration that was created using the file upload option in the ThoughtSpot UI is not supported. To refresh a file-upload-based integration, use the ThoughtSpot UI.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Semantic Integrations",
           "26.9.0.cl"
@@ -22345,13 +23697,22 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/semantic-integrations/search": {
       "post": {
         "operationId": "searchSemanticIntegrations",
-        "description": "\n <span class=\"since-beta-tag\">Version: 26.9.0.cl or later</span>\n\nSearches and lists semantic integrations available to the authenticated user in the current organization, with optional filters, sort, and pagination.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or `DATAMANAGEMENT` (**Can manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the following Data control privileges may be required:\n\n- `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**)\n- **Can manage data models**\n\n#### About search semantic integrations\n\nReturns a paginated batch of semantic integrations, each with its identifier, name, description, source connection, generated model identifier, author, creation/modification timestamps, and associated tags. Use the filters to narrow results by author, connection, tag, or name pattern.\n\n- `pattern` matches the integration name as a case-insensitive substring.\n- `author_identifiers` and `connection_identifiers` accept either GUIDs or names.\n- `sort_options.field_name` defaults to `MODIFIED_TIME`; set `sort_options.order` to `ASC` or `DESC` to control sort direction.\n- `record_offset` and `record_size` control pagination. Use `record_size: 0` to return all matching records in a single response.\n\n**Warning**: Do not set `record_size` to `-1`. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. Specify an explicit `record_size` and iterate through pages programmatically.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n <span class=\"since-beta-tag\">Version: 26.9.0.cl or later</span>\n\nSearches and lists semantic integrations available to the authenticated user in the current organization, with optional filters, sort, and pagination.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege or `DATAMANAGEMENT` (**Can manage data**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the following Data control privileges may be required:\n\n- `CAN_CREATE_OR_EDIT_CONNECTIONS` (**Can create/edit Connections**)\n- **Can manage data models**\n\n#### About search semantic integrations\n\nReturns a paginated batch of semantic integrations, each with its identifier, name, description, source connection, generated model identifier, author, creation/modification timestamps, and associated tags. From 27.3.0.cl each item also includes `conversion_type` (`CONVERT` or `DIRECT_QUERY`). Use the filters to narrow results by author, connection, tag, or name pattern.\n\n- `pattern` matches the integration name as a case-insensitive substring.\n- `author_identifiers` and `connection_identifiers` accept either GUIDs or names.\n- `sort_options.field_name` defaults to `MODIFIED_TIME`; set `sort_options.order` to `ASC` or `DESC` to control sort direction.\n- `record_offset` and `record_size` control pagination. Use `record_size: 0` to return all matching records in a single response.\n\n**Warning**: Do not set `record_size` to `-1`. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. Specify an explicit `record_size` and iterate through pages programmatically.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Semantic Integrations",
           "26.9.0.cl"
@@ -22421,7 +23782,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/fonts/delete": {
@@ -22579,7 +23949,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/logos/export": {
@@ -22705,7 +24084,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/search": {
@@ -23112,7 +24500,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/fonts/search": {
@@ -23289,7 +24686,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/update": {
@@ -23509,7 +24915,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/fonts/{font_identifier}/update": {
@@ -23645,7 +25060,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/customization/styles/fonts/upload": {
@@ -23834,7 +25258,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/preferences/communication-channels/configure": {
@@ -23960,7 +25393,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/security-settings/configure": {
@@ -24086,7 +25528,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/config": {
@@ -24203,7 +25654,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system": {
@@ -24375,7 +25835,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/config-overrides": {
@@ -24540,7 +26009,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/preferences/communication-channels/search": {
@@ -24703,7 +26181,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/security-settings/search": {
@@ -24954,7 +26441,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/config-update": {
@@ -25080,7 +26576,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/system/communication-channels/validate": {
@@ -25325,7 +26830,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/assign": {
@@ -25391,7 +26905,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/create": {
@@ -25482,7 +27005,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/{tag_identifier}/delete": {
@@ -25548,7 +27080,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/search": {
@@ -25658,7 +27199,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/unassign": {
@@ -25724,7 +27274,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/tags/{tag_identifier}/update": {
@@ -25800,7 +27359,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/activate": {
@@ -26038,7 +27606,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/change-password": {
@@ -26104,7 +27681,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/create": {
@@ -26339,7 +27925,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/deactivate": {
@@ -26412,7 +28007,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/{user_identifier}/delete": {
@@ -26478,7 +28082,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/force-logout": {
@@ -26544,7 +28157,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/import": {
@@ -26617,7 +28239,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/reset-password": {
@@ -26683,7 +28314,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/search": {
@@ -26928,7 +28568,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/users/{user_identifier}/update": {
@@ -27004,7 +28653,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/create": {
@@ -27087,7 +28745,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/delete": {
@@ -27154,7 +28821,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/delete": {
@@ -27220,7 +28896,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/update-values": {
@@ -27296,7 +28981,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/search": {
@@ -27372,7 +29066,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/{identifier}/update": {
@@ -27458,7 +29161,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/template/variables/update-values": {
@@ -27525,7 +29237,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/branches/commit": {
@@ -27598,7 +29319,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/config/create": {
@@ -27671,7 +29401,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/config/delete": {
@@ -27737,7 +29476,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/commits/deploy": {
@@ -27813,7 +29561,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/commits/{commit_id}/revert": {
@@ -27896,7 +29653,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/commits/search": {
@@ -27972,7 +29738,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/config/search": {
@@ -28048,7 +29823,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/config/update": {
@@ -28121,7 +29905,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/vcs/git/branches/validate": {
@@ -28197,7 +29990,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/commit": {
@@ -28303,7 +30105,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/config/create": {
@@ -28416,7 +30227,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/config/delete": {
@@ -28472,7 +30292,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/deploy": {
@@ -28576,7 +30405,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/branch/promote": {
@@ -28742,7 +30580,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/commit/restore": {
@@ -28845,7 +30692,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/config/search": {
@@ -28942,7 +30798,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/runs/search": {
@@ -29089,7 +30954,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/version-control/config/update": {
@@ -29155,7 +31029,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/create": {
@@ -29476,7 +31359,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/delete": {
@@ -29766,7 +31658,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/storage-config": {
@@ -30008,7 +31909,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/search": {
@@ -30376,7 +32286,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     },
     "/api/rest/2.0/webhooks/{webhook_identifier}/update": {
@@ -30512,7 +32431,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "bearerAuth": [],
+            "orgSelector": []
+          }
+        ]
       }
     }
   },
@@ -51125,6 +53053,15 @@
             "description": "How the semantic definition was sourced.",
             "nullable": true
           },
+          "conversion_type": {
+            "type": "string",
+            "enum": [
+              "CONVERT",
+              "DIRECT_QUERY"
+            ],
+            "description": "How the semantic view was imported for this integration: `CONVERT` or `DIRECT_QUERY`. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
+            "nullable": true
+          },
           "type": {
             "type": "string",
             "enum": [
@@ -55091,6 +57028,111 @@
           }
         }
       },
+      "ScheduleRunFilterInput": {
+        "type": "object",
+        "properties": {
+          "start_time_from": {
+            "type": "integer",
+            "description": "Only schedules with a run that started at or after this time, in milliseconds since epoch.",
+            "nullable": true,
+            "format": "int64"
+          },
+          "start_time_to": {
+            "type": "integer",
+            "description": "Only schedules with a run that started before this time, in milliseconds since epoch. Must be later than start_time_from; otherwise the request fails with a 400 error.",
+            "nullable": true,
+            "format": "int64"
+          },
+          "condition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "HAS_FAILED_RUNS"
+              ]
+            },
+            "description": "HAS_FAILED_RUNS: only schedules with at least one failed run, including runs that hit their deadline.",
+            "nullable": true
+          }
+        }
+      },
+      "ResponseRunSchedules": {
+        "type": "object",
+        "required": [
+          "accepted_schedules",
+          "rejected_schedules"
+        ],
+        "properties": {
+          "accepted_schedules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResponseRunSchedulesAccepted"
+            },
+            "description": "Schedules for which a run was queued. Each run appears in its schedule's run history."
+          },
+          "rejected_schedules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResponseRunSchedulesRejected"
+            },
+            "description": "Schedules for which no run was queued, with the reason."
+          }
+        },
+        "description": "Result of a run schedules request."
+      },
+      "ResponseRunSchedulesAccepted": {
+        "type": "object",
+        "required": [
+          "schedule_identifier",
+          "schedule_id"
+        ],
+        "properties": {
+          "schedule_identifier": {
+            "type": "string",
+            "description": "Schedule identifier as given in the request."
+          },
+          "schedule_id": {
+            "type": "string",
+            "description": "GUID of the schedule that was run."
+          }
+        },
+        "description": "Schedule for which a run was queued."
+      },
+      "ResponseRunSchedulesRejected": {
+        "type": "object",
+        "required": [
+          "schedule_identifier",
+          "reason"
+        ],
+        "properties": {
+          "schedule_identifier": {
+            "type": "string",
+            "description": "Schedule identifier as given in the request."
+          },
+          "schedule_id": {
+            "type": "string",
+            "description": "GUID of the schedule. Returned only with reason RUN_FAILED, for a schedule you can run\nwhose run could not be queued.",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "SCHEDULE_NOT_FOUND",
+              "AMBIGUOUS_NAME",
+              "ACCESS_DENIED",
+              "RUN_FAILED",
+              "LIMIT_EXCEEDED"
+            ],
+            "description": "Reason the run was not queued."
+          },
+          "message": {
+            "type": "string",
+            "description": "Details of the reason.",
+            "nullable": true
+          }
+        },
+        "description": "Schedule for which no run was queued."
+      },
       "Action_Details_Input_Create": {
         "type": "object",
         "properties": {
@@ -56533,6 +58575,12 @@
               "replacement_value_for_spot_iq": {
                 "type": "string"
               },
+              "replacement_value_for_spotter": {
+                "type": "string"
+              },
+              "replacement_value_for_analyst": {
+                "type": "string"
+              },
               "hide_footer_address": {
                 "type": "boolean"
               },
@@ -56596,6 +58644,8 @@
               "replacement_value_for_liveboard": "Dashboard",
               "replacement_value_for_answer": "Chart",
               "replacement_value_for_spot_iq": "AI Insights",
+              "replacement_value_for_spotter": "Assistant",
+              "replacement_value_for_analyst": "Agent",
               "hide_footer_address": false,
               "hide_footer_phone": false,
               "hide_manage_notification": false,
@@ -56636,6 +58686,8 @@
             "replacement_value_for_liveboard": "Dashboard",
             "replacement_value_for_answer": "Chart",
             "replacement_value_for_spot_iq": "AI Insights",
+            "replacement_value_for_spotter": "Assistant",
+            "replacement_value_for_analyst": "Agent",
             "hide_footer_address": false,
             "hide_footer_phone": false,
             "hide_manage_notification": false,
@@ -56734,6 +58786,16 @@
           "replacement_value_for_spot_iq": {
             "type": "string",
             "description": "Replacement value for SpotIQ",
+            "nullable": true
+          },
+          "replacement_value_for_spotter": {
+            "type": "string",
+            "description": "Replacement value for Spotter <br/>  <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>",
+            "nullable": true
+          },
+          "replacement_value_for_analyst": {
+            "type": "string",
+            "description": "Replacement value for Analyst, as in \"Spotter Analyst\" <br/>  <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>",
             "nullable": true
           },
           "hide_footer_address": {
@@ -57733,9 +59795,18 @@
             "description": "Model name generated for this integration.",
             "nullable": true
           },
+          "conversion_type": {
+            "type": "string",
+            "enum": [
+              "CONVERT",
+              "DIRECT_QUERY"
+            ],
+            "description": "How the semantic view was imported for this integration: `CONVERT` or `DIRECT_QUERY`. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
+            "nullable": true
+          },
           "semantic_report": {
             "$ref": "#/components/schemas/SemanticIntegrationReport",
-            "description": "Per-formula import report.",
+            "description": "Per-formula import report. For `DIRECT_QUERY` integrations no formulas are created, so the summary counts are 0 and `formulas` is empty.",
             "nullable": true
           }
         },
@@ -59795,7 +61866,7 @@
             ]
           },
           "reset_option": {
-            "description": "<div><span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span><span class=\"since-beta-tag\">Beta</span></div>\n\nThe attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.",
+            "description": "<div><span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span><span class=\"since-beta-tag\">Beta</span></div>\n\nThe attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime parameters, groups and `variable_values`. If empty, the runtime parameters are cleared.",
             "type": "array",
             "items": {
               "type": "string",
@@ -59844,7 +61915,7 @@
             "type": "string"
           },
           "groups": {
-            "description": "ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, `APPEND` adds the groups, `REPLACE` replaces them, and `NONE` and `RESET` ignore them. `REPLACE` with an empty list removes all groups except the All group. If `auto_create` is true, `APPEND` and `REPLACE` create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.",
+            "description": "ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, `APPEND` adds the groups, `REPLACE` replaces them, and `NONE` and `RESET` ignore them. `REPLACE` with an empty list removes all groups except the All group. If `auto_create` is true, `APPEND` and `REPLACE` create missing groups. If it is false, missing groups are ignored. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Group_Object"
@@ -64264,6 +66335,21 @@
           "recipient_details"
         ]
       },
+      "RunSchedulesRequest": {
+        "type": "object",
+        "properties": {
+          "schedule_identifiers": {
+            "description": "Unique IDs or names of the Liveboard schedules to run once now.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schedule_identifiers"
+        ]
+      },
       "SearchSchedulesRequest": {
         "type": "object",
         "properties": {
@@ -64306,6 +66392,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "run_filter": {
+            "description": "Only schedules that have a run matching this filter. History runs are not filtered. <br/>  <span class=\"since-beta-tag\">Version: 26.11.0.cl or later</span>",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleRunFilterInput"
+              }
+            ]
           }
         }
       },
@@ -65441,6 +67535,15 @@
           "description": {
             "description": "Optional description of the semantic integration.",
             "type": "string"
+          },
+          "conversion_type": {
+            "description": "How the semantic view is imported. `CONVERT` creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. `DIRECT_QUERY` creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to `CONVERT`. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
+            "default": "CONVERT",
+            "type": "string",
+            "enum": [
+              "CONVERT",
+              "DIRECT_QUERY"
+            ]
           }
         },
         "required": [
@@ -68066,17 +70169,13 @@
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "scheme": "bearer",
-        "x-additional-headers": [
-          {
-            "name": "X-Org-Selector",
-            "description": "Optional. Org id or name to run this request in, within the Orgs the access token is authorized for. Leave empty to use the token's default Org. Not an authentication credential.",
-            "schema": {
-              "type": "string",
-              "default": ""
-            }
-          }
-        ]
+        "scheme": "bearer"
+      },
+      "orgSelector": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Org-Selector",
+        "description": "Per-request target Org selector (Org id or name) within the calling token's scope. Selects one Org from the token's authorized set for this request. Optional; not an authentication credential."
       }
     }
   },
