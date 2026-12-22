@@ -67,6 +67,24 @@
 -  endpoint deprecated
 
 
+### POST /api/rest/2.0/customization/email
+-  added the optional property `template_properties/replacement_value_for_analyst` to the response with the `200` status
+-  added the optional property `template_properties/replacement_value_for_spotter` to the response with the `200` status
+
+
+### POST /api/rest/2.0/customization/email/search
+-  added the optional property `items/template_properties/replacement_value_for_analyst` to the response with the `200` status
+-  added the optional property `items/template_properties/replacement_value_for_spotter` to the response with the `200` status
+
+
+### POST /api/rest/2.0/customization/links/search
+- :warning: added the new `DATA_APP_SHARE_URL` enum value to the `items/templates/items/type` response property for the response status `200`
+
+
+### POST /api/rest/2.0/customization/links/update
+-  added the new `DATA_APP_SHARE_URL` enum value to the request property `templates/items/type`
+
+
 ### POST /api/rest/2.0/customization/styles/search
 -  added the optional property `items/app_color_theme` to the response with the `200` status
 

@@ -13,13 +13,32 @@ using System.Threading.Tasks;
 
 namespace ThoughtSpot.RestApi.Sdk.Client;
 
+/// <summary>
+/// The org an API instance sends as X-Org-Selector, or null to send none. Read on
+/// every request, so a change applies to the next call.
+/// </summary>
+internal sealed class OrgSelection
+{
+    private volatile string? _org;
+
+    internal string? Org
+    {
+        get => _org;
+        set => _org = value;
+    }
+}
+
 internal sealed class TokenInjectingHandler : DelegatingHandler
 {
+    private const string OrgSelectorHeader = "X-Org-Selector";
     private readonly TokenSource _tokens;
+    private readonly OrgSelection? _orgSelection;
 
-    internal TokenInjectingHandler(TokenSource tokens, HttpMessageHandler innerHandler) : base(innerHandler)
+    internal TokenInjectingHandler(TokenSource tokens, HttpMessageHandler innerHandler, OrgSelection? orgSelection = null)
+        : base(innerHandler)
     {
         _tokens = tokens;
+        _orgSelection = orgSelection;
     }
 
     protected override async Task<HttpResponseMessage> SendAsync(
@@ -28,6 +47,12 @@ internal sealed class TokenInjectingHandler : DelegatingHandler
         request.Headers.TryAddWithoutValidation("Accept", "application/json");
         request.Headers.TryAddWithoutValidation("User-Agent", "ThoughtSpot-Client/csharp/2.31.0");
         request.Headers.TryAddWithoutValidation("X-ThoughtSpot-Client", "ThoughtSpot-csharp-client/2.31.0");
+        if (_orgSelection?.Org is { } org)
+        {
+            // The selected org replaces any default X-Org-Selector header.
+            request.Headers.Remove(OrgSelectorHeader);
+            request.Headers.TryAddWithoutValidation(OrgSelectorHeader, org);
+        }
 
         var sent = await _tokens.GetAsync(cancellationToken).ConfigureAwait(false);
         SetBearer(request, sent);

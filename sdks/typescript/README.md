@@ -97,6 +97,26 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
 
 ---
 
+### Selecting an org with an org-scoped token
+
+An org-scoped token (minted with `SPECIFIC_ORGS` or `ALL_MEMBER_ORGS`) can work in
+several orgs. Select the org that later calls run in; the configuration sends it as the
+`X-Org-Selector` header on each call.
+
+```
+const config = createBearerAuthenticationConfig(BASE_URL, YOUR_TOKEN_PROVIDER);
+const tsRestApiClient = new ThoughtSpotRestApi(config);
+
+config.selectOrgForScopedToken("Org B");   // org id or name
+await tsRestApiClient.searchMetadata({ metadata: [{ type: "LIVEBOARD" }] });  // runs in Org B
+
+config.resetOrgForScopedToken();           // back to the token's default org
+```
+
+- The org must be in the token's org set. Other tokens and cookie sessions ignore the header.
+- The selection applies to calls started after it. To run calls in different orgs at the
+  same time, create one configuration per org.
+
 ## Live Playground
 
 We recommend that you browse through the [code playground](https://try-everywhere.thoughtspot.cloud/v2/#/everywhere/api/rest/playgroundV2_0) before you start constructing your API requests. The playground offers an interactive portal with comprehensive information about the API endpoints, request and response workflows.

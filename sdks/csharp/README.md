@@ -298,6 +298,26 @@ await api.ApplyConfigurationAsync(api.Config with { Host = "https://new-host" })
 
 For continuous token refresh you do not need this — set `TokenProvider` (see *Authentication*); it is invoked on every request.
 
+## Selecting an org with an org-scoped token
+
+An org-scoped token (minted with `SPECIFIC_ORGS` or `ALL_MEMBER_ORGS`) can work in
+several orgs. Select the org that later calls run in; the client sends it as the
+`X-Org-Selector` header on each call. Requires an instance created with `CreateAsync`.
+
+```csharp
+var api = await ThoughtSpotRestApi.CreateAsync(config);
+
+api.SelectOrgForScopedToken("Org B");   // org id or name
+await api.SearchMetadataAsync(new SearchMetadataRequest());   // runs in Org B
+
+api.ResetOrgForScopedToken();           // back to the token's default org
+```
+
+- The org must be in the token's org set. Other tokens and cookie sessions ignore the header.
+- The selection applies to calls made after it; calls already in flight keep their org.
+  To run calls in different orgs at the same time, use one instance per org.
+- The selection is kept when you call `ApplyConfigurationAsync`.
+
 ## Live Playground
 
 We recommend that you browse through the [API playground](https://try-everywhere.thoughtspot.cloud/v2/#/everywhere/api/rest/playgroundV2_0) before you start constructing your API requests. The playground offers an interactive portal with comprehensive information about the API endpoints and their request and response workflows.

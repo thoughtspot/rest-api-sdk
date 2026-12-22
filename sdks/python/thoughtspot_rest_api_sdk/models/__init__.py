@@ -368,6 +368,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.response_message import ResponseMessage
     from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entities import ResponsePostUpgradeFailedEntities
     from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entity import ResponsePostUpgradeFailedEntity
+    from thoughtspot_rest_api_sdk.models.response_run_schedules import ResponseRunSchedules
+    from thoughtspot_rest_api_sdk.models.response_run_schedules_accepted import ResponseRunSchedulesAccepted
+    from thoughtspot_rest_api_sdk.models.response_run_schedules_rejected import ResponseRunSchedulesRejected
     from thoughtspot_rest_api_sdk.models.response_schedule import ResponseSchedule
     from thoughtspot_rest_api_sdk.models.response_schedule_run import ResponseScheduleRun
     from thoughtspot_rest_api_sdk.models.response_successful_entities import ResponseSuccessfulEntities
@@ -384,6 +387,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.rise_setter import RiseSetter
     from thoughtspot_rest_api_sdk.models.role import Role
     from thoughtspot_rest_api_sdk.models.role_response import RoleResponse
+    from thoughtspot_rest_api_sdk.models.run_schedules_request import RunSchedulesRequest
     from thoughtspot_rest_api_sdk.models.runtime_filter import RuntimeFilter
     from thoughtspot_rest_api_sdk.models.runtime_filters import RuntimeFilters
     from thoughtspot_rest_api_sdk.models.runtime_param_override import RuntimeParamOverride
@@ -391,6 +395,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort
     from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts
     from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput
+    from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput
     from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput
     from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject
     from thoughtspot_rest_api_sdk.models.scope import Scope
@@ -605,8 +610,19 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.webhook_authentication_input import WebhookAuthenticationInput
     from thoughtspot_rest_api_sdk.models.webhook_delete_failure import WebhookDeleteFailure
     from thoughtspot_rest_api_sdk.models.webhook_delete_response import WebhookDeleteResponse
+    from thoughtspot_rest_api_sdk.models.webhook_event_actor import WebhookEventActor
+    from thoughtspot_rest_api_sdk.models.webhook_event_metadata_object import WebhookEventMetadataObject
+    from thoughtspot_rest_api_sdk.models.webhook_event_source import WebhookEventSource
     from thoughtspot_rest_api_sdk.models.webhook_key_value_pair import WebhookKeyValuePair
     from thoughtspot_rest_api_sdk.models.webhook_key_value_pair_input import WebhookKeyValuePairInput
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_data import WebhookLiveboardScheduleData
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_details import WebhookLiveboardScheduleDetails
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_event import WebhookLiveboardScheduleEvent
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_export_request import WebhookLiveboardScheduleExportRequest
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_file_attachments import WebhookLiveboardScheduleFileAttachments
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_recipient import WebhookLiveboardScheduleRecipient
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_stored_file import WebhookLiveboardScheduleStoredFile
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_view_info import WebhookLiveboardScheduleViewInfo
     from thoughtspot_rest_api_sdk.models.webhook_org import WebhookOrg
     from thoughtspot_rest_api_sdk.models.webhook_pagination import WebhookPagination
     from thoughtspot_rest_api_sdk.models.webhook_response import WebhookResponse
@@ -981,6 +997,9 @@ from thoughtspot_rest_api_sdk.models.response_incomplete_entity import ResponseI
 from thoughtspot_rest_api_sdk.models.response_message import ResponseMessage
 from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entities import ResponsePostUpgradeFailedEntities
 from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entity import ResponsePostUpgradeFailedEntity
+from thoughtspot_rest_api_sdk.models.response_run_schedules import ResponseRunSchedules
+from thoughtspot_rest_api_sdk.models.response_run_schedules_accepted import ResponseRunSchedulesAccepted
+from thoughtspot_rest_api_sdk.models.response_run_schedules_rejected import ResponseRunSchedulesRejected
 from thoughtspot_rest_api_sdk.models.response_schedule import ResponseSchedule
 from thoughtspot_rest_api_sdk.models.response_schedule_run import ResponseScheduleRun
 from thoughtspot_rest_api_sdk.models.response_successful_entities import ResponseSuccessfulEntities
@@ -997,6 +1016,7 @@ from thoughtspot_rest_api_sdk.models.rise_gql_arg_wrapper import RiseGQLArgWrapp
 from thoughtspot_rest_api_sdk.models.rise_setter import RiseSetter
 from thoughtspot_rest_api_sdk.models.role import Role
 from thoughtspot_rest_api_sdk.models.role_response import RoleResponse
+from thoughtspot_rest_api_sdk.models.run_schedules_request import RunSchedulesRequest
 from thoughtspot_rest_api_sdk.models.runtime_filter import RuntimeFilter
 from thoughtspot_rest_api_sdk.models.runtime_filters import RuntimeFilters
 from thoughtspot_rest_api_sdk.models.runtime_param_override import RuntimeParamOverride
@@ -1004,6 +1024,7 @@ from thoughtspot_rest_api_sdk.models.runtime_parameters import RuntimeParameters
 from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort
 from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts
 from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput
+from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput
 from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput
 from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject
 from thoughtspot_rest_api_sdk.models.scope import Scope
@@ -1218,8 +1239,19 @@ from thoughtspot_rest_api_sdk.models.webhook_authentication import WebhookAuthen
 from thoughtspot_rest_api_sdk.models.webhook_authentication_input import WebhookAuthenticationInput
 from thoughtspot_rest_api_sdk.models.webhook_delete_failure import WebhookDeleteFailure
 from thoughtspot_rest_api_sdk.models.webhook_delete_response import WebhookDeleteResponse
+from thoughtspot_rest_api_sdk.models.webhook_event_actor import WebhookEventActor
+from thoughtspot_rest_api_sdk.models.webhook_event_metadata_object import WebhookEventMetadataObject
+from thoughtspot_rest_api_sdk.models.webhook_event_source import WebhookEventSource
 from thoughtspot_rest_api_sdk.models.webhook_key_value_pair import WebhookKeyValuePair
 from thoughtspot_rest_api_sdk.models.webhook_key_value_pair_input import WebhookKeyValuePairInput
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_data import WebhookLiveboardScheduleData
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_details import WebhookLiveboardScheduleDetails
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_event import WebhookLiveboardScheduleEvent
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_export_request import WebhookLiveboardScheduleExportRequest
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_file_attachments import WebhookLiveboardScheduleFileAttachments
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_recipient import WebhookLiveboardScheduleRecipient
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_stored_file import WebhookLiveboardScheduleStoredFile
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_view_info import WebhookLiveboardScheduleViewInfo
 from thoughtspot_rest_api_sdk.models.webhook_org import WebhookOrg
 from thoughtspot_rest_api_sdk.models.webhook_pagination import WebhookPagination
 from thoughtspot_rest_api_sdk.models.webhook_response import WebhookResponse

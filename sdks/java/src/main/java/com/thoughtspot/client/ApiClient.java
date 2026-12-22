@@ -74,6 +74,10 @@ public class ApiClient {
     private boolean debugging = false;
     private Map<String, String> defaultHeaderMap = new HashMap<String, String>();
     private Map<String, String> defaultCookieMap = new HashMap<String, String>();
+    private static final String ORG_SELECTOR_HEADER = "X-Org-Selector";
+    // Org sent as X-Org-Selector on each call, or null to send none. Kept apart from
+    // defaultHeaderMap so changing it never mutates a map that requests iterate.
+    private volatile String orgForScopedToken = null;
     private String tempFolderPath = null;
 
     private Map<String, Authentication> authentications;
@@ -137,6 +141,7 @@ public class ApiClient {
 
         // Setup authentications (key: authentication name, value: authentication).
         authentications.put("bearerAuth", new HttpBearerAuth("bearer"));
+        authentications.put("orgSelector", new ApiKeyAuth("header", "X-Org-Selector"));
         // Prevent the authentications from being modified.
         authentications = Collections.unmodifiableMap(authentications);
 
@@ -614,6 +619,39 @@ public class ApiClient {
      */
     public ApiClient addDefaultHeader(String key, String value) {
         defaultHeaderMap.put(key, value);
+        return this;
+    }
+
+    /**
+     * Selects the org that later calls from this client run in, by sending the
+     * X-Org-Selector header on each call.
+     * <p>
+     * Works only with an org-scoped token (minted with SPECIFIC_ORGS or
+     * ALL_MEMBER_ORGS), and the org must be in the token's org set; other tokens
+     * and cookie sessions ignore the header. Calls already in flight keep the org
+     * they started with; to run calls in different orgs at the same time, use one
+     * client per org.
+     *
+     * @param org Org id or name
+     * @return ApiClient
+     * @throws IllegalArgumentException if org is null or blank
+     */
+    public ApiClient selectOrgForScopedToken(String org) {
+        if (org == null || org.trim().isEmpty()) {
+            throw new IllegalArgumentException("org must be a non-empty org id or name");
+        }
+        this.orgForScopedToken = org.trim();
+        return this;
+    }
+
+    /**
+     * Stops sending the X-Org-Selector header, so later calls run in the token's
+     * default org.
+     *
+     * @return ApiClient
+     */
+    public ApiClient resetOrgForScopedToken() {
+        this.orgForScopedToken = null;
         return this;
     }
 
@@ -1461,6 +1499,10 @@ public class ApiClient {
             if (!headerParams.containsKey(header.getKey())) {
                 reqBuilder.header(header.getKey(), parameterToString(header.getValue()));
             }
+        }
+        final String org = orgForScopedToken;
+        if (org != null && !headerParams.containsKey(ORG_SELECTOR_HEADER)) {
+            reqBuilder.header(ORG_SELECTOR_HEADER, org);
         }
     }
 

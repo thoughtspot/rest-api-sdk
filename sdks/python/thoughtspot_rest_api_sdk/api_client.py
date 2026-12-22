@@ -96,6 +96,9 @@ class ApiClient:
         # set_default_header() and per-call `_headers=` still work and override these.
         for _name, _value in (getattr(configuration, "default_headers", None) or {}).items():
             self.default_headers[_name] = _value
+        # CUSTOM: org sent as X-Org-Selector on each call (None sends none). Kept out
+        # of default_headers so changing it never mutates a dict a request is copying.
+        self._org_for_scoped_token = None
 
     async def __aenter__(self):
         return self
@@ -117,6 +120,33 @@ class ApiClient:
 
     def set_default_header(self, header_name, header_value):
         self.default_headers[header_name] = header_value
+
+    def select_org_for_scoped_token(self, org: str) -> "ApiClient":
+        """Select the org that later calls from this client run in.
+
+        Sends the X-Org-Selector header on each call. Works only with an
+        org-scoped token (minted with SPECIFIC_ORGS or ALL_MEMBER_ORGS), and the
+        org must be in the token's org set; other tokens and cookie sessions
+        ignore the header. Calls already in flight keep the org they started
+        with; to run calls in different orgs at the same time, use one client
+        per org.
+
+        :param org: Org id or name.
+        :raises ValueError: if org is empty.
+        :return: This ApiClient.
+        """
+        if org is None or not str(org).strip():
+            raise ValueError("org must be a non-empty org id or name")
+        self._org_for_scoped_token = str(org).strip()
+        return self
+
+    def reset_org_for_scoped_token(self) -> "ApiClient":
+        """Stop sending X-Org-Selector; later calls run in the token's default org.
+
+        :return: This ApiClient.
+        """
+        self._org_for_scoped_token = None
+        return self
 
 
     _default = None
@@ -186,7 +216,11 @@ class ApiClient:
 
         # header parameters
         header_params = header_params or {}
+        _explicit_org = any(k.lower() == 'x-org-selector' for k in header_params)
         header_params.update(self.default_headers)
+        _org = self._org_for_scoped_token
+        if _org is not None and not _explicit_org:
+            header_params['X-Org-Selector'] = _org
         if self.cookie:
             header_params['Cookie'] = self.cookie
         if header_params:

@@ -94,7 +94,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        ///   Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///   Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Use this to list everything a user or group can access, and whether they can view or edit it, for example for an access review.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </remarks>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOfPrincipalsRequest"></param>
@@ -105,7 +105,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        ///   Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///   Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Use this to list everything a user or group can access, and whether they can view or edit it, for example for an access review.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </remarks>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOfPrincipalsRequest"></param>
@@ -115,7 +115,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        ///   Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///   Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </remarks>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOnMetadataRequest"></param>
@@ -126,7 +126,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        ///   Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///   Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </remarks>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOnMetadataRequest"></param>
@@ -319,7 +319,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        ///   Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///   Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Use this to list everything a user or group can access, and whether they can view or edit it, for example for an access review.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </remarks>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOfPrincipalsRequest"></param>
@@ -331,7 +331,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        ///   Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///   Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Use this to list everything a user or group can access, and whether they can view or edit it, for example for an access review.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </remarks>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOfPrincipalsRequest"></param>
@@ -342,7 +342,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        ///   Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///   Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </remarks>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOnMetadataRequest"></param>
@@ -354,7 +354,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        ///   Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///   Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </remarks>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOnMetadataRequest"></param>
@@ -733,8 +733,9 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             ThoughtSpot.RestApi.Sdk.Client.SdkRuntime runtime,
             System.Threading.CancellationToken cancellationToken)
         {
-            var built = await BuildFromConfigAsync(config, runtime, cancellationToken).ConfigureAwait(false);
-            var instance = new SecurityApi(createAsyncSentinel: true) { _runtime = runtime };
+            var orgSelection = new ThoughtSpot.RestApi.Sdk.Client.OrgSelection();
+            var built = await BuildFromConfigAsync(config, runtime, orgSelection, cancellationToken).ConfigureAwait(false);
+            var instance = new SecurityApi(createAsyncSentinel: true) { _runtime = runtime, _orgSelection = orgSelection };
             var apiClient = new ThoughtSpot.RestApi.Sdk.Client.ApiClient(built.HttpClient, built.Cfg.BasePath, null);
             apiClient.RetryPipeline = config.EnableRetries ? config.RetryPipeline : Polly.ResiliencePipeline<System.Net.Http.HttpResponseMessage>.Empty;
             instance._state = new ApiState(apiClient, built.HttpClient, built.BareClient, built.BareHandler, built.Cfg, config, built.RefCounter);
@@ -742,6 +743,42 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         }
 
         private ThoughtSpot.RestApi.Sdk.Client.SdkRuntime _runtime = ThoughtSpot.RestApi.Sdk.Client.SdkRuntime.Default;
+
+        // Org sent as X-Org-Selector; set only on the CreateAsync path, kept across ApplyConfigurationAsync.
+        private ThoughtSpot.RestApi.Sdk.Client.OrgSelection? _orgSelection;
+
+        /// <summary>
+        /// Selects the org that later calls from this instance run in, by sending the
+        /// X-Org-Selector header on each call.
+        /// <para>
+        /// Works only with an org-scoped token (minted with SPECIFIC_ORGS or ALL_MEMBER_ORGS),
+        /// and the org must be in the token's org set; other tokens and cookie sessions ignore
+        /// the header. Calls already in flight keep the org they started with; to run calls in
+        /// different orgs at the same time, use one instance per org.
+        /// </para>
+        /// </summary>
+        /// <param name="org">Org id or name.</param>
+        /// <exception cref="ArgumentException">If <paramref name="org"/> is null or blank.</exception>
+        /// <exception cref="InvalidOperationException">If this instance was not created with CreateAsync.</exception>
+        public void SelectOrgForScopedToken(string org)
+        {
+            if (string.IsNullOrWhiteSpace(org))
+                throw new ArgumentException("org must be a non-empty org id or name", nameof(org));
+            RequireOrgSelection().Org = org.Trim();
+        }
+
+        /// <summary>
+        /// Stops sending the X-Org-Selector header, so later calls run in the token's default org.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">If this instance was not created with CreateAsync.</exception>
+        public void ResetOrgForScopedToken()
+        {
+            RequireOrgSelection().Org = null;
+        }
+
+        private ThoughtSpot.RestApi.Sdk.Client.OrgSelection RequireOrgSelection() =>
+            _orgSelection ?? throw new InvalidOperationException(
+                "Org selection requires an instance created with CreateAsync().");
 
         /// <summary>
         /// Applies a new <see cref="ThoughtSpot.RestApi.Sdk.ApiClientConfiguration"/> to this instance, replacing the
@@ -758,7 +795,8 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             ThoughtSpot.RestApi.Sdk.ApiClientConfiguration config,
             System.Threading.CancellationToken cancellationToken = default)
         {
-            var built = await BuildFromConfigAsync(config, _runtime, cancellationToken).ConfigureAwait(false);
+            _orgSelection ??= new ThoughtSpot.RestApi.Sdk.Client.OrgSelection();
+            var built = await BuildFromConfigAsync(config, _runtime, _orgSelection, cancellationToken).ConfigureAwait(false);
 
             var newApiClient = new ThoughtSpot.RestApi.Sdk.Client.ApiClient(built.HttpClient, built.Cfg.BasePath, null);
             newApiClient.RetryPipeline = config.EnableRetries ? config.RetryPipeline : Polly.ResiliencePipeline<System.Net.Http.HttpResponseMessage>.Empty;
@@ -796,6 +834,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         private static async System.Threading.Tasks.Task<ConfigBuildResult> BuildFromConfigAsync(
             ThoughtSpot.RestApi.Sdk.ApiClientConfiguration config,
             ThoughtSpot.RestApi.Sdk.Client.SdkRuntime runtime,
+            ThoughtSpot.RestApi.Sdk.Client.OrgSelection orgSelection,
             System.Threading.CancellationToken cancellationToken)
         {
             var hasPassword  = config.Username is not null && config.Password  is not null;
@@ -835,7 +874,8 @@ namespace ThoughtSpot.RestApi.Sdk.Api
                     async (ct) => tokenProvider is null ? string.Empty : await tokenProvider(ct));
             var injectingHandler = new ThoughtSpot.RestApi.Sdk.Client.TokenInjectingHandler(
                 tokenSource,
-                runtime.CreateTransport?.Invoke(config) ?? socketsHandler);
+                runtime.CreateTransport?.Invoke(config) ?? socketsHandler,
+                orgSelection);
 
             // RefCountingHandler sits outermost so every request — including SSE streaming —
             // is tracked. ApplyConfigurationAsync waits for the count to reach zero before
@@ -1088,6 +1128,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = assignChangeAuthorRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1153,6 +1198,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = assignChangeAuthorRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1217,6 +1267,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = fetchColumnSecurityRulesRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1283,6 +1338,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = fetchColumnSecurityRulesRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1347,6 +1407,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = fetchObjectPrivilegesRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1413,6 +1478,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = fetchObjectPrivilegesRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1435,7 +1505,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
 
         /// <summary>
-        ///    Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///    Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Use this to list everything a user or group can access, and whether they can view or edit it, for example for an access review.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </summary>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOfPrincipalsRequest"></param>
@@ -1447,7 +1517,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         }
 
         /// <summary>
-        ///    Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///    Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Use this to list everything a user or group can access, and whether they can view or edit it, for example for an access review.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </summary>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOfPrincipalsRequest"></param>
@@ -1477,6 +1547,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = fetchPermissionsOfPrincipalsRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1497,7 +1572,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         }
 
         /// <summary>
-        ///    Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///    Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Use this to list everything a user or group can access, and whether they can view or edit it, for example for an access review.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </summary>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOfPrincipalsRequest"></param>
@@ -1510,7 +1585,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         }
 
         /// <summary>
-        ///    Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///    Version: 9.0.0.cl or later   Fetches object permission details for a given principal object such as a user and group.  Use this to list everything a user or group can access, and whether they can view or edit it, for example for an access review.  Requires view access to the metadata object.   #### Usage guidelines  * To get a list of all metadata objects that a user or group can access, specify the &#x60;type&#x60; and GUID or name of the principal. * To get permission details for a specific object, add the &#x60;type&#x60; and GUID or name of the metadata object to your API request. * To get permission details for a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;.  Upon successful execution, the API returns a list of metadata objects and permission details for each object.    **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </summary>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOfPrincipalsRequest"></param>
@@ -1543,6 +1618,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = fetchPermissionsOfPrincipalsRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1565,7 +1645,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
 
         /// <summary>
-        ///    Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///    Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </summary>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOnMetadataRequest"></param>
@@ -1577,7 +1657,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         }
 
         /// <summary>
-        ///    Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///    Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </summary>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOnMetadataRequest"></param>
@@ -1607,6 +1687,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = fetchPermissionsOnMetadataRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1627,7 +1712,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         }
 
         /// <summary>
-        ///    Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///    Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </summary>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOnMetadataRequest"></param>
@@ -1640,7 +1725,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         }
 
         /// <summary>
-        ///    Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
+        ///    Version: 9.0.0.cl or later   Fetches permission details for a given metadata object.  Use this to see who can view or edit a Liveboard (dashboard), Answer, or model.  Requires view access to the metadata object.  #### Usage guidelines  * To fetch a list of users and groups for a metadata object, specify &#x60;type&#x60; and GUID or name of the metadata object. * To get permission details for a specific user or group, add &#x60;type&#x60; and GUID or name of the principal object to your API request. * To fetch permissions of a personalized view of a Liveboard, set &#x60;type&#x60; to &#x60;PERSONALISED_VIEW&#x60; and specify the view in &#x60;identifier&#x60;. With &#x60;permission_type&#x60; set to &#x60;DEFINED&#x60;, the response lists the users and groups the view is shared with.  Upon successful execution, the API returns permission details and principal information for the object specified in the API request.   **Warning**: This API sets &#x60;record_size&#x60; to &#x60;-1&#x60; by default, which fetches all records in a single response. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. If the object or principal count is high, set &#x60;record_size&#x60; to a smaller value and iterate through pages programmatically instead of relying on the default.      
         /// </summary>
         /// <exception cref="ThoughtSpot.RestApi.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fetchPermissionsOnMetadataRequest"></param>
@@ -1673,6 +1758,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = fetchPermissionsOnMetadataRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1736,6 +1826,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = manageObjectPrivilegeRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1801,6 +1896,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = manageObjectPrivilegeRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1864,6 +1964,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = publishMetadataRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1929,6 +2034,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = publishMetadataRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1992,6 +2102,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = shareMetadataRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -2057,6 +2172,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = shareMetadataRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -2120,6 +2240,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = unpublishMetadataRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -2185,6 +2310,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = unpublishMetadataRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -2248,6 +2378,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = updateColumnSecurityRulesRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -2313,6 +2448,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = updateColumnSecurityRulesRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))

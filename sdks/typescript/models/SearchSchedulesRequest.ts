@@ -12,6 +12,7 @@
 
 import { MetadataInput } from '../models/MetadataInput';
 import { ScheduleHistoryRunsOptionsInput } from '../models/ScheduleHistoryRunsOptionsInput';
+import { ScheduleRunFilterInput } from '../models/ScheduleRunFilterInput';
 import { SortingOptions } from '../models/SortingOptions';
 import { HttpFile } from '../http/http';
 
@@ -40,6 +41,10 @@ export class SearchSchedulesRequest {
     * unique ID or name of the Schedule
     */
     'schedule_identifiers'?: Array<string>;
+    /**
+    * Only schedules that have a run matching this filter. History runs are not filtered.    Version: 26.11.0.cl or later 
+    */
+    'run_filter'?: ScheduleRunFilterInput;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -80,6 +85,12 @@ export class SearchSchedulesRequest {
             "name": "schedule_identifiers",
             "baseName": "schedule_identifiers",
             "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "run_filter",
+            "baseName": "run_filter",
+            "type": "ScheduleRunFilterInput",
             "format": ""
         }    ];
 
