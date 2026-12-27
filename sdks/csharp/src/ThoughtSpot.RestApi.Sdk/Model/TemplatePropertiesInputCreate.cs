@@ -47,6 +47,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="replacementValueForLiveboard">Replacement value for Liveboard.</param>
         /// <param name="replacementValueForAnswer">Replacement value for Answer.</param>
         /// <param name="replacementValueForSpotIq">Replacement value for SpotIQ.</param>
+        /// <param name="replacementValueForSpotter">Replacement value for Spotter    Version: 26.12.0.cl or later .</param>
+        /// <param name="replacementValueForAnalyst">Replacement value for Analyst, as in \&quot;Spotter Analyst\&quot;    Version: 26.12.0.cl or later .</param>
         /// <param name="hideFooterAddress">Whether to hide footer address.</param>
         /// <param name="hideFooterPhone">Whether to hide footer phone number.</param>
         /// <param name="hideManageNotification">Whether to hide manage notification link.</param>
@@ -63,7 +65,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="contactSupportUrl">Contact support url (HTTP/HTTPS only).    Version: 26.2.0.cl or later .</param>
         /// <param name="hideContactSupportUrl">Whether to hide contact support url.    Version: 26.2.0.cl or later .</param>
         /// <param name="hideLogoUrl">Whether to hide logo    Version: 26.4.0.cl or later .</param>
-        public TemplatePropertiesInputCreate(string ctaButtonBgColor = default, string ctaTextFontColor = default, string primaryBgColor = default, string homeUrl = default, string logoUrl = default, string fontFamily = default, string productName = default, string footerAddress = default, string footerPhone = default, string replacementValueForLiveboard = default, string replacementValueForAnswer = default, string replacementValueForSpotIq = default, bool? hideFooterAddress = default, bool? hideFooterPhone = default, bool? hideManageNotification = default, bool? hideMobileAppNudge = default, bool? hidePrivacyPolicy = default, bool? hideProductName = default, bool? hideTsVocabularyDefinitions = default, bool? hideNotificationStatus = default, bool? hideErrorMessage = default, bool? hideUnsubscribeLink = default, bool? hideModifyAlert = default, string companyPrivacyPolicyUrl = default, string companyWebsiteUrl = default, string contactSupportUrl = default, bool? hideContactSupportUrl = default, bool? hideLogoUrl = default)
+        public TemplatePropertiesInputCreate(string ctaButtonBgColor = default, string ctaTextFontColor = default, string primaryBgColor = default, string homeUrl = default, string logoUrl = default, string fontFamily = default, string productName = default, string footerAddress = default, string footerPhone = default, string replacementValueForLiveboard = default, string replacementValueForAnswer = default, string replacementValueForSpotIq = default, string replacementValueForSpotter = default, string replacementValueForAnalyst = default, bool? hideFooterAddress = default, bool? hideFooterPhone = default, bool? hideManageNotification = default, bool? hideMobileAppNudge = default, bool? hidePrivacyPolicy = default, bool? hideProductName = default, bool? hideTsVocabularyDefinitions = default, bool? hideNotificationStatus = default, bool? hideErrorMessage = default, bool? hideUnsubscribeLink = default, bool? hideModifyAlert = default, string companyPrivacyPolicyUrl = default, string companyWebsiteUrl = default, string contactSupportUrl = default, bool? hideContactSupportUrl = default, bool? hideLogoUrl = default)
         {
             this.CtaButtonBgColor = ctaButtonBgColor;
             this.CtaTextFontColor = ctaTextFontColor;
@@ -77,6 +79,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.ReplacementValueForLiveboard = replacementValueForLiveboard;
             this.ReplacementValueForAnswer = replacementValueForAnswer;
             this.ReplacementValueForSpotIq = replacementValueForSpotIq;
+            this.ReplacementValueForSpotter = replacementValueForSpotter;
+            this.ReplacementValueForAnalyst = replacementValueForAnalyst;
             this.HideFooterAddress = hideFooterAddress;
             this.HideFooterPhone = hideFooterPhone;
             this.HideManageNotification = hideManageNotification;
@@ -179,6 +183,20 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <value>Replacement value for SpotIQ</value>
         [DataMember(Name = "replacement_value_for_spot_iq", EmitDefaultValue = true)]
         public string ReplacementValueForSpotIq { get; set; }
+
+        /// <summary>
+        /// Replacement value for Spotter    Version: 26.12.0.cl or later 
+        /// </summary>
+        /// <value>Replacement value for Spotter    Version: 26.12.0.cl or later </value>
+        [DataMember(Name = "replacement_value_for_spotter", EmitDefaultValue = true)]
+        public string ReplacementValueForSpotter { get; set; }
+
+        /// <summary>
+        /// Replacement value for Analyst, as in \&quot;Spotter Analyst\&quot;    Version: 26.12.0.cl or later 
+        /// </summary>
+        /// <value>Replacement value for Analyst, as in \&quot;Spotter Analyst\&quot;    Version: 26.12.0.cl or later </value>
+        [DataMember(Name = "replacement_value_for_analyst", EmitDefaultValue = true)]
+        public string ReplacementValueForAnalyst { get; set; }
 
         /// <summary>
         /// Whether to hide footer address
@@ -318,6 +336,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  ReplacementValueForLiveboard: ").Append(ReplacementValueForLiveboard).Append("\n");
             sb.Append("  ReplacementValueForAnswer: ").Append(ReplacementValueForAnswer).Append("\n");
             sb.Append("  ReplacementValueForSpotIq: ").Append(ReplacementValueForSpotIq).Append("\n");
+            sb.Append("  ReplacementValueForSpotter: ").Append(ReplacementValueForSpotter).Append("\n");
+            sb.Append("  ReplacementValueForAnalyst: ").Append(ReplacementValueForAnalyst).Append("\n");
             sb.Append("  HideFooterAddress: ").Append(HideFooterAddress).Append("\n");
             sb.Append("  HideFooterPhone: ").Append(HideFooterPhone).Append("\n");
             sb.Append("  HideManageNotification: ").Append(HideManageNotification).Append("\n");

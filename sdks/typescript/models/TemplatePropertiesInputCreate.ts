@@ -65,6 +65,14 @@ export class TemplatePropertiesInputCreate {
     */
     'replacement_value_for_spot_iq'?: string | null;
     /**
+    * Replacement value for Spotter    Version: 26.12.0.cl or later 
+    */
+    'replacement_value_for_spotter'?: string | null;
+    /**
+    * Replacement value for Analyst, as in \"Spotter Analyst\"    Version: 26.12.0.cl or later 
+    */
+    'replacement_value_for_analyst'?: string | null;
+    /**
     * Whether to hide footer address
     */
     'hide_footer_address'?: boolean | null;
@@ -203,6 +211,18 @@ export class TemplatePropertiesInputCreate {
         {
             "name": "replacement_value_for_spot_iq",
             "baseName": "replacement_value_for_spot_iq",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "replacement_value_for_spotter",
+            "baseName": "replacement_value_for_spotter",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "replacement_value_for_analyst",
+            "baseName": "replacement_value_for_analyst",
             "type": "string",
             "format": ""
         },

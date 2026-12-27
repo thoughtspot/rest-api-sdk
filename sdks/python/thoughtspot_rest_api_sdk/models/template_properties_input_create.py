@@ -37,6 +37,8 @@ class TemplatePropertiesInputCreate(BaseModel):
     replacement_value_for_liveboard: Optional[StrictStr] = Field(default=None, description="Replacement value for Liveboard")
     replacement_value_for_answer: Optional[StrictStr] = Field(default=None, description="Replacement value for Answer")
     replacement_value_for_spot_iq: Optional[StrictStr] = Field(default=None, description="Replacement value for SpotIQ")
+    replacement_value_for_spotter: Optional[StrictStr] = Field(default=None, description="Replacement value for Spotter    Version: 26.12.0.cl or later ")
+    replacement_value_for_analyst: Optional[StrictStr] = Field(default=None, description="Replacement value for Analyst, as in \"Spotter Analyst\"    Version: 26.12.0.cl or later ")
     hide_footer_address: Optional[StrictBool] = Field(default=None, description="Whether to hide footer address")
     hide_footer_phone: Optional[StrictBool] = Field(default=None, description="Whether to hide footer phone number")
     hide_manage_notification: Optional[StrictBool] = Field(default=None, description="Whether to hide manage notification link")
@@ -54,7 +56,7 @@ class TemplatePropertiesInputCreate(BaseModel):
     hide_contact_support_url: Optional[StrictBool] = Field(default=None, description="Whether to hide contact support url.    Version: 26.2.0.cl or later ")
     hide_logo_url: Optional[StrictBool] = Field(default=None, description="Whether to hide logo    Version: 26.4.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["cta_button_bg_color", "cta_text_font_color", "primary_bg_color", "home_url", "logo_url", "font_family", "product_name", "footer_address", "footer_phone", "replacement_value_for_liveboard", "replacement_value_for_answer", "replacement_value_for_spot_iq", "hide_footer_address", "hide_footer_phone", "hide_manage_notification", "hide_mobile_app_nudge", "hide_privacy_policy", "hide_product_name", "hide_ts_vocabulary_definitions", "hide_notification_status", "hide_error_message", "hide_unsubscribe_link", "hide_modify_alert", "company_privacy_policy_url", "company_website_url", "contact_support_url", "hide_contact_support_url", "hide_logo_url"]
+    __properties: ClassVar[List[str]] = ["cta_button_bg_color", "cta_text_font_color", "primary_bg_color", "home_url", "logo_url", "font_family", "product_name", "footer_address", "footer_phone", "replacement_value_for_liveboard", "replacement_value_for_answer", "replacement_value_for_spot_iq", "replacement_value_for_spotter", "replacement_value_for_analyst", "hide_footer_address", "hide_footer_phone", "hide_manage_notification", "hide_mobile_app_nudge", "hide_privacy_policy", "hide_product_name", "hide_ts_vocabulary_definitions", "hide_notification_status", "hide_error_message", "hide_unsubscribe_link", "hide_modify_alert", "company_privacy_policy_url", "company_website_url", "contact_support_url", "hide_contact_support_url", "hide_logo_url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -162,6 +164,16 @@ class TemplatePropertiesInputCreate(BaseModel):
         if self.replacement_value_for_spot_iq is None and "replacement_value_for_spot_iq" in self.model_fields_set:
             _dict['replacement_value_for_spot_iq'] = None
 
+        # set to None if replacement_value_for_spotter (nullable) is None
+        # and model_fields_set contains the field
+        if self.replacement_value_for_spotter is None and "replacement_value_for_spotter" in self.model_fields_set:
+            _dict['replacement_value_for_spotter'] = None
+
+        # set to None if replacement_value_for_analyst (nullable) is None
+        # and model_fields_set contains the field
+        if self.replacement_value_for_analyst is None and "replacement_value_for_analyst" in self.model_fields_set:
+            _dict['replacement_value_for_analyst'] = None
+
         # set to None if hide_footer_address (nullable) is None
         # and model_fields_set contains the field
         if self.hide_footer_address is None and "hide_footer_address" in self.model_fields_set:
@@ -266,6 +278,8 @@ class TemplatePropertiesInputCreate(BaseModel):
             "replacement_value_for_liveboard": obj.get("replacement_value_for_liveboard"),
             "replacement_value_for_answer": obj.get("replacement_value_for_answer"),
             "replacement_value_for_spot_iq": obj.get("replacement_value_for_spot_iq"),
+            "replacement_value_for_spotter": obj.get("replacement_value_for_spotter"),
+            "replacement_value_for_analyst": obj.get("replacement_value_for_analyst"),
             "hide_footer_address": obj.get("hide_footer_address"),
             "hide_footer_phone": obj.get("hide_footer_phone"),
             "hide_manage_notification": obj.get("hide_manage_notification"),

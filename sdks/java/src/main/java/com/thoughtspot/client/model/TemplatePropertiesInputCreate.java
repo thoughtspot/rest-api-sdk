@@ -104,6 +104,16 @@ public class TemplatePropertiesInputCreate implements Serializable {
   @javax.annotation.Nullable
   private String replacementValueForSpotIq;
 
+  public static final String SERIALIZED_NAME_REPLACEMENT_VALUE_FOR_SPOTTER = "replacement_value_for_spotter";
+  @SerializedName(SERIALIZED_NAME_REPLACEMENT_VALUE_FOR_SPOTTER)
+  @javax.annotation.Nullable
+  private String replacementValueForSpotter;
+
+  public static final String SERIALIZED_NAME_REPLACEMENT_VALUE_FOR_ANALYST = "replacement_value_for_analyst";
+  @SerializedName(SERIALIZED_NAME_REPLACEMENT_VALUE_FOR_ANALYST)
+  @javax.annotation.Nullable
+  private String replacementValueForAnalyst;
+
   public static final String SERIALIZED_NAME_HIDE_FOOTER_ADDRESS = "hide_footer_address";
   @SerializedName(SERIALIZED_NAME_HIDE_FOOTER_ADDRESS)
   @javax.annotation.Nullable
@@ -412,6 +422,44 @@ public class TemplatePropertiesInputCreate implements Serializable {
 
   public void setReplacementValueForSpotIq(@javax.annotation.Nullable String replacementValueForSpotIq) {
     this.replacementValueForSpotIq = replacementValueForSpotIq;
+  }
+
+
+  public TemplatePropertiesInputCreate replacementValueForSpotter(@javax.annotation.Nullable String replacementValueForSpotter) {
+    this.replacementValueForSpotter = replacementValueForSpotter;
+    return this;
+  }
+
+  /**
+   * Replacement value for Spotter    Version: 26.12.0.cl or later 
+   * @return replacementValueForSpotter
+   */
+  @javax.annotation.Nullable
+  public String getReplacementValueForSpotter() {
+    return replacementValueForSpotter;
+  }
+
+  public void setReplacementValueForSpotter(@javax.annotation.Nullable String replacementValueForSpotter) {
+    this.replacementValueForSpotter = replacementValueForSpotter;
+  }
+
+
+  public TemplatePropertiesInputCreate replacementValueForAnalyst(@javax.annotation.Nullable String replacementValueForAnalyst) {
+    this.replacementValueForAnalyst = replacementValueForAnalyst;
+    return this;
+  }
+
+  /**
+   * Replacement value for Analyst, as in \&quot;Spotter Analyst\&quot;    Version: 26.12.0.cl or later 
+   * @return replacementValueForAnalyst
+   */
+  @javax.annotation.Nullable
+  public String getReplacementValueForAnalyst() {
+    return replacementValueForAnalyst;
+  }
+
+  public void setReplacementValueForAnalyst(@javax.annotation.Nullable String replacementValueForAnalyst) {
+    this.replacementValueForAnalyst = replacementValueForAnalyst;
   }
 
 
@@ -785,6 +833,8 @@ public class TemplatePropertiesInputCreate implements Serializable {
         Objects.equals(this.replacementValueForLiveboard, templatePropertiesInputCreate.replacementValueForLiveboard) &&
         Objects.equals(this.replacementValueForAnswer, templatePropertiesInputCreate.replacementValueForAnswer) &&
         Objects.equals(this.replacementValueForSpotIq, templatePropertiesInputCreate.replacementValueForSpotIq) &&
+        Objects.equals(this.replacementValueForSpotter, templatePropertiesInputCreate.replacementValueForSpotter) &&
+        Objects.equals(this.replacementValueForAnalyst, templatePropertiesInputCreate.replacementValueForAnalyst) &&
         Objects.equals(this.hideFooterAddress, templatePropertiesInputCreate.hideFooterAddress) &&
         Objects.equals(this.hideFooterPhone, templatePropertiesInputCreate.hideFooterPhone) &&
         Objects.equals(this.hideManageNotification, templatePropertiesInputCreate.hideManageNotification) &&
@@ -806,7 +856,7 @@ public class TemplatePropertiesInputCreate implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ctaButtonBgColor, ctaTextFontColor, primaryBgColor, homeUrl, logoUrl, fontFamily, productName, footerAddress, footerPhone, replacementValueForLiveboard, replacementValueForAnswer, replacementValueForSpotIq, hideFooterAddress, hideFooterPhone, hideManageNotification, hideMobileAppNudge, hidePrivacyPolicy, hideProductName, hideTsVocabularyDefinitions, hideNotificationStatus, hideErrorMessage, hideUnsubscribeLink, hideModifyAlert, companyPrivacyPolicyUrl, companyWebsiteUrl, contactSupportUrl, hideContactSupportUrl, hideLogoUrl, additionalProperties);
+    return Objects.hash(ctaButtonBgColor, ctaTextFontColor, primaryBgColor, homeUrl, logoUrl, fontFamily, productName, footerAddress, footerPhone, replacementValueForLiveboard, replacementValueForAnswer, replacementValueForSpotIq, replacementValueForSpotter, replacementValueForAnalyst, hideFooterAddress, hideFooterPhone, hideManageNotification, hideMobileAppNudge, hidePrivacyPolicy, hideProductName, hideTsVocabularyDefinitions, hideNotificationStatus, hideErrorMessage, hideUnsubscribeLink, hideModifyAlert, companyPrivacyPolicyUrl, companyWebsiteUrl, contactSupportUrl, hideContactSupportUrl, hideLogoUrl, additionalProperties);
   }
 
   @Override
@@ -825,6 +875,8 @@ public class TemplatePropertiesInputCreate implements Serializable {
     sb.append("    replacementValueForLiveboard: ").append(toIndentedString(replacementValueForLiveboard)).append("\n");
     sb.append("    replacementValueForAnswer: ").append(toIndentedString(replacementValueForAnswer)).append("\n");
     sb.append("    replacementValueForSpotIq: ").append(toIndentedString(replacementValueForSpotIq)).append("\n");
+    sb.append("    replacementValueForSpotter: ").append(toIndentedString(replacementValueForSpotter)).append("\n");
+    sb.append("    replacementValueForAnalyst: ").append(toIndentedString(replacementValueForAnalyst)).append("\n");
     sb.append("    hideFooterAddress: ").append(toIndentedString(hideFooterAddress)).append("\n");
     sb.append("    hideFooterPhone: ").append(toIndentedString(hideFooterPhone)).append("\n");
     sb.append("    hideManageNotification: ").append(toIndentedString(hideManageNotification)).append("\n");
@@ -876,6 +928,8 @@ public class TemplatePropertiesInputCreate implements Serializable {
     openapiFields.add("replacement_value_for_liveboard");
     openapiFields.add("replacement_value_for_answer");
     openapiFields.add("replacement_value_for_spot_iq");
+    openapiFields.add("replacement_value_for_spotter");
+    openapiFields.add("replacement_value_for_analyst");
     openapiFields.add("hide_footer_address");
     openapiFields.add("hide_footer_phone");
     openapiFields.add("hide_manage_notification");
@@ -945,6 +999,12 @@ public class TemplatePropertiesInputCreate implements Serializable {
       }
       if ((jsonObj.get("replacement_value_for_spot_iq") != null && !jsonObj.get("replacement_value_for_spot_iq").isJsonNull()) && !jsonObj.get("replacement_value_for_spot_iq").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `replacement_value_for_spot_iq` to be a primitive type in the JSON string but got `%s`", jsonObj.get("replacement_value_for_spot_iq").toString()));
+      }
+      if ((jsonObj.get("replacement_value_for_spotter") != null && !jsonObj.get("replacement_value_for_spotter").isJsonNull()) && !jsonObj.get("replacement_value_for_spotter").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `replacement_value_for_spotter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("replacement_value_for_spotter").toString()));
+      }
+      if ((jsonObj.get("replacement_value_for_analyst") != null && !jsonObj.get("replacement_value_for_analyst").isJsonNull()) && !jsonObj.get("replacement_value_for_analyst").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `replacement_value_for_analyst` to be a primitive type in the JSON string but got `%s`", jsonObj.get("replacement_value_for_analyst").toString()));
       }
       if ((jsonObj.get("company_privacy_policy_url") != null && !jsonObj.get("company_privacy_policy_url").isJsonNull()) && !jsonObj.get("company_privacy_policy_url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `company_privacy_policy_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("company_privacy_policy_url").toString()));

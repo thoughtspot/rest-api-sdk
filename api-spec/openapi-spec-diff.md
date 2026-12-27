@@ -68,6 +68,8 @@
 
 
 ### POST /api/rest/2.0/customization/email
+-  added the new optional request property `template_properties/allOf[#/components/schemas/Template_Properties_Input_Create]/replacement_value_for_analyst`
+-  added the new optional request property `template_properties/allOf[#/components/schemas/Template_Properties_Input_Create]/replacement_value_for_spotter`
 -  added the optional property `template_properties/replacement_value_for_analyst` to the response with the `200` status
 -  added the optional property `template_properties/replacement_value_for_spotter` to the response with the `200` status
 
@@ -75,6 +77,11 @@
 ### POST /api/rest/2.0/customization/email/search
 -  added the optional property `items/template_properties/replacement_value_for_analyst` to the response with the `200` status
 -  added the optional property `items/template_properties/replacement_value_for_spotter` to the response with the `200` status
+
+
+### POST /api/rest/2.0/customization/email/update
+-  added the new optional request property `template_properties/allOf[#/components/schemas/Template_Properties_Input_Create]/replacement_value_for_analyst`
+-  added the new optional request property `template_properties/allOf[#/components/schemas/Template_Properties_Input_Create]/replacement_value_for_spotter`
 
 
 ### POST /api/rest/2.0/customization/links/search

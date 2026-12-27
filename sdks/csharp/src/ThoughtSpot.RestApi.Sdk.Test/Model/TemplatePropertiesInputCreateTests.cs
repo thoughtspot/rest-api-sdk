@@ -163,6 +163,24 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ReplacementValueForSpotter'
+        /// </summary>
+        [Fact]
+        public void ReplacementValueForSpotterTest()
+        {
+            // TODO unit test for the property 'ReplacementValueForSpotter'
+        }
+
+        /// <summary>
+        /// Test the property 'ReplacementValueForAnalyst'
+        /// </summary>
+        [Fact]
+        public void ReplacementValueForAnalystTest()
+        {
+            // TODO unit test for the property 'ReplacementValueForAnalyst'
+        }
+
+        /// <summary>
         /// Test the property 'HideFooterAddress'
         /// </summary>
         [Fact]

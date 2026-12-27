@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **ReplacementValueForLiveboard** | **string** | Replacement value for Liveboard | [optional] 
 **ReplacementValueForAnswer** | **string** | Replacement value for Answer | [optional] 
 **ReplacementValueForSpotIq** | **string** | Replacement value for SpotIQ | [optional] 
+**ReplacementValueForSpotter** | **string** | Replacement value for Spotter    Version: 26.12.0.cl or later  | [optional] 
+**ReplacementValueForAnalyst** | **string** | Replacement value for Analyst, as in \&quot;Spotter Analyst\&quot;    Version: 26.12.0.cl or later  | [optional] 
 **HideFooterAddress** | **bool?** | Whether to hide footer address | [optional] 
 **HideFooterPhone** | **bool?** | Whether to hide footer phone number | [optional] 
 **HideManageNotification** | **bool?** | Whether to hide manage notification link | [optional] 

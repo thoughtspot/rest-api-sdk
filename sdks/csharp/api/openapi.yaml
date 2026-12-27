@@ -5269,7 +5269,7 @@ paths:
 
         To add a new user and assign privileges during auto-creation, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege is required. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled, the `CONTROL_TRUSTED_AUTH` (**Can Enable or Disable Trusted Authentication**) privilege and edit access to the data source are required.
 
-        With JWT RBAC, a caller that uses `password` and changes the groups of an existing user needs the `ADMINISTRATION`, `CONTROL_TRUSTED_AUTH`, `GROUP_ADMINISTRATION`, `USER_ADMINISTRATION` or `USERMANAGEMENT` privilege, else the API returns 403. A `secret_key` caller does not need these privileges.
+        With JWT RBAC, only a `secret_key` caller changes the groups of an existing user. A `password` caller can not change groups, so the API ignores the `groups` and the `GROUPS` reset option and still returns the token.
 
         To configure formula variables for all Orgs on your instance or the Primary Org, cluster administration privileges are required. Org administrators can configure formula variables for their respective Orgs. If Role-Based Access Control (RBAC) is enabled, users with the `CAN_MANAGE_VARIABLES` (**Can manage variables**) role privilege can also create and manage variables for their Org context.
 
@@ -5312,7 +5312,7 @@ paths:
         * `email`
         * `groups`
 
-        Set `auto_create` to `true` if the username does not exist in ThoughtSpot. If the username already exists in ThoughtSpot and `auto_create` is set to `true`, user properties such as display name, email and Org entitlements are not updated. With JWT RBAC, `persist_option` `APPEND` or `REPLACE` updates the user's groups; see `groups`. Setting `auto_create` to `true` does not create formula variables. Hence, this setting will not be applicable to `variable_values`.
+        Set `auto_create` to `true` if the username does not exist in ThoughtSpot. If the username already exists in ThoughtSpot and `auto_create` is set to `true`, user properties such as display name, email and Org entitlements are not updated. With JWT RBAC and a `secret_key`, `persist_option` `APPEND` or `REPLACE` updates the user's groups; see `groups`. Setting `auto_create` to `true` does not create formula variables. Hence, this setting will not be applicable to `variable_values`.
 
         #### Important point to note
         All options in the token creation APIs that define user access to data in ThoughtSpot will take effect during token creation, not when the token is used for authentication. For example, `auto_create:true` will create the user when the authentication token is created. Persist options such as `APPEND` and `REPLACE` will persist `variable_values` on the user profile when the token is created.
@@ -18087,7 +18087,7 @@ paths:
 
         An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
 
-        Results are paginated: `record_size` (default `10`) sets the number of Orgs returned and `record_offset` (default `0`) sets the starting record. To retrieve all Orgs, increase `record_offset` by `record_size` until a page returns fewer than `record_size` Orgs.
+        To paginate the results, `record_size` sets the number of Orgs returned and `record_offset` (default `0`) sets the starting record: increase `record_offset` by `record_size` until a page returns fewer than `record_size` Orgs. If `record_size` is omitted or `-1`, all matching Orgs are returned.
 
         Requires cluster administration (**Can administer Org**) privileges.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `ORG_ADMINISTRATION` (**Can manage Orgs**) privilege is required.
@@ -20330,7 +20330,7 @@ paths:
 
         - `pattern` matches the integration name as a case-insensitive substring.
         - `author_identifiers` and `connection_identifiers` accept either GUIDs or names.
-        - `sort_options.field_name` defaults to `MODIFIED_TIME`; set `sort_options.order` to `ASC` or `DESC` to control sort direction.
+        - `sort_options.field_name` defaults to `MODIFIED_TIME`; set `sort_options.order` to `ASC` (oldest first for time fields) or `DESC` (newest first) to control sort direction. The default is `DESC`.
         - `record_offset` and `record_size` control pagination. Use `record_size: 0` to return all matching records in a single response.
 
         **Warning**: Do not set `record_size` to `-1`. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. Specify an explicit `record_size` and iterate through pages programmatically.
@@ -40687,6 +40687,15 @@ components:
           description: Replacement value for SpotIQ
           nullable: true
           type: string
+        replacement_value_for_spotter:
+          description: "Replacement value for Spotter \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        replacement_value_for_analyst:
+          description: "Replacement value for Analyst, as in \"Spotter Analyst\" \n\
+            \  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
         hide_footer_address:
           description: Whether to hide footer address
           nullable: true
@@ -43427,7 +43436,7 @@ components:
             <div>Beta
             </div>
 
-            The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime parameters, groups and `variable_values`. If empty, the runtime parameters are cleared.
+            The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC and a `secret_key`. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime parameters, groups and `variable_values`. If empty, the runtime parameters are cleared.
           items:
             enum:
             - FILTER_RULES
@@ -43479,7 +43488,8 @@ components:
             \ `REPLACE` with an empty list removes all groups except the All group.\
             \ If `auto_create` is true, `APPEND` and `REPLACE` create missing groups.\
             \ If it is false, missing groups are ignored. Group changes for an existing\
-            \ user require JWT RBAC. Without it, the groups are ignored."
+            \ user require JWT RBAC and a `secret_key`. Without them, for example\
+            \ with `password`, the groups are ignored."
           items:
             $ref: "#/components/schemas/Group_Object"
           type: array
