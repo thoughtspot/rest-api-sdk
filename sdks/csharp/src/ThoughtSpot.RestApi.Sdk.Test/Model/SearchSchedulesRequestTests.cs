@@ -107,5 +107,14 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Model
         {
             // TODO unit test for the property 'ScheduleIdentifiers'
         }
+
+        /// <summary>
+        /// Test the property 'RunFilter'
+        /// </summary>
+        [Fact]
+        public void RunFilterTest()
+        {
+            // TODO unit test for the property 'RunFilter'
+        }
     }
 }

@@ -104,7 +104,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="metadataIdentifiers">Unique ID or name of metadata objects. Note: All the names should belong to same metadata_type.</param>
         /// <param name="metadata">Metadata details for sharing objects..</param>
         /// <param name="permissions">Permission details for sharing the objects. (required).</param>
-        /// <param name="visualizationIdentifiers">Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard..</param>
+        /// <param name="visualizationIdentifiers">GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard..</param>
         /// <param name="emails">Email IDs to which notifications will be sent..</param>
         /// <param name="message">Message to be included in notification. (required).</param>
         /// <param name="enableCustomUrl">Sends object URLs in the customized format in email notifications. (default to false).</param>
@@ -160,9 +160,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public List<SharePermissionsInput> Permissions { get; set; }
 
         /// <summary>
-        /// Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.
+        /// GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.
         /// </summary>
-        /// <value>Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.</value>
+        /// <value>GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.</value>
         [DataMember(Name = "visualization_identifiers", EmitDefaultValue = false)]
         public List<string> VisualizationIdentifiers { get; set; }
 

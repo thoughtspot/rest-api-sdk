@@ -10,7 +10,7 @@
 |**metadataIdentifier** | **String** | GUID or name of the Liveboard object. |  |
 |**tabIdentifiers** | **List&lt;String&gt;** | GUID or name of the tab of the Liveboard object.    Version: 10.9.0.cl or later  |  [optional] |
 |**personalisedViewIdentifier** | **String** | GUID or name of the personalised view of the Liveboard object.    Version: 10.9.0.cl or later  |  [optional] |
-|**visualizationIdentifiers** | **List&lt;String&gt;** | GUID or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard. |  [optional] |
+|**visualizationIdentifiers** | **List&lt;String&gt;** | GUID, obj_id or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard. |  [optional] |
 |**transientContent** | **String** | Transient content of the Liveboard. |  [optional] |
 |**fileFormat** | [**FileFormatEnum**](#FileFormatEnum) | Export file format. |  [optional] |
 |**runtimeFilter** | **Object** | JSON object with representing filter condition to apply filters at runtime. For example, {\&quot;col1\&quot;: \&quot;region\&quot;, \&quot;op1\&quot;: \&quot;EQ\&quot;, \&quot;val1\&quot;: \&quot;northeast\&quot; }. You can add multiple keys by incrementing the number at the end, for example, col2, op2, val2. For more information, see [API Documentation](https://developers.thoughtspot.com/docs/fetch-data-and-report-apis#_runtime_filters). |  [optional] |

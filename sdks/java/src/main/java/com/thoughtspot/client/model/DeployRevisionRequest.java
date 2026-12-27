@@ -50,7 +50,7 @@ public class DeployRevisionRequest implements Serializable {
   private String targetRevision;
 
   /**
-   * What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL ignores the deploy marker, treats every object at the revision as a change, and observes no removals.
+   * What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL treats every object at the revision as a change and, when the deploy marker is usable, also deletes the objects whose files left the branch since it; when there is no marker, or it is no longer in the branch history, FULL deploys without removals.
    */
   @JsonAdapter(DeployTypeEnum.Adapter.class)
   public enum DeployTypeEnum {
@@ -193,7 +193,7 @@ public class DeployRevisionRequest implements Serializable {
   }
 
   /**
-   * What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL ignores the deploy marker, treats every object at the revision as a change, and observes no removals.
+   * What to compare the revision against. DELTA compares it with the revision this Org last received, which is what makes the Org converge on the branch. FULL treats every object at the revision as a change and, when the deploy marker is usable, also deletes the objects whose files left the branch since it; when there is no marker, or it is no longer in the branch history, FULL deploys without removals.
    * @return deployType
    */
   @javax.annotation.Nullable

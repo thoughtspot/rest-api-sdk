@@ -64,6 +64,7 @@ export * from '../models/AwsS3Config';
 export * from '../models/AwsS3ConfigInput';
 export * from '../models/BasicAuth';
 export * from '../models/BasicAuthInput';
+export * from '../models/BuildMetadataIndexRequest';
 export * from '../models/CALLBACK';
 export * from '../models/CALLBACKInput';
 export * from '../models/CALLBACKInputMandatory';
@@ -165,6 +166,7 @@ export * from '../models/DefaultActionConfigInput';
 export * from '../models/DefaultActionConfigInputCreate';
 export * from '../models/DefaultActionConfigSearchInput';
 export * from '../models/DeleteCollectionRequest';
+export * from '../models/DeleteColumnAliasesRequest';
 export * from '../models/DeleteConfigRequest';
 export * from '../models/DeleteConnectionConfigurationRequest';
 export * from '../models/DeleteConnectionRequest';
@@ -194,13 +196,17 @@ export * from '../models/EventChannelConfig';
 export * from '../models/EventChannelConfigInput';
 export * from '../models/ExcludeMetadataListItemInput';
 export * from '../models/ExportAnswerReportRequest';
+export * from '../models/ExportColumnAliasesRequest';
 export * from '../models/ExportLiveboardReportRequest';
+export * from '../models/ExportManualTranslationTemplateRequest';
 export * from '../models/ExportManualTranslationsRequest';
 export * from '../models/ExportMemoryRequest';
 export * from '../models/ExportMemoryResponse';
 export * from '../models/ExportMetadataTMLBatchedRequest';
 export * from '../models/ExportMetadataTMLRequest';
 export * from '../models/ExportMetadataTypeInput';
+export * from '../models/ExportOntologyRequest';
+export * from '../models/ExportOntologyResponse';
 export * from '../models/ExportOptions';
 export * from '../models/ExportStyleLogosRequest';
 export * from '../models/ExternalTableInput';
@@ -223,6 +229,7 @@ export * from '../models/FetchLogsRequest';
 export * from '../models/FetchObjectPrivilegesRequest';
 export * from '../models/FetchPermissionsOfPrincipalsRequest';
 export * from '../models/FetchPermissionsOnMetadataRequest';
+export * from '../models/FetchSqlQueryRequest';
 export * from '../models/FileReference';
 export * from '../models/FileResponseItem';
 export * from '../models/FilterRules';
@@ -253,6 +260,8 @@ export * from '../models/ImportMemoryRequest';
 export * from '../models/ImportMemoryResponse';
 export * from '../models/ImportMetadataTMLAsyncRequest';
 export * from '../models/ImportMetadataTMLRequest';
+export * from '../models/ImportOntologyRequest';
+export * from '../models/ImportOntologyResponse';
 export * from '../models/ImportSummary';
 export * from '../models/ImportTargetSource';
 export * from '../models/ImportUser';
@@ -294,6 +303,7 @@ export * from '../models/MetadataInput';
 export * from '../models/MetadataListItemInput';
 export * from '../models/MetadataObject';
 export * from '../models/MetadataResponse';
+export * from '../models/MetadataSearchReadinessResponse';
 export * from '../models/MetadataSearchResponse';
 export * from '../models/MetadataSearchSortOptions';
 export * from '../models/ModelTableList';
@@ -303,6 +313,9 @@ export * from '../models/NavigationPanelInput';
 export * from '../models/ObjectIDAndName';
 export * from '../models/ObjectPrivilegesMetadataInput';
 export * from '../models/ObjectPrivilegesOfMetadataResponse';
+export * from '../models/OntologyExportSummary';
+export * from '../models/OntologyImportSummary';
+export * from '../models/OntologyScope';
 export * from '../models/Org';
 export * from '../models/OrgChannelConfigInput';
 export * from '../models/OrgChannelConfigResponse';
@@ -354,6 +367,9 @@ export * from '../models/ResponseIncompleteEntity';
 export * from '../models/ResponseMessage';
 export * from '../models/ResponsePostUpgradeFailedEntities';
 export * from '../models/ResponsePostUpgradeFailedEntity';
+export * from '../models/ResponseRunSchedules';
+export * from '../models/ResponseRunSchedulesAccepted';
+export * from '../models/ResponseRunSchedulesRejected';
 export * from '../models/ResponseSchedule';
 export * from '../models/ResponseScheduleRun';
 export * from '../models/ResponseSuccessfulEntities';
@@ -370,6 +386,7 @@ export * from '../models/RiseGQLArgWrapper';
 export * from '../models/RiseSetter';
 export * from '../models/Role';
 export * from '../models/RoleResponse';
+export * from '../models/RunSchedulesRequest';
 export * from '../models/RuntimeFilter';
 export * from '../models/RuntimeFilters';
 export * from '../models/RuntimeParamOverride';
@@ -377,6 +394,7 @@ export * from '../models/RuntimeParameters';
 export * from '../models/RuntimeSort';
 export * from '../models/RuntimeSorts';
 export * from '../models/ScheduleHistoryRunsOptionsInput';
+export * from '../models/ScheduleRunFilterInput';
 export * from '../models/SchedulesPdfOptionsInput';
 export * from '../models/SchemaObject';
 export * from '../models/Scope';
@@ -451,6 +469,7 @@ export * from '../models/SortOption';
 export * from '../models/SortOptionInput';
 export * from '../models/SortOptions';
 export * from '../models/SortingOptions';
+export * from '../models/SqlMetadataInput';
 export * from '../models/SqlQuery';
 export * from '../models/SqlQueryResponse';
 export * from '../models/StopConversationRequest';
@@ -561,6 +580,9 @@ export * from '../models/VariableUpdateScopeInput';
 export * from '../models/VariableValue';
 export * from '../models/VariableValues';
 export * from '../models/VersionControlBranchDivergence';
+export * from '../models/VersionControlBrokenReferenceIssue';
+export * from '../models/VersionControlBrokenReferenceTarget';
+export * from '../models/VersionControlBrokenReferences';
 export * from '../models/VersionControlCommitObjectInput';
 export * from '../models/VersionControlCommitResponse';
 export * from '../models/VersionControlConfig';
@@ -591,8 +613,19 @@ export * from '../models/WebhookAuthentication';
 export * from '../models/WebhookAuthenticationInput';
 export * from '../models/WebhookDeleteFailure';
 export * from '../models/WebhookDeleteResponse';
+export * from '../models/WebhookEventActor';
+export * from '../models/WebhookEventMetadataObject';
+export * from '../models/WebhookEventSource';
 export * from '../models/WebhookKeyValuePair';
 export * from '../models/WebhookKeyValuePairInput';
+export * from '../models/WebhookLiveboardScheduleData';
+export * from '../models/WebhookLiveboardScheduleDetails';
+export * from '../models/WebhookLiveboardScheduleEvent';
+export * from '../models/WebhookLiveboardScheduleExportRequest';
+export * from '../models/WebhookLiveboardScheduleFileAttachments';
+export * from '../models/WebhookLiveboardScheduleRecipient';
+export * from '../models/WebhookLiveboardScheduleStoredFile';
+export * from '../models/WebhookLiveboardScheduleViewInfo';
 export * from '../models/WebhookOrg';
 export * from '../models/WebhookPagination';
 export * from '../models/WebhookResponse';
@@ -670,6 +703,7 @@ import { AwsS3Config } from '../models/AwsS3Config';
 import { AwsS3ConfigInput } from '../models/AwsS3ConfigInput';
 import { BasicAuth } from '../models/BasicAuth';
 import { BasicAuthInput } from '../models/BasicAuthInput';
+import { BuildMetadataIndexRequest } from '../models/BuildMetadataIndexRequest';
 import { CALLBACK } from '../models/CALLBACK';
 import { CALLBACKInput } from '../models/CALLBACKInput';
 import { CALLBACKInputMandatory } from '../models/CALLBACKInputMandatory';
@@ -728,7 +762,7 @@ import { CreateAgentConversationRequest    , CreateAgentConversationRequestSpott
 import { CreateAnalystRequest } from '../models/CreateAnalystRequest';
 import { CreateCalendarRequest , CreateCalendarRequestCreationMethodEnum     , CreateCalendarRequestCalendarTypeEnum  , CreateCalendarRequestMonthOffsetEnum  , CreateCalendarRequestStartDayOfWeekEnum     } from '../models/CreateCalendarRequest';
 import { CreateCollectionRequest } from '../models/CreateCollectionRequest';
-import { CreateCommitRequest } from '../models/CreateCommitRequest';
+import { CreateCommitRequest   , CreateCommitRequestBrokenReferencePolicyEnum   } from '../models/CreateCommitRequest';
 import { CreateConfigRequest } from '../models/CreateConfigRequest';
 import { CreateConnectionConfigurationRequest     , CreateConnectionConfigurationRequestAuthenticationTypeEnum   , CreateConnectionConfigurationRequestPolicyTypeEnum   , CreateConnectionConfigurationRequestPolicyProcessesEnum   } from '../models/CreateConnectionConfigurationRequest';
 import { CreateConnectionRequest  , CreateConnectionRequestDataWarehouseTypeEnum     } from '../models/CreateConnectionRequest';
@@ -771,11 +805,12 @@ import { DefaultActionConfigInput } from '../models/DefaultActionConfigInput';
 import { DefaultActionConfigInputCreate } from '../models/DefaultActionConfigInputCreate';
 import { DefaultActionConfigSearchInput } from '../models/DefaultActionConfigSearchInput';
 import { DeleteCollectionRequest } from '../models/DeleteCollectionRequest';
+import { DeleteColumnAliasesRequest } from '../models/DeleteColumnAliasesRequest';
 import { DeleteConfigRequest } from '../models/DeleteConfigRequest';
 import { DeleteConnectionConfigurationRequest } from '../models/DeleteConnectionConfigurationRequest';
 import { DeleteConnectionRequest } from '../models/DeleteConnectionRequest';
 import { DeleteManualTranslationsRequest, DeleteManualTranslationsRequestScopeEnum   } from '../models/DeleteManualTranslationsRequest';
-import { DeleteMetadataRequest } from '../models/DeleteMetadataRequest';
+import { DeleteMetadataRequest  , DeleteMetadataRequestDeleteModeEnum    } from '../models/DeleteMetadataRequest';
 import { DeleteMetadataTypeInput, DeleteMetadataTypeInputTypeEnum    } from '../models/DeleteMetadataTypeInput';
 import { DeleteOrgEmailCustomizationRequest } from '../models/DeleteOrgEmailCustomizationRequest';
 import { DeleteStyleFontsRequest, DeleteStyleFontsRequestScopeEnum     } from '../models/DeleteStyleFontsRequest';
@@ -800,13 +835,17 @@ import { EventChannelConfig, EventChannelConfigEventTypeEnum  , EventChannelConf
 import { EventChannelConfigInput, EventChannelConfigInputEventTypeEnum  , EventChannelConfigInputChannelsEnum   } from '../models/EventChannelConfigInput';
 import { ExcludeMetadataListItemInput , ExcludeMetadataListItemInputTypeEnum   } from '../models/ExcludeMetadataListItemInput';
 import { ExportAnswerReportRequest   , ExportAnswerReportRequestFileFormatEnum        , ExportAnswerReportRequestTypeEnum   } from '../models/ExportAnswerReportRequest';
+import { ExportColumnAliasesRequest } from '../models/ExportColumnAliasesRequest';
 import { ExportLiveboardReportRequest     , ExportLiveboardReportRequestFileFormatEnum          } from '../models/ExportLiveboardReportRequest';
+import { ExportManualTranslationTemplateRequest } from '../models/ExportManualTranslationTemplateRequest';
 import { ExportManualTranslationsRequest, ExportManualTranslationsRequestScopeEnum   } from '../models/ExportManualTranslationsRequest';
 import { ExportMemoryRequest } from '../models/ExportMemoryRequest';
 import { ExportMemoryResponse } from '../models/ExportMemoryResponse';
 import { ExportMetadataTMLBatchedRequest, ExportMetadataTMLBatchedRequestMetadataTypeEnum    , ExportMetadataTMLBatchedRequestEdocFormatEnum     } from '../models/ExportMetadataTMLBatchedRequest';
 import { ExportMetadataTMLRequest   , ExportMetadataTMLRequestEdocFormatEnum  , ExportMetadataTMLRequestExportSchemaVersionEnum       } from '../models/ExportMetadataTMLRequest';
 import { ExportMetadataTypeInput, ExportMetadataTypeInputTypeEnum      } from '../models/ExportMetadataTypeInput';
+import { ExportOntologyRequest } from '../models/ExportOntologyRequest';
+import { ExportOntologyResponse } from '../models/ExportOntologyResponse';
 import { ExportOptions } from '../models/ExportOptions';
 import { ExportStyleLogosRequest, ExportStyleLogosRequestScopeEnum   } from '../models/ExportStyleLogosRequest';
 import { ExternalTableInput } from '../models/ExternalTableInput';
@@ -829,6 +868,7 @@ import { FetchLogsRequest, FetchLogsRequestLogTypeEnum      } from '../models/Fe
 import { FetchObjectPrivilegesRequest } from '../models/FetchObjectPrivilegesRequest';
 import { FetchPermissionsOfPrincipalsRequest    , FetchPermissionsOfPrincipalsRequestDefaultMetadataTypeEnum   } from '../models/FetchPermissionsOfPrincipalsRequest';
 import { FetchPermissionsOnMetadataRequest } from '../models/FetchPermissionsOnMetadataRequest';
+import { FetchSqlQueryRequest } from '../models/FetchSqlQueryRequest';
 import { FileReference } from '../models/FileReference';
 import { FileResponseItem } from '../models/FileResponseItem';
 import { FilterRules , FilterRulesOperatorEnum    } from '../models/FilterRules';
@@ -840,7 +880,7 @@ import { GcpGcsConfigInput } from '../models/GcpGcsConfigInput';
 import { GenerateCSVRequest  , GenerateCSVRequestCalendarTypeEnum  , GenerateCSVRequestMonthOffsetEnum  , GenerateCSVRequestStartDayOfWeekEnum     } from '../models/GenerateCSVRequest';
 import { GenericInfo } from '../models/GenericInfo';
 import { GetAsyncImportStatusResponse } from '../models/GetAsyncImportStatusResponse';
-import { GetCustomAccessTokenRequest      , GetCustomAccessTokenRequestPersistOptionEnum           } from '../models/GetCustomAccessTokenRequest';
+import { GetCustomAccessTokenRequest      , GetCustomAccessTokenRequestPersistOptionEnum  , GetCustomAccessTokenRequestResetOptionEnum           } from '../models/GetCustomAccessTokenRequest';
 import { GetDataSourceSuggestionsRequest } from '../models/GetDataSourceSuggestionsRequest';
 import { GetFullAccessTokenRequest } from '../models/GetFullAccessTokenRequest';
 import { GetNLInstructionsRequest } from '../models/GetNLInstructionsRequest';
@@ -854,11 +894,13 @@ import { HeaderAttributeInput } from '../models/HeaderAttributeInput';
 import { HeaderUpdateInput  , HeaderUpdateInputTypeEnum    } from '../models/HeaderUpdateInput';
 import { ImportDiagnostic, ImportDiagnosticSubStatusEnum    } from '../models/ImportDiagnostic';
 import { ImportEPackAsyncTaskStatus     , ImportEPackAsyncTaskStatusTaskStatusEnum   , ImportEPackAsyncTaskStatusImportPolicyEnum          } from '../models/ImportEPackAsyncTaskStatus';
-import { ImportFailure , ImportFailureReasonEnum     } from '../models/ImportFailure';
+import { ImportFailure , ImportFailureReasonEnum      } from '../models/ImportFailure';
 import { ImportMemoryRequest } from '../models/ImportMemoryRequest';
 import { ImportMemoryResponse, ImportMemoryResponseStatusEnum       } from '../models/ImportMemoryResponse';
 import { ImportMetadataTMLAsyncRequest   , ImportMetadataTMLAsyncRequestImportPolicyEnum      } from '../models/ImportMetadataTMLAsyncRequest';
 import { ImportMetadataTMLRequest , ImportMetadataTMLRequestImportPolicyEnum        } from '../models/ImportMetadataTMLRequest';
+import { ImportOntologyRequest } from '../models/ImportOntologyRequest';
+import { ImportOntologyResponse, ImportOntologyResponseStatusEnum       } from '../models/ImportOntologyResponse';
 import { ImportSummary, ImportSummaryMemoryTypeEnum        } from '../models/ImportSummary';
 import { ImportTargetSource , ImportTargetSourceTypeEnum   } from '../models/ImportTargetSource';
 import { ImportUser   , ImportUserAccountTypeEnum  , ImportUserAccountStatusEnum     , ImportUserVisibilityEnum       , ImportUserPreferredLocaleEnum    } from '../models/ImportUser';
@@ -900,6 +942,7 @@ import { MetadataInput , MetadataInputTypeEnum   } from '../models/MetadataInput
 import { MetadataListItemInput   , MetadataListItemInputTypeEnum  , MetadataListItemInputSubtypesEnum   } from '../models/MetadataListItemInput';
 import { MetadataObject , MetadataObjectTypeEnum   } from '../models/MetadataObject';
 import { MetadataResponse  , MetadataResponseTypeEnum   } from '../models/MetadataResponse';
+import { MetadataSearchReadinessResponse, MetadataSearchReadinessResponseStateEnum       } from '../models/MetadataSearchReadinessResponse';
 import { MetadataSearchResponse  , MetadataSearchResponseMetadataTypeEnum           } from '../models/MetadataSearchResponse';
 import { MetadataSearchSortOptions, MetadataSearchSortOptionsFieldNameEnum  , MetadataSearchSortOptionsOrderEnum   } from '../models/MetadataSearchSortOptions';
 import { ModelTableList } from '../models/ModelTableList';
@@ -909,6 +952,9 @@ import { NavigationPanelInput, NavigationPanelInputThemeEnum    } from '../model
 import { ObjectIDAndName } from '../models/ObjectIDAndName';
 import { ObjectPrivilegesMetadataInput, ObjectPrivilegesMetadataInputTypeEnum    } from '../models/ObjectPrivilegesMetadataInput';
 import { ObjectPrivilegesOfMetadataResponse } from '../models/ObjectPrivilegesOfMetadataResponse';
+import { OntologyExportSummary } from '../models/OntologyExportSummary';
+import { OntologyImportSummary } from '../models/OntologyImportSummary';
+import { OntologyScope, OntologyScopeTypeEnum    } from '../models/OntologyScope';
 import { Org } from '../models/Org';
 import { OrgChannelConfigInput , OrgChannelConfigInputOperationEnum   , OrgChannelConfigInputResetEventsEnum   } from '../models/OrgChannelConfigInput';
 import { OrgChannelConfigResponse } from '../models/OrgChannelConfigResponse';
@@ -960,6 +1006,9 @@ import { ResponseIncompleteEntity } from '../models/ResponseIncompleteEntity';
 import { ResponseMessage  , ResponseMessageMessageTypeEnum  , ResponseMessageVisualizationTypeEnum     } from '../models/ResponseMessage';
 import { ResponsePostUpgradeFailedEntities } from '../models/ResponsePostUpgradeFailedEntities';
 import { ResponsePostUpgradeFailedEntity } from '../models/ResponsePostUpgradeFailedEntity';
+import { ResponseRunSchedules } from '../models/ResponseRunSchedules';
+import { ResponseRunSchedulesAccepted } from '../models/ResponseRunSchedulesAccepted';
+import { ResponseRunSchedulesRejected  , ResponseRunSchedulesRejectedReasonEnum    } from '../models/ResponseRunSchedulesRejected';
 import { ResponseSchedule } from '../models/ResponseSchedule';
 import { ResponseScheduleRun } from '../models/ResponseScheduleRun';
 import { ResponseSuccessfulEntities } from '../models/ResponseSuccessfulEntities';
@@ -976,6 +1025,7 @@ import { RiseGQLArgWrapper } from '../models/RiseGQLArgWrapper';
 import { RiseSetter } from '../models/RiseSetter';
 import { Role } from '../models/Role';
 import { RoleResponse      , RoleResponsePrivilegesEnum  , RoleResponsePermissionEnum            } from '../models/RoleResponse';
+import { RunSchedulesRequest } from '../models/RunSchedulesRequest';
 import { RuntimeFilter } from '../models/RuntimeFilter';
 import { RuntimeFilters  , RuntimeFiltersOperatorEnum     } from '../models/RuntimeFilters';
 import { RuntimeParamOverride } from '../models/RuntimeParamOverride';
@@ -983,6 +1033,7 @@ import { RuntimeParameters } from '../models/RuntimeParameters';
 import { RuntimeSort } from '../models/RuntimeSort';
 import { RuntimeSorts , RuntimeSortsOrderEnum     } from '../models/RuntimeSorts';
 import { ScheduleHistoryRunsOptionsInput } from '../models/ScheduleHistoryRunsOptionsInput';
+import { ScheduleRunFilterInput  , ScheduleRunFilterInputConditionEnum   } from '../models/ScheduleRunFilterInput';
 import { SchedulesPdfOptionsInput       , SchedulesPdfOptionsInputPageSizeEnum    } from '../models/SchedulesPdfOptionsInput';
 import { SchemaObject } from '../models/SchemaObject';
 import { Scope   , ScopeOrgScopeEnum    } from '../models/Scope';
@@ -1001,14 +1052,14 @@ import { SearchConfigRequest } from '../models/SearchConfigRequest';
 import { SearchConnectionRequest , SearchConnectionRequestDataWarehouseTypesEnum     , SearchConnectionRequestDataWarehouseObjectTypeEnum     , SearchConnectionRequestAuthenticationTypeEnum    } from '../models/SearchConnectionRequest';
 import { SearchConnectionResponse    , SearchConnectionResponseDataWarehouseTypeEnum     } from '../models/SearchConnectionResponse';
 import { SearchCustomActionsRequest      , SearchCustomActionsRequestTypeEnum   } from '../models/SearchCustomActionsRequest';
-import { SearchDataRequest  , SearchDataRequestDataFormatEnum        } from '../models/SearchDataRequest';
+import { SearchDataRequest  , SearchDataRequestDataFormatEnum         } from '../models/SearchDataRequest';
 import { SearchDataResponse } from '../models/SearchDataResponse';
 import { SearchDatasetsResponseItem } from '../models/SearchDatasetsResponseItem';
 import { SearchEmailCustomizationRequest } from '../models/SearchEmailCustomizationRequest';
 import { SearchFeaturesRequest, SearchFeaturesRequestScopeEnum   , SearchFeaturesRequestCategoryEnum   } from '../models/SearchFeaturesRequest';
 import { SearchLinkCustomizationsRequest, SearchLinkCustomizationsRequestScopeEnum   } from '../models/SearchLinkCustomizationsRequest';
 import { SearchMetadataRequest   , SearchMetadataRequestDependentObjectVersionEnum                        , SearchMetadataRequestLiveboardResponseVersionEnum    } from '../models/SearchMetadataRequest';
-import { SearchOrgsRequest  , SearchOrgsRequestVisibilityEnum  , SearchOrgsRequestStatusEnum    } from '../models/SearchOrgsRequest';
+import { SearchOrgsRequest  , SearchOrgsRequestVisibilityEnum  , SearchOrgsRequestStatusEnum      } from '../models/SearchOrgsRequest';
 import { SearchRoleResponse       , SearchRoleResponsePrivilegesEnum  , SearchRoleResponsePermissionEnum            } from '../models/SearchRoleResponse';
 import { SearchRolesRequest   , SearchRolesRequestPrivilegesEnum     , SearchRolesRequestPermissionsEnum   } from '../models/SearchRolesRequest';
 import { SearchSchedulesRequest } from '../models/SearchSchedulesRequest';
@@ -1057,6 +1108,7 @@ import { SortOption, SortOptionFieldNameEnum  , SortOptionOrderEnum   } from '..
 import { SortOptionInput, SortOptionInputFieldNameEnum  , SortOptionInputOrderEnum   } from '../models/SortOptionInput';
 import { SortOptions, SortOptionsFieldNameEnum  , SortOptionsOrderEnum   } from '../models/SortOptions';
 import { SortingOptions } from '../models/SortingOptions';
+import { SqlMetadataInput, SqlMetadataInputTypeEnum      } from '../models/SqlMetadataInput';
 import { SqlQuery } from '../models/SqlQuery';
 import { SqlQueryResponse  , SqlQueryResponseMetadataTypeEnum    } from '../models/SqlQueryResponse';
 import { StopConversationRequest, StopConversationRequestSpotterExperienceVersionEnum   } from '../models/StopConversationRequest';
@@ -1145,7 +1197,7 @@ import { UsageDataUpdateInput } from '../models/UsageDataUpdateInput';
 import { UsagePoolKey, UsagePoolKeyEntityTypeEnum    } from '../models/UsagePoolKey';
 import { UsagePoolKeyInput, UsagePoolKeyInputEntityTypeEnum    } from '../models/UsagePoolKeyInput';
 import { UsageSummary } from '../models/UsageSummary';
-import { User   , UserVisibilityEnum         , UserAccountTypeEnum  , UserAccountStatusEnum                  , UserParentTypeEnum                    } from '../models/User';
+import { User   , UserVisibilityEnum         , UserAccountTypeEnum  , UserAccountStatusEnum                   , UserParentTypeEnum                    } from '../models/User';
 import { UserGroup } from '../models/UserGroup';
 import { UserGroupResponse                      , UserGroupResponseParentTypeEnum      , UserGroupResponseTypeEnum   , UserGroupResponseVisibilityEnum    } from '../models/UserGroupResponse';
 import { UserInfo } from '../models/UserInfo';
@@ -1167,6 +1219,9 @@ import { VariableUpdateScopeInput , VariableUpdateScopeInputPrincipalTypeEnum   
 import { VariableValue   , VariableValuePrincipalTypeEnum      } from '../models/VariableValue';
 import { VariableValues } from '../models/VariableValues';
 import { VersionControlBranchDivergence } from '../models/VersionControlBranchDivergence';
+import { VersionControlBrokenReferenceIssue, VersionControlBrokenReferenceIssueKindEnum   , VersionControlBrokenReferenceIssueTypeEnum       } from '../models/VersionControlBrokenReferenceIssue';
+import { VersionControlBrokenReferenceTarget , VersionControlBrokenReferenceTargetTypeEnum     } from '../models/VersionControlBrokenReferenceTarget';
+import { VersionControlBrokenReferences, VersionControlBrokenReferencesPolicyEnum  , VersionControlBrokenReferencesStatusEnum       } from '../models/VersionControlBrokenReferences';
 import { VersionControlCommitObjectInput , VersionControlCommitObjectInputTypeEnum   } from '../models/VersionControlCommitObjectInput';
 import { VersionControlCommitResponse } from '../models/VersionControlCommitResponse';
 import { VersionControlConfig , VersionControlConfigProviderEnum      , VersionControlConfigDisabledOperationsEnum       } from '../models/VersionControlConfig';
@@ -1185,7 +1240,7 @@ import { VersionControlPromotionResponse } from '../models/VersionControlPromoti
 import { VersionControlRestoreResponse } from '../models/VersionControlRestoreResponse';
 import { VersionControlRevisionDetails } from '../models/VersionControlRevisionDetails';
 import { VersionControlRunList } from '../models/VersionControlRunList';
-import { VersionControlRunStatus , VersionControlRunStatusTypeEnum  , VersionControlRunStatusStateEnum          } from '../models/VersionControlRunStatus';
+import { VersionControlRunStatus , VersionControlRunStatusTypeEnum  , VersionControlRunStatusStateEnum           } from '../models/VersionControlRunStatus';
 import { VisualizationFontsInput } from '../models/VisualizationFontsInput';
 import { WebhookAuthApiKey } from '../models/WebhookAuthApiKey';
 import { WebhookAuthApiKeyInput } from '../models/WebhookAuthApiKeyInput';
@@ -1197,8 +1252,19 @@ import { WebhookAuthentication } from '../models/WebhookAuthentication';
 import { WebhookAuthenticationInput } from '../models/WebhookAuthenticationInput';
 import { WebhookDeleteFailure } from '../models/WebhookDeleteFailure';
 import { WebhookDeleteResponse } from '../models/WebhookDeleteResponse';
+import { WebhookEventActor, WebhookEventActorActorTypeEnum      } from '../models/WebhookEventActor';
+import { WebhookEventMetadataObject, WebhookEventMetadataObjectObjectTypeEnum      } from '../models/WebhookEventMetadataObject';
+import { WebhookEventSource } from '../models/WebhookEventSource';
 import { WebhookKeyValuePair } from '../models/WebhookKeyValuePair';
 import { WebhookKeyValuePairInput } from '../models/WebhookKeyValuePairInput';
+import { WebhookLiveboardScheduleData } from '../models/WebhookLiveboardScheduleData';
+import { WebhookLiveboardScheduleDetails } from '../models/WebhookLiveboardScheduleDetails';
+import { WebhookLiveboardScheduleEvent  , WebhookLiveboardScheduleEventEventTypeEnum        } from '../models/WebhookLiveboardScheduleEvent';
+import { WebhookLiveboardScheduleExportRequest } from '../models/WebhookLiveboardScheduleExportRequest';
+import { WebhookLiveboardScheduleFileAttachments } from '../models/WebhookLiveboardScheduleFileAttachments';
+import { WebhookLiveboardScheduleRecipient, WebhookLiveboardScheduleRecipientTypeEnum       } from '../models/WebhookLiveboardScheduleRecipient';
+import { WebhookLiveboardScheduleStoredFile       , WebhookLiveboardScheduleStoredFileUploadStatusEnum     } from '../models/WebhookLiveboardScheduleStoredFile';
+import { WebhookLiveboardScheduleViewInfo } from '../models/WebhookLiveboardScheduleViewInfo';
 import { WebhookOrg } from '../models/WebhookOrg';
 import { WebhookPagination } from '../models/WebhookPagination';
 import { WebhookResponse      , WebhookResponseEventsEnum          , WebhookResponseStatusEnum   } from '../models/WebhookResponse';
@@ -1265,6 +1331,7 @@ let enumsMap: Set<string> = new Set<string>([
     "CreateCalendarRequestCalendarTypeEnum",
     "CreateCalendarRequestMonthOffsetEnum",
     "CreateCalendarRequestStartDayOfWeekEnum",
+    "CreateCommitRequestBrokenReferencePolicyEnum",
     "CreateConnectionConfigurationRequestAuthenticationTypeEnum",
     "CreateConnectionConfigurationRequestPolicyTypeEnum",
     "CreateConnectionConfigurationRequestPolicyProcessesEnum",
@@ -1290,6 +1357,7 @@ let enumsMap: Set<string> = new Set<string>([
     "CreateWebhookConfigurationRequestStatusEnum",
     "CustomActionMetadataTypeInputTypeEnum",
     "DeleteManualTranslationsRequestScopeEnum",
+    "DeleteMetadataRequestDeleteModeEnum",
     "DeleteMetadataTypeInputTypeEnum",
     "DeleteStyleFontsRequestScopeEnum",
     "DeployCommitRequestDeployTypeEnum",
@@ -1323,6 +1391,7 @@ let enumsMap: Set<string> = new Set<string>([
     "GenerateCSVRequestMonthOffsetEnum",
     "GenerateCSVRequestStartDayOfWeekEnum",
     "GetCustomAccessTokenRequestPersistOptionEnum",
+    "GetCustomAccessTokenRequestResetOptionEnum",
     "GroupsImportListInputPrivilegesEnum",
     "GroupsImportListInputTypeEnum",
     "GroupsImportListInputVisibilityEnum",
@@ -1334,6 +1403,7 @@ let enumsMap: Set<string> = new Set<string>([
     "ImportMemoryResponseStatusEnum",
     "ImportMetadataTMLAsyncRequestImportPolicyEnum",
     "ImportMetadataTMLRequestImportPolicyEnum",
+    "ImportOntologyResponseStatusEnum",
     "ImportSummaryMemoryTypeEnum",
     "ImportTargetSourceTypeEnum",
     "ImportUserAccountTypeEnum",
@@ -1357,6 +1427,7 @@ let enumsMap: Set<string> = new Set<string>([
     "MetadataListItemInputSubtypesEnum",
     "MetadataObjectTypeEnum",
     "MetadataResponseTypeEnum",
+    "MetadataSearchReadinessResponseStateEnum",
     "MetadataSearchResponseMetadataTypeEnum",
     "MetadataSearchSortOptionsFieldNameEnum",
     "MetadataSearchSortOptionsOrderEnum",
@@ -1364,6 +1435,7 @@ let enumsMap: Set<string> = new Set<string>([
     "NLInstructionsInfoInputScopeEnum",
     "NavigationPanelInputThemeEnum",
     "ObjectPrivilegesMetadataInputTypeEnum",
+    "OntologyScopeTypeEnum",
     "OrgChannelConfigInputOperationEnum",
     "OrgChannelConfigInputResetEventsEnum",
     "OrgPreferenceSearchCriteriaInputEventTypesEnum",
@@ -1390,12 +1462,14 @@ let enumsMap: Set<string> = new Set<string>([
     "ResourceResponseItemTransportTypeEnum",
     "ResponseMessageMessageTypeEnum",
     "ResponseMessageVisualizationTypeEnum",
+    "ResponseRunSchedulesRejectedReasonEnum",
     "RestoreRevisionRequestRestorePolicyEnum",
     "RevertCommitRequestRevertPolicyEnum",
     "RoleResponsePrivilegesEnum",
     "RoleResponsePermissionEnum",
     "RuntimeFiltersOperatorEnum",
     "RuntimeSortsOrderEnum",
+    "ScheduleRunFilterInputConditionEnum",
     "SchedulesPdfOptionsInputPageSizeEnum",
     "ScopeOrgScopeEnum",
     "SearchAnalystsRequestTypeEnum",
@@ -1457,6 +1531,7 @@ let enumsMap: Set<string> = new Set<string>([
     "SortOptionInputOrderEnum",
     "SortOptionsFieldNameEnum",
     "SortOptionsOrderEnum",
+    "SqlMetadataInputTypeEnum",
     "SqlQueryResponseMetadataTypeEnum",
     "StopConversationRequestSpotterExperienceVersionEnum",
     "StorageDestinationStorageTypeEnum",
@@ -1539,6 +1614,11 @@ let enumsMap: Set<string> = new Set<string>([
     "VariableUpdateAssignmentInputOperationEnum",
     "VariableUpdateScopeInputPrincipalTypeEnum",
     "VariableValuePrincipalTypeEnum",
+    "VersionControlBrokenReferenceIssueKindEnum",
+    "VersionControlBrokenReferenceIssueTypeEnum",
+    "VersionControlBrokenReferenceTargetTypeEnum",
+    "VersionControlBrokenReferencesPolicyEnum",
+    "VersionControlBrokenReferencesStatusEnum",
     "VersionControlCommitObjectInputTypeEnum",
     "VersionControlConfigProviderEnum",
     "VersionControlConfigDisabledOperationsEnum",
@@ -1552,6 +1632,11 @@ let enumsMap: Set<string> = new Set<string>([
     "VersionControlPromoteStrategyInputConflictPolicyEnum",
     "VersionControlRunStatusTypeEnum",
     "VersionControlRunStatusStateEnum",
+    "WebhookEventActorActorTypeEnum",
+    "WebhookEventMetadataObjectObjectTypeEnum",
+    "WebhookLiveboardScheduleEventEventTypeEnum",
+    "WebhookLiveboardScheduleRecipientTypeEnum",
+    "WebhookLiveboardScheduleStoredFileUploadStatusEnum",
     "WebhookResponseEventsEnum",
     "WebhookResponseStatusEnum",
     "WebhookSignatureVerificationTypeEnum",
@@ -1632,6 +1717,7 @@ let typeMap: {[index: string]: any} = {
     "AwsS3ConfigInput": AwsS3ConfigInput,
     "BasicAuth": BasicAuth,
     "BasicAuthInput": BasicAuthInput,
+    "BuildMetadataIndexRequest": BuildMetadataIndexRequest,
     "CALLBACK": CALLBACK,
     "CALLBACKInput": CALLBACKInput,
     "CALLBACKInputMandatory": CALLBACKInputMandatory,
@@ -1733,6 +1819,7 @@ let typeMap: {[index: string]: any} = {
     "DefaultActionConfigInputCreate": DefaultActionConfigInputCreate,
     "DefaultActionConfigSearchInput": DefaultActionConfigSearchInput,
     "DeleteCollectionRequest": DeleteCollectionRequest,
+    "DeleteColumnAliasesRequest": DeleteColumnAliasesRequest,
     "DeleteConfigRequest": DeleteConfigRequest,
     "DeleteConnectionConfigurationRequest": DeleteConnectionConfigurationRequest,
     "DeleteConnectionRequest": DeleteConnectionRequest,
@@ -1762,13 +1849,17 @@ let typeMap: {[index: string]: any} = {
     "EventChannelConfigInput": EventChannelConfigInput,
     "ExcludeMetadataListItemInput": ExcludeMetadataListItemInput,
     "ExportAnswerReportRequest": ExportAnswerReportRequest,
+    "ExportColumnAliasesRequest": ExportColumnAliasesRequest,
     "ExportLiveboardReportRequest": ExportLiveboardReportRequest,
+    "ExportManualTranslationTemplateRequest": ExportManualTranslationTemplateRequest,
     "ExportManualTranslationsRequest": ExportManualTranslationsRequest,
     "ExportMemoryRequest": ExportMemoryRequest,
     "ExportMemoryResponse": ExportMemoryResponse,
     "ExportMetadataTMLBatchedRequest": ExportMetadataTMLBatchedRequest,
     "ExportMetadataTMLRequest": ExportMetadataTMLRequest,
     "ExportMetadataTypeInput": ExportMetadataTypeInput,
+    "ExportOntologyRequest": ExportOntologyRequest,
+    "ExportOntologyResponse": ExportOntologyResponse,
     "ExportOptions": ExportOptions,
     "ExportStyleLogosRequest": ExportStyleLogosRequest,
     "ExternalTableInput": ExternalTableInput,
@@ -1791,6 +1882,7 @@ let typeMap: {[index: string]: any} = {
     "FetchObjectPrivilegesRequest": FetchObjectPrivilegesRequest,
     "FetchPermissionsOfPrincipalsRequest": FetchPermissionsOfPrincipalsRequest,
     "FetchPermissionsOnMetadataRequest": FetchPermissionsOnMetadataRequest,
+    "FetchSqlQueryRequest": FetchSqlQueryRequest,
     "FileReference": FileReference,
     "FileResponseItem": FileResponseItem,
     "FilterRules": FilterRules,
@@ -1821,6 +1913,8 @@ let typeMap: {[index: string]: any} = {
     "ImportMemoryResponse": ImportMemoryResponse,
     "ImportMetadataTMLAsyncRequest": ImportMetadataTMLAsyncRequest,
     "ImportMetadataTMLRequest": ImportMetadataTMLRequest,
+    "ImportOntologyRequest": ImportOntologyRequest,
+    "ImportOntologyResponse": ImportOntologyResponse,
     "ImportSummary": ImportSummary,
     "ImportTargetSource": ImportTargetSource,
     "ImportUser": ImportUser,
@@ -1862,6 +1956,7 @@ let typeMap: {[index: string]: any} = {
     "MetadataListItemInput": MetadataListItemInput,
     "MetadataObject": MetadataObject,
     "MetadataResponse": MetadataResponse,
+    "MetadataSearchReadinessResponse": MetadataSearchReadinessResponse,
     "MetadataSearchResponse": MetadataSearchResponse,
     "MetadataSearchSortOptions": MetadataSearchSortOptions,
     "ModelTableList": ModelTableList,
@@ -1871,6 +1966,9 @@ let typeMap: {[index: string]: any} = {
     "ObjectIDAndName": ObjectIDAndName,
     "ObjectPrivilegesMetadataInput": ObjectPrivilegesMetadataInput,
     "ObjectPrivilegesOfMetadataResponse": ObjectPrivilegesOfMetadataResponse,
+    "OntologyExportSummary": OntologyExportSummary,
+    "OntologyImportSummary": OntologyImportSummary,
+    "OntologyScope": OntologyScope,
     "Org": Org,
     "OrgChannelConfigInput": OrgChannelConfigInput,
     "OrgChannelConfigResponse": OrgChannelConfigResponse,
@@ -1922,6 +2020,9 @@ let typeMap: {[index: string]: any} = {
     "ResponseMessage": ResponseMessage,
     "ResponsePostUpgradeFailedEntities": ResponsePostUpgradeFailedEntities,
     "ResponsePostUpgradeFailedEntity": ResponsePostUpgradeFailedEntity,
+    "ResponseRunSchedules": ResponseRunSchedules,
+    "ResponseRunSchedulesAccepted": ResponseRunSchedulesAccepted,
+    "ResponseRunSchedulesRejected": ResponseRunSchedulesRejected,
     "ResponseSchedule": ResponseSchedule,
     "ResponseScheduleRun": ResponseScheduleRun,
     "ResponseSuccessfulEntities": ResponseSuccessfulEntities,
@@ -1938,6 +2039,7 @@ let typeMap: {[index: string]: any} = {
     "RiseSetter": RiseSetter,
     "Role": Role,
     "RoleResponse": RoleResponse,
+    "RunSchedulesRequest": RunSchedulesRequest,
     "RuntimeFilter": RuntimeFilter,
     "RuntimeFilters": RuntimeFilters,
     "RuntimeParamOverride": RuntimeParamOverride,
@@ -1945,6 +2047,7 @@ let typeMap: {[index: string]: any} = {
     "RuntimeSort": RuntimeSort,
     "RuntimeSorts": RuntimeSorts,
     "ScheduleHistoryRunsOptionsInput": ScheduleHistoryRunsOptionsInput,
+    "ScheduleRunFilterInput": ScheduleRunFilterInput,
     "SchedulesPdfOptionsInput": SchedulesPdfOptionsInput,
     "SchemaObject": SchemaObject,
     "Scope": Scope,
@@ -2019,6 +2122,7 @@ let typeMap: {[index: string]: any} = {
     "SortOptionInput": SortOptionInput,
     "SortOptions": SortOptions,
     "SortingOptions": SortingOptions,
+    "SqlMetadataInput": SqlMetadataInput,
     "SqlQuery": SqlQuery,
     "SqlQueryResponse": SqlQueryResponse,
     "StopConversationRequest": StopConversationRequest,
@@ -2129,6 +2233,9 @@ let typeMap: {[index: string]: any} = {
     "VariableValue": VariableValue,
     "VariableValues": VariableValues,
     "VersionControlBranchDivergence": VersionControlBranchDivergence,
+    "VersionControlBrokenReferenceIssue": VersionControlBrokenReferenceIssue,
+    "VersionControlBrokenReferenceTarget": VersionControlBrokenReferenceTarget,
+    "VersionControlBrokenReferences": VersionControlBrokenReferences,
     "VersionControlCommitObjectInput": VersionControlCommitObjectInput,
     "VersionControlCommitResponse": VersionControlCommitResponse,
     "VersionControlConfig": VersionControlConfig,
@@ -2159,8 +2266,19 @@ let typeMap: {[index: string]: any} = {
     "WebhookAuthenticationInput": WebhookAuthenticationInput,
     "WebhookDeleteFailure": WebhookDeleteFailure,
     "WebhookDeleteResponse": WebhookDeleteResponse,
+    "WebhookEventActor": WebhookEventActor,
+    "WebhookEventMetadataObject": WebhookEventMetadataObject,
+    "WebhookEventSource": WebhookEventSource,
     "WebhookKeyValuePair": WebhookKeyValuePair,
     "WebhookKeyValuePairInput": WebhookKeyValuePairInput,
+    "WebhookLiveboardScheduleData": WebhookLiveboardScheduleData,
+    "WebhookLiveboardScheduleDetails": WebhookLiveboardScheduleDetails,
+    "WebhookLiveboardScheduleEvent": WebhookLiveboardScheduleEvent,
+    "WebhookLiveboardScheduleExportRequest": WebhookLiveboardScheduleExportRequest,
+    "WebhookLiveboardScheduleFileAttachments": WebhookLiveboardScheduleFileAttachments,
+    "WebhookLiveboardScheduleRecipient": WebhookLiveboardScheduleRecipient,
+    "WebhookLiveboardScheduleStoredFile": WebhookLiveboardScheduleStoredFile,
+    "WebhookLiveboardScheduleViewInfo": WebhookLiveboardScheduleViewInfo,
     "WebhookOrg": WebhookOrg,
     "WebhookPagination": WebhookPagination,
     "WebhookResponse": WebhookResponse,

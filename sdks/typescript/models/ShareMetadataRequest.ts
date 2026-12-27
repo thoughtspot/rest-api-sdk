@@ -32,7 +32,7 @@ export class ShareMetadataRequest {
     */
     'permissions': Array<SharePermissionsInput>;
     /**
-    * Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.
+    * GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.
     */
     'visualization_identifiers'?: Array<string>;
     /**

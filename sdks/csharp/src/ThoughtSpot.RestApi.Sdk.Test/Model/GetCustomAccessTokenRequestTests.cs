@@ -118,6 +118,15 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ResetOption'
+        /// </summary>
+        [Fact]
+        public void ResetOptionTest()
+        {
+            // TODO unit test for the property 'ResetOption'
+        }
+
+        /// <summary>
         /// Test the property 'FilterRules'
         /// </summary>
         [Fact]

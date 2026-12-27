@@ -36,7 +36,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// Initializes a new instance of the <see cref="ClusterNonEmbedAccess" /> class.
         /// </summary>
         /// <param name="blockFullAppAccess">Block full application access for non-embedded usage..</param>
-        /// <param name="groupsWithAccess">Groups that have non-embed full app access. Only applicable when orgs feature is disabled. Use org_preferences when org feature is enabled..</param>
+        /// <param name="groupsWithAccess">Groups that have non-embed full app access..</param>
         public ClusterNonEmbedAccess(bool? blockFullAppAccess = default, List<GroupInfo> groupsWithAccess = default)
         {
             this.BlockFullAppAccess = blockFullAppAccess;
@@ -52,9 +52,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public bool? BlockFullAppAccess { get; set; }
 
         /// <summary>
-        /// Groups that have non-embed full app access. Only applicable when orgs feature is disabled. Use org_preferences when org feature is enabled.
+        /// Groups that have non-embed full app access.
         /// </summary>
-        /// <value>Groups that have non-embed full app access. Only applicable when orgs feature is disabled. Use org_preferences when org feature is enabled.</value>
+        /// <value>Groups that have non-embed full app access.</value>
         [DataMember(Name = "groups_with_access", EmitDefaultValue = true)]
         public List<GroupInfo> GroupsWithAccess { get; set; }
 

@@ -92,7 +92,7 @@ public class FetchLiveboardSqlQueryRequest implements Serializable {
   }
 
   /**
-   * Unique ID or name of visualizations.
+   * GUID, obj_id or name of visualizations.
    * @return visualizationIdentifiers
    */
   @javax.annotation.Nullable

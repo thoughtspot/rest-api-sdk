@@ -138,7 +138,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum SCHEDULEDLIVEBOARDS for value: SCHEDULED_LIVEBOARDS
             /// </summary>
             [EnumMember(Value = "SCHEDULED_LIVEBOARDS")]
-            SCHEDULEDLIVEBOARDS = 3
+            SCHEDULEDLIVEBOARDS = 3,
+
+            /// <summary>
+            /// Enum SPOTTER for value: SPOTTER
+            /// </summary>
+            [EnumMember(Value = "SPOTTER")]
+            SPOTTER = 4
         }
 
         /// <summary>
@@ -161,7 +167,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="varConfiguration">Configuration properties in JSON. (required).</param>
         /// <param name="policyType">Type of policy. (default to PolicyTypeEnum.NOPOLICY).</param>
         /// <param name="policyPrincipals">Unique ID or name of the User and User Groups..</param>
-        /// <param name="policyProcesses">Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS..</param>
+        /// <param name="policyProcesses">Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER..</param>
         public CreateConnectionConfigurationRequest(string name = default, string description = default, string connectionIdentifier = default, bool? sameAsParent = false, PolicyProcessOptionsInput policyProcessOptions = default, AuthenticationTypeEnum? authenticationType = AuthenticationTypeEnum.SERVICEACCOUNT, Object varConfiguration = default, PolicyTypeEnum? policyType = PolicyTypeEnum.NOPOLICY, List<string> policyPrincipals = default, List<PolicyProcessesEnum> policyProcesses = default)
         {
             // to ensure "name" is required (not null)
@@ -243,9 +249,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public List<string> PolicyPrincipals { get; set; }
 
         /// <summary>
-        /// Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.
+        /// Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.
         /// </summary>
-        /// <value>Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.</value>
+        /// <value>Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.</value>
         [DataMember(Name = "policy_processes", EmitDefaultValue = false)]
         public List<CreateConnectionConfigurationRequest.PolicyProcessesEnum> PolicyProcesses { get; set; }
 

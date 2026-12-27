@@ -17,7 +17,7 @@ import { HttpFile } from '../http/http';
 */
 export class LiveboardOptionsInput {
     /**
-    * Unique ID or name of visualizations.
+    * GUID, obj_id or name of visualizations.
     */
     'visualization_identifiers': Array<string>;
 

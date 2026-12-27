@@ -21,7 +21,7 @@ export class LinkTemplateInput {
     */
     'type': LinkTemplateInputTypeEnum;
     /**
-    * URL template to set, including the placeholders this type requires. Required under REPLACE; supplying it with RESET is rejected.
+    * URL template to set, including the placeholders this type requires. Must be an absolute http or https URL. Required under REPLACE; supplying it with RESET is rejected.
     */
     'value'?: string | null;
 
@@ -51,5 +51,5 @@ export class LinkTemplateInput {
     }
 }
 
-    export type LinkTemplateInputTypeEnum = "LIVEBOARD_SHARE_URL" | "VISUALIZATION_SHARE_URL" | "ANSWER_SHARE_URL" | "SPOTIQ_ANALYSIS_URL" | "UNSUBSCRIBE_URL" | "GENERIC_URL" | "CONVERSATION_SHARE_URL" ;
+    export type LinkTemplateInputTypeEnum = "LIVEBOARD_SHARE_URL" | "VISUALIZATION_SHARE_URL" | "ANSWER_SHARE_URL" | "SPOTIQ_ANALYSIS_URL" | "UNSUBSCRIBE_URL" | "GENERIC_URL" | "CONVERSATION_SHARE_URL" | "DATA_APP_SHARE_URL" ;
 

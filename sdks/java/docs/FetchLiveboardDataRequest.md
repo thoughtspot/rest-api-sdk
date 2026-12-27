@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**metadataIdentifier** | **String** | GUID or name of the Liveboard. |  |
-|**visualizationIdentifiers** | **List&lt;String&gt;** | GUIDs or names of the visualizations on the Liveboard. |  [optional] |
+|**visualizationIdentifiers** | **List&lt;String&gt;** | GUIDs, obj_ids or names of the visualizations on the Liveboard. |  [optional] |
 |**transientContent** | **String** | Transient content of the Liveboard. |  [optional] |
 |**dataFormat** | [**DataFormatEnum**](#DataFormatEnum) | JSON output in compact or full format. The FULL option is available in 9.12.5.cl or later. |  [optional] |
 |**recordOffset** | **Integer** | The starting record number from where the records should be included. |  [optional] |

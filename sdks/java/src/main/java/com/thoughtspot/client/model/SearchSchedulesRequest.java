@@ -12,6 +12,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.thoughtspot.client.model.MetadataInput;
 import com.thoughtspot.client.model.ScheduleHistoryRunsOptionsInput;
+import com.thoughtspot.client.model.ScheduleRunFilterInput;
 import com.thoughtspot.client.model.SortingOptions;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -78,6 +79,11 @@ public class SearchSchedulesRequest implements Serializable {
   @SerializedName(SERIALIZED_NAME_SCHEDULE_IDENTIFIERS)
   @javax.annotation.Nullable
   private List<String> scheduleIdentifiers;
+
+  public static final String SERIALIZED_NAME_RUN_FILTER = "run_filter";
+  @SerializedName(SERIALIZED_NAME_RUN_FILTER)
+  @javax.annotation.Nullable
+  private ScheduleRunFilterInput runFilter;
 
   public SearchSchedulesRequest() {
   }
@@ -211,6 +217,25 @@ public class SearchSchedulesRequest implements Serializable {
     this.scheduleIdentifiers = scheduleIdentifiers;
   }
 
+
+  public SearchSchedulesRequest runFilter(@javax.annotation.Nullable ScheduleRunFilterInput runFilter) {
+    this.runFilter = runFilter;
+    return this;
+  }
+
+  /**
+   * Only schedules that have a run matching this filter. History runs are not filtered.    Version: 26.11.0.cl or later 
+   * @return runFilter
+   */
+  @javax.annotation.Nullable
+  public ScheduleRunFilterInput getRunFilter() {
+    return runFilter;
+  }
+
+  public void setRunFilter(@javax.annotation.Nullable ScheduleRunFilterInput runFilter) {
+    this.runFilter = runFilter;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -271,13 +296,14 @@ public class SearchSchedulesRequest implements Serializable {
         Objects.equals(this.recordSize, searchSchedulesRequest.recordSize) &&
         Objects.equals(this.sortOptions, searchSchedulesRequest.sortOptions) &&
         Objects.equals(this.historyRunsOptions, searchSchedulesRequest.historyRunsOptions) &&
-        Objects.equals(this.scheduleIdentifiers, searchSchedulesRequest.scheduleIdentifiers)&&
+        Objects.equals(this.scheduleIdentifiers, searchSchedulesRequest.scheduleIdentifiers) &&
+        Objects.equals(this.runFilter, searchSchedulesRequest.runFilter)&&
         Objects.equals(this.additionalProperties, searchSchedulesRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(metadata, recordOffset, recordSize, sortOptions, historyRunsOptions, scheduleIdentifiers, additionalProperties);
+    return Objects.hash(metadata, recordOffset, recordSize, sortOptions, historyRunsOptions, scheduleIdentifiers, runFilter, additionalProperties);
   }
 
   @Override
@@ -290,6 +316,7 @@ public class SearchSchedulesRequest implements Serializable {
     sb.append("    sortOptions: ").append(toIndentedString(sortOptions)).append("\n");
     sb.append("    historyRunsOptions: ").append(toIndentedString(historyRunsOptions)).append("\n");
     sb.append("    scheduleIdentifiers: ").append(toIndentedString(scheduleIdentifiers)).append("\n");
+    sb.append("    runFilter: ").append(toIndentedString(runFilter)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -319,6 +346,7 @@ public class SearchSchedulesRequest implements Serializable {
     openapiFields.add("sort_options");
     openapiFields.add("history_runs_options");
     openapiFields.add("schedule_identifiers");
+    openapiFields.add("run_filter");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -362,6 +390,10 @@ public class SearchSchedulesRequest implements Serializable {
       // ensure the optional json data is an array if present
       if (jsonObj.get("schedule_identifiers") != null && !jsonObj.get("schedule_identifiers").isJsonNull() && !jsonObj.get("schedule_identifiers").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `schedule_identifiers` to be an array in the JSON string but got `%s`", jsonObj.get("schedule_identifiers").toString()));
+      }
+      // validate the optional field `run_filter`
+      if (jsonObj.get("run_filter") != null && !jsonObj.get("run_filter").isJsonNull()) {
+        ScheduleRunFilterInput.validateJsonElement(jsonObj.get("run_filter"));
       }
   }
 

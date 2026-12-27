@@ -31,7 +31,7 @@ class ShareMetadataRequest(BaseModel):
     metadata_identifiers: Optional[List[StrictStr]] = Field(default=None, description="Unique ID or name of metadata objects. Note: All the names should belong to same metadata_type")
     metadata: Optional[List[ShareMetadataTypeInput]] = Field(default=None, description="Metadata details for sharing objects.")
     permissions: List[SharePermissionsInput] = Field(description="Permission details for sharing the objects.")
-    visualization_identifiers: Optional[List[StrictStr]] = Field(default=None, description="Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.")
+    visualization_identifiers: Optional[List[StrictStr]] = Field(default=None, description="GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard.")
     emails: Optional[List[StrictStr]] = Field(default=None, description="Email IDs to which notifications will be sent.")
     message: StrictStr = Field(description="Message to be included in notification.")
     enable_custom_url: Optional[StrictBool] = Field(default=False, description="Sends object URLs in the customized format in email notifications.")

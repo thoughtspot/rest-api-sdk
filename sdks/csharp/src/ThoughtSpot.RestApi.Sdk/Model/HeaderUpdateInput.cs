@@ -109,7 +109,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum PERSONALISEDVIEW for value: PERSONALISED_VIEW
             /// </summary>
             [EnumMember(Value = "PERSONALISED_VIEW")]
-            PERSONALISEDVIEW = 12
+            PERSONALISEDVIEW = 12,
+
+            /// <summary>
+            /// Enum VISUALIZATION for value: VISUALIZATION
+            /// </summary>
+            [EnumMember(Value = "VISUALIZATION")]
+            VISUALIZATION = 13
         }
 
 

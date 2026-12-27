@@ -14,7 +14,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.thoughtspot</groupId>
   <artifactId>rest-api-sdk</artifactId>
-  <version>2.31.0</version>
+  <version>2.33.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -29,7 +29,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.thoughtspot:rest-api-sdk:2.31.0"
+     implementation "com.thoughtspot:rest-api-sdk:2.33.0"
   }
 ```
 
@@ -98,6 +98,23 @@ public class Example {
   }
 }
 ```
+
+## Selecting an org with an org-scoped token
+
+An org-scoped token (minted with `SPECIFIC_ORGS` or `ALL_MEMBER_ORGS`) can work in
+several orgs. Select the org that later calls run in; the client sends it as the
+`X-Org-Selector` header on each call.
+
+```java
+tsRestApi.getApiClient().selectOrgForScopedToken("Org B");  // org id or name
+tsRestApi.searchMetadata(searchMetadataRequest);            // runs in Org B
+
+tsRestApi.getApiClient().resetOrgForScopedToken();          // back to the token's default org
+```
+
+- The org must be in the token's org set. Other tokens and cookie sessions ignore the header.
+- The selection applies to calls made after it; calls already in flight keep their org.
+  To run calls in different orgs at the same time, use one client per org.
 
 ## Live Playground
 

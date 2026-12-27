@@ -29,7 +29,7 @@ export class ExportLiveboardReportRequest {
     */
     'personalised_view_identifier'?: string;
     /**
-    * GUID or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.
+    * GUID, obj_id or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.
     */
     'visualization_identifiers'?: Array<string>;
     /**

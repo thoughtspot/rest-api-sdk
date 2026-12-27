@@ -45,7 +45,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// </summary>
         /// <param name="runId">ID of this run, and the trace key across the API, the worker and the logs. Pass it to run search to read per-object outcomes. (required).</param>
         /// <param name="targetDeploymentRevision">Revision this run was admitted against, pinned at admission. Resolved from the head of the configured branch when target_revision was omitted. (required).</param>
-        /// <param name="lastDeployedRevision">Revision the Org last received, which this run compared against. Absent when there was none: the Org&#39;s first deploy, or deploy_type FULL..</param>
+        /// <param name="lastDeployedRevision">Revision the Org last received, which this run compared against: the DELTA base, and the revision whose removals a FULL also applies. Absent when there was none, such as on the Org&#39;s first deploy..</param>
         /// <param name="acceptedTimeInMillis">Admission time, in milliseconds since the Unix epoch. (required).</param>
         public VersionControlDeployResponse(string runId = default, string targetDeploymentRevision = default, string lastDeployedRevision = default, float acceptedTimeInMillis = default)
         {
@@ -81,9 +81,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string TargetDeploymentRevision { get; set; }
 
         /// <summary>
-        /// Revision the Org last received, which this run compared against. Absent when there was none: the Org&#39;s first deploy, or deploy_type FULL.
+        /// Revision the Org last received, which this run compared against: the DELTA base, and the revision whose removals a FULL also applies. Absent when there was none, such as on the Org&#39;s first deploy.
         /// </summary>
-        /// <value>Revision the Org last received, which this run compared against. Absent when there was none: the Org&#39;s first deploy, or deploy_type FULL.</value>
+        /// <value>Revision the Org last received, which this run compared against: the DELTA base, and the revision whose removals a FULL also applies. Absent when there was none, such as on the Org&#39;s first deploy.</value>
         [DataMember(Name = "last_deployed_revision", EmitDefaultValue = true)]
         public string LastDeployedRevision { get; set; }
 

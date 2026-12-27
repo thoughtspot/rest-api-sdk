@@ -85,7 +85,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="metadataIdentifier">GUID or name of the Liveboard object. (required).</param>
         /// <param name="tabIdentifiers">GUID or name of the tab of the Liveboard object.    Version: 10.9.0.cl or later .</param>
         /// <param name="personalisedViewIdentifier">GUID or name of the personalised view of the Liveboard object.    Version: 10.9.0.cl or later .</param>
-        /// <param name="visualizationIdentifiers">GUID or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard..</param>
+        /// <param name="visualizationIdentifiers">GUID, obj_id or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard..</param>
         /// <param name="transientContent">Transient content of the Liveboard..</param>
         /// <param name="fileFormat">Export file format. (default to FileFormatEnum.PDF).</param>
         /// <param name="runtimeFilter">JSON object with representing filter condition to apply filters at runtime. For example, {\&quot;col1\&quot;: \&quot;region\&quot;, \&quot;op1\&quot;: \&quot;EQ\&quot;, \&quot;val1\&quot;: \&quot;northeast\&quot; }. You can add multiple keys by incrementing the number at the end, for example, col2, op2, val2. For more information, see [API Documentation](https://developers.thoughtspot.com/docs/fetch-data-and-report-apis#_runtime_filters)..</param>
@@ -140,9 +140,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string PersonalisedViewIdentifier { get; set; }
 
         /// <summary>
-        /// GUID or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.
+        /// GUID, obj_id or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.
         /// </summary>
-        /// <value>GUID or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.</value>
+        /// <value>GUID, obj_id or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.</value>
         [DataMember(Name = "visualization_identifiers", EmitDefaultValue = false)]
         public List<string> VisualizationIdentifiers { get; set; }
 

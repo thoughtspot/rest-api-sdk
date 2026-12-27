@@ -8,7 +8,7 @@ Options to specify details of Liveboard.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**visualizationIdentifiers** | **List&lt;String&gt;** | Unique ID or name of visualizations. |  |
+|**visualizationIdentifiers** | **List&lt;String&gt;** | GUID, obj_id or name of visualizations. |  |
 
 
 ## Implemented Interfaces

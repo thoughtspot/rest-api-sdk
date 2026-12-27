@@ -27,7 +27,7 @@ class ClusterNonEmbedAccess(BaseModel):
     Cluster-level non-embed access configuration.
     """ # noqa: E501
     block_full_app_access: Optional[StrictBool] = Field(default=None, description="Block full application access for non-embedded usage.")
-    groups_with_access: Optional[List[GroupInfo]] = Field(default=None, description="Groups that have non-embed full app access. Only applicable when orgs feature is disabled. Use org_preferences when org feature is enabled.")
+    groups_with_access: Optional[List[GroupInfo]] = Field(default=None, description="Groups that have non-embed full app access.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["block_full_app_access", "groups_with_access"]
 

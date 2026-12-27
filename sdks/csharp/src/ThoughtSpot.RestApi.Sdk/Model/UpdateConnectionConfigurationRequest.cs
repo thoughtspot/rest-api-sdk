@@ -97,7 +97,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum OAUTHCLIENTCREDENTIALSWITHX509 for value: OAUTH_CLIENT_CREDENTIALS_WITH_X509
             /// </summary>
             [EnumMember(Value = "OAUTH_CLIENT_CREDENTIALS_WITH_X509")]
-            OAUTHCLIENTCREDENTIALSWITHX509 = 10
+            OAUTHCLIENTCREDENTIALSWITHX509 = 10,
+
+            /// <summary>
+            /// Enum OAUTHWITHPEZ for value: OAUTH_WITH_PEZ
+            /// </summary>
+            [EnumMember(Value = "OAUTH_WITH_PEZ")]
+            OAUTHWITHPEZ = 11
         }
 
 
@@ -162,7 +168,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             /// Enum SCHEDULEDLIVEBOARDS for value: SCHEDULED_LIVEBOARDS
             /// </summary>
             [EnumMember(Value = "SCHEDULED_LIVEBOARDS")]
-            SCHEDULEDLIVEBOARDS = 3
+            SCHEDULEDLIVEBOARDS = 3,
+
+            /// <summary>
+            /// Enum SPOTTER for value: SPOTTER
+            /// </summary>
+            [EnumMember(Value = "SPOTTER")]
+            SPOTTER = 4
         }
 
         /// <summary>
@@ -185,7 +197,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="varConfiguration">Configuration properties in JSON..</param>
         /// <param name="policyType">Type of policy..</param>
         /// <param name="policyPrincipals">Unique ID or name of the User and User Groups..</param>
-        /// <param name="policyProcesses">Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS..</param>
+        /// <param name="policyProcesses">Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER..</param>
         /// <param name="disable">Indicates whether the configuration enable/disable. (default to false).</param>
         public UpdateConnectionConfigurationRequest(string connectionIdentifier = default, string name = default, string description = default, bool? sameAsParent = false, PolicyProcessOptionsInput policyProcessOptions = default, AuthenticationTypeEnum? authenticationType = default, Object varConfiguration = default, PolicyTypeEnum? policyType = default, List<string> policyPrincipals = default, List<PolicyProcessesEnum> policyProcesses = default, bool? disable = false)
         {
@@ -260,9 +272,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public List<string> PolicyPrincipals { get; set; }
 
         /// <summary>
-        /// Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.
+        /// Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.
         /// </summary>
-        /// <value>Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, and SCHEDULED_LIVEBOARDS.</value>
+        /// <value>Action that the query performed on the data warehouse, such as SAGE_INDEXING, ROW_COUNT_STATS, SCHEDULED_LIVEBOARDS, and SPOTTER.</value>
         [DataMember(Name = "policy_processes", EmitDefaultValue = false)]
         public List<UpdateConnectionConfigurationRequest.PolicyProcessesEnum> PolicyProcesses { get; set; }
 

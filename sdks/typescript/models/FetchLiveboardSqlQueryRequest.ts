@@ -18,7 +18,7 @@ export class FetchLiveboardSqlQueryRequest {
     */
     'metadata_identifier': string;
     /**
-    * Unique ID or name of visualizations.
+    * GUID, obj_id or name of visualizations.
     */
     'visualization_identifiers'?: Array<string>;
 

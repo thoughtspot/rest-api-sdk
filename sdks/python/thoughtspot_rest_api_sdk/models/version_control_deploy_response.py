@@ -27,7 +27,7 @@ class VersionControlDeployResponse(BaseModel):
     """ # noqa: E501
     run_id: StrictStr = Field(description="ID of this run, and the trace key across the API, the worker and the logs. Pass it to run search to read per-object outcomes.")
     target_deployment_revision: StrictStr = Field(description="Revision this run was admitted against, pinned at admission. Resolved from the head of the configured branch when target_revision was omitted.")
-    last_deployed_revision: Optional[StrictStr] = Field(default=None, description="Revision the Org last received, which this run compared against. Absent when there was none: the Org's first deploy, or deploy_type FULL.")
+    last_deployed_revision: Optional[StrictStr] = Field(default=None, description="Revision the Org last received, which this run compared against: the DELTA base, and the revision whose removals a FULL also applies. Absent when there was none, such as on the Org's first deploy.")
     accepted_time_in_millis: Union[StrictFloat, StrictInt] = Field(description="Admission time, in milliseconds since the Unix epoch.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["run_id", "target_deployment_revision", "last_deployed_revision", "accepted_time_in_millis"]

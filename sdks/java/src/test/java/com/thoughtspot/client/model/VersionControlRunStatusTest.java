@@ -9,6 +9,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.thoughtspot.client.model.VersionControlBrokenReferences;
 import com.thoughtspot.client.model.VersionControlObjectResult;
 import com.thoughtspot.client.model.VersionControlPrincipal;
 import java.io.IOException;
@@ -110,6 +111,14 @@ public class VersionControlRunStatusTest {
     @Test
     public void objectsTest() {
         // TODO: test objects
+    }
+
+    /**
+     * Test the property 'brokenReferences'
+     */
+    @Test
+    public void brokenReferencesTest() {
+        // TODO: test brokenReferences
     }
 
 }

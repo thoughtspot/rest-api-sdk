@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **MetadataIdentifiers** | **List&lt;string&gt;** | Unique ID or name of metadata objects. Note: All the names should belong to same metadata_type | [optional] 
 **Metadata** | [**List&lt;ShareMetadataTypeInput&gt;**](ShareMetadataTypeInput.md) | Metadata details for sharing objects. | [optional] 
 **Permissions** | [**List&lt;SharePermissionsInput&gt;**](SharePermissionsInput.md) | Permission details for sharing the objects. | 
-**VisualizationIdentifiers** | **List&lt;string&gt;** | Options to specify details of Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard. | [optional] 
+**VisualizationIdentifiers** | **List&lt;string&gt;** | GUID, obj_id or name of visualizations on the Liveboard. First Liveboard encountered in payload is considered to be the corresponding Liveboard. | [optional] 
 **Emails** | **List&lt;string&gt;** | Email IDs to which notifications will be sent. | [optional] 
 **Message** | **string** | Message to be included in notification. | 
 **EnableCustomUrl** | **bool?** | Sends object URLs in the customized format in email notifications. | [optional] [default to false]

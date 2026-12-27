@@ -179,7 +179,7 @@ public class FetchLiveboardDataRequest implements Serializable {
   }
 
   /**
-   * GUIDs or names of the visualizations on the Liveboard.
+   * GUIDs, obj_ids or names of the visualizations on the Liveboard.
    * @return visualizationIdentifiers
    */
   @javax.annotation.Nullable

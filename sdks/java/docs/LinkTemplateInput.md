@@ -9,7 +9,7 @@ One link type to act on, and the URL template to set for it under REPLACE.
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**type** | [**TypeEnum**](#TypeEnum) | The link type this entry applies to. |  |
-|**value** | **String** | URL template to set, including the placeholders this type requires. Required under REPLACE; supplying it with RESET is rejected. |  [optional] |
+|**value** | **String** | URL template to set, including the placeholders this type requires. Must be an absolute http or https URL. Required under REPLACE; supplying it with RESET is rejected. |  [optional] |
 
 
 
@@ -24,6 +24,7 @@ One link type to act on, and the URL template to set for it under REPLACE.
 | UNSUBSCRIBE_URL | &quot;UNSUBSCRIBE_URL&quot; |
 | GENERIC_URL | &quot;GENERIC_URL&quot; |
 | CONVERSATION_SHARE_URL | &quot;CONVERSATION_SHARE_URL&quot; |
+| DATA_APP_SHARE_URL | &quot;DATA_APP_SHARE_URL&quot; |
 
 
 ## Implemented Interfaces

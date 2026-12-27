@@ -31,7 +31,7 @@ class ExportLiveboardReportRequest(BaseModel):
     metadata_identifier: StrictStr = Field(description="GUID or name of the Liveboard object.")
     tab_identifiers: Optional[List[StrictStr]] = Field(default=None, description="GUID or name of the tab of the Liveboard object.    Version: 10.9.0.cl or later ")
     personalised_view_identifier: Optional[StrictStr] = Field(default=None, description="GUID or name of the personalised view of the Liveboard object.    Version: 10.9.0.cl or later ")
-    visualization_identifiers: Optional[List[StrictStr]] = Field(default=None, description="GUID or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.")
+    visualization_identifiers: Optional[List[StrictStr]] = Field(default=None, description="GUID, obj_id or name of visualizations on the Liveboard. If this parameter is not defined, the API returns a report with all visualizations saved on a Liveboard.")
     transient_content: Optional[StrictStr] = Field(default=None, description="Transient content of the Liveboard.")
     file_format: Optional[StrictStr] = Field(default='PDF', description="Export file format.")
     runtime_filter: Optional[Any] = Field(default=None, description="JSON object with representing filter condition to apply filters at runtime. For example, {\"col1\": \"region\", \"op1\": \"EQ\", \"val1\": \"northeast\" }. You can add multiple keys by incrementing the number at the end, for example, col2, op2, val2. For more information, see [API Documentation](https://developers.thoughtspot.com/docs/fetch-data-and-report-apis#_runtime_filters).")

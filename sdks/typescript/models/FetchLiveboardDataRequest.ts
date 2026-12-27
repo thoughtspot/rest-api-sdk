@@ -18,7 +18,7 @@ export class FetchLiveboardDataRequest {
     */
     'metadata_identifier': string;
     /**
-    * GUIDs or names of the visualizations on the Liveboard.
+    * GUIDs, obj_ids or names of the visualizations on the Liveboard.
     */
     'visualization_identifiers'?: Array<string>;
     /**

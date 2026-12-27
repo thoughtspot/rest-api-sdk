@@ -55,4 +55,12 @@ public class CreateCommitRequestTest {
         // TODO: test pruneDeletedObjectFiles
     }
 
+    /**
+     * Test the property 'brokenReferencePolicy'
+     */
+    @Test
+    public void brokenReferencePolicyTest() {
+        // TODO: test brokenReferencePolicy
+    }
+
 }

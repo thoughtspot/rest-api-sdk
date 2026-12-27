@@ -57,6 +57,60 @@ const createAdditionalHeadersMiddleware = (additionalHeaders: Record<string, str
     };
 };
 
+const ORG_SELECTOR_HEADER = "X-Org-Selector";
+
+/**
+ * Org selection for an org-scoped token, added to the configuration returned by
+ * createBearerAuthenticationConfig.
+ */
+export interface ScopedTokenOrgSelection {
+  /**
+   * Selects the org that later calls made with this configuration run in, by
+   * sending the X-Org-Selector header on each call.
+   *
+   * Works only with an org-scoped token (minted with SPECIFIC_ORGS or
+   * ALL_MEMBER_ORGS), and the org must be in the token's org set; other tokens
+   * and cookie sessions ignore the header. Calls already started keep the org
+   * they started with; to run calls in different orgs at the same time, use one
+   * configuration per org.
+   * @param org - Org id or name
+   * @throws Error if org is empty
+   */
+  selectOrgForScopedToken(org: string): void;
+  /**
+   * Stops sending X-Org-Selector, so later calls run in the token's default org.
+   */
+  resetOrgForScopedToken(): void;
+}
+
+/**
+ * Creates promise middleware that adds the additional headers and then the selected
+ * org as X-Org-Selector, so the selected org replaces an X-Org-Selector set in
+ * additionalHeaders. Both are set in one middleware because the generated API
+ * reverses the middleware array in place on every call, so the order of separate
+ * middlewares is not fixed.
+ * @param selection - Holds the selected org; read on every request
+ * @param additionalHeaders - Headers to add to every request
+ * @returns Middleware object for the additional and org selector headers
+ */
+const createOrgSelectorMiddleware = (
+  selection: { org?: string },
+  additionalHeaders: Record<string, string>
+) => {
+  return {
+    pre: (requestContext: any) => {
+      Object.entries(additionalHeaders).forEach(([headerName, headerValue]) => {
+        requestContext.setHeaderParam(headerName, headerValue);
+      });
+      if (selection.org) {
+        requestContext.setHeaderParam(ORG_SELECTOR_HEADER, selection.org);
+      }
+      return Promise.resolve(requestContext);
+    },
+    post: (responseContext: any) => Promise.resolve(responseContext),
+  };
+};
+
 /**
   * creates a bearer authentication configuration using params or a token provider
   * @param thoughtSpotHost thoughtSpotHost URL
@@ -137,16 +191,29 @@ export const createBearerAuthenticationConfig = (
     },
   };
 
+  // Only API calls carry the selected org; the token request above does not.
+  const orgSelection: { org?: string } = {};
   const globalConfig = createConfiguration({
     authMethods: authConfig,
     baseServer: serverConfig,
-    promiseMiddleware: middleware,
+    promiseMiddleware: [createOrgSelectorMiddleware(orgSelection, additionalHeaders ?? {})],
     httpApi: tokenManager
       ? new TokenRefreshHttpLibrary(new IsomorphicFetchHttpLibrary(), tokenManager)
       : undefined,
   });
 
-  return globalConfig;
+  const selection: ScopedTokenOrgSelection = {
+    selectOrgForScopedToken: (org: string) => {
+      if (typeof org !== "string" || org.trim() === "") {
+        throw new Error("org must be a non-empty org id or name");
+      }
+      orgSelection.org = org.trim();
+    },
+    resetOrgForScopedToken: () => {
+      orgSelection.org = undefined;
+    },
+  };
+  return Object.assign(globalConfig, selection);
 };
 
 /**

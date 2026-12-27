@@ -26,7 +26,7 @@ class FetchLiveboardSqlQueryRequest(BaseModel):
     FetchLiveboardSqlQueryRequest
     """ # noqa: E501
     metadata_identifier: StrictStr = Field(description="ID or name of the Liveboard.")
-    visualization_identifiers: Optional[List[StrictStr]] = Field(default=None, description="Unique ID or name of visualizations.")
+    visualization_identifiers: Optional[List[StrictStr]] = Field(default=None, description="GUID, obj_id or name of visualizations.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["metadata_identifier", "visualization_identifiers"]
 

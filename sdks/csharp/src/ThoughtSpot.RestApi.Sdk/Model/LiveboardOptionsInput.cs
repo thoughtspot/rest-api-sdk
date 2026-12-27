@@ -43,7 +43,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="LiveboardOptionsInput" /> class.
         /// </summary>
-        /// <param name="visualizationIdentifiers">Unique ID or name of visualizations. (required).</param>
+        /// <param name="visualizationIdentifiers">GUID, obj_id or name of visualizations. (required).</param>
         public LiveboardOptionsInput(List<string> visualizationIdentifiers = default)
         {
             // to ensure "visualizationIdentifiers" is required (not null)
@@ -56,9 +56,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         }
 
         /// <summary>
-        /// Unique ID or name of visualizations.
+        /// GUID, obj_id or name of visualizations.
         /// </summary>
-        /// <value>Unique ID or name of visualizations.</value>
+        /// <value>GUID, obj_id or name of visualizations.</value>
         [DataMember(Name = "visualization_identifiers", IsRequired = true, EmitDefaultValue = true)]
         public List<string> VisualizationIdentifiers { get; set; }
 

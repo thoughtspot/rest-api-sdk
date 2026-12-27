@@ -26,7 +26,7 @@ class FetchLiveboardDataRequest(BaseModel):
     FetchLiveboardDataRequest
     """ # noqa: E501
     metadata_identifier: StrictStr = Field(description="GUID or name of the Liveboard.")
-    visualization_identifiers: Optional[List[StrictStr]] = Field(default=None, description="GUIDs or names of the visualizations on the Liveboard.")
+    visualization_identifiers: Optional[List[StrictStr]] = Field(default=None, description="GUIDs, obj_ids or names of the visualizations on the Liveboard.")
     transient_content: Optional[StrictStr] = Field(default=None, description="Transient content of the Liveboard.")
     data_format: Optional[StrictStr] = Field(default='COMPACT', description="JSON output in compact or full format. The FULL option is available in 9.12.5.cl or later.")
     record_offset: Optional[StrictInt] = Field(default=0, description="The starting record number from where the records should be included.")

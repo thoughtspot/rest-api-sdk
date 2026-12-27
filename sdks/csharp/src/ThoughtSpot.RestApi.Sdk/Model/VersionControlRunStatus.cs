@@ -125,7 +125,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="branch">Branch the run used, which is the Org&#39;s configured branch at admission. A later edit to the Org&#39;s configuration does not change it. (required).</param>
         /// <param name="revision">On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, and on a run that failed before pushing..</param>
         /// <param name="objects">Per-object outcomes. While state is RUNNING, an object the run has not reached yet is PENDING, and the list can still grow as a COMMIT run exports dependencies; once the run is terminal, it is complete and no object is PENDING. (required).</param>
-        public VersionControlRunStatus(string id = default, TypeEnum type = default, StateEnum state = default, string message = default, float acceptedTimeInMillis = default, float? endTimeInMillis = default, VersionControlPrincipal author = default, string branch = default, string revision = default, List<VersionControlObjectResult> objects = default)
+        /// <param name="brokenReferences">brokenReferences.</param>
+        public VersionControlRunStatus(string id = default, TypeEnum type = default, StateEnum state = default, string message = default, float acceptedTimeInMillis = default, float? endTimeInMillis = default, VersionControlPrincipal author = default, string branch = default, string revision = default, List<VersionControlObjectResult> objects = default, VersionControlBrokenReferences brokenReferences = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -157,6 +158,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.Message = message;
             this.EndTimeInMillis = endTimeInMillis;
             this.Revision = revision;
+            this.BrokenReferences = brokenReferences;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -216,6 +218,12 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public List<VersionControlObjectResult> Objects { get; set; }
 
         /// <summary>
+        /// Gets or Sets BrokenReferences
+        /// </summary>
+        [DataMember(Name = "broken_references", EmitDefaultValue = false)]
+        public VersionControlBrokenReferences BrokenReferences { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -239,6 +247,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  Branch: ").Append(Branch).Append("\n");
             sb.Append("  Revision: ").Append(Revision).Append("\n");
             sb.Append("  Objects: ").Append(Objects).Append("\n");
+            sb.Append("  BrokenReferences: ").Append(BrokenReferences).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -21,13 +21,16 @@ _ts_warnings.filterwarnings(
 """  # noqa: E501
 
 
-__version__ = "2.31.0"
+__version__ = "2.33.0"
 
 # Define package exports
 __all__ = [
     "ThoughtSpotTokenProvider",
     "TokenResult",
     "AIApi",
+    "AIAnalystApi",
+    "AIConversationApi",
+    "AIManagementApi",
     "AuthenticationApi",
     "CollectionsApi",
     "ConnectionConfigurationsApi",
@@ -135,6 +138,7 @@ __all__ = [
     "AwsS3ConfigInput",
     "BasicAuth",
     "BasicAuthInput",
+    "BuildMetadataIndexRequest",
     "CALLBACK",
     "CALLBACKInput",
     "CALLBACKInputMandatory",
@@ -236,6 +240,7 @@ __all__ = [
     "DefaultActionConfigInputCreate",
     "DefaultActionConfigSearchInput",
     "DeleteCollectionRequest",
+    "DeleteColumnAliasesRequest",
     "DeleteConfigRequest",
     "DeleteConnectionConfigurationRequest",
     "DeleteConnectionRequest",
@@ -265,13 +270,17 @@ __all__ = [
     "EventChannelConfigInput",
     "ExcludeMetadataListItemInput",
     "ExportAnswerReportRequest",
+    "ExportColumnAliasesRequest",
     "ExportLiveboardReportRequest",
+    "ExportManualTranslationTemplateRequest",
     "ExportManualTranslationsRequest",
     "ExportMemoryRequest",
     "ExportMemoryResponse",
     "ExportMetadataTMLBatchedRequest",
     "ExportMetadataTMLRequest",
     "ExportMetadataTypeInput",
+    "ExportOntologyRequest",
+    "ExportOntologyResponse",
     "ExportOptions",
     "ExportStyleLogosRequest",
     "ExternalTableInput",
@@ -294,6 +303,7 @@ __all__ = [
     "FetchObjectPrivilegesRequest",
     "FetchPermissionsOfPrincipalsRequest",
     "FetchPermissionsOnMetadataRequest",
+    "FetchSqlQueryRequest",
     "FileReference",
     "FileResponseItem",
     "FilterRules",
@@ -324,6 +334,8 @@ __all__ = [
     "ImportMemoryResponse",
     "ImportMetadataTMLAsyncRequest",
     "ImportMetadataTMLRequest",
+    "ImportOntologyRequest",
+    "ImportOntologyResponse",
     "ImportSummary",
     "ImportTargetSource",
     "ImportUser",
@@ -365,6 +377,7 @@ __all__ = [
     "MetadataListItemInput",
     "MetadataObject",
     "MetadataResponse",
+    "MetadataSearchReadinessResponse",
     "MetadataSearchResponse",
     "MetadataSearchSortOptions",
     "ModelTableList",
@@ -374,6 +387,9 @@ __all__ = [
     "ObjectIDAndName",
     "ObjectPrivilegesMetadataInput",
     "ObjectPrivilegesOfMetadataResponse",
+    "OntologyExportSummary",
+    "OntologyImportSummary",
+    "OntologyScope",
     "Org",
     "OrgChannelConfigInput",
     "OrgChannelConfigResponse",
@@ -425,6 +441,9 @@ __all__ = [
     "ResponseMessage",
     "ResponsePostUpgradeFailedEntities",
     "ResponsePostUpgradeFailedEntity",
+    "ResponseRunSchedules",
+    "ResponseRunSchedulesAccepted",
+    "ResponseRunSchedulesRejected",
     "ResponseSchedule",
     "ResponseScheduleRun",
     "ResponseSuccessfulEntities",
@@ -441,6 +460,7 @@ __all__ = [
     "RiseSetter",
     "Role",
     "RoleResponse",
+    "RunSchedulesRequest",
     "RuntimeFilter",
     "RuntimeFilters",
     "RuntimeParamOverride",
@@ -448,6 +468,7 @@ __all__ = [
     "RuntimeSort",
     "RuntimeSorts",
     "ScheduleHistoryRunsOptionsInput",
+    "ScheduleRunFilterInput",
     "SchedulesPdfOptionsInput",
     "SchemaObject",
     "Scope",
@@ -522,6 +543,7 @@ __all__ = [
     "SortOptionInput",
     "SortOptions",
     "SortingOptions",
+    "SqlMetadataInput",
     "SqlQuery",
     "SqlQueryResponse",
     "StopConversationRequest",
@@ -632,6 +654,9 @@ __all__ = [
     "VariableValue",
     "VariableValues",
     "VersionControlBranchDivergence",
+    "VersionControlBrokenReferenceIssue",
+    "VersionControlBrokenReferenceTarget",
+    "VersionControlBrokenReferences",
     "VersionControlCommitObjectInput",
     "VersionControlCommitResponse",
     "VersionControlConfig",
@@ -662,8 +687,19 @@ __all__ = [
     "WebhookAuthenticationInput",
     "WebhookDeleteFailure",
     "WebhookDeleteResponse",
+    "WebhookEventActor",
+    "WebhookEventMetadataObject",
+    "WebhookEventSource",
     "WebhookKeyValuePair",
     "WebhookKeyValuePairInput",
+    "WebhookLiveboardScheduleData",
+    "WebhookLiveboardScheduleDetails",
+    "WebhookLiveboardScheduleEvent",
+    "WebhookLiveboardScheduleExportRequest",
+    "WebhookLiveboardScheduleFileAttachments",
+    "WebhookLiveboardScheduleRecipient",
+    "WebhookLiveboardScheduleStoredFile",
+    "WebhookLiveboardScheduleViewInfo",
     "WebhookOrg",
     "WebhookPagination",
     "WebhookResponse",
@@ -681,6 +717,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.token_provider import ThoughtSpotTokenProvider as ThoughtSpotTokenProvider
     from thoughtspot_rest_api_sdk.token_provider import TokenResult as TokenResult
     from thoughtspot_rest_api_sdk.api.ai_api import AIApi as AIApi
+    from thoughtspot_rest_api_sdk.api.ai_analyst_api import AIAnalystApi as AIAnalystApi
+    from thoughtspot_rest_api_sdk.api.ai_conversation_api import AIConversationApi as AIConversationApi
+    from thoughtspot_rest_api_sdk.api.ai_management_api import AIManagementApi as AIManagementApi
     from thoughtspot_rest_api_sdk.api.authentication_api import AuthenticationApi as AuthenticationApi
     from thoughtspot_rest_api_sdk.api.collections_api import CollectionsApi as CollectionsApi
     from thoughtspot_rest_api_sdk.api.connection_configurations_api import ConnectionConfigurationsApi as ConnectionConfigurationsApi
@@ -792,6 +831,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.aws_s3_config_input import AwsS3ConfigInput as AwsS3ConfigInput
     from thoughtspot_rest_api_sdk.models.basic_auth import BasicAuth as BasicAuth
     from thoughtspot_rest_api_sdk.models.basic_auth_input import BasicAuthInput as BasicAuthInput
+    from thoughtspot_rest_api_sdk.models.build_metadata_index_request import BuildMetadataIndexRequest as BuildMetadataIndexRequest
     from thoughtspot_rest_api_sdk.models.callback import CALLBACK as CALLBACK
     from thoughtspot_rest_api_sdk.models.callback_input import CALLBACKInput as CALLBACKInput
     from thoughtspot_rest_api_sdk.models.callback_input_mandatory import CALLBACKInputMandatory as CALLBACKInputMandatory
@@ -893,6 +933,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.default_action_config_input_create import DefaultActionConfigInputCreate as DefaultActionConfigInputCreate
     from thoughtspot_rest_api_sdk.models.default_action_config_search_input import DefaultActionConfigSearchInput as DefaultActionConfigSearchInput
     from thoughtspot_rest_api_sdk.models.delete_collection_request import DeleteCollectionRequest as DeleteCollectionRequest
+    from thoughtspot_rest_api_sdk.models.delete_column_aliases_request import DeleteColumnAliasesRequest as DeleteColumnAliasesRequest
     from thoughtspot_rest_api_sdk.models.delete_config_request import DeleteConfigRequest as DeleteConfigRequest
     from thoughtspot_rest_api_sdk.models.delete_connection_configuration_request import DeleteConnectionConfigurationRequest as DeleteConnectionConfigurationRequest
     from thoughtspot_rest_api_sdk.models.delete_connection_request import DeleteConnectionRequest as DeleteConnectionRequest
@@ -922,13 +963,17 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.event_channel_config_input import EventChannelConfigInput as EventChannelConfigInput
     from thoughtspot_rest_api_sdk.models.exclude_metadata_list_item_input import ExcludeMetadataListItemInput as ExcludeMetadataListItemInput
     from thoughtspot_rest_api_sdk.models.export_answer_report_request import ExportAnswerReportRequest as ExportAnswerReportRequest
+    from thoughtspot_rest_api_sdk.models.export_column_aliases_request import ExportColumnAliasesRequest as ExportColumnAliasesRequest
     from thoughtspot_rest_api_sdk.models.export_liveboard_report_request import ExportLiveboardReportRequest as ExportLiveboardReportRequest
+    from thoughtspot_rest_api_sdk.models.export_manual_translation_template_request import ExportManualTranslationTemplateRequest as ExportManualTranslationTemplateRequest
     from thoughtspot_rest_api_sdk.models.export_manual_translations_request import ExportManualTranslationsRequest as ExportManualTranslationsRequest
     from thoughtspot_rest_api_sdk.models.export_memory_request import ExportMemoryRequest as ExportMemoryRequest
     from thoughtspot_rest_api_sdk.models.export_memory_response import ExportMemoryResponse as ExportMemoryResponse
     from thoughtspot_rest_api_sdk.models.export_metadata_tml_batched_request import ExportMetadataTMLBatchedRequest as ExportMetadataTMLBatchedRequest
     from thoughtspot_rest_api_sdk.models.export_metadata_tml_request import ExportMetadataTMLRequest as ExportMetadataTMLRequest
     from thoughtspot_rest_api_sdk.models.export_metadata_type_input import ExportMetadataTypeInput as ExportMetadataTypeInput
+    from thoughtspot_rest_api_sdk.models.export_ontology_request import ExportOntologyRequest as ExportOntologyRequest
+    from thoughtspot_rest_api_sdk.models.export_ontology_response import ExportOntologyResponse as ExportOntologyResponse
     from thoughtspot_rest_api_sdk.models.export_options import ExportOptions as ExportOptions
     from thoughtspot_rest_api_sdk.models.export_style_logos_request import ExportStyleLogosRequest as ExportStyleLogosRequest
     from thoughtspot_rest_api_sdk.models.external_table_input import ExternalTableInput as ExternalTableInput
@@ -951,6 +996,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.fetch_object_privileges_request import FetchObjectPrivilegesRequest as FetchObjectPrivilegesRequest
     from thoughtspot_rest_api_sdk.models.fetch_permissions_of_principals_request import FetchPermissionsOfPrincipalsRequest as FetchPermissionsOfPrincipalsRequest
     from thoughtspot_rest_api_sdk.models.fetch_permissions_on_metadata_request import FetchPermissionsOnMetadataRequest as FetchPermissionsOnMetadataRequest
+    from thoughtspot_rest_api_sdk.models.fetch_sql_query_request import FetchSqlQueryRequest as FetchSqlQueryRequest
     from thoughtspot_rest_api_sdk.models.file_reference import FileReference as FileReference
     from thoughtspot_rest_api_sdk.models.file_response_item import FileResponseItem as FileResponseItem
     from thoughtspot_rest_api_sdk.models.filter_rules import FilterRules as FilterRules
@@ -981,6 +1027,8 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.import_memory_response import ImportMemoryResponse as ImportMemoryResponse
     from thoughtspot_rest_api_sdk.models.import_metadata_tml_async_request import ImportMetadataTMLAsyncRequest as ImportMetadataTMLAsyncRequest
     from thoughtspot_rest_api_sdk.models.import_metadata_tml_request import ImportMetadataTMLRequest as ImportMetadataTMLRequest
+    from thoughtspot_rest_api_sdk.models.import_ontology_request import ImportOntologyRequest as ImportOntologyRequest
+    from thoughtspot_rest_api_sdk.models.import_ontology_response import ImportOntologyResponse as ImportOntologyResponse
     from thoughtspot_rest_api_sdk.models.import_summary import ImportSummary as ImportSummary
     from thoughtspot_rest_api_sdk.models.import_target_source import ImportTargetSource as ImportTargetSource
     from thoughtspot_rest_api_sdk.models.import_user import ImportUser as ImportUser
@@ -1022,6 +1070,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.metadata_list_item_input import MetadataListItemInput as MetadataListItemInput
     from thoughtspot_rest_api_sdk.models.metadata_object import MetadataObject as MetadataObject
     from thoughtspot_rest_api_sdk.models.metadata_response import MetadataResponse as MetadataResponse
+    from thoughtspot_rest_api_sdk.models.metadata_search_readiness_response import MetadataSearchReadinessResponse as MetadataSearchReadinessResponse
     from thoughtspot_rest_api_sdk.models.metadata_search_response import MetadataSearchResponse as MetadataSearchResponse
     from thoughtspot_rest_api_sdk.models.metadata_search_sort_options import MetadataSearchSortOptions as MetadataSearchSortOptions
     from thoughtspot_rest_api_sdk.models.model_table_list import ModelTableList as ModelTableList
@@ -1031,6 +1080,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.object_id_and_name import ObjectIDAndName as ObjectIDAndName
     from thoughtspot_rest_api_sdk.models.object_privileges_metadata_input import ObjectPrivilegesMetadataInput as ObjectPrivilegesMetadataInput
     from thoughtspot_rest_api_sdk.models.object_privileges_of_metadata_response import ObjectPrivilegesOfMetadataResponse as ObjectPrivilegesOfMetadataResponse
+    from thoughtspot_rest_api_sdk.models.ontology_export_summary import OntologyExportSummary as OntologyExportSummary
+    from thoughtspot_rest_api_sdk.models.ontology_import_summary import OntologyImportSummary as OntologyImportSummary
+    from thoughtspot_rest_api_sdk.models.ontology_scope import OntologyScope as OntologyScope
     from thoughtspot_rest_api_sdk.models.org import Org as Org
     from thoughtspot_rest_api_sdk.models.org_channel_config_input import OrgChannelConfigInput as OrgChannelConfigInput
     from thoughtspot_rest_api_sdk.models.org_channel_config_response import OrgChannelConfigResponse as OrgChannelConfigResponse
@@ -1082,6 +1134,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.response_message import ResponseMessage as ResponseMessage
     from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entities import ResponsePostUpgradeFailedEntities as ResponsePostUpgradeFailedEntities
     from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entity import ResponsePostUpgradeFailedEntity as ResponsePostUpgradeFailedEntity
+    from thoughtspot_rest_api_sdk.models.response_run_schedules import ResponseRunSchedules as ResponseRunSchedules
+    from thoughtspot_rest_api_sdk.models.response_run_schedules_accepted import ResponseRunSchedulesAccepted as ResponseRunSchedulesAccepted
+    from thoughtspot_rest_api_sdk.models.response_run_schedules_rejected import ResponseRunSchedulesRejected as ResponseRunSchedulesRejected
     from thoughtspot_rest_api_sdk.models.response_schedule import ResponseSchedule as ResponseSchedule
     from thoughtspot_rest_api_sdk.models.response_schedule_run import ResponseScheduleRun as ResponseScheduleRun
     from thoughtspot_rest_api_sdk.models.response_successful_entities import ResponseSuccessfulEntities as ResponseSuccessfulEntities
@@ -1098,6 +1153,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.rise_setter import RiseSetter as RiseSetter
     from thoughtspot_rest_api_sdk.models.role import Role as Role
     from thoughtspot_rest_api_sdk.models.role_response import RoleResponse as RoleResponse
+    from thoughtspot_rest_api_sdk.models.run_schedules_request import RunSchedulesRequest as RunSchedulesRequest
     from thoughtspot_rest_api_sdk.models.runtime_filter import RuntimeFilter as RuntimeFilter
     from thoughtspot_rest_api_sdk.models.runtime_filters import RuntimeFilters as RuntimeFilters
     from thoughtspot_rest_api_sdk.models.runtime_param_override import RuntimeParamOverride as RuntimeParamOverride
@@ -1105,6 +1161,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort as RuntimeSort
     from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts as RuntimeSorts
     from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput as ScheduleHistoryRunsOptionsInput
+    from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput as ScheduleRunFilterInput
     from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput as SchedulesPdfOptionsInput
     from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject as SchemaObject
     from thoughtspot_rest_api_sdk.models.scope import Scope as Scope
@@ -1179,6 +1236,7 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.sort_option_input import SortOptionInput as SortOptionInput
     from thoughtspot_rest_api_sdk.models.sort_options import SortOptions as SortOptions
     from thoughtspot_rest_api_sdk.models.sorting_options import SortingOptions as SortingOptions
+    from thoughtspot_rest_api_sdk.models.sql_metadata_input import SqlMetadataInput as SqlMetadataInput
     from thoughtspot_rest_api_sdk.models.sql_query import SqlQuery as SqlQuery
     from thoughtspot_rest_api_sdk.models.sql_query_response import SqlQueryResponse as SqlQueryResponse
     from thoughtspot_rest_api_sdk.models.stop_conversation_request import StopConversationRequest as StopConversationRequest
@@ -1289,6 +1347,9 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.variable_value import VariableValue as VariableValue
     from thoughtspot_rest_api_sdk.models.variable_values import VariableValues as VariableValues
     from thoughtspot_rest_api_sdk.models.version_control_branch_divergence import VersionControlBranchDivergence as VersionControlBranchDivergence
+    from thoughtspot_rest_api_sdk.models.version_control_broken_reference_issue import VersionControlBrokenReferenceIssue as VersionControlBrokenReferenceIssue
+    from thoughtspot_rest_api_sdk.models.version_control_broken_reference_target import VersionControlBrokenReferenceTarget as VersionControlBrokenReferenceTarget
+    from thoughtspot_rest_api_sdk.models.version_control_broken_references import VersionControlBrokenReferences as VersionControlBrokenReferences
     from thoughtspot_rest_api_sdk.models.version_control_commit_object_input import VersionControlCommitObjectInput as VersionControlCommitObjectInput
     from thoughtspot_rest_api_sdk.models.version_control_commit_response import VersionControlCommitResponse as VersionControlCommitResponse
     from thoughtspot_rest_api_sdk.models.version_control_config import VersionControlConfig as VersionControlConfig
@@ -1319,8 +1380,19 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.webhook_authentication_input import WebhookAuthenticationInput as WebhookAuthenticationInput
     from thoughtspot_rest_api_sdk.models.webhook_delete_failure import WebhookDeleteFailure as WebhookDeleteFailure
     from thoughtspot_rest_api_sdk.models.webhook_delete_response import WebhookDeleteResponse as WebhookDeleteResponse
+    from thoughtspot_rest_api_sdk.models.webhook_event_actor import WebhookEventActor as WebhookEventActor
+    from thoughtspot_rest_api_sdk.models.webhook_event_metadata_object import WebhookEventMetadataObject as WebhookEventMetadataObject
+    from thoughtspot_rest_api_sdk.models.webhook_event_source import WebhookEventSource as WebhookEventSource
     from thoughtspot_rest_api_sdk.models.webhook_key_value_pair import WebhookKeyValuePair as WebhookKeyValuePair
     from thoughtspot_rest_api_sdk.models.webhook_key_value_pair_input import WebhookKeyValuePairInput as WebhookKeyValuePairInput
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_data import WebhookLiveboardScheduleData as WebhookLiveboardScheduleData
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_details import WebhookLiveboardScheduleDetails as WebhookLiveboardScheduleDetails
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_event import WebhookLiveboardScheduleEvent as WebhookLiveboardScheduleEvent
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_export_request import WebhookLiveboardScheduleExportRequest as WebhookLiveboardScheduleExportRequest
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_file_attachments import WebhookLiveboardScheduleFileAttachments as WebhookLiveboardScheduleFileAttachments
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_recipient import WebhookLiveboardScheduleRecipient as WebhookLiveboardScheduleRecipient
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_stored_file import WebhookLiveboardScheduleStoredFile as WebhookLiveboardScheduleStoredFile
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_view_info import WebhookLiveboardScheduleViewInfo as WebhookLiveboardScheduleViewInfo
     from thoughtspot_rest_api_sdk.models.webhook_org import WebhookOrg as WebhookOrg
     from thoughtspot_rest_api_sdk.models.webhook_pagination import WebhookPagination as WebhookPagination
     from thoughtspot_rest_api_sdk.models.webhook_response import WebhookResponse as WebhookResponse
@@ -1344,6 +1416,9 @@ else:
 from thoughtspot_rest_api_sdk.token_provider import ThoughtSpotTokenProvider as ThoughtSpotTokenProvider
 from thoughtspot_rest_api_sdk.token_provider import TokenResult as TokenResult
 from thoughtspot_rest_api_sdk.api.ai_api import AIApi as AIApi
+from thoughtspot_rest_api_sdk.api.ai_analyst_api import AIAnalystApi as AIAnalystApi
+from thoughtspot_rest_api_sdk.api.ai_conversation_api import AIConversationApi as AIConversationApi
+from thoughtspot_rest_api_sdk.api.ai_management_api import AIManagementApi as AIManagementApi
 from thoughtspot_rest_api_sdk.api.authentication_api import AuthenticationApi as AuthenticationApi
 from thoughtspot_rest_api_sdk.api.collections_api import CollectionsApi as CollectionsApi
 from thoughtspot_rest_api_sdk.api.connection_configurations_api import ConnectionConfigurationsApi as ConnectionConfigurationsApi
@@ -1455,6 +1530,7 @@ from thoughtspot_rest_api_sdk.models.aws_s3_config import AwsS3Config as AwsS3Co
 from thoughtspot_rest_api_sdk.models.aws_s3_config_input import AwsS3ConfigInput as AwsS3ConfigInput
 from thoughtspot_rest_api_sdk.models.basic_auth import BasicAuth as BasicAuth
 from thoughtspot_rest_api_sdk.models.basic_auth_input import BasicAuthInput as BasicAuthInput
+from thoughtspot_rest_api_sdk.models.build_metadata_index_request import BuildMetadataIndexRequest as BuildMetadataIndexRequest
 from thoughtspot_rest_api_sdk.models.callback import CALLBACK as CALLBACK
 from thoughtspot_rest_api_sdk.models.callback_input import CALLBACKInput as CALLBACKInput
 from thoughtspot_rest_api_sdk.models.callback_input_mandatory import CALLBACKInputMandatory as CALLBACKInputMandatory
@@ -1556,6 +1632,7 @@ from thoughtspot_rest_api_sdk.models.default_action_config_input import DefaultA
 from thoughtspot_rest_api_sdk.models.default_action_config_input_create import DefaultActionConfigInputCreate as DefaultActionConfigInputCreate
 from thoughtspot_rest_api_sdk.models.default_action_config_search_input import DefaultActionConfigSearchInput as DefaultActionConfigSearchInput
 from thoughtspot_rest_api_sdk.models.delete_collection_request import DeleteCollectionRequest as DeleteCollectionRequest
+from thoughtspot_rest_api_sdk.models.delete_column_aliases_request import DeleteColumnAliasesRequest as DeleteColumnAliasesRequest
 from thoughtspot_rest_api_sdk.models.delete_config_request import DeleteConfigRequest as DeleteConfigRequest
 from thoughtspot_rest_api_sdk.models.delete_connection_configuration_request import DeleteConnectionConfigurationRequest as DeleteConnectionConfigurationRequest
 from thoughtspot_rest_api_sdk.models.delete_connection_request import DeleteConnectionRequest as DeleteConnectionRequest
@@ -1585,13 +1662,17 @@ from thoughtspot_rest_api_sdk.models.event_channel_config import EventChannelCon
 from thoughtspot_rest_api_sdk.models.event_channel_config_input import EventChannelConfigInput as EventChannelConfigInput
 from thoughtspot_rest_api_sdk.models.exclude_metadata_list_item_input import ExcludeMetadataListItemInput as ExcludeMetadataListItemInput
 from thoughtspot_rest_api_sdk.models.export_answer_report_request import ExportAnswerReportRequest as ExportAnswerReportRequest
+from thoughtspot_rest_api_sdk.models.export_column_aliases_request import ExportColumnAliasesRequest as ExportColumnAliasesRequest
 from thoughtspot_rest_api_sdk.models.export_liveboard_report_request import ExportLiveboardReportRequest as ExportLiveboardReportRequest
+from thoughtspot_rest_api_sdk.models.export_manual_translation_template_request import ExportManualTranslationTemplateRequest as ExportManualTranslationTemplateRequest
 from thoughtspot_rest_api_sdk.models.export_manual_translations_request import ExportManualTranslationsRequest as ExportManualTranslationsRequest
 from thoughtspot_rest_api_sdk.models.export_memory_request import ExportMemoryRequest as ExportMemoryRequest
 from thoughtspot_rest_api_sdk.models.export_memory_response import ExportMemoryResponse as ExportMemoryResponse
 from thoughtspot_rest_api_sdk.models.export_metadata_tml_batched_request import ExportMetadataTMLBatchedRequest as ExportMetadataTMLBatchedRequest
 from thoughtspot_rest_api_sdk.models.export_metadata_tml_request import ExportMetadataTMLRequest as ExportMetadataTMLRequest
 from thoughtspot_rest_api_sdk.models.export_metadata_type_input import ExportMetadataTypeInput as ExportMetadataTypeInput
+from thoughtspot_rest_api_sdk.models.export_ontology_request import ExportOntologyRequest as ExportOntologyRequest
+from thoughtspot_rest_api_sdk.models.export_ontology_response import ExportOntologyResponse as ExportOntologyResponse
 from thoughtspot_rest_api_sdk.models.export_options import ExportOptions as ExportOptions
 from thoughtspot_rest_api_sdk.models.export_style_logos_request import ExportStyleLogosRequest as ExportStyleLogosRequest
 from thoughtspot_rest_api_sdk.models.external_table_input import ExternalTableInput as ExternalTableInput
@@ -1614,6 +1695,7 @@ from thoughtspot_rest_api_sdk.models.fetch_logs_request import FetchLogsRequest 
 from thoughtspot_rest_api_sdk.models.fetch_object_privileges_request import FetchObjectPrivilegesRequest as FetchObjectPrivilegesRequest
 from thoughtspot_rest_api_sdk.models.fetch_permissions_of_principals_request import FetchPermissionsOfPrincipalsRequest as FetchPermissionsOfPrincipalsRequest
 from thoughtspot_rest_api_sdk.models.fetch_permissions_on_metadata_request import FetchPermissionsOnMetadataRequest as FetchPermissionsOnMetadataRequest
+from thoughtspot_rest_api_sdk.models.fetch_sql_query_request import FetchSqlQueryRequest as FetchSqlQueryRequest
 from thoughtspot_rest_api_sdk.models.file_reference import FileReference as FileReference
 from thoughtspot_rest_api_sdk.models.file_response_item import FileResponseItem as FileResponseItem
 from thoughtspot_rest_api_sdk.models.filter_rules import FilterRules as FilterRules
@@ -1644,6 +1726,8 @@ from thoughtspot_rest_api_sdk.models.import_memory_request import ImportMemoryRe
 from thoughtspot_rest_api_sdk.models.import_memory_response import ImportMemoryResponse as ImportMemoryResponse
 from thoughtspot_rest_api_sdk.models.import_metadata_tml_async_request import ImportMetadataTMLAsyncRequest as ImportMetadataTMLAsyncRequest
 from thoughtspot_rest_api_sdk.models.import_metadata_tml_request import ImportMetadataTMLRequest as ImportMetadataTMLRequest
+from thoughtspot_rest_api_sdk.models.import_ontology_request import ImportOntologyRequest as ImportOntologyRequest
+from thoughtspot_rest_api_sdk.models.import_ontology_response import ImportOntologyResponse as ImportOntologyResponse
 from thoughtspot_rest_api_sdk.models.import_summary import ImportSummary as ImportSummary
 from thoughtspot_rest_api_sdk.models.import_target_source import ImportTargetSource as ImportTargetSource
 from thoughtspot_rest_api_sdk.models.import_user import ImportUser as ImportUser
@@ -1685,6 +1769,7 @@ from thoughtspot_rest_api_sdk.models.metadata_input import MetadataInput as Meta
 from thoughtspot_rest_api_sdk.models.metadata_list_item_input import MetadataListItemInput as MetadataListItemInput
 from thoughtspot_rest_api_sdk.models.metadata_object import MetadataObject as MetadataObject
 from thoughtspot_rest_api_sdk.models.metadata_response import MetadataResponse as MetadataResponse
+from thoughtspot_rest_api_sdk.models.metadata_search_readiness_response import MetadataSearchReadinessResponse as MetadataSearchReadinessResponse
 from thoughtspot_rest_api_sdk.models.metadata_search_response import MetadataSearchResponse as MetadataSearchResponse
 from thoughtspot_rest_api_sdk.models.metadata_search_sort_options import MetadataSearchSortOptions as MetadataSearchSortOptions
 from thoughtspot_rest_api_sdk.models.model_table_list import ModelTableList as ModelTableList
@@ -1694,6 +1779,9 @@ from thoughtspot_rest_api_sdk.models.navigation_panel_input import NavigationPan
 from thoughtspot_rest_api_sdk.models.object_id_and_name import ObjectIDAndName as ObjectIDAndName
 from thoughtspot_rest_api_sdk.models.object_privileges_metadata_input import ObjectPrivilegesMetadataInput as ObjectPrivilegesMetadataInput
 from thoughtspot_rest_api_sdk.models.object_privileges_of_metadata_response import ObjectPrivilegesOfMetadataResponse as ObjectPrivilegesOfMetadataResponse
+from thoughtspot_rest_api_sdk.models.ontology_export_summary import OntologyExportSummary as OntologyExportSummary
+from thoughtspot_rest_api_sdk.models.ontology_import_summary import OntologyImportSummary as OntologyImportSummary
+from thoughtspot_rest_api_sdk.models.ontology_scope import OntologyScope as OntologyScope
 from thoughtspot_rest_api_sdk.models.org import Org as Org
 from thoughtspot_rest_api_sdk.models.org_channel_config_input import OrgChannelConfigInput as OrgChannelConfigInput
 from thoughtspot_rest_api_sdk.models.org_channel_config_response import OrgChannelConfigResponse as OrgChannelConfigResponse
@@ -1745,6 +1833,9 @@ from thoughtspot_rest_api_sdk.models.response_incomplete_entity import ResponseI
 from thoughtspot_rest_api_sdk.models.response_message import ResponseMessage as ResponseMessage
 from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entities import ResponsePostUpgradeFailedEntities as ResponsePostUpgradeFailedEntities
 from thoughtspot_rest_api_sdk.models.response_post_upgrade_failed_entity import ResponsePostUpgradeFailedEntity as ResponsePostUpgradeFailedEntity
+from thoughtspot_rest_api_sdk.models.response_run_schedules import ResponseRunSchedules as ResponseRunSchedules
+from thoughtspot_rest_api_sdk.models.response_run_schedules_accepted import ResponseRunSchedulesAccepted as ResponseRunSchedulesAccepted
+from thoughtspot_rest_api_sdk.models.response_run_schedules_rejected import ResponseRunSchedulesRejected as ResponseRunSchedulesRejected
 from thoughtspot_rest_api_sdk.models.response_schedule import ResponseSchedule as ResponseSchedule
 from thoughtspot_rest_api_sdk.models.response_schedule_run import ResponseScheduleRun as ResponseScheduleRun
 from thoughtspot_rest_api_sdk.models.response_successful_entities import ResponseSuccessfulEntities as ResponseSuccessfulEntities
@@ -1761,6 +1852,7 @@ from thoughtspot_rest_api_sdk.models.rise_gql_arg_wrapper import RiseGQLArgWrapp
 from thoughtspot_rest_api_sdk.models.rise_setter import RiseSetter as RiseSetter
 from thoughtspot_rest_api_sdk.models.role import Role as Role
 from thoughtspot_rest_api_sdk.models.role_response import RoleResponse as RoleResponse
+from thoughtspot_rest_api_sdk.models.run_schedules_request import RunSchedulesRequest as RunSchedulesRequest
 from thoughtspot_rest_api_sdk.models.runtime_filter import RuntimeFilter as RuntimeFilter
 from thoughtspot_rest_api_sdk.models.runtime_filters import RuntimeFilters as RuntimeFilters
 from thoughtspot_rest_api_sdk.models.runtime_param_override import RuntimeParamOverride as RuntimeParamOverride
@@ -1768,6 +1860,7 @@ from thoughtspot_rest_api_sdk.models.runtime_parameters import RuntimeParameters
 from thoughtspot_rest_api_sdk.models.runtime_sort import RuntimeSort as RuntimeSort
 from thoughtspot_rest_api_sdk.models.runtime_sorts import RuntimeSorts as RuntimeSorts
 from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput as ScheduleHistoryRunsOptionsInput
+from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput as ScheduleRunFilterInput
 from thoughtspot_rest_api_sdk.models.schedules_pdf_options_input import SchedulesPdfOptionsInput as SchedulesPdfOptionsInput
 from thoughtspot_rest_api_sdk.models.schema_object import SchemaObject as SchemaObject
 from thoughtspot_rest_api_sdk.models.scope import Scope as Scope
@@ -1842,6 +1935,7 @@ from thoughtspot_rest_api_sdk.models.sort_option import SortOption as SortOption
 from thoughtspot_rest_api_sdk.models.sort_option_input import SortOptionInput as SortOptionInput
 from thoughtspot_rest_api_sdk.models.sort_options import SortOptions as SortOptions
 from thoughtspot_rest_api_sdk.models.sorting_options import SortingOptions as SortingOptions
+from thoughtspot_rest_api_sdk.models.sql_metadata_input import SqlMetadataInput as SqlMetadataInput
 from thoughtspot_rest_api_sdk.models.sql_query import SqlQuery as SqlQuery
 from thoughtspot_rest_api_sdk.models.sql_query_response import SqlQueryResponse as SqlQueryResponse
 from thoughtspot_rest_api_sdk.models.stop_conversation_request import StopConversationRequest as StopConversationRequest
@@ -1952,6 +2046,9 @@ from thoughtspot_rest_api_sdk.models.variable_update_scope_input import Variable
 from thoughtspot_rest_api_sdk.models.variable_value import VariableValue as VariableValue
 from thoughtspot_rest_api_sdk.models.variable_values import VariableValues as VariableValues
 from thoughtspot_rest_api_sdk.models.version_control_branch_divergence import VersionControlBranchDivergence as VersionControlBranchDivergence
+from thoughtspot_rest_api_sdk.models.version_control_broken_reference_issue import VersionControlBrokenReferenceIssue as VersionControlBrokenReferenceIssue
+from thoughtspot_rest_api_sdk.models.version_control_broken_reference_target import VersionControlBrokenReferenceTarget as VersionControlBrokenReferenceTarget
+from thoughtspot_rest_api_sdk.models.version_control_broken_references import VersionControlBrokenReferences as VersionControlBrokenReferences
 from thoughtspot_rest_api_sdk.models.version_control_commit_object_input import VersionControlCommitObjectInput as VersionControlCommitObjectInput
 from thoughtspot_rest_api_sdk.models.version_control_commit_response import VersionControlCommitResponse as VersionControlCommitResponse
 from thoughtspot_rest_api_sdk.models.version_control_config import VersionControlConfig as VersionControlConfig
@@ -1982,8 +2079,19 @@ from thoughtspot_rest_api_sdk.models.webhook_authentication import WebhookAuthen
 from thoughtspot_rest_api_sdk.models.webhook_authentication_input import WebhookAuthenticationInput as WebhookAuthenticationInput
 from thoughtspot_rest_api_sdk.models.webhook_delete_failure import WebhookDeleteFailure as WebhookDeleteFailure
 from thoughtspot_rest_api_sdk.models.webhook_delete_response import WebhookDeleteResponse as WebhookDeleteResponse
+from thoughtspot_rest_api_sdk.models.webhook_event_actor import WebhookEventActor as WebhookEventActor
+from thoughtspot_rest_api_sdk.models.webhook_event_metadata_object import WebhookEventMetadataObject as WebhookEventMetadataObject
+from thoughtspot_rest_api_sdk.models.webhook_event_source import WebhookEventSource as WebhookEventSource
 from thoughtspot_rest_api_sdk.models.webhook_key_value_pair import WebhookKeyValuePair as WebhookKeyValuePair
 from thoughtspot_rest_api_sdk.models.webhook_key_value_pair_input import WebhookKeyValuePairInput as WebhookKeyValuePairInput
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_data import WebhookLiveboardScheduleData as WebhookLiveboardScheduleData
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_details import WebhookLiveboardScheduleDetails as WebhookLiveboardScheduleDetails
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_event import WebhookLiveboardScheduleEvent as WebhookLiveboardScheduleEvent
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_export_request import WebhookLiveboardScheduleExportRequest as WebhookLiveboardScheduleExportRequest
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_file_attachments import WebhookLiveboardScheduleFileAttachments as WebhookLiveboardScheduleFileAttachments
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_recipient import WebhookLiveboardScheduleRecipient as WebhookLiveboardScheduleRecipient
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_stored_file import WebhookLiveboardScheduleStoredFile as WebhookLiveboardScheduleStoredFile
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_view_info import WebhookLiveboardScheduleViewInfo as WebhookLiveboardScheduleViewInfo
 from thoughtspot_rest_api_sdk.models.webhook_org import WebhookOrg as WebhookOrg
 from thoughtspot_rest_api_sdk.models.webhook_pagination import WebhookPagination as WebhookPagination
 from thoughtspot_rest_api_sdk.models.webhook_response import WebhookResponse as WebhookResponse

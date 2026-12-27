@@ -28,6 +28,7 @@
 | SAGE_INDEXING | &quot;SAGE_INDEXING&quot; |
 | ROW_COUNT_STATS | &quot;ROW_COUNT_STATS&quot; |
 | SCHEDULED_LIVEBOARDS | &quot;SCHEDULED_LIVEBOARDS&quot; |
+| SPOTTER | &quot;SPOTTER&quot; |
 
 
 
@@ -69,6 +70,7 @@
 | FALCON_ONPREM | &quot;FALCON_ONPREM&quot; |
 | CLICKHOUSE | &quot;CLICKHOUSE&quot; |
 | IOMETE | &quot;IOMETE&quot; |
+| DORIS | &quot;DORIS&quot; |
 
 
 

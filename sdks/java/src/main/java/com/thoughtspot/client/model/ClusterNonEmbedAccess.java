@@ -93,7 +93,7 @@ public class ClusterNonEmbedAccess implements Serializable {
   }
 
   /**
-   * Groups that have non-embed full app access. Only applicable when orgs feature is disabled. Use org_preferences when org feature is enabled.
+   * Groups that have non-embed full app access.
    * @return groupsWithAccess
    */
   @javax.annotation.Nullable
