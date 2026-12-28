@@ -183,7 +183,7 @@ public class SearchOrgsRequest implements Serializable {
   public static final String SERIALIZED_NAME_RECORD_SIZE = "record_size";
   @SerializedName(SERIALIZED_NAME_RECORD_SIZE)
   @javax.annotation.Nullable
-  private Integer recordSize = 10;
+  private Integer recordSize;
 
   public SearchOrgsRequest() {
   }
@@ -316,7 +316,7 @@ public class SearchOrgsRequest implements Serializable {
   }
 
   /**
-   * The number of records that should be included.    Version: 27.1.0.cl or later 
+   * The number of records that should be included. If omitted, or -1, all matching Orgs are returned.    Version: 27.1.0.cl or later 
    * @return recordSize
    */
   @javax.annotation.Nullable

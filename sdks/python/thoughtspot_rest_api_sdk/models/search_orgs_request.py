@@ -31,7 +31,7 @@ class SearchOrgsRequest(BaseModel):
     status: Optional[StrictStr] = Field(default=None, description="Status of the Org")
     user_identifiers: Optional[List[StrictStr]] = Field(default=None, description="GUIDs or names of the users for which you want to retrieve the Orgs data")
     record_offset: Optional[StrictInt] = Field(default=0, description="The starting record number from where the records should be included.    Version: 27.1.0.cl or later ")
-    record_size: Optional[StrictInt] = Field(default=10, description="The number of records that should be included.    Version: 27.1.0.cl or later ")
+    record_size: Optional[StrictInt] = Field(default=None, description="The number of records that should be included. If omitted, or -1, all matching Orgs are returned.    Version: 27.1.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["org_identifier", "description", "visibility", "status", "user_identifiers", "record_offset", "record_size"]
 
@@ -119,7 +119,7 @@ class SearchOrgsRequest(BaseModel):
             "status": obj.get("status"),
             "user_identifiers": obj.get("user_identifiers"),
             "record_offset": obj.get("record_offset") if obj.get("record_offset") is not None else 0,
-            "record_size": obj.get("record_size") if obj.get("record_size") is not None else 10
+            "record_size": obj.get("record_size")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

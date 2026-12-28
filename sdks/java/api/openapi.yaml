@@ -49641,9 +49641,8 @@ components:
           format: int32
           type: integer
         record_size:
-          default: 10
-          description: "The number of records that should be included. \n  Version:\
-            \ 27.1.0.cl or later\n"
+          description: "The number of records that should be included. If omitted,\
+            \ or -1, all matching Orgs are returned. \n  Version: 27.1.0.cl or later\n"
           format: int32
           type: integer
       type: object

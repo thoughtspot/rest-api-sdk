@@ -64770,8 +64770,7 @@
             "format": "int32"
           },
           "record_size": {
-            "description": "The number of records that should be included. <br/>  <span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>",
-            "default": 10,
+            "description": "The number of records that should be included. If omitted, or -1, all matching Orgs are returned. <br/>  <span class=\"since-beta-tag\">Version: 27.1.0.cl or later</span>",
             "type": "integer",
             "format": "int32"
           }
