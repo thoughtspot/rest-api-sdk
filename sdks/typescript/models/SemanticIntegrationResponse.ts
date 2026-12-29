@@ -33,6 +33,10 @@ export class SemanticIntegrationResponse {
     * Model name generated for this integration.
     */
     'model_name'?: string | null;
+    /**
+    * How the semantic view was imported for this integration: `CONVERT` or `DIRECT_QUERY`.    Version: 27.3.0.cl or later 
+    */
+    'conversion_type'?: SemanticIntegrationResponseConversionTypeEnum | null;
     'semantic_report'?: SemanticIntegrationReport;
 
     static readonly discriminator: string | undefined = undefined;
@@ -65,6 +69,12 @@ export class SemanticIntegrationResponse {
             "format": ""
         },
         {
+            "name": "conversion_type",
+            "baseName": "conversion_type",
+            "type": "SemanticIntegrationResponseConversionTypeEnum",
+            "format": ""
+        },
+        {
             "name": "semantic_report",
             "baseName": "semantic_report",
             "type": "SemanticIntegrationReport",
@@ -78,3 +88,6 @@ export class SemanticIntegrationResponse {
     public constructor() {
     }
 }
+
+    export type SemanticIntegrationResponseConversionTypeEnum = "CONVERT" | "DIRECT_QUERY" ;
+

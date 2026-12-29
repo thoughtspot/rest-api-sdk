@@ -60,6 +60,33 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         [DataMember(Name = "import_type", EmitDefaultValue = true)]
         public ImportTypeEnum? ImportType { get; set; }
         /// <summary>
+        /// How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ConversionTypeEnum
+        {
+            /// <summary>
+            /// Enum CONVERT for value: CONVERT
+            /// </summary>
+            [EnumMember(Value = "CONVERT")]
+            CONVERT = 1,
+
+            /// <summary>
+            /// Enum DIRECTQUERY for value: DIRECT_QUERY
+            /// </summary>
+            [EnumMember(Value = "DIRECT_QUERY")]
+            DIRECTQUERY = 2
+        }
+
+
+        /// <summary>
+        /// How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later </value>
+        [DataMember(Name = "conversion_type", EmitDefaultValue = true)]
+        public ConversionTypeEnum? ConversionType { get; set; }
+        /// <summary>
         /// CDW connector type.
         /// </summary>
         /// <value>CDW connector type.</value>
@@ -95,6 +122,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="modelId">GUID of the associated ThoughtSpot model generated for this integration..</param>
         /// <param name="modelName">Name of the associated ThoughtSpot model..</param>
         /// <param name="importType">How the semantic definition was sourced..</param>
+        /// <param name="conversionType">How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later .</param>
         /// <param name="type">CDW connector type..</param>
         /// <param name="connectionId">GUID of the CDW connection backing the integration..</param>
         /// <param name="connectionName">Display name of the CDW connection backing the integration..</param>
@@ -103,7 +131,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="creationTimeInMillis">Creation time in Unix epoch milliseconds..</param>
         /// <param name="modificationTimeInMillis">Last modification time in Unix epoch milliseconds..</param>
         /// <param name="tags">Tags associated with the integration..</param>
-        public SemanticIntegrationSearchResponse(string id = default, string name = default, string description = default, string modelId = default, string modelName = default, ImportTypeEnum? importType = default, TypeEnum? type = default, string connectionId = default, string connectionName = default, string authorId = default, string authorName = default, float? creationTimeInMillis = default, float? modificationTimeInMillis = default, List<SemanticIntegrationTagReference> tags = default)
+        public SemanticIntegrationSearchResponse(string id = default, string name = default, string description = default, string modelId = default, string modelName = default, ImportTypeEnum? importType = default, ConversionTypeEnum? conversionType = default, TypeEnum? type = default, string connectionId = default, string connectionName = default, string authorId = default, string authorName = default, float? creationTimeInMillis = default, float? modificationTimeInMillis = default, List<SemanticIntegrationTagReference> tags = default)
         {
             this.Id = id;
             this.Name = name;
@@ -111,6 +139,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.ModelId = modelId;
             this.ModelName = modelName;
             this.ImportType = importType;
+            this.ConversionType = conversionType;
             this.Type = type;
             this.ConnectionId = connectionId;
             this.ConnectionName = connectionName;
@@ -226,6 +255,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  ModelId: ").Append(ModelId).Append("\n");
             sb.Append("  ModelName: ").Append(ModelName).Append("\n");
             sb.Append("  ImportType: ").Append(ImportType).Append("\n");
+            sb.Append("  ConversionType: ").Append(ConversionType).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  ConnectionId: ").Append(ConnectionId).Append("\n");
             sb.Append("  ConnectionName: ").Append(ConnectionName).Append("\n");

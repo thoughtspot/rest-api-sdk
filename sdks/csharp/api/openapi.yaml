@@ -5723,7 +5723,7 @@ paths:
 
         To add a new user and assign privileges during auto-creation, the `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege is required. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled, the `CONTROL_TRUSTED_AUTH` (**Can Enable or Disable Trusted Authentication**) privilege and edit access to the data source are required.
 
-        With JWT RBAC, a caller that uses `password` and changes the groups of an existing user needs the `ADMINISTRATION`, `CONTROL_TRUSTED_AUTH`, `GROUP_ADMINISTRATION`, `USER_ADMINISTRATION` or `USERMANAGEMENT` privilege, else the API returns 403. A `secret_key` caller does not need these privileges.
+        With JWT RBAC, only a `secret_key` caller changes the groups of an existing user. A `password` caller can not change groups, so the API ignores the `groups` and the `GROUPS` reset option and still returns the token.
 
         To configure formula variables for all Orgs on your instance or the Primary Org, cluster administration privileges are required. Org administrators can configure formula variables for their respective Orgs. If Role-Based Access Control (RBAC) is enabled, users with the `CAN_MANAGE_VARIABLES` (**Can manage variables**) role privilege can also create and manage variables for their Org context.
 
@@ -5766,7 +5766,7 @@ paths:
         * `email`
         * `groups`
 
-        Set `auto_create` to `true` if the username does not exist in ThoughtSpot. If the username already exists in ThoughtSpot and `auto_create` is set to `true`, user properties such as display name, email and Org entitlements are not updated. With JWT RBAC, `persist_option` `APPEND` or `REPLACE` updates the user's groups; see `groups`. Setting `auto_create` to `true` does not create formula variables. Hence, this setting will not be applicable to `variable_values`.
+        Set `auto_create` to `true` if the username does not exist in ThoughtSpot. If the username already exists in ThoughtSpot and `auto_create` is set to `true`, user properties such as display name, email and Org entitlements are not updated. With JWT RBAC and a `secret_key`, `persist_option` `APPEND` or `REPLACE` updates the user's groups; see `groups`. Setting `auto_create` to `true` does not create formula variables. Hence, this setting will not be applicable to `variable_values`.
 
         #### Important point to note
         All options in the token creation APIs that define user access to data in ThoughtSpot will take effect during token creation, not when the token is used for authentication. For example, `auto_create:true` will create the user when the authentication token is created. Persist options such as `APPEND` and `REPLACE` will persist `variable_values` on the user profile when the token is created.
@@ -10380,17 +10380,18 @@ paths:
         \      \"footer_address\": \"444 Castro St, Suite 1000 Mountain View, CA 94041\"\
         ,\n\t  \"footer_phone\": \"(800) 508-7008\",\n      \"replacement_value_for_liveboard\"\
         : \"Dashboard\",\n      \"replacement_value_for_answer\": \"Chart\",\n   \
-        \   \"replacement_value_for_spot_iq\": \"AI Insights\",\n   \t  \"hide_footer_phone\"\
-        : false,\n      \"hide_footer_address\": false,\n      \"hide_product_name\"\
-        : false,\n      \"hide_manage_notification\": false,\n      \"hide_mobile_app_nudge\"\
-        : false,\n      \"hide_privacy_policy\": false,\n      \"hide_ts_vocabulary_definitions\"\
-        : false,\n      \"hide_error_message\": false,\n      \"hide_unsubscribe_link\"\
-        : false,\n      \"hide_notification_status\": false,\n      \"hide_modify_alert\"\
-        : false,\n      \"company_website_url\": \"https://your-website.com/\",\n\
-        \      \"company_privacy_policy_url\" : \"https://link-to-privacy-policy.com/\"\
-        ,\n      \"contact_support_url\": \"https://link-to-contact-support.com/\"\
-        ,\n      \"hide_contact_support_url\": false,\n\t  \"hide_logo_url\" : false\n\
-        \  }\n}\n```\n\n\n\n\n\n"
+        \   \"replacement_value_for_spot_iq\": \"AI Insights\",\n      \"replacement_value_for_spotter\"\
+        : \"Assistant\",\n      \"replacement_value_for_analyst\": \"Agent\",\n  \
+        \ \t  \"hide_footer_phone\": false,\n      \"hide_footer_address\": false,\n\
+        \      \"hide_product_name\": false,\n      \"hide_manage_notification\":\
+        \ false,\n      \"hide_mobile_app_nudge\": false,\n      \"hide_privacy_policy\"\
+        : false,\n      \"hide_ts_vocabulary_definitions\": false,\n      \"hide_error_message\"\
+        : false,\n      \"hide_unsubscribe_link\": false,\n      \"hide_notification_status\"\
+        : false,\n      \"hide_modify_alert\": false,\n      \"company_website_url\"\
+        : \"https://your-website.com/\",\n      \"company_privacy_policy_url\" : \"\
+        https://link-to-privacy-policy.com/\",\n      \"contact_support_url\": \"\
+        https://link-to-contact-support.com/\",\n      \"hide_contact_support_url\"\
+        : false,\n\t  \"hide_logo_url\" : false\n  }\n}\n```\n\n\n\n\n\n"
       operationId: createEmailCustomization
       parameters: []
       requestBody:
@@ -10424,6 +10425,8 @@ paths:
                       replacement_value_for_liveboard: Dashboard
                       replacement_value_for_answer: Chart
                       replacement_value_for_spot_iq: AI Insights
+                      replacement_value_for_spotter: Assistant
+                      replacement_value_for_analyst: Agent
                       hide_footer_address: false
                       hide_footer_phone: false
                       hide_manage_notification: false
@@ -10654,6 +10657,8 @@ paths:
                       replacement_value_for_liveboard: Dashboard
                       replacement_value_for_answer: Chart
                       replacement_value_for_spot_iq: AI Insights
+                      replacement_value_for_spotter: Assistant
+                      replacement_value_for_analyst: Agent
                       hide_footer_address: false
                       hide_footer_phone: false
                       hide_manage_notification: false
@@ -10727,17 +10732,18 @@ paths:
         ,\n    \t\"footer_address\": \"444 Castro St, Suite 1000 Mountain View, CA\
         \ 94041\",\n\t    \"footer_phone\": \"(800) 508-7008\",\n        \"replacement_value_for_liveboard\"\
         : \"Dashboard\",\n    \t\"replacement_value_for_answer\": \"Chart\",\n   \
-        \ \t\"replacement_value_for_spot_iq\": \"AI Insights\",\n   \t    \"hide_footer_phone\"\
-        : false,\n        \"hide_footer_address\": false,\n        \"hide_product_name\"\
-        : false,\n    \t\"hide_manage_notification\": false,\n    \t\"hide_mobile_app_nudge\"\
-        : false,\n    \t\"hide_privacy_policy\": false,\n     \t\"hide_ts_vocabulary_definitions\"\
-        : false,\n    \t\"hide_error_message\": false,\n    \t\"hide_unsubscribe_link\"\
-        : false,\n        \"hide_notification_status\": false,\n    \t\"hide_modify_alert\"\
-        : false,\n    \t\"company_website_url\": \"https://your-website.com/\",\n\
-        \    \t\"company_privacy_policy_url\" : \"https://link-to-privacy-policy.com/\"\
-        ,\n        \"contact_support_url\": \"https://link-to-contact-support.com/\"\
-        ,\n        \"hide_contact_support_url\": false,\n\t    \"hide_logo_url\" :\
-        \ false\n  }\n}\n```\n\n\n\n\n\n"
+        \ \t\"replacement_value_for_spot_iq\": \"AI Insights\",\n    \t\"replacement_value_for_spotter\"\
+        : \"Assistant\",\n    \t\"replacement_value_for_analyst\": \"Agent\",\n  \
+        \ \t    \"hide_footer_phone\": false,\n        \"hide_footer_address\": false,\n\
+        \        \"hide_product_name\": false,\n    \t\"hide_manage_notification\"\
+        : false,\n    \t\"hide_mobile_app_nudge\": false,\n    \t\"hide_privacy_policy\"\
+        : false,\n     \t\"hide_ts_vocabulary_definitions\": false,\n    \t\"hide_error_message\"\
+        : false,\n    \t\"hide_unsubscribe_link\": false,\n        \"hide_notification_status\"\
+        : false,\n    \t\"hide_modify_alert\": false,\n    \t\"company_website_url\"\
+        : \"https://your-website.com/\",\n    \t\"company_privacy_policy_url\" : \"\
+        https://link-to-privacy-policy.com/\",\n        \"contact_support_url\": \"\
+        https://link-to-contact-support.com/\",\n        \"hide_contact_support_url\"\
+        : false,\n\t    \"hide_logo_url\" : false\n  }\n}\n```\n\n\n\n\n\n"
       operationId: updateEmailCustomization
       parameters: []
       requestBody:
@@ -12273,6 +12279,16 @@ paths:
 
         The request is rejected with a validation error when a column name does not match the table schema, a row's value count does not match the number of `columns`, a required key column is omitted, no non-key column is named, a value is not compatible with its column's data type (including a date value in neither accepted form for its column), or two rows carry the same key. Keys are compared exactly as sent, so `999` and `0999` are different keys; the same key text may appear only once per payload.
 
+        #### Key validation
+
+        Every row's key must exist in the linked model and be accessible to the calling user. The check runs in the warehouse as part of the write and applies the model's joins, filters, and row-level security (RLS) rules, so a key that RLS hides from the caller is treated the same as a key that does not exist.
+
+        * The write is **all or nothing**: the check and the write are a single warehouse statement, so if the key of any row fails the check, no row is written and the request is rejected with `400`. The error does not identify which key failed.
+        * Keys are compared exactly. A value that differs from the model's value in letter case or surrounding whitespace, such as `tokyo` for `Tokyo`, is a different key and is rejected.
+        * A date key must be the first day of the period the key column stores. On a key column stored at monthly granularity, `2026-03-01` is accepted and `2026-03-17` is rejected.
+
+        **Note**: Earlier releases accepted these rows and stored them, although they never joined back to the model. A request that relied on that behavior now returns `400`.
+
         #### Response
 
         The response returns `rows_loaded` — the number of rows actually written, the
@@ -12321,7 +12337,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-          description: Malformed request or unknown column name.
+          description: "Malformed request, unknown column name, or a row whose key\
+            \ doesn't exist in the linked model or isn't accessible to the caller.\
+            \ No row is written."
         "401":
           content:
             application/json:
@@ -19192,7 +19210,7 @@ paths:
 
         An Org is a separate tenant: an isolated space with its own users, groups, and content, for example one for each of your customers.
 
-        Results are paginated: `record_size` (default `10`) sets the number of Orgs returned and `record_offset` (default `0`) sets the starting record. To retrieve all Orgs, increase `record_offset` by `record_size` until a page returns fewer than `record_size` Orgs.
+        To paginate the results, `record_size` sets the number of Orgs returned and `record_offset` (default `0`) sets the starting record: increase `record_offset` by `record_size` until a page returns fewer than `record_size` Orgs. If `record_size` is omitted or `-1`, all matching Orgs are returned.
 
         Requires cluster administration (**Can administer Org**) privileges.
         If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `ORG_ADMINISTRATION` (**Can manage Orgs**) privilege is required.
@@ -21202,7 +21220,8 @@ paths:
         - `connection_identifier`, `name`, `database_name`, `schema_name`, `semantic_view_name`, and `type` are required.
         - `name` must be unique across the user's organization. The integration's display name is also used as the generated model name.
         - Supported `type` values are listed in the `SemanticIntegrationType` enum.
-        - The response includes a `semantic_report.summary` with `total`, `imported`, `failed`, and `skipped` counts, and a `formulas` array with the per-formula translation details.
+        - `conversion_type` is optional and defaults to `CONVERT`. `CONVERT` creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. `DIRECT_QUERY` (from 27.3.0.cl) creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL.
+        - The response includes a `semantic_report.summary` with `total`, `imported`, `failed`, and `skipped` counts, and a `formulas` array with the per-formula translation details. For `DIRECT_QUERY` integrations no formulas are created, so the summary counts are 0 and `formulas` is empty.
 
         > **Note:** Creating a semantic integration using a YAML file upload is not supported through the public API.
 
@@ -21325,6 +21344,13 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Forbidden access.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Conflict. More than one semantic integration has the given
+            name; use its GUID instead.
         "500":
           content:
             application/json:
@@ -21359,7 +21385,8 @@ paths:
 
         - `semantic_integration_identifier` is the GUID or name of the integration to import updates for.
         - Import preserves the integration's GUID, name, and `model_id`; only the underlying formula set is refreshed.
-        - The response includes the same `semantic_report` as create, with an additional `change_status` per formula indicating whether each formula is `NEW`, `UPDATED`, or `UNCHANGED` since the previous import.
+        - The response includes `conversion_type` (from 27.3.0.cl). For `DIRECT_QUERY` integrations no formulas are created, so the `semantic_report` summary counts are 0 and `formulas` is empty.
+        - Otherwise, the response includes the same `semantic_report` as create, with an additional `change_status` per formula indicating whether each formula is `NEW`, `UPDATED`, or `UNCHANGED` since the previous import.
 
         > **Note:** Importing updates for a semantic integration that was created using the file upload option in the ThoughtSpot UI is not supported. To refresh a file-upload-based integration, use the ThoughtSpot UI.
 
@@ -21408,6 +21435,13 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: Semantic integration not found.
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Conflict. More than one semantic integration has the given
+            name; use its GUID instead.
         "500":
           content:
             application/json:
@@ -21438,11 +21472,11 @@ paths:
 
         #### About search semantic integrations
 
-        Returns a paginated batch of semantic integrations, each with its identifier, name, description, source connection, generated model identifier, author, creation/modification timestamps, and associated tags. Use the filters to narrow results by author, connection, tag, or name pattern.
+        Returns a paginated batch of semantic integrations, each with its identifier, name, description, source connection, generated model identifier, author, creation/modification timestamps, and associated tags. From 27.3.0.cl each item also includes `conversion_type` (`CONVERT` or `DIRECT_QUERY`). Use the filters to narrow results by author, connection, tag, or name pattern.
 
         - `pattern` matches the integration name as a case-insensitive substring.
         - `author_identifiers` and `connection_identifiers` accept either GUIDs or names.
-        - `sort_options.field_name` defaults to `MODIFIED_TIME`; set `sort_options.order` to `ASC` or `DESC` to control sort direction.
+        - `sort_options.field_name` defaults to `MODIFIED_TIME`; set `sort_options.order` to `ASC` (oldest first for time fields) or `DESC` (newest first) to control sort direction. The default is `DESC`.
         - `record_offset` and `record_size` control pagination. Use `record_size: 0` to return all matching records in a single response.
 
         **Warning**: Do not set `record_size` to `-1`. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. Specify an explicit `record_size` and iterate through pages programmatically.
@@ -23036,7 +23070,13 @@ paths:
         \ administer ThoughtSpot**) privilege.\nIf [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac)\
         \ is enabled on your instance, the `APPLICATION_ADMINISTRATION` (**Can manage\
         \ application settings**) privilege is required.\n\nThis API does not require\
-        \ any parameters to be passed in the request.  \n\n\n\n\n\n"
+        \ any parameters to be passed in the request.  \n\nIf Orgs are enabled on\
+        \ your instance, only users with cluster administration privileges (`ADMINISTRATION`\
+        \ in the Primary Org) get all settings. Other callers get only these settings,\
+        \ and for a per-Org setting only their own Org's value: `automaticTranslationOfObjectMetadata`,\
+        \ `automaticTranslationOfObjectMetadataPerOrg`, `liveboardVizDataCacheOrgEnabled`,\
+        \ `liveboardVizDataCacheAllLiveboardsPerOrg`, and `liveboardVizDataCacheLiveboardIdsPerOrg`.\n\
+        \n\n\n\n\n"
       operationId: getSystemOverrideInfo
       parameters: []
       responses:
@@ -37109,6 +37149,7 @@ components:
         model_id: model_id
         model_name: model_name
         import_type: CDW
+        conversion_type: CONVERT
         type: RDBMS_SNOWFLAKE
         connection_id: connection_id
         connection_name: connection_name
@@ -37148,6 +37189,14 @@ components:
           enum:
           - CDW
           - FILE
+          nullable: true
+          type: string
+        conversion_type:
+          description: "How the semantic view was imported for this integration: `CONVERT`\
+            \ or `DIRECT_QUERY`. \n  Version: 27.3.0.cl or later\n"
+          enum:
+          - CONVERT
+          - DIRECT_QUERY
           nullable: true
           type: string
         type:
@@ -42538,6 +42587,15 @@ components:
           description: Replacement value for SpotIQ
           nullable: true
           type: string
+        replacement_value_for_spotter:
+          description: "Replacement value for Spotter \n  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
+        replacement_value_for_analyst:
+          description: "Replacement value for Analyst, as in \"Spotter Analyst\" \n\
+            \  Version: 26.12.0.cl or later\n"
+          nullable: true
+          type: string
         hide_footer_address:
           description: Whether to hide footer address
           nullable: true
@@ -43597,6 +43655,7 @@ components:
         name: name
         model_id: model_id
         model_name: model_name
+        conversion_type: CONVERT
         semantic_report:
           summary:
             total: 0
@@ -43633,6 +43692,14 @@ components:
           type: string
         model_name:
           description: Model name generated for this integration.
+          nullable: true
+          type: string
+        conversion_type:
+          description: "How the semantic view was imported for this integration: `CONVERT`\
+            \ or `DIRECT_QUERY`. \n  Version: 27.3.0.cl or later\n"
+          enum:
+          - CONVERT
+          - DIRECT_QUERY
           nullable: true
           type: string
         semantic_report:
@@ -45354,7 +45421,7 @@ components:
             <div>Beta
             </div>
 
-            The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime filters, parameters, groups and `variable_values`. If empty, the runtime filters, parameters and groups are cleared.
+            The attributes to clear when `persist_option` is `RESET`. `PARAMETERS` clears the runtime parameters. `GROUPS` keeps the user only in the All group of the Org, and requires JWT RBAC and a `secret_key`. `VARIABLE_VALUES` clears the user's `variable_values` in the Org. `ALL` clears the runtime parameters, groups and `variable_values`. If empty, the runtime parameters are cleared.
           items:
             enum:
             - PARAMETERS
@@ -45406,8 +45473,9 @@ components:
             \ groups, `REPLACE` replaces them, and `NONE` and `RESET` ignore them.\
             \ `REPLACE` with an empty list removes all groups except the All group.\
             \ If `auto_create` is true, `APPEND` and `REPLACE` create missing groups.\
-            \ If it is false, a missing group returns 400. Group changes for an existing\
-            \ user require JWT RBAC. Without it, the groups are ignored."
+            \ If it is false, missing groups are ignored. Group changes for an existing\
+            \ user require JWT RBAC and a `secret_key`. Without them, for example\
+            \ with `password`, the groups are ignored."
           items:
             $ref: "#/components/schemas/Group_Object"
           type: array
@@ -48977,9 +49045,8 @@ components:
           format: int32
           type: integer
         record_size:
-          default: 10
-          description: "The number of records that should be included. \n  Version:\
-            \ 27.1.0.cl or later\n"
+          description: "The number of records that should be included. If omitted,\
+            \ or -1, all matching Orgs are returned. \n  Version: 27.1.0.cl or later\n"
           format: int32
           type: integer
       type: object
@@ -51466,6 +51533,7 @@ components:
         semantic_view_name: semantic_view_name
         type: RDBMS_SNOWFLAKE
         description: description
+        conversion_type: CONVERT
       properties:
         connection_identifier:
           description: ID or name of the CDW connection.
@@ -51490,6 +51558,17 @@ components:
           type: string
         description:
           description: Optional description of the semantic integration.
+          type: string
+        conversion_type:
+          default: CONVERT
+          description: "How the semantic view is imported. `CONVERT` creates a model\
+            \ based on the semantic view after importing its underlying data, and\
+            \ queries use standard SQL. `DIRECT_QUERY` creates a model based on the\
+            \ semantic view without importing its underlying data, and queries use\
+            \ semantic SQL. Defaults to `CONVERT`. \n  Version: 27.3.0.cl or later\n"
+          enum:
+          - CONVERT
+          - DIRECT_QUERY
           type: string
       required:
       - connection_identifier

@@ -125,6 +125,22 @@ public class TemplatePropertiesInputCreateTest {
     }
 
     /**
+     * Test the property 'replacementValueForSpotter'
+     */
+    @Test
+    public void replacementValueForSpotterTest() {
+        // TODO: test replacementValueForSpotter
+    }
+
+    /**
+     * Test the property 'replacementValueForAnalyst'
+     */
+    @Test
+    public void replacementValueForAnalystTest() {
+        // TODO: test replacementValueForAnalyst
+    }
+
+    /**
      * Test the property 'hideFooterAddress'
      */
     @Test

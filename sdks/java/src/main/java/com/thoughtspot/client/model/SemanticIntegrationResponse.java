@@ -65,6 +65,63 @@ public class SemanticIntegrationResponse implements Serializable {
   @javax.annotation.Nullable
   private String modelName;
 
+  /**
+   * How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later 
+   */
+  @JsonAdapter(ConversionTypeEnum.Adapter.class)
+  public enum ConversionTypeEnum {
+    CONVERT("CONVERT"),
+    
+    DIRECT_QUERY("DIRECT_QUERY");
+
+    private String value;
+
+    ConversionTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ConversionTypeEnum fromValue(String value) {
+      for (ConversionTypeEnum b : ConversionTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<ConversionTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ConversionTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ConversionTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ConversionTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ConversionTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CONVERSION_TYPE = "conversion_type";
+  @SerializedName(SERIALIZED_NAME_CONVERSION_TYPE)
+  @javax.annotation.Nullable
+  private ConversionTypeEnum conversionType;
+
   public static final String SERIALIZED_NAME_SEMANTIC_REPORT = "semantic_report";
   @SerializedName(SERIALIZED_NAME_SEMANTIC_REPORT)
   @javax.annotation.Nullable
@@ -149,6 +206,25 @@ public class SemanticIntegrationResponse implements Serializable {
   }
 
 
+  public SemanticIntegrationResponse conversionType(@javax.annotation.Nullable ConversionTypeEnum conversionType) {
+    this.conversionType = conversionType;
+    return this;
+  }
+
+  /**
+   * How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later 
+   * @return conversionType
+   */
+  @javax.annotation.Nullable
+  public ConversionTypeEnum getConversionType() {
+    return conversionType;
+  }
+
+  public void setConversionType(@javax.annotation.Nullable ConversionTypeEnum conversionType) {
+    this.conversionType = conversionType;
+  }
+
+
   public SemanticIntegrationResponse semanticReport(@javax.annotation.Nullable SemanticIntegrationReport semanticReport) {
     this.semanticReport = semanticReport;
     return this;
@@ -226,13 +302,14 @@ public class SemanticIntegrationResponse implements Serializable {
         Objects.equals(this.name, semanticIntegrationResponse.name) &&
         Objects.equals(this.modelId, semanticIntegrationResponse.modelId) &&
         Objects.equals(this.modelName, semanticIntegrationResponse.modelName) &&
+        Objects.equals(this.conversionType, semanticIntegrationResponse.conversionType) &&
         Objects.equals(this.semanticReport, semanticIntegrationResponse.semanticReport)&&
         Objects.equals(this.additionalProperties, semanticIntegrationResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, modelId, modelName, semanticReport, additionalProperties);
+    return Objects.hash(id, name, modelId, modelName, conversionType, semanticReport, additionalProperties);
   }
 
   @Override
@@ -243,6 +320,7 @@ public class SemanticIntegrationResponse implements Serializable {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    modelId: ").append(toIndentedString(modelId)).append("\n");
     sb.append("    modelName: ").append(toIndentedString(modelName)).append("\n");
+    sb.append("    conversionType: ").append(toIndentedString(conversionType)).append("\n");
     sb.append("    semanticReport: ").append(toIndentedString(semanticReport)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -271,6 +349,7 @@ public class SemanticIntegrationResponse implements Serializable {
     openapiFields.add("name");
     openapiFields.add("model_id");
     openapiFields.add("model_name");
+    openapiFields.add("conversion_type");
     openapiFields.add("semantic_report");
 
     // a set of required properties/fields (JSON key names)
@@ -301,6 +380,13 @@ public class SemanticIntegrationResponse implements Serializable {
       }
       if ((jsonObj.get("model_name") != null && !jsonObj.get("model_name").isJsonNull()) && !jsonObj.get("model_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `model_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("model_name").toString()));
+      }
+      if ((jsonObj.get("conversion_type") != null && !jsonObj.get("conversion_type").isJsonNull()) && !jsonObj.get("conversion_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `conversion_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("conversion_type").toString()));
+      }
+      // validate the optional field `conversion_type`
+      if (jsonObj.get("conversion_type") != null && !jsonObj.get("conversion_type").isJsonNull()) {
+        ConversionTypeEnum.validateJsonElement(jsonObj.get("conversion_type"));
       }
       // validate the optional field `semantic_report`
       if (jsonObj.get("semantic_report") != null && !jsonObj.get("semantic_report").isJsonNull()) {

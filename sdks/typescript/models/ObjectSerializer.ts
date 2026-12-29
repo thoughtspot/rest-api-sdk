@@ -776,7 +776,7 @@ import { CreateInputTableRequest } from '../models/CreateInputTableRequest';
 import { CreateOrgRequest } from '../models/CreateOrgRequest';
 import { CreateRoleRequest  , CreateRoleRequestPrivilegesEnum    } from '../models/CreateRoleRequest';
 import { CreateScheduleRequest  , CreateScheduleRequestMetadataTypeEnum   , CreateScheduleRequestFileFormatEnum    , CreateScheduleRequestTimeZoneEnum      } from '../models/CreateScheduleRequest';
-import { CreateSemanticIntegrationRequest     , CreateSemanticIntegrationRequestTypeEnum    } from '../models/CreateSemanticIntegrationRequest';
+import { CreateSemanticIntegrationRequest     , CreateSemanticIntegrationRequestTypeEnum   , CreateSemanticIntegrationRequestConversionTypeEnum   } from '../models/CreateSemanticIntegrationRequest';
 import { CreateTagRequest } from '../models/CreateTagRequest';
 import { CreateUserGroupRequest    , CreateUserGroupRequestPrivilegesEnum   , CreateUserGroupRequestTypeEnum   , CreateUserGroupRequestVisibilityEnum    } from '../models/CreateUserGroupRequest';
 import { CreateUserRequest    , CreateUserRequestAccountTypeEnum  , CreateUserRequestAccountStatusEnum    , CreateUserRequestVisibilityEnum       , CreateUserRequestPreferredLocaleEnum        } from '../models/CreateUserRequest';
@@ -1083,8 +1083,8 @@ import { SecuritySettingsResponse } from '../models/SecuritySettingsResponse';
 import { SemanticIntegrationFormulaReport     , SemanticIntegrationFormulaReportImportStatusEnum  , SemanticIntegrationFormulaReportChangeStatusEnum   } from '../models/SemanticIntegrationFormulaReport';
 import { SemanticIntegrationReport } from '../models/SemanticIntegrationReport';
 import { SemanticIntegrationReportSummary } from '../models/SemanticIntegrationReportSummary';
-import { SemanticIntegrationResponse } from '../models/SemanticIntegrationResponse';
-import { SemanticIntegrationSearchResponse     , SemanticIntegrationSearchResponseImportTypeEnum  , SemanticIntegrationSearchResponseTypeEnum          } from '../models/SemanticIntegrationSearchResponse';
+import { SemanticIntegrationResponse    , SemanticIntegrationResponseConversionTypeEnum    } from '../models/SemanticIntegrationResponse';
+import { SemanticIntegrationSearchResponse     , SemanticIntegrationSearchResponseImportTypeEnum  , SemanticIntegrationSearchResponseConversionTypeEnum  , SemanticIntegrationSearchResponseTypeEnum          } from '../models/SemanticIntegrationSearchResponse';
 import { SemanticIntegrationSortOptions, SemanticIntegrationSortOptionsFieldNameEnum  , SemanticIntegrationSortOptionsOrderEnum   } from '../models/SemanticIntegrationSortOptions';
 import { SemanticIntegrationTagReference } from '../models/SemanticIntegrationTagReference';
 import { SendAgentConversationMessageRequest , SendAgentConversationMessageRequestSpotterExperienceVersionEnum   } from '../models/SendAgentConversationMessageRequest';
@@ -1342,6 +1342,7 @@ let enumsMap: Set<string> = new Set<string>([
     "CreateScheduleRequestFileFormatEnum",
     "CreateScheduleRequestTimeZoneEnum",
     "CreateSemanticIntegrationRequestTypeEnum",
+    "CreateSemanticIntegrationRequestConversionTypeEnum",
     "CreateUserGroupRequestPrivilegesEnum",
     "CreateUserGroupRequestTypeEnum",
     "CreateUserGroupRequestVisibilityEnum",
@@ -1515,7 +1516,9 @@ let enumsMap: Set<string> = new Set<string>([
     "SecuritySettingsOrgPreferencesTrustedAuthStatusEnum",
     "SemanticIntegrationFormulaReportImportStatusEnum",
     "SemanticIntegrationFormulaReportChangeStatusEnum",
+    "SemanticIntegrationResponseConversionTypeEnum",
     "SemanticIntegrationSearchResponseImportTypeEnum",
+    "SemanticIntegrationSearchResponseConversionTypeEnum",
     "SemanticIntegrationSearchResponseTypeEnum",
     "SemanticIntegrationSortOptionsFieldNameEnum",
     "SemanticIntegrationSortOptionsOrderEnum",

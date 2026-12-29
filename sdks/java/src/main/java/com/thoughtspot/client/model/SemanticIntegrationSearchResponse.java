@@ -130,6 +130,63 @@ public class SemanticIntegrationSearchResponse implements Serializable {
   private ImportTypeEnum importType;
 
   /**
+   * How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later 
+   */
+  @JsonAdapter(ConversionTypeEnum.Adapter.class)
+  public enum ConversionTypeEnum {
+    CONVERT("CONVERT"),
+    
+    DIRECT_QUERY("DIRECT_QUERY");
+
+    private String value;
+
+    ConversionTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ConversionTypeEnum fromValue(String value) {
+      for (ConversionTypeEnum b : ConversionTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<ConversionTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ConversionTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ConversionTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ConversionTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ConversionTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CONVERSION_TYPE = "conversion_type";
+  @SerializedName(SERIALIZED_NAME_CONVERSION_TYPE)
+  @javax.annotation.Nullable
+  private ConversionTypeEnum conversionType;
+
+  /**
    * CDW connector type.
    */
   @JsonAdapter(TypeEnum.Adapter.class)
@@ -335,6 +392,25 @@ public class SemanticIntegrationSearchResponse implements Serializable {
 
   public void setImportType(@javax.annotation.Nullable ImportTypeEnum importType) {
     this.importType = importType;
+  }
+
+
+  public SemanticIntegrationSearchResponse conversionType(@javax.annotation.Nullable ConversionTypeEnum conversionType) {
+    this.conversionType = conversionType;
+    return this;
+  }
+
+  /**
+   * How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later 
+   * @return conversionType
+   */
+  @javax.annotation.Nullable
+  public ConversionTypeEnum getConversionType() {
+    return conversionType;
+  }
+
+  public void setConversionType(@javax.annotation.Nullable ConversionTypeEnum conversionType) {
+    this.conversionType = conversionType;
   }
 
 
@@ -558,6 +634,7 @@ public class SemanticIntegrationSearchResponse implements Serializable {
         Objects.equals(this.modelId, semanticIntegrationSearchResponse.modelId) &&
         Objects.equals(this.modelName, semanticIntegrationSearchResponse.modelName) &&
         Objects.equals(this.importType, semanticIntegrationSearchResponse.importType) &&
+        Objects.equals(this.conversionType, semanticIntegrationSearchResponse.conversionType) &&
         Objects.equals(this.type, semanticIntegrationSearchResponse.type) &&
         Objects.equals(this.connectionId, semanticIntegrationSearchResponse.connectionId) &&
         Objects.equals(this.connectionName, semanticIntegrationSearchResponse.connectionName) &&
@@ -571,7 +648,7 @@ public class SemanticIntegrationSearchResponse implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, modelId, modelName, importType, type, connectionId, connectionName, authorId, authorName, creationTimeInMillis, modificationTimeInMillis, tags, additionalProperties);
+    return Objects.hash(id, name, description, modelId, modelName, importType, conversionType, type, connectionId, connectionName, authorId, authorName, creationTimeInMillis, modificationTimeInMillis, tags, additionalProperties);
   }
 
   @Override
@@ -584,6 +661,7 @@ public class SemanticIntegrationSearchResponse implements Serializable {
     sb.append("    modelId: ").append(toIndentedString(modelId)).append("\n");
     sb.append("    modelName: ").append(toIndentedString(modelName)).append("\n");
     sb.append("    importType: ").append(toIndentedString(importType)).append("\n");
+    sb.append("    conversionType: ").append(toIndentedString(conversionType)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    connectionId: ").append(toIndentedString(connectionId)).append("\n");
     sb.append("    connectionName: ").append(toIndentedString(connectionName)).append("\n");
@@ -621,6 +699,7 @@ public class SemanticIntegrationSearchResponse implements Serializable {
     openapiFields.add("model_id");
     openapiFields.add("model_name");
     openapiFields.add("import_type");
+    openapiFields.add("conversion_type");
     openapiFields.add("type");
     openapiFields.add("connection_id");
     openapiFields.add("connection_name");
@@ -668,6 +747,13 @@ public class SemanticIntegrationSearchResponse implements Serializable {
       // validate the optional field `import_type`
       if (jsonObj.get("import_type") != null && !jsonObj.get("import_type").isJsonNull()) {
         ImportTypeEnum.validateJsonElement(jsonObj.get("import_type"));
+      }
+      if ((jsonObj.get("conversion_type") != null && !jsonObj.get("conversion_type").isJsonNull()) && !jsonObj.get("conversion_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `conversion_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("conversion_type").toString()));
+      }
+      // validate the optional field `conversion_type`
+      if (jsonObj.get("conversion_type") != null && !jsonObj.get("conversion_type").isJsonNull()) {
+        ConversionTypeEnum.validateJsonElement(jsonObj.get("conversion_type"));
       }
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));

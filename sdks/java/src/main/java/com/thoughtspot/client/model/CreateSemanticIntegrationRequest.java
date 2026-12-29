@@ -131,6 +131,63 @@ public class CreateSemanticIntegrationRequest implements Serializable {
   @javax.annotation.Nullable
   private String description;
 
+  /**
+   * How the semantic view is imported. &#x60;CONVERT&#x60; creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. &#x60;DIRECT_QUERY&#x60; creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to &#x60;CONVERT&#x60;.    Version: 27.3.0.cl or later 
+   */
+  @JsonAdapter(ConversionTypeEnum.Adapter.class)
+  public enum ConversionTypeEnum {
+    CONVERT("CONVERT"),
+    
+    DIRECT_QUERY("DIRECT_QUERY");
+
+    private String value;
+
+    ConversionTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ConversionTypeEnum fromValue(String value) {
+      for (ConversionTypeEnum b : ConversionTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ConversionTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ConversionTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ConversionTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ConversionTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ConversionTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CONVERSION_TYPE = "conversion_type";
+  @SerializedName(SERIALIZED_NAME_CONVERSION_TYPE)
+  @javax.annotation.Nullable
+  private ConversionTypeEnum conversionType = ConversionTypeEnum.CONVERT;
+
   public CreateSemanticIntegrationRequest() {
   }
 
@@ -266,6 +323,25 @@ public class CreateSemanticIntegrationRequest implements Serializable {
     this.description = description;
   }
 
+
+  public CreateSemanticIntegrationRequest conversionType(@javax.annotation.Nullable ConversionTypeEnum conversionType) {
+    this.conversionType = conversionType;
+    return this;
+  }
+
+  /**
+   * How the semantic view is imported. &#x60;CONVERT&#x60; creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. &#x60;DIRECT_QUERY&#x60; creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to &#x60;CONVERT&#x60;.    Version: 27.3.0.cl or later 
+   * @return conversionType
+   */
+  @javax.annotation.Nullable
+  public ConversionTypeEnum getConversionType() {
+    return conversionType;
+  }
+
+  public void setConversionType(@javax.annotation.Nullable ConversionTypeEnum conversionType) {
+    this.conversionType = conversionType;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -327,13 +403,14 @@ public class CreateSemanticIntegrationRequest implements Serializable {
         Objects.equals(this.schemaName, createSemanticIntegrationRequest.schemaName) &&
         Objects.equals(this.semanticViewName, createSemanticIntegrationRequest.semanticViewName) &&
         Objects.equals(this.type, createSemanticIntegrationRequest.type) &&
-        Objects.equals(this.description, createSemanticIntegrationRequest.description)&&
+        Objects.equals(this.description, createSemanticIntegrationRequest.description) &&
+        Objects.equals(this.conversionType, createSemanticIntegrationRequest.conversionType)&&
         Objects.equals(this.additionalProperties, createSemanticIntegrationRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(connectionIdentifier, name, databaseName, schemaName, semanticViewName, type, description, additionalProperties);
+    return Objects.hash(connectionIdentifier, name, databaseName, schemaName, semanticViewName, type, description, conversionType, additionalProperties);
   }
 
   @Override
@@ -347,6 +424,7 @@ public class CreateSemanticIntegrationRequest implements Serializable {
     sb.append("    semanticViewName: ").append(toIndentedString(semanticViewName)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    conversionType: ").append(toIndentedString(conversionType)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -377,6 +455,7 @@ public class CreateSemanticIntegrationRequest implements Serializable {
     openapiFields.add("semantic_view_name");
     openapiFields.add("type");
     openapiFields.add("description");
+    openapiFields.add("conversion_type");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -430,6 +509,13 @@ public class CreateSemanticIntegrationRequest implements Serializable {
       TypeEnum.validateJsonElement(jsonObj.get("type"));
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+      }
+      if ((jsonObj.get("conversion_type") != null && !jsonObj.get("conversion_type").isJsonNull()) && !jsonObj.get("conversion_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `conversion_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("conversion_type").toString()));
+      }
+      // validate the optional field `conversion_type`
+      if (jsonObj.get("conversion_type") != null && !jsonObj.get("conversion_type").isJsonNull()) {
+        ConversionTypeEnum.validateJsonElement(jsonObj.get("conversion_type"));
       }
   }
 

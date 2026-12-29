@@ -84,4 +84,12 @@ public class CreateSemanticIntegrationRequestTest {
         // TODO: test description
     }
 
+    /**
+     * Test the property 'conversionType'
+     */
+    @Test
+    public void conversionTypeTest() {
+        // TODO: test conversionType
+    }
+
 }

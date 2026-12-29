@@ -33,19 +33,48 @@ namespace ThoughtSpot.RestApi.Sdk.Model
     public partial class SemanticIntegrationResponse : IValidatableObject
     {
         /// <summary>
+        /// How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ConversionTypeEnum
+        {
+            /// <summary>
+            /// Enum CONVERT for value: CONVERT
+            /// </summary>
+            [EnumMember(Value = "CONVERT")]
+            CONVERT = 1,
+
+            /// <summary>
+            /// Enum DIRECTQUERY for value: DIRECT_QUERY
+            /// </summary>
+            [EnumMember(Value = "DIRECT_QUERY")]
+            DIRECTQUERY = 2
+        }
+
+
+        /// <summary>
+        /// How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later </value>
+        [DataMember(Name = "conversion_type", EmitDefaultValue = true)]
+        public ConversionTypeEnum? ConversionType { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="SemanticIntegrationResponse" /> class.
         /// </summary>
         /// <param name="id">Unique identifier of the semantic integration..</param>
         /// <param name="name">Name of the semantic integration..</param>
         /// <param name="modelId">Model GUID generated for this integration..</param>
         /// <param name="modelName">Model name generated for this integration..</param>
+        /// <param name="conversionType">How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later .</param>
         /// <param name="semanticReport">semanticReport.</param>
-        public SemanticIntegrationResponse(string id = default, string name = default, string modelId = default, string modelName = default, SemanticIntegrationReport semanticReport = default)
+        public SemanticIntegrationResponse(string id = default, string name = default, string modelId = default, string modelName = default, ConversionTypeEnum? conversionType = default, SemanticIntegrationReport semanticReport = default)
         {
             this.Id = id;
             this.Name = name;
             this.ModelId = modelId;
             this.ModelName = modelName;
+            this.ConversionType = conversionType;
             this.SemanticReport = semanticReport;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
@@ -102,6 +131,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  ModelId: ").Append(ModelId).Append("\n");
             sb.Append("  ModelName: ").Append(ModelName).Append("\n");
+            sb.Append("  ConversionType: ").Append(ConversionType).Append("\n");
             sb.Append("  SemanticReport: ").Append(SemanticReport).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");

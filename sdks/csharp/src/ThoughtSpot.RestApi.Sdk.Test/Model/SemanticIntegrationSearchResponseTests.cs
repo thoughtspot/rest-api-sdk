@@ -109,6 +109,15 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ConversionType'
+        /// </summary>
+        [Fact]
+        public void ConversionTypeTest()
+        {
+            // TODO unit test for the property 'ConversionType'
+        }
+
+        /// <summary>
         /// Test the property 'Type'
         /// </summary>
         [Fact]

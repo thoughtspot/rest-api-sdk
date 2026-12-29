@@ -32,14 +32,25 @@ class CreateSemanticIntegrationRequest(BaseModel):
     semantic_view_name: StrictStr = Field(description="Semantic view name in the CDW.")
     type: StrictStr = Field(description="CDW connector type.")
     description: Optional[StrictStr] = Field(default=None, description="Optional description of the semantic integration.")
+    conversion_type: Optional[StrictStr] = Field(default='CONVERT', description="How the semantic view is imported. `CONVERT` creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. `DIRECT_QUERY` creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to `CONVERT`.    Version: 27.3.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["connection_identifier", "name", "database_name", "schema_name", "semantic_view_name", "type", "description"]
+    __properties: ClassVar[List[str]] = ["connection_identifier", "name", "database_name", "schema_name", "semantic_view_name", "type", "description", "conversion_type"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['RDBMS_SNOWFLAKE', 'RDBMS_DATABRICKS']):
             raise ValueError("must be one of enum values ('RDBMS_SNOWFLAKE', 'RDBMS_DATABRICKS')")
+        return value
+
+    @field_validator('conversion_type')
+    def conversion_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['CONVERT', 'DIRECT_QUERY']):
+            raise ValueError("must be one of enum values ('CONVERT', 'DIRECT_QUERY')")
         return value
 
     model_config = ConfigDict(
@@ -106,7 +117,8 @@ class CreateSemanticIntegrationRequest(BaseModel):
             "schema_name": obj.get("schema_name"),
             "semantic_view_name": obj.get("semantic_view_name"),
             "type": obj.get("type"),
-            "description": obj.get("description")
+            "description": obj.get("description"),
+            "conversion_type": obj.get("conversion_type") if obj.get("conversion_type") is not None else 'CONVERT'
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

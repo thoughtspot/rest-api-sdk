@@ -80,6 +80,14 @@ public class SemanticIntegrationSearchResponseTest {
     }
 
     /**
+     * Test the property 'conversionType'
+     */
+    @Test
+    public void conversionTypeTest() {
+        // TODO: test conversionType
+    }
+
+    /**
      * Test the property 'type'
      */
     @Test

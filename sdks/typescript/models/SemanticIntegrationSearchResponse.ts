@@ -42,6 +42,10 @@ export class SemanticIntegrationSearchResponse {
     */
     'import_type'?: SemanticIntegrationSearchResponseImportTypeEnum | null;
     /**
+    * How the semantic view was imported for this integration: `CONVERT` or `DIRECT_QUERY`.    Version: 27.3.0.cl or later 
+    */
+    'conversion_type'?: SemanticIntegrationSearchResponseConversionTypeEnum | null;
+    /**
     * CDW connector type.
     */
     'type'?: SemanticIntegrationSearchResponseTypeEnum | null;
@@ -116,6 +120,12 @@ export class SemanticIntegrationSearchResponse {
             "format": ""
         },
         {
+            "name": "conversion_type",
+            "baseName": "conversion_type",
+            "type": "SemanticIntegrationSearchResponseConversionTypeEnum",
+            "format": ""
+        },
+        {
             "name": "type",
             "baseName": "type",
             "type": "SemanticIntegrationSearchResponseTypeEnum",
@@ -173,5 +183,6 @@ export class SemanticIntegrationSearchResponse {
 }
 
     export type SemanticIntegrationSearchResponseImportTypeEnum = "CDW" | "FILE" ;
+    export type SemanticIntegrationSearchResponseConversionTypeEnum = "CONVERT" | "DIRECT_QUERY" ;
     export type SemanticIntegrationSearchResponseTypeEnum = "RDBMS_SNOWFLAKE" | "RDBMS_DATABRICKS" ;
 

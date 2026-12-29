@@ -60,6 +60,33 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
         public TypeEnum Type { get; set; }
         /// <summary>
+        /// How the semantic view is imported. &#x60;CONVERT&#x60; creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. &#x60;DIRECT_QUERY&#x60; creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to &#x60;CONVERT&#x60;.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How the semantic view is imported. &#x60;CONVERT&#x60; creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. &#x60;DIRECT_QUERY&#x60; creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to &#x60;CONVERT&#x60;.    Version: 27.3.0.cl or later </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ConversionTypeEnum
+        {
+            /// <summary>
+            /// Enum CONVERT for value: CONVERT
+            /// </summary>
+            [EnumMember(Value = "CONVERT")]
+            CONVERT = 1,
+
+            /// <summary>
+            /// Enum DIRECTQUERY for value: DIRECT_QUERY
+            /// </summary>
+            [EnumMember(Value = "DIRECT_QUERY")]
+            DIRECTQUERY = 2
+        }
+
+
+        /// <summary>
+        /// How the semantic view is imported. &#x60;CONVERT&#x60; creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. &#x60;DIRECT_QUERY&#x60; creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to &#x60;CONVERT&#x60;.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How the semantic view is imported. &#x60;CONVERT&#x60; creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. &#x60;DIRECT_QUERY&#x60; creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to &#x60;CONVERT&#x60;.    Version: 27.3.0.cl or later </value>
+        [DataMember(Name = "conversion_type", EmitDefaultValue = false)]
+        public ConversionTypeEnum? ConversionType { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="CreateSemanticIntegrationRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -77,7 +104,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="semanticViewName">Semantic view name in the CDW. (required).</param>
         /// <param name="type">CDW connector type. (required).</param>
         /// <param name="description">Optional description of the semantic integration..</param>
-        public CreateSemanticIntegrationRequest(string connectionIdentifier = default, string name = default, string databaseName = default, string schemaName = default, string semanticViewName = default, TypeEnum type = default, string description = default)
+        /// <param name="conversionType">How the semantic view is imported. &#x60;CONVERT&#x60; creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. &#x60;DIRECT_QUERY&#x60; creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to &#x60;CONVERT&#x60;.    Version: 27.3.0.cl or later  (default to ConversionTypeEnum.CONVERT).</param>
+        public CreateSemanticIntegrationRequest(string connectionIdentifier = default, string name = default, string databaseName = default, string schemaName = default, string semanticViewName = default, TypeEnum type = default, string description = default, ConversionTypeEnum? conversionType = ConversionTypeEnum.CONVERT)
         {
             // to ensure "connectionIdentifier" is required (not null)
             if (connectionIdentifier == null)
@@ -111,6 +139,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.SemanticViewName = semanticViewName;
             this.Type = type;
             this.Description = description;
+            this.ConversionType = conversionType;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -177,6 +206,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  SemanticViewName: ").Append(SemanticViewName).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  ConversionType: ").Append(ConversionType).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

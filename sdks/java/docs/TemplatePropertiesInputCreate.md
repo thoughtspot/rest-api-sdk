@@ -20,6 +20,8 @@ Email customization configuration properties
 |**replacementValueForLiveboard** | **String** | Replacement value for Liveboard |  [optional] |
 |**replacementValueForAnswer** | **String** | Replacement value for Answer |  [optional] |
 |**replacementValueForSpotIq** | **String** | Replacement value for SpotIQ |  [optional] |
+|**replacementValueForSpotter** | **String** | Replacement value for Spotter    Version: 26.12.0.cl or later  |  [optional] |
+|**replacementValueForAnalyst** | **String** | Replacement value for Analyst, as in \&quot;Spotter Analyst\&quot;    Version: 26.12.0.cl or later  |  [optional] |
 |**hideFooterAddress** | **Boolean** | Whether to hide footer address |  [optional] |
 |**hideFooterPhone** | **Boolean** | Whether to hide footer phone number |  [optional] |
 |**hideManageNotification** | **Boolean** | Whether to hide manage notification link |  [optional] |

@@ -38,7 +38,7 @@ export class SearchOrgsRequest {
     */
     'record_offset'?: number;
     /**
-    * The number of records that should be included.    Version: 27.1.0.cl or later 
+    * The number of records that should be included. If omitted, or -1, all matching Orgs are returned.    Version: 27.1.0.cl or later 
     */
     'record_size'?: number;
 

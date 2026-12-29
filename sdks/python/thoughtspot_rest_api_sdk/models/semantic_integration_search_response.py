@@ -32,6 +32,7 @@ class SemanticIntegrationSearchResponse(BaseModel):
     model_id: Optional[StrictStr] = Field(default=None, description="GUID of the associated ThoughtSpot model generated for this integration.")
     model_name: Optional[StrictStr] = Field(default=None, description="Name of the associated ThoughtSpot model.")
     import_type: Optional[StrictStr] = Field(default=None, description="How the semantic definition was sourced.")
+    conversion_type: Optional[StrictStr] = Field(default=None, description="How the semantic view was imported for this integration: `CONVERT` or `DIRECT_QUERY`.    Version: 27.3.0.cl or later ")
     type: Optional[StrictStr] = Field(default=None, description="CDW connector type.")
     connection_id: Optional[StrictStr] = Field(default=None, description="GUID of the CDW connection backing the integration.")
     connection_name: Optional[StrictStr] = Field(default=None, description="Display name of the CDW connection backing the integration.")
@@ -41,7 +42,7 @@ class SemanticIntegrationSearchResponse(BaseModel):
     modification_time_in_millis: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Last modification time in Unix epoch milliseconds.")
     tags: Optional[List[SemanticIntegrationTagReference]] = Field(default=None, description="Tags associated with the integration.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "model_id", "model_name", "import_type", "type", "connection_id", "connection_name", "author_id", "author_name", "creation_time_in_millis", "modification_time_in_millis", "tags"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "model_id", "model_name", "import_type", "conversion_type", "type", "connection_id", "connection_name", "author_id", "author_name", "creation_time_in_millis", "modification_time_in_millis", "tags"]
 
     @field_validator('import_type')
     def import_type_validate_enum(cls, value):
@@ -51,6 +52,16 @@ class SemanticIntegrationSearchResponse(BaseModel):
 
         if value not in set(['CDW', 'FILE']):
             raise ValueError("must be one of enum values ('CDW', 'FILE')")
+        return value
+
+    @field_validator('conversion_type')
+    def conversion_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['CONVERT', 'DIRECT_QUERY']):
+            raise ValueError("must be one of enum values ('CONVERT', 'DIRECT_QUERY')")
         return value
 
     @field_validator('type')
@@ -146,6 +157,11 @@ class SemanticIntegrationSearchResponse(BaseModel):
         if self.import_type is None and "import_type" in self.model_fields_set:
             _dict['import_type'] = None
 
+        # set to None if conversion_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.conversion_type is None and "conversion_type" in self.model_fields_set:
+            _dict['conversion_type'] = None
+
         # set to None if type (nullable) is None
         # and model_fields_set contains the field
         if self.type is None and "type" in self.model_fields_set:
@@ -204,6 +220,7 @@ class SemanticIntegrationSearchResponse(BaseModel):
             "model_id": obj.get("model_id"),
             "model_name": obj.get("model_name"),
             "import_type": obj.get("import_type"),
+            "conversion_type": obj.get("conversion_type"),
             "type": obj.get("type"),
             "connection_id": obj.get("connection_id"),
             "connection_name": obj.get("connection_name"),

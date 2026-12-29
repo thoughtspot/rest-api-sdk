@@ -95,8 +95,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="status">Status of the Org.</param>
         /// <param name="userIdentifiers">GUIDs or names of the users for which you want to retrieve the Orgs data.</param>
         /// <param name="recordOffset">The starting record number from where the records should be included.    Version: 27.1.0.cl or later  (default to 0).</param>
-        /// <param name="recordSize">The number of records that should be included.    Version: 27.1.0.cl or later  (default to 10).</param>
-        public SearchOrgsRequest(string orgIdentifier = default, string description = default, VisibilityEnum? visibility = default, StatusEnum? status = default, List<string> userIdentifiers = default, int recordOffset = 0, int recordSize = 10)
+        /// <param name="recordSize">The number of records that should be included. If omitted, or -1, all matching Orgs are returned.    Version: 27.1.0.cl or later .</param>
+        public SearchOrgsRequest(string orgIdentifier = default, string description = default, VisibilityEnum? visibility = default, StatusEnum? status = default, List<string> userIdentifiers = default, int recordOffset = 0, int recordSize = default)
         {
             this.OrgIdentifier = orgIdentifier;
             this.Description = description;
@@ -137,9 +137,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public int RecordOffset { get; set; }
 
         /// <summary>
-        /// The number of records that should be included.    Version: 27.1.0.cl or later 
+        /// The number of records that should be included. If omitted, or -1, all matching Orgs are returned.    Version: 27.1.0.cl or later 
         /// </summary>
-        /// <value>The number of records that should be included.    Version: 27.1.0.cl or later </value>
+        /// <value>The number of records that should be included. If omitted, or -1, all matching Orgs are returned.    Version: 27.1.0.cl or later </value>
         [DataMember(Name = "record_size", EmitDefaultValue = false)]
         public int RecordSize { get; set; }
 

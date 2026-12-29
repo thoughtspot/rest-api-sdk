@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from thoughtspot_rest_api_sdk.models.semantic_integration_report import SemanticIntegrationReport
 from typing import Optional, Set
@@ -30,9 +30,20 @@ class SemanticIntegrationResponse(BaseModel):
     name: Optional[StrictStr] = Field(default=None, description="Name of the semantic integration.")
     model_id: Optional[StrictStr] = Field(default=None, description="Model GUID generated for this integration.")
     model_name: Optional[StrictStr] = Field(default=None, description="Model name generated for this integration.")
+    conversion_type: Optional[StrictStr] = Field(default=None, description="How the semantic view was imported for this integration: `CONVERT` or `DIRECT_QUERY`.    Version: 27.3.0.cl or later ")
     semantic_report: Optional[SemanticIntegrationReport] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "model_id", "model_name", "semantic_report"]
+    __properties: ClassVar[List[str]] = ["id", "name", "model_id", "model_name", "conversion_type", "semantic_report"]
+
+    @field_validator('conversion_type')
+    def conversion_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['CONVERT', 'DIRECT_QUERY']):
+            raise ValueError("must be one of enum values ('CONVERT', 'DIRECT_QUERY')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,6 +114,11 @@ class SemanticIntegrationResponse(BaseModel):
         if self.model_name is None and "model_name" in self.model_fields_set:
             _dict['model_name'] = None
 
+        # set to None if conversion_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.conversion_type is None and "conversion_type" in self.model_fields_set:
+            _dict['conversion_type'] = None
+
         return _dict
 
     @classmethod
@@ -119,6 +135,7 @@ class SemanticIntegrationResponse(BaseModel):
             "name": obj.get("name"),
             "model_id": obj.get("model_id"),
             "model_name": obj.get("model_name"),
+            "conversion_type": obj.get("conversion_type"),
             "semantic_report": SemanticIntegrationReport.from_dict(obj["semantic_report"]) if obj.get("semantic_report") is not None else None
         })
         # store additional fields in additional_properties

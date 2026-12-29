@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **ModelId** | **string** | GUID of the associated ThoughtSpot model generated for this integration. | [optional] 
 **ModelName** | **string** | Name of the associated ThoughtSpot model. | [optional] 
 **ImportType** | **string** | How the semantic definition was sourced. | [optional] 
+**ConversionType** | **string** | How the semantic view was imported for this integration: &#x60;CONVERT&#x60; or &#x60;DIRECT_QUERY&#x60;.    Version: 27.3.0.cl or later  | [optional] 
 **Type** | **string** | CDW connector type. | [optional] 
 **ConnectionId** | **string** | GUID of the CDW connection backing the integration. | [optional] 
 **ConnectionName** | **string** | Display name of the CDW connection backing the integration. | [optional] 

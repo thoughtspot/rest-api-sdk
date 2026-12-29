@@ -41,6 +41,10 @@ export class CreateSemanticIntegrationRequest {
     * Optional description of the semantic integration.
     */
     'description'?: string;
+    /**
+    * How the semantic view is imported. `CONVERT` creates a model based on the semantic view after importing its underlying data, and queries use standard SQL. `DIRECT_QUERY` creates a model based on the semantic view without importing its underlying data, and queries use semantic SQL. Defaults to `CONVERT`.    Version: 27.3.0.cl or later 
+    */
+    'conversion_type'?: CreateSemanticIntegrationRequestConversionTypeEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -88,6 +92,12 @@ export class CreateSemanticIntegrationRequest {
             "baseName": "description",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "conversion_type",
+            "baseName": "conversion_type",
+            "type": "CreateSemanticIntegrationRequestConversionTypeEnum",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -99,4 +109,5 @@ export class CreateSemanticIntegrationRequest {
 }
 
     export type CreateSemanticIntegrationRequestTypeEnum = "RDBMS_SNOWFLAKE" | "RDBMS_DATABRICKS" ;
+    export type CreateSemanticIntegrationRequestConversionTypeEnum = "CONVERT" | "DIRECT_QUERY" ;
 

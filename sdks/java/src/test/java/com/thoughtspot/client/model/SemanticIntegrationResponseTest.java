@@ -62,6 +62,14 @@ public class SemanticIntegrationResponseTest {
     }
 
     /**
+     * Test the property 'conversionType'
+     */
+    @Test
+    public void conversionTypeTest() {
+        // TODO: test conversionType
+    }
+
+    /**
      * Test the property 'semanticReport'
      */
     @Test
