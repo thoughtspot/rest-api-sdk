@@ -24,6 +24,7 @@ One link type to act on, and the URL template to set for it under REPLACE.
 | UNSUBSCRIBE_URL | &quot;UNSUBSCRIBE_URL&quot; |
 | GENERIC_URL | &quot;GENERIC_URL&quot; |
 | CONVERSATION_SHARE_URL | &quot;CONVERSATION_SHARE_URL&quot; |
+| DATA_APP_SHARE_URL | &quot;DATA_APP_SHARE_URL&quot; |
 
 
 ## Implemented Interfaces

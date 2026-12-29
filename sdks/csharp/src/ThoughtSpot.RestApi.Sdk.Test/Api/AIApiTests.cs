@@ -138,6 +138,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test ExportOntology
+        /// </summary>
+        [Fact]
+        public void ExportOntologyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ExportOntologyRequest exportOntologyRequest = null;
+            //var response = instance.ExportOntology(exportOntologyRequest);
+            //Assert.IsType<ExportOntologyResponse>(response);
+        }
+
+        /// <summary>
         /// Test GetAgentInstructions
         /// </summary>
         [Fact]
@@ -257,6 +269,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
             //ImportMemoryRequest importMemoryRequest = null;
             //var response = instance.ImportMemory(importMemoryRequest);
             //Assert.IsType<ImportMemoryResponse>(response);
+        }
+
+        /// <summary>
+        /// Test ImportOntology
+        /// </summary>
+        [Fact]
+        public void ImportOntologyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ImportOntologyRequest importOntologyRequest = null;
+            //var response = instance.ImportOntology(importOntologyRequest);
+            //Assert.IsType<ImportOntologyResponse>(response);
         }
 
         /// <summary>

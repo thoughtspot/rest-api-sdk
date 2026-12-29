@@ -18,7 +18,7 @@ Method | HTTP request | Description
 # **createCommit**
 > VersionControlCommitResponse createCommit(createCommitRequest)
 
- Version: 26.12.0.cl or later   Starts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.  Admission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.      
+ Version: 26.12.0.cl or later   Starts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.  The run also checks the files already on the branch. If this commit renames or removes a column, or deletes a Model or table, that other files on the branch still use, or adds a join, in a table, Model, view or SQL view, to a table that is neither on the branch nor in the commit, `broken_reference_policy` decides what happens: `WARN`, the default, pushes the commit, and `FAIL` fails the run, not the request, so nothing is committed or pushed. Either way the run\'s `broken_references` in run search names those files, to commit along with this one: it lists at most 100 issues, and `issue_count` holds the total. A file committed before this check existed, from an older cluster, or edited by hand has no record of the columns it uses, so it is counted in `unchecked_count` rather than checked until it is committed again.  A refused commit shows in run search as a `FAILED` run with no `revision`, whose `message` is the refusal, starting with \"Not committed:\". Every object the commit would have written is `FAILED` with that message, while an object that had already failed export or was skipped keeps its own outcome, and `broken_references` has `policy` `FAIL` and `status` `ISSUES_FOUND`. `FAIL` refuses only what the check finds: a check that does not finish (`NOT_CHECKED`) lets the commit through, and files counted in `unchecked_count` are not checked.  Admission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.      
 
 ### Example
 
@@ -65,7 +65,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -136,7 +136,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -191,7 +191,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -213,7 +213,7 @@ This endpoint does not need any parameter.
 # **deployRevision**
 > VersionControlDeployResponse deployRevision(deployRevisionRequest)
 
- Version: 26.12.0.cl or later   Starts a run that imports repository content from the branch your Org versions to into the Org itself. The run is asynchronous: the response is an admission receipt carrying a `run_id` and the pinned revision.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.      
+ Version: 26.12.0.cl or later   Starts a run that imports repository content from the branch your Org versions to into the Org itself. The run is asynchronous: the response is an admission receipt carrying a `run_id` and the pinned revision.  Use this to publish changes to the Org, for example after you promote them from development to production.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.      
 
 ### Example
 
@@ -255,7 +255,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -279,7 +279,7 @@ Name | Type | Description  | Notes
 # **promoteBranch**
 > VersionControlPromotionResponse promoteBranch(promoteBranchRequest)
 
- Version: 26.12.0.cl or later   Merges content from another Org\'s branch, or from a branch named directly, into the branch your Org versions to, and pushes the result. This is a repository-only operation: no Org\'s live content changes until a deploy.  `dry_run` defaults to true, so a request that omits it reports what would change and writes nothing. Name the source by Org or by branch; a branch must be the one some Org in your repository versions to, and the source Org must use the same repository as yours. Promoting from any Org other than your own also requires tenant administration privilege, or `ADMINISTRATION` privilege in the source Org.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.      
+ Version: 26.12.0.cl or later   Merges content from another Org\'s branch, or from a branch named directly, into the branch your Org versions to, and pushes the result. This is a repository-only operation: no Org\'s live content changes until a deploy.  Use this to move changes from development to production: promote them into the production Org\'s branch, then deploy them.  `dry_run` defaults to true, so a request that omits it reports what would change and writes nothing. Name the source by Org or by branch; a branch must be the one some Org in your repository versions to, and the source Org must use the same repository as yours. Promoting from any Org other than your own also requires tenant administration privilege, or `ADMINISTRATION` privilege in the source Org.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.      
 
 ### Example
 
@@ -322,7 +322,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -386,7 +386,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -442,7 +442,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -464,7 +464,7 @@ This endpoint does not need any parameter.
 # **searchVersionControlRuns**
 > VersionControlRunList searchVersionControlRuns(searchVersionControlRunsRequest)
 
- Version: 26.12.0.cl or later   Returns the commit, deploy and restore runs for your Org, newest first, each with its current state and its per-object outcomes. This is the only place per-object results are reported: a commit, deploy or restore receipt carries only a `run_id`.  Use this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org\'s commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.      
+ Version: 26.12.0.cl or later   Returns the commit, deploy and restore runs for your Org, newest first, each with its current state and its per-object outcomes. This is the only place per-object results are reported: a commit, deploy or restore receipt carries only a `run_id`.  Use this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org\'s commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.  A commit run that checked the branch for broken references also carries `broken_references`: the policy it used, whether the check found any issues, and the files the commit would leave referring to removed columns or missing tables: at most 100 issues, with `issue_count` holding the total. A commit that `broken_reference_policy` `FAIL` refused ends `FAILED` with no `revision`, and its `message` is the refusal, starting with \"Not committed:\".  Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.      
 
 ### Example
 
@@ -515,7 +515,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -584,7 +584,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[bearerAuth](README.md#bearerAuth)
+[orgSelector](README.md#orgSelector), [bearerAuth](README.md#bearerAuth)
 
 ### HTTP request headers
 

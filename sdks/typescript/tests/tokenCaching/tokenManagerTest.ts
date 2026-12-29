@@ -502,4 +502,49 @@ describe("createBearerAuthenticationConfig token handling", function () {
     expect(results.every((r) => r.status === "fulfilled")).to.equal(true);
     expect(calls).to.equal(2);
   });
+
+  describe("selectOrgForScopedToken / resetOrgForScopedToken", () => {
+    const orgsSentTo = (path: string) =>
+      server.requests.filter((r) => r.path === path).map((r) => r.orgSelector);
+    const SESSION_USER = "/api/rest/2.0/auth/session/user";
+
+    it("sends the selected org over an additionalHeaders default on every call, until reset", async () => {
+      const config = createBearerAuthenticationConfig(url, server.mint().token, {
+        additionalHeaders: { "X-Org-Selector": "Default" },
+      });
+      const api = new PromiseThoughtSpotRestApi(config);
+
+      await api.getCurrentUserInfo();
+      config.selectOrgForScopedToken(" Org B ");
+      // Two calls: the generated client reverses its middleware array on every call.
+      await api.getCurrentUserInfo();
+      await api.getCurrentUserInfo();
+      config.resetOrgForScopedToken();
+      await api.getCurrentUserInfo();
+
+      expect(orgsSentTo(SESSION_USER)).to.deep.equal(["Default", "Org B", "Org B", "Default"]);
+    });
+
+    it("sends no X-Org-Selector by default, and never on the token request", async () => {
+      const config = createBearerAuthenticationConfig(url, { username: "tsadmin", password: "p" });
+      const api = new PromiseThoughtSpotRestApi(config);
+      await api.getCurrentUserInfo();
+      config.selectOrgForScopedToken("Org B");
+      server.revokeAll();
+      await api.getCurrentUserInfo();
+
+      expect(orgsSentTo("/api/rest/2.0/auth/token/full")).to.deep.equal([undefined, undefined]);
+      expect(orgsSentTo(SESSION_USER)).to.deep.equal([undefined, "Org B", "Org B"]);
+    });
+
+    it("rejects a blank org and keeps the current selection", async () => {
+      const config = createBearerAuthenticationConfig(url, server.mint().token);
+      config.selectOrgForScopedToken("Org B");
+      for (const blank of ["", "   ", undefined as unknown as string]) {
+        expect(() => config.selectOrgForScopedToken(blank)).to.throw(/non-empty/);
+      }
+      await new PromiseThoughtSpotRestApi(config).getCurrentUserInfo();
+      expect(orgsSentTo(SESSION_USER)).to.deep.equal(["Org B"]);
+    });
+  });
 });

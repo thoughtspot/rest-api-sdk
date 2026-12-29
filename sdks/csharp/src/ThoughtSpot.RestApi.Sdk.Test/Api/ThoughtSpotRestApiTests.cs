@@ -88,6 +88,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test BuildMetadataIndex
+        /// </summary>
+        [Fact]
+        public void BuildMetadataIndexTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string logicalTableIdentifier = null;
+            //BuildMetadataIndexRequest buildMetadataIndexRequest = null;
+            //instance.BuildMetadataIndex(logicalTableIdentifier, buildMetadataIndexRequest);
+        }
+
+        /// <summary>
         /// Test ChangeUserPassword
         /// </summary>
         [Fact]
@@ -567,6 +579,17 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteColumnAliases
+        /// </summary>
+        [Fact]
+        public void DeleteColumnAliasesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //DeleteColumnAliasesRequest deleteColumnAliasesRequest = null;
+            //instance.DeleteColumnAliases(deleteColumnAliasesRequest);
+        }
+
+        /// <summary>
         /// Test DeleteConfig
         /// </summary>
         [Fact]
@@ -905,6 +928,17 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test ExportColumnAliases
+        /// </summary>
+        [Fact]
+        public void ExportColumnAliasesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ExportColumnAliasesRequest exportColumnAliasesRequest = null;
+            //instance.ExportColumnAliases(exportColumnAliasesRequest);
+        }
+
+        /// <summary>
         /// Test ExportLiveboardReport
         /// </summary>
         [Fact]
@@ -914,6 +948,17 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
             //ExportLiveboardReportRequest exportLiveboardReportRequest = null;
             //var response = instance.ExportLiveboardReport(exportLiveboardReportRequest);
             //Assert.IsType<FileParameter>(response);
+        }
+
+        /// <summary>
+        /// Test ExportManualTranslationTemplate
+        /// </summary>
+        [Fact]
+        public void ExportManualTranslationTemplateTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ExportManualTranslationTemplateRequest exportManualTranslationTemplateRequest = null;
+            //instance.ExportManualTranslationTemplate(exportManualTranslationTemplateRequest);
         }
 
         /// <summary>
@@ -962,6 +1007,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
             //ExportMetadataTMLBatchedRequest exportMetadataTMLBatchedRequest = null;
             //var response = instance.ExportMetadataTMLBatched(exportMetadataTMLBatchedRequest);
             //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test ExportOntology
+        /// </summary>
+        [Fact]
+        public void ExportOntologyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ExportOntologyRequest exportOntologyRequest = null;
+            //var response = instance.ExportOntology(exportOntologyRequest);
+            //Assert.IsType<ExportOntologyResponse>(response);
         }
 
         /// <summary>
@@ -1074,6 +1131,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test FetchMetadataSearchReadiness
+        /// </summary>
+        [Fact]
+        public void FetchMetadataSearchReadinessTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string guid = null;
+            //var response = instance.FetchMetadataSearchReadiness(guid);
+            //Assert.IsType<MetadataSearchReadinessResponse>(response);
+        }
+
+        /// <summary>
         /// Test FetchObjectPrivileges
         /// </summary>
         [Fact]
@@ -1107,6 +1176,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
             //FetchPermissionsOnMetadataRequest fetchPermissionsOnMetadataRequest = null;
             //var response = instance.FetchPermissionsOnMetadata(fetchPermissionsOnMetadataRequest);
             //Assert.IsType<PermissionOfMetadataResponse>(response);
+        }
+
+        /// <summary>
+        /// Test FetchSqlQuery
+        /// </summary>
+        [Fact]
+        public void FetchSqlQueryTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //FetchSqlQueryRequest fetchSqlQueryRequest = null;
+            //var response = instance.FetchSqlQuery(fetchSqlQueryRequest);
+            //Assert.IsType<SqlQueryResponse>(response);
         }
 
         /// <summary>
@@ -1357,6 +1438,20 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test ImportColumnAliases
+        /// </summary>
+        [Fact]
+        public void ImportColumnAliasesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string modelIdentifier = null;
+            //FileParameter columnAliasesFile = null;
+            //string? separator = null;
+            //string? importPolicy = null;
+            //instance.ImportColumnAliases(modelIdentifier, columnAliasesFile, separator, importPolicy);
+        }
+
+        /// <summary>
         /// Test ImportManualTranslations
         /// </summary>
         [Fact]
@@ -1402,6 +1497,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
             //ImportMetadataTMLAsyncRequest importMetadataTMLAsyncRequest = null;
             //var response = instance.ImportMetadataTMLAsync(importMetadataTMLAsyncRequest);
             //Assert.IsType<ImportEPackAsyncTaskStatus>(response);
+        }
+
+        /// <summary>
+        /// Test ImportOntology
+        /// </summary>
+        [Fact]
+        public void ImportOntologyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ImportOntologyRequest importOntologyRequest = null;
+            //var response = instance.ImportOntology(importOntologyRequest);
+            //Assert.IsType<ImportOntologyResponse>(response);
         }
 
         /// <summary>
@@ -1612,6 +1719,18 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //RevokeTokenRequest revokeTokenRequest = null;
             //instance.RevokeToken(revokeTokenRequest);
+        }
+
+        /// <summary>
+        /// Test RunSchedules
+        /// </summary>
+        [Fact]
+        public void RunSchedulesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //RunSchedulesRequest runSchedulesRequest = null;
+            //var response = instance.RunSchedules(runSchedulesRequest);
+            //Assert.IsType<ResponseRunSchedules>(response);
         }
 
         /// <summary>

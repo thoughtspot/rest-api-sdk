@@ -34,8 +34,8 @@ class LinkTemplate(BaseModel):
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['LIVEBOARD_SHARE_URL', 'VISUALIZATION_SHARE_URL', 'ANSWER_SHARE_URL', 'SPOTIQ_ANALYSIS_URL', 'UNSUBSCRIBE_URL', 'GENERIC_URL', 'CONVERSATION_SHARE_URL']):
-            raise ValueError("must be one of enum values ('LIVEBOARD_SHARE_URL', 'VISUALIZATION_SHARE_URL', 'ANSWER_SHARE_URL', 'SPOTIQ_ANALYSIS_URL', 'UNSUBSCRIBE_URL', 'GENERIC_URL', 'CONVERSATION_SHARE_URL')")
+        if value not in set(['LIVEBOARD_SHARE_URL', 'VISUALIZATION_SHARE_URL', 'ANSWER_SHARE_URL', 'SPOTIQ_ANALYSIS_URL', 'UNSUBSCRIBE_URL', 'GENERIC_URL', 'CONVERSATION_SHARE_URL', 'DATA_APP_SHARE_URL']):
+            raise ValueError("must be one of enum values ('LIVEBOARD_SHARE_URL', 'VISUALIZATION_SHARE_URL', 'ANSWER_SHARE_URL', 'SPOTIQ_ANALYSIS_URL', 'UNSUBSCRIBE_URL', 'GENERIC_URL', 'CONVERSATION_SHARE_URL', 'DATA_APP_SHARE_URL')")
         return value
 
     model_config = ConfigDict(

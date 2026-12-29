@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from thoughtspot_rest_api_sdk.models.metadata_input import MetadataInput
 from thoughtspot_rest_api_sdk.models.schedule_history_runs_options_input import ScheduleHistoryRunsOptionsInput
+from thoughtspot_rest_api_sdk.models.schedule_run_filter_input import ScheduleRunFilterInput
 from thoughtspot_rest_api_sdk.models.sorting_options import SortingOptions
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,8 +35,9 @@ class SearchSchedulesRequest(BaseModel):
     sort_options: Optional[SortingOptions] = Field(default=None, description="Sort options.")
     history_runs_options: Optional[ScheduleHistoryRunsOptionsInput] = Field(default=None, description="Options while fetching history runs for the schedule.")
     schedule_identifiers: Optional[List[StrictStr]] = Field(default=None, description="unique ID or name of the Schedule")
+    run_filter: Optional[ScheduleRunFilterInput] = Field(default=None, description="Only schedules that have a run matching this filter. History runs are not filtered.    Version: 26.11.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["metadata", "record_offset", "record_size", "sort_options", "history_runs_options", "schedule_identifiers"]
+    __properties: ClassVar[List[str]] = ["metadata", "record_offset", "record_size", "sort_options", "history_runs_options", "schedule_identifiers", "run_filter"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +93,9 @@ class SearchSchedulesRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of history_runs_options
         if self.history_runs_options:
             _dict['history_runs_options'] = self.history_runs_options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of run_filter
+        if self.run_filter:
+            _dict['run_filter'] = self.run_filter.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -113,7 +118,8 @@ class SearchSchedulesRequest(BaseModel):
             "record_size": obj.get("record_size"),
             "sort_options": SortingOptions.from_dict(obj["sort_options"]) if obj.get("sort_options") is not None else None,
             "history_runs_options": ScheduleHistoryRunsOptionsInput.from_dict(obj["history_runs_options"]) if obj.get("history_runs_options") is not None else None,
-            "schedule_identifiers": obj.get("schedule_identifiers")
+            "schedule_identifiers": obj.get("schedule_identifiers"),
+            "run_filter": ScheduleRunFilterInput.from_dict(obj["run_filter"]) if obj.get("run_filter") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

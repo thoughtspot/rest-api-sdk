@@ -22,6 +22,7 @@ export interface ServerRequest {
   path: string;
   authorization: string | undefined;
   contentType: string | undefined;
+  orgSelector: string | undefined;
   body: string;
 }
 
@@ -120,6 +121,7 @@ export class MockThoughtSpotServer {
           path,
           authorization: req.headers.authorization,
           contentType: req.headers["content-type"],
+          orgSelector: req.headers["x-org-selector"] as string | undefined,
           body: Buffer.concat(chunks).toString("utf8"),
         });
       }
