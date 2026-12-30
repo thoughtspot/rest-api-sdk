@@ -181,7 +181,7 @@
     "Query_Variables": {},
     "Body": {
       "user_identifier": "",
-      "token": "dHNhZG1pbjpKSE5vYVhKdk1TUlRTRUV0TWpVMkpEVXdNREF3TUNSTWVtVlNXSGd3TWpadVQzUnRXU3NyU1doU1dWaDNQVDBrWW5keUsyTkhkbmhKUzNwRVRpdHVLM1UxVlhSVlFuRlNZa2t2U1dWbmJXZHNSMDVFYW1SWEswYzBRVDA="
+      "token": "<REPLACE_WITH_TOKEN>"
     }
   },
   {
@@ -241,7 +241,7 @@
     "Query_Variables": {},
     "Body": {
       "user_identifier": "",
-      "token": "dHNhZG1pbjpKSE5vYVhKdk1TUlRTRUV0TWpVMkpEVXdNREF3TUNSTWVtVlNXSGd3TWpadVQzUnRXU3NyU1doU1dWaDNQVDBrWW5keUsyTkhkbmhKUzNwRVRpdHVLM1UxVlhSVlFuRlNZa2t2U1dWbmJXZHNSMDVFYW1SWEswYzBRVDA="
+      "token": "<REPLACE_WITH_TOKEN>"
     }
   },
   {
@@ -4713,7 +4713,7 @@
     "Body": {
       "repository_url": "https://github.com/ravishah2312/test-api",
       "username": "ravishah2312",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4729,7 +4729,7 @@
     "Body": {
       "repository_url": "https://github.com/ravishah2312/test-api2",
       "username": "ravishah2312",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4745,7 +4745,7 @@
     "Body": {
       "repository_url": "https://github.com/ravishah2312/test-api3",
       "username": "ravishah2312",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4761,7 +4761,7 @@
     "Body": {
       "repository_url": "https://github.com/ravishah2312/test-api4",
       "username": "ravishah2312",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4777,7 +4777,7 @@
     "Body": {
       "repository_url": "https://github.com/ravishah2312/test-api5",
       "username": "ravishah2312",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4793,7 +4793,7 @@
     "Body": {
       "repository_url": "https://.com/jishnup007/test-repo.git",
       "username": "jishnup007",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4809,7 +4809,7 @@
     "Body": {
       "repository_url": "https://github.com/ravishah2312/-api",
       "username": "ravishah2312",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4825,7 +4825,7 @@
     "Body": {
       "repository_url": "https://github.com/ravishah2312/test-api2",
       "username": "ravishah-",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4841,7 +4841,7 @@
     "Body": {
       "repository_url": "https://github.com/ravishah2312/test-api3",
       "username": "ravishah2312",
-      "access_token": "qG3diqXxyiO7YqQyYdmDbJ519R4Ybe0En4US"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4856,7 +4856,7 @@
     "Query_Variables": {},
     "Body": {
       "repository_url": "https://github.com/ravishah2312/test-api4",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4886,7 +4886,7 @@
     "Query_Variables": {},
     "Body": {
       "username": "ravishah2312",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {
@@ -4901,7 +4901,7 @@
     "Query_Variables": {},
     "Body": {
       "username": "jishnup007",
-      "access_token": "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"
+      "access_token": "test-placeholder-not-a-real-credential"
     }
   },
   {

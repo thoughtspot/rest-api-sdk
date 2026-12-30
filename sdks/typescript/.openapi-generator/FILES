@@ -1,7 +1,10 @@
 .gitattributes
 .gitignore
 README.md
+apis/AIAnalystApi.ts
 apis/AIApi.ts
+apis/AIConversationApi.ts
+apis/AIManagementApi.ts
 apis/AuthenticationApi.ts
 apis/CollectionsApi.ts
 apis/ConnectionConfigurationsApi.ts
@@ -39,7 +42,10 @@ apis/exception.ts
 auth/auth.ts
 auth/tokenManager.ts
 configuration.ts
+docs/AIAnalystApi.md
 docs/AIApi.md
+docs/AIConversationApi.md
+docs/AIManagementApi.md
 docs/AuthenticationApi.md
 docs/CollectionsApi.md
 docs/ConnectionConfigurationsApi.md
@@ -144,6 +150,7 @@ models/AwsS3Config.ts
 models/AwsS3ConfigInput.ts
 models/BasicAuth.ts
 models/BasicAuthInput.ts
+models/BuildMetadataIndexRequest.ts
 models/CALLBACK.ts
 models/CALLBACKInput.ts
 models/CALLBACKInputMandatory.ts
@@ -245,6 +252,7 @@ models/DefaultActionConfigInput.ts
 models/DefaultActionConfigInputCreate.ts
 models/DefaultActionConfigSearchInput.ts
 models/DeleteCollectionRequest.ts
+models/DeleteColumnAliasesRequest.ts
 models/DeleteConfigRequest.ts
 models/DeleteConnectionConfigurationRequest.ts
 models/DeleteConnectionRequest.ts
@@ -274,13 +282,17 @@ models/EventChannelConfig.ts
 models/EventChannelConfigInput.ts
 models/ExcludeMetadataListItemInput.ts
 models/ExportAnswerReportRequest.ts
+models/ExportColumnAliasesRequest.ts
 models/ExportLiveboardReportRequest.ts
+models/ExportManualTranslationTemplateRequest.ts
 models/ExportManualTranslationsRequest.ts
 models/ExportMemoryRequest.ts
 models/ExportMemoryResponse.ts
 models/ExportMetadataTMLBatchedRequest.ts
 models/ExportMetadataTMLRequest.ts
 models/ExportMetadataTypeInput.ts
+models/ExportOntologyRequest.ts
+models/ExportOntologyResponse.ts
 models/ExportOptions.ts
 models/ExportStyleLogosRequest.ts
 models/ExternalTableInput.ts
@@ -303,6 +315,7 @@ models/FetchLogsRequest.ts
 models/FetchObjectPrivilegesRequest.ts
 models/FetchPermissionsOfPrincipalsRequest.ts
 models/FetchPermissionsOnMetadataRequest.ts
+models/FetchSqlQueryRequest.ts
 models/FileReference.ts
 models/FileResponseItem.ts
 models/FilterRules.ts
@@ -333,6 +346,8 @@ models/ImportMemoryRequest.ts
 models/ImportMemoryResponse.ts
 models/ImportMetadataTMLAsyncRequest.ts
 models/ImportMetadataTMLRequest.ts
+models/ImportOntologyRequest.ts
+models/ImportOntologyResponse.ts
 models/ImportSummary.ts
 models/ImportTargetSource.ts
 models/ImportUser.ts
@@ -374,6 +389,7 @@ models/MetadataInput.ts
 models/MetadataListItemInput.ts
 models/MetadataObject.ts
 models/MetadataResponse.ts
+models/MetadataSearchReadinessResponse.ts
 models/MetadataSearchResponse.ts
 models/MetadataSearchSortOptions.ts
 models/ModelTableList.ts
@@ -384,6 +400,9 @@ models/ObjectIDAndName.ts
 models/ObjectPrivilegesMetadataInput.ts
 models/ObjectPrivilegesOfMetadataResponse.ts
 models/ObjectSerializer.ts
+models/OntologyExportSummary.ts
+models/OntologyImportSummary.ts
+models/OntologyScope.ts
 models/Org.ts
 models/OrgChannelConfigInput.ts
 models/OrgChannelConfigResponse.ts
@@ -435,6 +454,9 @@ models/ResponseIncompleteEntity.ts
 models/ResponseMessage.ts
 models/ResponsePostUpgradeFailedEntities.ts
 models/ResponsePostUpgradeFailedEntity.ts
+models/ResponseRunSchedules.ts
+models/ResponseRunSchedulesAccepted.ts
+models/ResponseRunSchedulesRejected.ts
 models/ResponseSchedule.ts
 models/ResponseScheduleRun.ts
 models/ResponseSuccessfulEntities.ts
@@ -451,6 +473,7 @@ models/RiseGQLArgWrapper.ts
 models/RiseSetter.ts
 models/Role.ts
 models/RoleResponse.ts
+models/RunSchedulesRequest.ts
 models/RuntimeFilter.ts
 models/RuntimeFilters.ts
 models/RuntimeParamOverride.ts
@@ -458,6 +481,7 @@ models/RuntimeParameters.ts
 models/RuntimeSort.ts
 models/RuntimeSorts.ts
 models/ScheduleHistoryRunsOptionsInput.ts
+models/ScheduleRunFilterInput.ts
 models/SchedulesPdfOptionsInput.ts
 models/SchemaObject.ts
 models/Scope.ts
@@ -532,6 +556,7 @@ models/SortOption.ts
 models/SortOptionInput.ts
 models/SortOptions.ts
 models/SortingOptions.ts
+models/SqlMetadataInput.ts
 models/SqlQuery.ts
 models/SqlQueryResponse.ts
 models/StopConversationRequest.ts
@@ -672,8 +697,19 @@ models/WebhookAuthentication.ts
 models/WebhookAuthenticationInput.ts
 models/WebhookDeleteFailure.ts
 models/WebhookDeleteResponse.ts
+models/WebhookEventActor.ts
+models/WebhookEventMetadataObject.ts
+models/WebhookEventSource.ts
 models/WebhookKeyValuePair.ts
 models/WebhookKeyValuePairInput.ts
+models/WebhookLiveboardScheduleData.ts
+models/WebhookLiveboardScheduleDetails.ts
+models/WebhookLiveboardScheduleEvent.ts
+models/WebhookLiveboardScheduleExportRequest.ts
+models/WebhookLiveboardScheduleFileAttachments.ts
+models/WebhookLiveboardScheduleRecipient.ts
+models/WebhookLiveboardScheduleStoredFile.ts
+models/WebhookLiveboardScheduleViewInfo.ts
 models/WebhookOrg.ts
 models/WebhookPagination.ts
 models/WebhookResponse.ts
@@ -688,7 +724,10 @@ models/all.ts
 package.json
 rxjsStub.ts
 servers.ts
+tests/AIAnalystApiTest.ts
 tests/AIApiTest.ts
+tests/AIConversationApiTest.ts
+tests/AIManagementApiTest.ts
 tests/AuthenticationApiTest.ts
 tests/CollectionsApiTest.ts
 tests/ConnectionConfigurationsApiTest.ts

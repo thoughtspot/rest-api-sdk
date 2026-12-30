@@ -425,8 +425,9 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             ThoughtSpot.RestApi.Sdk.Client.SdkRuntime runtime,
             System.Threading.CancellationToken cancellationToken)
         {
-            var built = await BuildFromConfigAsync(config, runtime, cancellationToken).ConfigureAwait(false);
-            var instance = new FeatureDelegationApi(createAsyncSentinel: true) { _runtime = runtime };
+            var orgSelection = new ThoughtSpot.RestApi.Sdk.Client.OrgSelection();
+            var built = await BuildFromConfigAsync(config, runtime, orgSelection, cancellationToken).ConfigureAwait(false);
+            var instance = new FeatureDelegationApi(createAsyncSentinel: true) { _runtime = runtime, _orgSelection = orgSelection };
             var apiClient = new ThoughtSpot.RestApi.Sdk.Client.ApiClient(built.HttpClient, built.Cfg.BasePath, null);
             apiClient.RetryPipeline = config.EnableRetries ? config.RetryPipeline : Polly.ResiliencePipeline<System.Net.Http.HttpResponseMessage>.Empty;
             instance._state = new ApiState(apiClient, built.HttpClient, built.BareClient, built.BareHandler, built.Cfg, config, built.RefCounter);
@@ -434,6 +435,42 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         }
 
         private ThoughtSpot.RestApi.Sdk.Client.SdkRuntime _runtime = ThoughtSpot.RestApi.Sdk.Client.SdkRuntime.Default;
+
+        // Org sent as X-Org-Selector; set only on the CreateAsync path, kept across ApplyConfigurationAsync.
+        private ThoughtSpot.RestApi.Sdk.Client.OrgSelection? _orgSelection;
+
+        /// <summary>
+        /// Selects the org that later calls from this instance run in, by sending the
+        /// X-Org-Selector header on each call.
+        /// <para>
+        /// Works only with an org-scoped token (minted with SPECIFIC_ORGS or ALL_MEMBER_ORGS),
+        /// and the org must be in the token's org set; other tokens and cookie sessions ignore
+        /// the header. Calls already in flight keep the org they started with; to run calls in
+        /// different orgs at the same time, use one instance per org.
+        /// </para>
+        /// </summary>
+        /// <param name="org">Org id or name.</param>
+        /// <exception cref="ArgumentException">If <paramref name="org"/> is null or blank.</exception>
+        /// <exception cref="InvalidOperationException">If this instance was not created with CreateAsync.</exception>
+        public void SelectOrgForScopedToken(string org)
+        {
+            if (string.IsNullOrWhiteSpace(org))
+                throw new ArgumentException("org must be a non-empty org id or name", nameof(org));
+            RequireOrgSelection().Org = org.Trim();
+        }
+
+        /// <summary>
+        /// Stops sending the X-Org-Selector header, so later calls run in the token's default org.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">If this instance was not created with CreateAsync.</exception>
+        public void ResetOrgForScopedToken()
+        {
+            RequireOrgSelection().Org = null;
+        }
+
+        private ThoughtSpot.RestApi.Sdk.Client.OrgSelection RequireOrgSelection() =>
+            _orgSelection ?? throw new InvalidOperationException(
+                "Org selection requires an instance created with CreateAsync().");
 
         /// <summary>
         /// Applies a new <see cref="ThoughtSpot.RestApi.Sdk.ApiClientConfiguration"/> to this instance, replacing the
@@ -450,7 +487,8 @@ namespace ThoughtSpot.RestApi.Sdk.Api
             ThoughtSpot.RestApi.Sdk.ApiClientConfiguration config,
             System.Threading.CancellationToken cancellationToken = default)
         {
-            var built = await BuildFromConfigAsync(config, _runtime, cancellationToken).ConfigureAwait(false);
+            _orgSelection ??= new ThoughtSpot.RestApi.Sdk.Client.OrgSelection();
+            var built = await BuildFromConfigAsync(config, _runtime, _orgSelection, cancellationToken).ConfigureAwait(false);
 
             var newApiClient = new ThoughtSpot.RestApi.Sdk.Client.ApiClient(built.HttpClient, built.Cfg.BasePath, null);
             newApiClient.RetryPipeline = config.EnableRetries ? config.RetryPipeline : Polly.ResiliencePipeline<System.Net.Http.HttpResponseMessage>.Empty;
@@ -488,6 +526,7 @@ namespace ThoughtSpot.RestApi.Sdk.Api
         private static async System.Threading.Tasks.Task<ConfigBuildResult> BuildFromConfigAsync(
             ThoughtSpot.RestApi.Sdk.ApiClientConfiguration config,
             ThoughtSpot.RestApi.Sdk.Client.SdkRuntime runtime,
+            ThoughtSpot.RestApi.Sdk.Client.OrgSelection orgSelection,
             System.Threading.CancellationToken cancellationToken)
         {
             var hasPassword  = config.Username is not null && config.Password  is not null;
@@ -527,7 +566,8 @@ namespace ThoughtSpot.RestApi.Sdk.Api
                     async (ct) => tokenProvider is null ? string.Empty : await tokenProvider(ct));
             var injectingHandler = new ThoughtSpot.RestApi.Sdk.Client.TokenInjectingHandler(
                 tokenSource,
-                runtime.CreateTransport?.Invoke(config) ?? socketsHandler);
+                runtime.CreateTransport?.Invoke(config) ?? socketsHandler,
+                orgSelection);
 
             // RefCountingHandler sits outermost so every request — including SSE streaming —
             // is tracked. ApplyConfigurationAsync waits for the count to reach zero before
@@ -781,6 +821,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = searchFeaturesRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -847,6 +892,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = searchFeaturesRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -911,6 +961,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = updateFeatureAssignmentsRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -977,6 +1032,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = updateFeatureAssignmentsRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1041,6 +1101,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = updateFeatureValueRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
@@ -1107,6 +1172,11 @@ namespace ThoughtSpot.RestApi.Sdk.Api
 
             localVarRequestOptions.Data = updateFeatureValueRequest;
 
+            // authentication (orgSelector) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-Org-Selector")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-Org-Selector", this.Configuration.GetApiKeyWithPrefix("X-Org-Selector"));
+            }
             // authentication (bearerAuth) required
             // bearer authentication required
             if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))

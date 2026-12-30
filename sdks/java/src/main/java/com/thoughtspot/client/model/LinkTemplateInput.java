@@ -61,7 +61,9 @@ public class LinkTemplateInput implements Serializable {
     
     GENERIC_URL("GENERIC_URL"),
     
-    CONVERSATION_SHARE_URL("CONVERSATION_SHARE_URL");
+    CONVERSATION_SHARE_URL("CONVERSATION_SHARE_URL"),
+    
+    DATA_APP_SHARE_URL("DATA_APP_SHARE_URL");
 
     private String value;
 

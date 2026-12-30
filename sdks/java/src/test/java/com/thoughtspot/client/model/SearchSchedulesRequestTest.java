@@ -11,6 +11,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.thoughtspot.client.model.MetadataInput;
 import com.thoughtspot.client.model.ScheduleHistoryRunsOptionsInput;
+import com.thoughtspot.client.model.ScheduleRunFilterInput;
 import com.thoughtspot.client.model.SortingOptions;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -79,6 +80,14 @@ public class SearchSchedulesRequestTest {
     @Test
     public void scheduleIdentifiersTest() {
         // TODO: test scheduleIdentifiers
+    }
+
+    /**
+     * Test the property 'runFilter'
+     */
+    @Test
+    public void runFilterTest() {
+        // TODO: test runFilter
     }
 
 }

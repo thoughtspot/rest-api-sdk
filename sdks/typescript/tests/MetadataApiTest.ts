@@ -22,6 +22,42 @@ const instance = new PromiseMetadataApi(config);
 describe('MetadataApi', function() {
 
 
+      describe('buildMetadataIndex', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "buildMetadataIndex"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.buildMetadataIndex(
+                    // logicalTableIdentifier logical_table_identifier
+                    test.Path_Variables.logical_table_identifier     , 
+                    // buildMetadataIndexRequest BuildMetadataIndexRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.buildMetadataIndex(
+                    // logicalTableIdentifier logical_table_identifier
+                    test.Path_Variables.logical_table_identifier     , 
+                    // buildMetadataIndexRequest BuildMetadataIndexRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('convertWorksheetToModel', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -86,6 +122,38 @@ describe('MetadataApi', function() {
         });     
       });
 
+      describe('deleteColumnAliases', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "deleteColumnAliases"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.deleteColumnAliases(
+                    // deleteColumnAliasesRequest DeleteColumnAliasesRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.deleteColumnAliases(
+                    // deleteColumnAliasesRequest DeleteColumnAliasesRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('deleteMetadata', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -109,6 +177,38 @@ describe('MetadataApi', function() {
                 await expect(
                   instance.deleteMetadata(
                     // deleteMetadataRequest DeleteMetadataRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('exportColumnAliases', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "exportColumnAliases"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.exportColumnAliases(
+                    // exportColumnAliasesRequest ExportColumnAliasesRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.exportColumnAliases(
+                    // exportColumnAliasesRequest ExportColumnAliasesRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);
@@ -270,6 +370,114 @@ describe('MetadataApi', function() {
                   instance.fetchLiveboardSqlQuery(
                     // fetchLiveboardSqlQueryRequest FetchLiveboardSqlQueryRequest
                      test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('fetchMetadataSearchReadiness', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "fetchMetadataSearchReadiness"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.fetchMetadataSearchReadiness(
+                    // guid guid
+                    test.Path_Variables.guid    
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.fetchMetadataSearchReadiness(
+                    // guid guid
+                    test.Path_Variables.guid    
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('fetchSqlQuery', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "fetchSqlQuery"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.fetchSqlQuery(
+                    // fetchSqlQueryRequest FetchSqlQueryRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.fetchSqlQuery(
+                    // fetchSqlQueryRequest FetchSqlQueryRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('importColumnAliases', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "importColumnAliases"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.importColumnAliases(
+                    // modelIdentifier model_identifier
+                        , 
+                    // columnAliasesFile column_aliases_file
+                        , 
+                    // separator separator
+                        , 
+                    // importPolicy import_policy
+                       
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.importColumnAliases(
+                    // modelIdentifier model_identifier
+                        , 
+                    // columnAliasesFile column_aliases_file
+                        , 
+                    // separator separator
+                        , 
+                    // importPolicy import_policy
+                       
                   )
                 ).to.be.rejectedWith(Error);
             }

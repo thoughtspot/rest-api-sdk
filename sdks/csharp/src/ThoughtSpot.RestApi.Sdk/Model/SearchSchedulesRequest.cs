@@ -41,7 +41,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="sortOptions">Sort options..</param>
         /// <param name="historyRunsOptions">Options while fetching history runs for the schedule..</param>
         /// <param name="scheduleIdentifiers">unique ID or name of the Schedule.</param>
-        public SearchSchedulesRequest(List<MetadataInput> metadata = default, int recordOffset = default, int recordSize = default, SortingOptions sortOptions = default, ScheduleHistoryRunsOptionsInput historyRunsOptions = default, List<string> scheduleIdentifiers = default)
+        /// <param name="runFilter">Only schedules that have a run matching this filter. History runs are not filtered.    Version: 26.11.0.cl or later .</param>
+        public SearchSchedulesRequest(List<MetadataInput> metadata = default, int recordOffset = default, int recordSize = default, SortingOptions sortOptions = default, ScheduleHistoryRunsOptionsInput historyRunsOptions = default, List<string> scheduleIdentifiers = default, ScheduleRunFilterInput runFilter = default)
         {
             this.Metadata = metadata;
             this.RecordOffset = recordOffset;
@@ -49,6 +50,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.SortOptions = sortOptions;
             this.HistoryRunsOptions = historyRunsOptions;
             this.ScheduleIdentifiers = scheduleIdentifiers;
+            this.RunFilter = runFilter;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -95,6 +97,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public List<string> ScheduleIdentifiers { get; set; }
 
         /// <summary>
+        /// Only schedules that have a run matching this filter. History runs are not filtered.    Version: 26.11.0.cl or later 
+        /// </summary>
+        /// <value>Only schedules that have a run matching this filter. History runs are not filtered.    Version: 26.11.0.cl or later </value>
+        [DataMember(Name = "run_filter", EmitDefaultValue = false)]
+        public ScheduleRunFilterInput RunFilter { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -114,6 +123,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  SortOptions: ").Append(SortOptions).Append("\n");
             sb.Append("  HistoryRunsOptions: ").Append(HistoryRunsOptions).Append("\n");
             sb.Append("  ScheduleIdentifiers: ").Append(ScheduleIdentifiers).Append("\n");
+            sb.Append("  RunFilter: ").Append(RunFilter).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

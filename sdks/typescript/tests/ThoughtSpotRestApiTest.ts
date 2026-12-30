@@ -118,6 +118,42 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('buildMetadataIndex', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "buildMetadataIndex"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.buildMetadataIndex(
+                    // logicalTableIdentifier logical_table_identifier
+                    test.Path_Variables.logical_table_identifier     , 
+                    // buildMetadataIndexRequest BuildMetadataIndexRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.buildMetadataIndex(
+                    // logicalTableIdentifier logical_table_identifier
+                    test.Path_Variables.logical_table_identifier     , 
+                    // buildMetadataIndexRequest BuildMetadataIndexRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('changeUserPassword', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -1430,6 +1466,38 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('deleteColumnAliases', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "deleteColumnAliases"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.deleteColumnAliases(
+                    // deleteColumnAliasesRequest DeleteColumnAliasesRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.deleteColumnAliases(
+                    // deleteColumnAliasesRequest DeleteColumnAliasesRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('deleteConfig', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -2394,6 +2462,38 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('exportColumnAliases', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "exportColumnAliases"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.exportColumnAliases(
+                    // exportColumnAliasesRequest ExportColumnAliasesRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.exportColumnAliases(
+                    // exportColumnAliasesRequest ExportColumnAliasesRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('exportLiveboardReport', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -2417,6 +2517,38 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.exportLiveboardReport(
                     // exportLiveboardReportRequest ExportLiveboardReportRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('exportManualTranslationTemplate', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "exportManualTranslationTemplate"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.exportManualTranslationTemplate(
+                    // exportManualTranslationTemplateRequest ExportManualTranslationTemplateRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.exportManualTranslationTemplate(
+                    // exportManualTranslationTemplateRequest ExportManualTranslationTemplateRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);
@@ -2545,6 +2677,38 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.exportMetadataTMLBatched(
                     // exportMetadataTMLBatchedRequest ExportMetadataTMLBatchedRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('exportOntology', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "exportOntology"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.exportOntology(
+                    // exportOntologyRequest ExportOntologyRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.exportOntology(
+                    // exportOntologyRequest ExportOntologyRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);
@@ -2846,6 +3010,38 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('fetchMetadataSearchReadiness', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "fetchMetadataSearchReadiness"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.fetchMetadataSearchReadiness(
+                    // guid guid
+                    test.Path_Variables.guid    
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.fetchMetadataSearchReadiness(
+                    // guid guid
+                    test.Path_Variables.guid    
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('fetchObjectPrivileges', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -2933,6 +3129,38 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.fetchPermissionsOnMetadata(
                     // fetchPermissionsOnMetadataRequest FetchPermissionsOnMetadataRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('fetchSqlQuery', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "fetchSqlQuery"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.fetchSqlQuery(
+                    // fetchSqlQueryRequest FetchSqlQueryRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.fetchSqlQuery(
+                    // fetchSqlQueryRequest FetchSqlQueryRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);
@@ -3598,6 +3826,50 @@ describe('ThoughtSpotRestApi', function() {
         });     
       });
 
+      describe('importColumnAliases', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "importColumnAliases"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.importColumnAliases(
+                    // modelIdentifier model_identifier
+                        , 
+                    // columnAliasesFile column_aliases_file
+                        , 
+                    // separator separator
+                        , 
+                    // importPolicy import_policy
+                       
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.importColumnAliases(
+                    // modelIdentifier model_identifier
+                        , 
+                    // columnAliasesFile column_aliases_file
+                        , 
+                    // separator separator
+                        , 
+                    // importPolicy import_policy
+                       
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('importManualTranslations', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -3721,6 +3993,38 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.importMetadataTMLAsync(
                     // importMetadataTMLAsyncRequest ImportMetadataTMLAsyncRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('importOntology', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "importOntology"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.importOntology(
+                    // importOntologyRequest ImportOntologyRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.importOntology(
+                    // importOntologyRequest ImportOntologyRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);
@@ -4309,6 +4613,38 @@ describe('ThoughtSpotRestApi', function() {
                 await expect(
                   instance.revokeToken(
                     // revokeTokenRequest RevokeTokenRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('runSchedules', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "runSchedules"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.runSchedules(
+                    // runSchedulesRequest RunSchedulesRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.runSchedules(
+                    // runSchedulesRequest RunSchedulesRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);

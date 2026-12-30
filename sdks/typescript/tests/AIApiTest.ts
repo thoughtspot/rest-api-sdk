@@ -250,6 +250,38 @@ describe('AIApi', function() {
         });     
       });
 
+      describe('exportOntology', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "exportOntology"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.exportOntology(
+                    // exportOntologyRequest ExportOntologyRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.exportOntology(
+                    // exportOntologyRequest ExportOntologyRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
       describe('getAgentInstructions', function() {
 
         const testReqBodies = requestBodies.filter(
@@ -569,6 +601,38 @@ describe('AIApi', function() {
                 await expect(
                   instance.importMemory(
                     // importMemoryRequest ImportMemoryRequest
+                     test.Body   
+                  )
+                ).to.be.rejectedWith(Error);
+            }
+
+          });
+        });     
+      });
+
+      describe('importOntology', function() {
+
+        const testReqBodies = requestBodies.filter(
+          (body: any) => body.Metadata.operationId === "importOntology"
+        );
+        testReqBodies.forEach(async (test: any) => {
+          it(`${test.Metadata.operationId} - ${test.Metadata.scenario} : Testid - ${test.Metadata.testId}`, async function () {
+            
+            if (test.Metadata.scenario === "positive") {         
+              var data;
+              try {
+                data = await instance.importOntology(
+                    // importOntologyRequest ImportOntologyRequest
+                     test.Body   
+                )
+              } catch (er) {
+                console.error(er, "Response", data)
+                expect(er).to.be.undefined
+              }
+            } else {
+                await expect(
+                  instance.importOntology(
+                    // importOntologyRequest ImportOntologyRequest
                      test.Body   
                   )
                 ).to.be.rejectedWith(Error);
