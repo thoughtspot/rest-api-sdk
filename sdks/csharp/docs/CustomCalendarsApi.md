@@ -35,6 +35,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -91,7 +95,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -135,6 +139,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -187,7 +195,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -231,6 +239,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -287,7 +299,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -298,7 +310,7 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Generate custom calendar data based on specifications, as a CSV file. |  -  |
+| **200** | Generate custom calendar data based on specifications, as a CSV file. |  * Content-Disposition - Indicates that the response is a file attachment. <br>  |
 | **400** | Invalid request. |  -  |
 | **401** | Unauthorized access. |  -  |
 | **403** | Forbidden access. |  -  |
@@ -331,6 +343,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -387,7 +403,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -431,6 +447,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -485,7 +505,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 

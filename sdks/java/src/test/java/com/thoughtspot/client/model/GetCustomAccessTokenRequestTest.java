@@ -84,6 +84,14 @@ public class GetCustomAccessTokenRequestTest {
     }
 
     /**
+     * Test the property 'resetOption'
+     */
+    @Test
+    public void resetOptionTest() {
+        // TODO: test resetOption
+    }
+
+    /**
      * Test the property 'filterRules'
      */
     @Test

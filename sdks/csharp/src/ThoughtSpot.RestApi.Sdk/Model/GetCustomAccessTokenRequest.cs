@@ -72,6 +72,31 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         [DataMember(Name = "persist_option", IsRequired = true, EmitDefaultValue = true)]
         public PersistOptionEnum PersistOption { get; set; }
         /// <summary>
+        /// Defines ResetOption
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ResetOptionEnum
+        {
+            /// <summary>
+            /// Enum FILTERRULES for value: FILTER_RULES
+            /// </summary>
+            [EnumMember(Value = "FILTER_RULES")]
+            FILTERRULES = 1,
+
+            /// <summary>
+            /// Enum PARAMETERS for value: PARAMETERS
+            /// </summary>
+            [EnumMember(Value = "PARAMETERS")]
+            PARAMETERS = 2,
+
+            /// <summary>
+            /// Enum GROUPS for value: GROUPS
+            /// </summary>
+            [EnumMember(Value = "GROUPS")]
+            GROUPS = 3
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="GetCustomAccessTokenRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -88,15 +113,16 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="validityTimeInSec">Token validity duration in seconds (default to 300).</param>
         /// <param name="orgIdentifier">ID or name of the Org context to log in to. If the Org ID or name is not specified but a secret key is provided, the user will be logged into the Org associated with the secret key. If neither the Org ID/name nor the secret key is provided, the user will be logged into the Org context from their previous login session..</param>
         /// <param name="persistOption">Indicates whether the specified attributes should be persisted or not. RESET and NONE are not applicable if you are setting variable_values. (required).</param>
+        /// <param name="resetOption">&lt;div&gt;Beta &lt;/div&gt;  The attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;. &#x60;PARAMETERS&#x60; clears the runtime parameters. &#x60;GROUPS&#x60; keeps the user only in the All group of the Org, and requires JWT RBAC and a &#x60;secret_key&#x60;. &#x60;VARIABLE_VALUES&#x60; clears the user&#39;s &#x60;variable_values&#x60; in the Org. &#x60;ALL&#x60; clears the runtime parameters, groups and &#x60;variable_values&#x60;. If empty, the runtime parameters are cleared..</param>
         /// <param name="filterRules">Filter rules..</param>
         /// <param name="parameterValues">Allows developers to assign parameter values for existing parameters to a user at login. Note: Using parameter values for row level security use cases will ultimately be deprecated. Developers can still pass data security values via the Custom Access token via the variable_values field and create RLS rules based on custom variables. Please refer to the [ABAC via RLS documentation](https://developers.thoughtspot.com/docs/abac-user-parameters) for more details..</param>
         /// <param name="variableValues">List of variable values where &#x60;name&#x60; references an existing formula variable and &#x60;values&#x60; is any value from the corresponding column.    Version: 10.14.0.cl or later .</param>
         /// <param name="objects">Objects on which the parameter and variable values should be applied to.</param>
         /// <param name="email">(just-in-time (JIT) provisioning)Email address of the user. Specify this attribute when creating a new user..</param>
         /// <param name="displayName">(just-in-time (JIT) provisioning) Indicates display name of the user. Specify this attribute when creating a new user..</param>
-        /// <param name="groups">(just-in-time (JIT) provisioning) ID or name of the groups to which the newly created user belongs. Specify this attribute when creating a new user..</param>
+        /// <param name="groups">ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. &#x60;REPLACE&#x60; with an empty list removes all groups except the All group. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, missing groups are ignored. Group changes for an existing user require JWT RBAC and a &#x60;secret_key&#x60;. Without them, for example with &#x60;password&#x60;, the groups are ignored..</param>
         /// <param name="autoCreate">   Creates a new user if the specified username does not exist in ThoughtSpot. To provision a user just-in-time (JIT), set this attribute to true.      Note: For JIT provisioning of a user, the secret_key is required. New formula variables won&#39;t be created.     Version: 10.5.0.cl or later  (default to true).</param>
-        public GetCustomAccessTokenRequest(string username = default, string password = @"", string secretKey = @"", int validityTimeInSec = 300, string orgIdentifier = default, PersistOptionEnum persistOption = default, List<FilterRules> filterRules = default, List<ParameterValues> parameterValues = default, List<VariableValues> variableValues = default, List<TokenAccessScopeObject> objects = default, string email = default, string displayName = default, List<GroupObject> groups = default, bool? autoCreate = true)
+        public GetCustomAccessTokenRequest(string username = default, string password = @"", string secretKey = @"", int validityTimeInSec = 300, string orgIdentifier = default, PersistOptionEnum persistOption = default, List<ResetOptionEnum> resetOption = default, List<FilterRules> filterRules = default, List<ParameterValues> parameterValues = default, List<VariableValues> variableValues = default, List<TokenAccessScopeObject> objects = default, string email = default, string displayName = default, List<GroupObject> groups = default, bool? autoCreate = true)
         {
             // to ensure "username" is required (not null)
             if (username == null)
@@ -111,6 +137,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.SecretKey = secretKey ?? @"";
             this.ValidityTimeInSec = validityTimeInSec;
             this.OrgIdentifier = orgIdentifier;
+            this.ResetOption = resetOption;
             this.FilterRules = filterRules;
             this.ParameterValues = parameterValues;
             this.VariableValues = variableValues;
@@ -159,6 +186,13 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string OrgIdentifier { get; set; }
 
         /// <summary>
+        /// &lt;div&gt;Beta &lt;/div&gt;  The attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;. &#x60;PARAMETERS&#x60; clears the runtime parameters. &#x60;GROUPS&#x60; keeps the user only in the All group of the Org, and requires JWT RBAC and a &#x60;secret_key&#x60;. &#x60;VARIABLE_VALUES&#x60; clears the user&#39;s &#x60;variable_values&#x60; in the Org. &#x60;ALL&#x60; clears the runtime parameters, groups and &#x60;variable_values&#x60;. If empty, the runtime parameters are cleared.
+        /// </summary>
+        /// <value>&lt;div&gt;Beta &lt;/div&gt;  The attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;. &#x60;PARAMETERS&#x60; clears the runtime parameters. &#x60;GROUPS&#x60; keeps the user only in the All group of the Org, and requires JWT RBAC and a &#x60;secret_key&#x60;. &#x60;VARIABLE_VALUES&#x60; clears the user&#39;s &#x60;variable_values&#x60; in the Org. &#x60;ALL&#x60; clears the runtime parameters, groups and &#x60;variable_values&#x60;. If empty, the runtime parameters are cleared.</value>
+        [DataMember(Name = "reset_option", EmitDefaultValue = false)]
+        public List<GetCustomAccessTokenRequest.ResetOptionEnum> ResetOption { get; set; }
+
+        /// <summary>
         /// Filter rules.
         /// </summary>
         /// <value>Filter rules.</value>
@@ -201,9 +235,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// (just-in-time (JIT) provisioning) ID or name of the groups to which the newly created user belongs. Specify this attribute when creating a new user.
+        /// ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. &#x60;REPLACE&#x60; with an empty list removes all groups except the All group. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, missing groups are ignored. Group changes for an existing user require JWT RBAC and a &#x60;secret_key&#x60;. Without them, for example with &#x60;password&#x60;, the groups are ignored.
         /// </summary>
-        /// <value>(just-in-time (JIT) provisioning) ID or name of the groups to which the newly created user belongs. Specify this attribute when creating a new user.</value>
+        /// <value>ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. &#x60;REPLACE&#x60; with an empty list removes all groups except the All group. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, missing groups are ignored. Group changes for an existing user require JWT RBAC and a &#x60;secret_key&#x60;. Without them, for example with &#x60;password&#x60;, the groups are ignored.</value>
         [DataMember(Name = "groups", EmitDefaultValue = false)]
         public List<GroupObject> Groups { get; set; }
 
@@ -234,6 +268,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  ValidityTimeInSec: ").Append(ValidityTimeInSec).Append("\n");
             sb.Append("  OrgIdentifier: ").Append(OrgIdentifier).Append("\n");
             sb.Append("  PersistOption: ").Append(PersistOption).Append("\n");
+            sb.Append("  ResetOption: ").Append(ResetOption).Append("\n");
             sb.Append("  FilterRules: ").Append(FilterRules).Append("\n");
             sb.Append("  ParameterValues: ").Append(ParameterValues).Append("\n");
             sb.Append("  VariableValues: ").Append(VariableValues).Append("\n");

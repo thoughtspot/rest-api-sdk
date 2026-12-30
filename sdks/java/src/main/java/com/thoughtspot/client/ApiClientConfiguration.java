@@ -37,6 +37,8 @@ public class ApiClientConfiguration {
     private final int connectTimeoutMillis;
     private final int readTimeoutMillis;
     private final int writeTimeoutMillis;
+    private final Supplier<TokenResult> getToken;
+    private final long refreshBufferMs;
 
     /**
      * Default constructor that initializes the configuration with default values.
@@ -92,6 +94,77 @@ public class ApiClientConfiguration {
     }
 
     /**
+     * Constructor that initializes the configuration with all parameters, including token
+     * management. When {@code getToken} is provided, the SDK automatically manages the token
+     * lifecycle: caching, proactive refresh before expiry, and 401 retry. When {@code getToken}
+     * is null, the SDK uses the {@code bearerTokenSupplier} directly with no automatic refresh.
+     *
+     * @param basePath The base path for the API.
+     * @param bearerTokenSupplier The bearer token supplier for authentication. Used as a fallback
+     *     when {@code getToken} is not configured.
+     * @param defaultHeaderMap Default headers to include in requests.
+     * @param defaultCookieMap Default cookies to include in requests.
+     * @param verifyingSsl Whether to verify SSL certificates.
+     * @param sslCaCert The SSL CA certificate input stream.
+     * @param hostnameVerification Whether to verify hostname when making https requests.
+     * @param keyManagers List of key managers for SSL configuration.
+     * @param downloadPath The path for downloading files. If null, system's default temporary
+     *     folder will be used.
+     * @param connectTimeoutMillis Connection timeout in milliseconds. Must be between 1 and
+     *     {@link Integer#MAX_VALUE}.
+     * @param readTimeoutMillis Read timeout in milliseconds. Must be between 1 and {@link
+     *     Integer#MAX_VALUE}.
+     * @param writeTimeoutMillis Write timeout in milliseconds. Must be between 1 and {@link
+     *     Integer#MAX_VALUE}.
+     * @param getToken Supplier that returns a {@link TokenResult} containing the token and
+     *     optional expiry. Called on first use and before expiry (if {@code expiresAt} is
+     *     provided). If a refresh before expiry fails, the cached token is used until it
+     *     expires. If null, {@code bearerTokenSupplier} is used directly.
+     * @param refreshBufferMs Milliseconds before token expiry to trigger a proactive refresh.
+     *     Only applies when {@code getToken} returns a {@link TokenResult} with
+     *     {@code expiresAt}. Defaults to {@link TokenProvider#DEFAULT_REFRESH_BUFFER_MS} (30000).
+     */
+    public ApiClientConfiguration(
+            final String basePath,
+            final Supplier<String> bearerTokenSupplier,
+            final Map<String, String> defaultHeaderMap,
+            final Map<String, String> defaultCookieMap,
+            final boolean verifyingSsl,
+            final InputStream sslCaCert,
+            final boolean hostnameVerification,
+            final List<KeyManager> keyManagers,
+            final String downloadPath,
+            final int connectTimeoutMillis,
+            final int readTimeoutMillis,
+            final int writeTimeoutMillis,
+            final Supplier<TokenResult> getToken,
+            final long refreshBufferMs) {
+        this.basePath = normalizeBasePath(basePath);
+        this.bearerTokenSupplier = bearerTokenSupplier;
+        this.defaultHeaderMap =
+                defaultHeaderMap != null
+                        ? Collections.unmodifiableMap(new HashMap<>(defaultHeaderMap))
+                        : Collections.emptyMap();
+        this.defaultCookieMap =
+                defaultCookieMap != null
+                        ? Collections.unmodifiableMap(new HashMap<>(defaultCookieMap))
+                        : Collections.emptyMap();
+        this.verifyingSsl = verifyingSsl;
+        this.sslCaCert = sslCaCert;
+        this.hostnameVerification = hostnameVerification;
+        this.keyManagers =
+                keyManagers != null
+                        ? Collections.unmodifiableList(new ArrayList<>(keyManagers))
+                        : Collections.emptyList();
+        this.downloadPath = downloadPath;
+        this.connectTimeoutMillis = connectTimeoutMillis;
+        this.readTimeoutMillis = readTimeoutMillis;
+        this.writeTimeoutMillis = writeTimeoutMillis;
+        this.getToken = getToken;
+        this.refreshBufferMs = refreshBufferMs;
+    }
+
+    /**
      * Constructor that initializes the configuration with all parameters.
      *
      * @param basePath The base path for the API.
@@ -139,6 +212,8 @@ public class ApiClientConfiguration {
         this.connectTimeoutMillis = connectTimeoutMillis;
         this.readTimeoutMillis = readTimeoutMillis;
         this.writeTimeoutMillis = writeTimeoutMillis;
+        this.getToken = null;
+        this.refreshBufferMs = TokenProvider.DEFAULT_REFRESH_BUFFER_MS;
     }
 
     /**
@@ -246,6 +321,18 @@ public class ApiClientConfiguration {
     }
 
     /**
+     * @return The token supplier function, or null if not configured. Returns {@link TokenResult}.
+     */
+    public Supplier<TokenResult> getGetToken() {
+        return getToken;
+    }
+
+    /** @return Milliseconds before token expiry to trigger a proactive refresh. Defaults to 30000. */
+    public long getRefreshBufferMs() {
+        return refreshBufferMs;
+    }
+
+    /**
      * @return A string representation of the client configuration.
      */
     @Override
@@ -290,6 +377,8 @@ public class ApiClientConfiguration {
         private int connectTimeoutMillis;
         private int readTimeoutMillis;
         private int writeTimeoutMillis;
+        private Supplier<TokenResult> getToken;
+        private long refreshBufferMs;
 
         /**
          * Default constructor that initializes the builder with default values.
@@ -308,6 +397,8 @@ public class ApiClientConfiguration {
             this.connectTimeoutMillis = DEFAULT_CONNECT_TIMEOUT_MILLIS;
             this.readTimeoutMillis = DEFAULT_READ_WRITE_TIMEOUT_MILLIS;
             this.writeTimeoutMillis = DEFAULT_READ_WRITE_TIMEOUT_MILLIS;
+            this.getToken = null;
+            this.refreshBufferMs = TokenProvider.DEFAULT_REFRESH_BUFFER_MS;
         }
 
         /**
@@ -328,6 +419,8 @@ public class ApiClientConfiguration {
             this.connectTimeoutMillis = config.getConnectTimeoutMillis();
             this.readTimeoutMillis = config.getReadTimeoutMillis();
             this.writeTimeoutMillis = config.getWriteTimeoutMillis();
+            this.getToken = config.getGetToken();
+            this.refreshBufferMs = config.getRefreshBufferMs();
         }
 
         /**
@@ -509,6 +602,39 @@ public class ApiClientConfiguration {
         }
 
         /**
+         * Sets the token supplier function. The SDK caches the result and calls it again before
+         * expiry (if {@code expiresAt} is provided in the {@link TokenResult}) or on 401. If the
+         * call before expiry fails, the SDK keeps using the cached token until it expires, then
+         * throws.
+         *
+         * <p>The supplier can return:
+         * <ul>
+         *   <li>{@code TokenResult.of(tokenString)} — token only, refreshed on 401.
+         *   <li>{@code TokenResult.of(tokenString, expiresAtMs)} — token with expiry, refreshed
+         *       proactively before expiry.
+         * </ul>
+         *
+         * @param getToken A supplier that returns a {@link TokenResult}.
+         * @return The builder instance.
+         */
+        public Builder getToken(Supplier<TokenResult> getToken) {
+            this.getToken = getToken;
+            return this;
+        }
+
+        /**
+         * Sets how many milliseconds before token expiry the SDK should proactively refresh.
+         * Defaults to 30000 (30 seconds).
+         *
+         * @param refreshBufferMs Buffer in milliseconds before expiry to trigger refresh.
+         * @return The builder instance.
+         */
+        public Builder refreshBufferMs(long refreshBufferMs) {
+            this.refreshBufferMs = refreshBufferMs;
+            return this;
+        }
+
+        /**
          * Builds a {@link ApiClientConfiguration} instance with the current builder values.
          *
          * @return A new {@link ApiClientConfiguration} instance.
@@ -526,7 +652,9 @@ public class ApiClientConfiguration {
                     downloadPath,
                     connectTimeoutMillis,
                     readTimeoutMillis,
-                    writeTimeoutMillis
+                    writeTimeoutMillis,
+                    getToken,
+                    refreshBufferMs
             );
         }
     }
