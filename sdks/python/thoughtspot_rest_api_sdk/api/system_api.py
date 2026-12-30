@@ -1574,7 +1574,7 @@ class SystemApi:
     ) -> SystemOverrideInfo:
         """get_system_override_info
 
-          Version: 9.2.0.cl or later   Gets a list of configuration overrides applied on the cluster.    Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `APPLICATION_ADMINISTRATION` (**Can manage application settings**) privilege is required.  This API does not require any parameters to be passed in the request.        
+          Version: 9.2.0.cl or later   Gets a list of configuration overrides applied on the cluster.    Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `APPLICATION_ADMINISTRATION` (**Can manage application settings**) privilege is required.  This API does not require any parameters to be passed in the request.    If Orgs are enabled on your instance, only users with cluster administration privileges (`ADMINISTRATION` in the Primary Org) get all settings. Other callers get only these settings, and for a per-Org setting only their own Org's value: `automaticTranslationOfObjectMetadata`, `automaticTranslationOfObjectMetadataPerOrg`, `liveboardVizDataCacheOrgEnabled`, `liveboardVizDataCacheAllLiveboardsPerOrg`, and `liveboardVizDataCacheLiveboardIdsPerOrg`.      
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1641,7 +1641,7 @@ class SystemApi:
     ) -> ApiResponse[SystemOverrideInfo]:
         """get_system_override_info
 
-          Version: 9.2.0.cl or later   Gets a list of configuration overrides applied on the cluster.    Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `APPLICATION_ADMINISTRATION` (**Can manage application settings**) privilege is required.  This API does not require any parameters to be passed in the request.        
+          Version: 9.2.0.cl or later   Gets a list of configuration overrides applied on the cluster.    Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `APPLICATION_ADMINISTRATION` (**Can manage application settings**) privilege is required.  This API does not require any parameters to be passed in the request.    If Orgs are enabled on your instance, only users with cluster administration privileges (`ADMINISTRATION` in the Primary Org) get all settings. Other callers get only these settings, and for a per-Org setting only their own Org's value: `automaticTranslationOfObjectMetadata`, `automaticTranslationOfObjectMetadataPerOrg`, `liveboardVizDataCacheOrgEnabled`, `liveboardVizDataCacheAllLiveboardsPerOrg`, and `liveboardVizDataCacheLiveboardIdsPerOrg`.      
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1708,7 +1708,7 @@ class SystemApi:
     ) -> RESTResponseType:
         """get_system_override_info
 
-          Version: 9.2.0.cl or later   Gets a list of configuration overrides applied on the cluster.    Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `APPLICATION_ADMINISTRATION` (**Can manage application settings**) privilege is required.  This API does not require any parameters to be passed in the request.        
+          Version: 9.2.0.cl or later   Gets a list of configuration overrides applied on the cluster.    Requires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your instance, the `APPLICATION_ADMINISTRATION` (**Can manage application settings**) privilege is required.  This API does not require any parameters to be passed in the request.    If Orgs are enabled on your instance, only users with cluster administration privileges (`ADMINISTRATION` in the Primary Org) get all settings. Other callers get only these settings, and for a per-Org setting only their own Org's value: `automaticTranslationOfObjectMetadata`, `automaticTranslationOfObjectMetadataPerOrg`, `liveboardVizDataCacheOrgEnabled`, `liveboardVizDataCacheAllLiveboardsPerOrg`, and `liveboardVizDataCacheLiveboardIdsPerOrg`.      
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
