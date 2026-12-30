@@ -30282,7 +30282,7 @@
     "/api/rest/2.0/version-control/commit/restore": {
       "post": {
         "operationId": "restoreRevision",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a run that restores the branch your Org versions to, and the Org itself, to an earlier revision. The revision must be reachable from the configured branch and must not be its head. The run is asynchronous and returns an admission receipt carrying a `run_id`.\n\nUse this to roll an Org back to a known-good revision. It both commits and deploys, so it carries the same consequences as a deploy: the Org is overwritten, and objects whose files are not present at the target revision are deleted.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a run that restores the objects an earlier revision changed, in your Org and on the branch it versions to. The revision must be reachable from the configured branch and must not be its head. The run is asynchronous and returns an admission receipt carrying a `run_id`.\n\nUse this to bring back an earlier version of specific objects, for example to undo a bad change to a Liveboard. Choose the revision that committed the version you want.\n\nOnly the objects that the target revision itself added or modified are restored, to their content at that revision. Edits made to those objects in your Org since then are overwritten, and an object deleted since then is created again.\n\nThis is not a rollback of the whole Org or branch. Objects changed only by other revisions keep their current content, objects added after the target revision stay in your Org and on the branch, and nothing is deleted.\n\nIf the branch already holds the restored content, the run succeeds without creating a commit.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -46631,7 +46631,7 @@
           },
           "revision": {
             "type": "string",
-            "description": "On a commit, the commit this run produced. On a deploy, the revision being\ndeployed. On a restore, the restore commit. Absent until the commit is pushed,\nand on a run that failed before pushing.",
+            "description": "On a commit, the commit this run produced. On a deploy, the revision being\ndeployed. On a restore, the restore commit. Absent until the commit is pushed,\non a run that failed before pushing, and on a restore whose content the branch\nalready held.",
             "nullable": true
           },
           "objects": {
@@ -68794,7 +68794,7 @@
         "type": "object",
         "properties": {
           "target_revision": {
-            "description": "Revision whose content the branch and the Org are restored to, for example a\nGit commit SHA. It must be reachable from your Org's configured branch, and\nmust not be its head, since restoring the head changes nothing.",
+            "description": "Revision to restore from, for example a Git commit SHA. Only the objects this\nrevision added or modified are restored, to their content at this revision.\nIt must be reachable from your Org's configured branch, and must not be its\nhead.",
             "type": "string"
           },
           "restore_policy": {
