@@ -394,6 +394,24 @@ This rebuilds the underlying API client, which also drops any token cached from
 `get_token`. You don't need it for token refresh: `get_token` handles that (see
 *Authentication*).
 
+## Selecting an org with an org-scoped token
+
+An org-scoped token (minted with `SPECIFIC_ORGS` or `ALL_MEMBER_ORGS`) can work in
+several orgs. Select the org that later calls run in; the client sends it as the
+`X-Org-Selector` header on each call.
+
+```python
+async with ThoughtSpotRestApi(configuration=config) as client:
+    client.api_client.select_org_for_scoped_token("Org B")  # org id or name
+    await client.search_metadata({"metadata": [{"type": "LIVEBOARD"}]})  # runs in Org B
+
+    client.api_client.reset_org_for_scoped_token()  # back to the token's default org
+```
+
+- The org must be in the token's org set. Other tokens and cookie sessions ignore the header.
+- The selection applies to calls made after it; calls already in flight keep their org.
+  To run calls in different orgs at the same time, use one client per org.
+
 ## Live Playground
 
 We recommend that you browse through the

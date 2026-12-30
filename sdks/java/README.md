@@ -99,6 +99,23 @@ public class Example {
 }
 ```
 
+## Selecting an org with an org-scoped token
+
+An org-scoped token (minted with `SPECIFIC_ORGS` or `ALL_MEMBER_ORGS`) can work in
+several orgs. Select the org that later calls run in; the client sends it as the
+`X-Org-Selector` header on each call.
+
+```java
+tsRestApi.getApiClient().selectOrgForScopedToken("Org B");  // org id or name
+tsRestApi.searchMetadata(searchMetadataRequest);            // runs in Org B
+
+tsRestApi.getApiClient().resetOrgForScopedToken();          // back to the token's default org
+```
+
+- The org must be in the token's org set. Other tokens and cookie sessions ignore the header.
+- The selection applies to calls made after it; calls already in flight keep their org.
+  To run calls in different orgs at the same time, use one client per org.
+
 ## Live Playground
 
 We recommend that you browse through the [api playground](https://try-everywhere.thoughtspot.cloud/v2/#/everywhere/api/rest/playgroundV2_0) before you start constructing your API requests. The playground offers an interactive portal with comprehensive information about the API endpoints, request and response workflows.

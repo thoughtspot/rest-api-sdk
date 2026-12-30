@@ -356,9 +356,11 @@
 -  added the optional property `template_properties/logo_url` to the response with the `200` status
 -  added the optional property `template_properties/primary_bg_color` to the response with the `200` status
 -  added the optional property `template_properties/product_name` to the response with the `200` status
+-  added the optional property `template_properties/replacement_value_for_analyst` to the response with the `200` status
 -  added the optional property `template_properties/replacement_value_for_answer` to the response with the `200` status
 -  added the optional property `template_properties/replacement_value_for_liveboard` to the response with the `200` status
 -  added the optional property `template_properties/replacement_value_for_spot_iq` to the response with the `200` status
+-  added the optional property `template_properties/replacement_value_for_spotter` to the response with the `200` status
 
 
 ### POST /api/rest/2.0/customization/email/delete
@@ -394,9 +396,11 @@
 -  added the optional property `items/template_properties/logo_url` to the response with the `200` status
 -  added the optional property `items/template_properties/primary_bg_color` to the response with the `200` status
 -  added the optional property `items/template_properties/product_name` to the response with the `200` status
+-  added the optional property `items/template_properties/replacement_value_for_analyst` to the response with the `200` status
 -  added the optional property `items/template_properties/replacement_value_for_answer` to the response with the `200` status
 -  added the optional property `items/template_properties/replacement_value_for_liveboard` to the response with the `200` status
 -  added the optional property `items/template_properties/replacement_value_for_spot_iq` to the response with the `200` status
+-  added the optional property `items/template_properties/replacement_value_for_spotter` to the response with the `200` status
 
 
 ### POST /api/rest/2.0/customization/email/update

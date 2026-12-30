@@ -392,7 +392,7 @@ public class GetCustomAccessTokenRequest implements Serializable {
   }
 
   /**
-   * &lt;div&gt;Beta &lt;/div&gt;  The attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;. &#x60;PARAMETERS&#x60; clears the runtime parameters. &#x60;GROUPS&#x60; keeps the user only in the All group of the Org, and requires JWT RBAC. &#x60;VARIABLE_VALUES&#x60; clears the user&#39;s &#x60;variable_values&#x60; in the Org. &#x60;ALL&#x60; clears the runtime filters, parameters, groups and &#x60;variable_values&#x60;. If empty, the runtime filters, parameters and groups are cleared.
+   * &lt;div&gt;Beta &lt;/div&gt;  The attributes to clear when &#x60;persist_option&#x60; is &#x60;RESET&#x60;. &#x60;PARAMETERS&#x60; clears the runtime parameters. &#x60;GROUPS&#x60; keeps the user only in the All group of the Org, and requires JWT RBAC and a &#x60;secret_key&#x60;. &#x60;VARIABLE_VALUES&#x60; clears the user&#39;s &#x60;variable_values&#x60; in the Org. &#x60;ALL&#x60; clears the runtime parameters, groups and &#x60;variable_values&#x60;. If empty, the runtime parameters are cleared.
    * @return resetOption
    */
   @javax.annotation.Nullable
@@ -565,7 +565,7 @@ public class GetCustomAccessTokenRequest implements Serializable {
   }
 
   /**
-   * ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. &#x60;REPLACE&#x60; with an empty list removes all groups except the All group. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, a missing group returns 400. Group changes for an existing user require JWT RBAC. Without it, the groups are ignored.
+   * ID or name of the groups to assign to the user. A new user is created in these groups. For an existing user, &#x60;APPEND&#x60; adds the groups, &#x60;REPLACE&#x60; replaces them, and &#x60;NONE&#x60; and &#x60;RESET&#x60; ignore them. &#x60;REPLACE&#x60; with an empty list removes all groups except the All group. If &#x60;auto_create&#x60; is true, &#x60;APPEND&#x60; and &#x60;REPLACE&#x60; create missing groups. If it is false, missing groups are ignored. Group changes for an existing user require JWT RBAC and a &#x60;secret_key&#x60;. Without them, for example with &#x60;password&#x60;, the groups are ignored.
    * @return groups
    */
   @javax.annotation.Nullable
