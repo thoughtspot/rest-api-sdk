@@ -48,7 +48,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="branchDivergence">branchDivergence.</param>
         /// <param name="revisionDetails">revisionDetails.</param>
         /// <param name="fileChanges">fileChanges (required).</param>
-        public VersionControlPromotionResponse(VersionControlOrgBranch source = default, VersionControlOrgBranch target = default, VersionControlBranchDivergence branchDivergence = default, VersionControlRevisionDetails revisionDetails = default, VersionControlFileChanges fileChanges = default)
+        /// <param name="pullRequest">pullRequest.</param>
+        /// <param name="message">What the promotion did, or on a dry run would do, in prose. If the source Org has newer changes waiting in a pull request of its own, this says that they are not included and links to it.    Version: 27.3.0.cl or later .</param>
+        public VersionControlPromotionResponse(VersionControlOrgBranch source = default, VersionControlOrgBranch target = default, VersionControlBranchDivergence branchDivergence = default, VersionControlRevisionDetails revisionDetails = default, VersionControlFileChanges fileChanges = default, VersionControlPromotePullRequest pullRequest = default, string message = default)
         {
             // to ensure "source" is required (not null)
             if (source == null)
@@ -70,6 +72,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.FileChanges = fileChanges;
             this.BranchDivergence = branchDivergence;
             this.RevisionDetails = revisionDetails;
+            this.PullRequest = pullRequest;
+            this.Message = message;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -104,6 +108,19 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public VersionControlFileChanges FileChanges { get; set; }
 
         /// <summary>
+        /// Gets or Sets PullRequest
+        /// </summary>
+        [DataMember(Name = "pull_request", EmitDefaultValue = false)]
+        public VersionControlPromotePullRequest PullRequest { get; set; }
+
+        /// <summary>
+        /// What the promotion did, or on a dry run would do, in prose. If the source Org has newer changes waiting in a pull request of its own, this says that they are not included and links to it.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>What the promotion did, or on a dry run would do, in prose. If the source Org has newer changes waiting in a pull request of its own, this says that they are not included and links to it.    Version: 27.3.0.cl or later </value>
+        [DataMember(Name = "message", EmitDefaultValue = true)]
+        public string Message { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -122,6 +139,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  BranchDivergence: ").Append(BranchDivergence).Append("\n");
             sb.Append("  RevisionDetails: ").Append(RevisionDetails).Append("\n");
             sb.Append("  FileChanges: ").Append(FileChanges).Append("\n");
+            sb.Append("  PullRequest: ").Append(PullRequest).Append("\n");
+            sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

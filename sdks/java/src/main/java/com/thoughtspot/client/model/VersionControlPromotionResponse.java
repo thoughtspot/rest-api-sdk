@@ -13,6 +13,7 @@ import com.google.gson.stream.JsonWriter;
 import com.thoughtspot.client.model.VersionControlBranchDivergence;
 import com.thoughtspot.client.model.VersionControlFileChanges;
 import com.thoughtspot.client.model.VersionControlOrgBranch;
+import com.thoughtspot.client.model.VersionControlPromotePullRequest;
 import com.thoughtspot.client.model.VersionControlRevisionDetails;
 import java.io.IOException;
 import java.util.Arrays;
@@ -72,6 +73,16 @@ public class VersionControlPromotionResponse implements Serializable {
   @SerializedName(SERIALIZED_NAME_FILE_CHANGES)
   @javax.annotation.Nonnull
   private VersionControlFileChanges fileChanges;
+
+  public static final String SERIALIZED_NAME_PULL_REQUEST = "pull_request";
+  @SerializedName(SERIALIZED_NAME_PULL_REQUEST)
+  @javax.annotation.Nullable
+  private VersionControlPromotePullRequest pullRequest;
+
+  public static final String SERIALIZED_NAME_MESSAGE = "message";
+  @SerializedName(SERIALIZED_NAME_MESSAGE)
+  @javax.annotation.Nullable
+  private String message;
 
   public VersionControlPromotionResponse() {
   }
@@ -170,6 +181,44 @@ public class VersionControlPromotionResponse implements Serializable {
     this.fileChanges = fileChanges;
   }
 
+
+  public VersionControlPromotionResponse pullRequest(@javax.annotation.Nullable VersionControlPromotePullRequest pullRequest) {
+    this.pullRequest = pullRequest;
+    return this;
+  }
+
+  /**
+   * Get pullRequest
+   * @return pullRequest
+   */
+  @javax.annotation.Nullable
+  public VersionControlPromotePullRequest getPullRequest() {
+    return pullRequest;
+  }
+
+  public void setPullRequest(@javax.annotation.Nullable VersionControlPromotePullRequest pullRequest) {
+    this.pullRequest = pullRequest;
+  }
+
+
+  public VersionControlPromotionResponse message(@javax.annotation.Nullable String message) {
+    this.message = message;
+    return this;
+  }
+
+  /**
+   * What the promotion did, or on a dry run would do, in prose. If the source Org has newer changes waiting in a pull request of its own, this says that they are not included and links to it.    Version: 27.3.0.cl or later 
+   * @return message
+   */
+  @javax.annotation.Nullable
+  public String getMessage() {
+    return message;
+  }
+
+  public void setMessage(@javax.annotation.Nullable String message) {
+    this.message = message;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -229,13 +278,15 @@ public class VersionControlPromotionResponse implements Serializable {
         Objects.equals(this.target, versionControlPromotionResponse.target) &&
         Objects.equals(this.branchDivergence, versionControlPromotionResponse.branchDivergence) &&
         Objects.equals(this.revisionDetails, versionControlPromotionResponse.revisionDetails) &&
-        Objects.equals(this.fileChanges, versionControlPromotionResponse.fileChanges)&&
+        Objects.equals(this.fileChanges, versionControlPromotionResponse.fileChanges) &&
+        Objects.equals(this.pullRequest, versionControlPromotionResponse.pullRequest) &&
+        Objects.equals(this.message, versionControlPromotionResponse.message)&&
         Objects.equals(this.additionalProperties, versionControlPromotionResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(source, target, branchDivergence, revisionDetails, fileChanges, additionalProperties);
+    return Objects.hash(source, target, branchDivergence, revisionDetails, fileChanges, pullRequest, message, additionalProperties);
   }
 
   @Override
@@ -247,6 +298,8 @@ public class VersionControlPromotionResponse implements Serializable {
     sb.append("    branchDivergence: ").append(toIndentedString(branchDivergence)).append("\n");
     sb.append("    revisionDetails: ").append(toIndentedString(revisionDetails)).append("\n");
     sb.append("    fileChanges: ").append(toIndentedString(fileChanges)).append("\n");
+    sb.append("    pullRequest: ").append(toIndentedString(pullRequest)).append("\n");
+    sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -275,6 +328,8 @@ public class VersionControlPromotionResponse implements Serializable {
     openapiFields.add("branch_divergence");
     openapiFields.add("revision_details");
     openapiFields.add("file_changes");
+    openapiFields.add("pull_request");
+    openapiFields.add("message");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -317,6 +372,13 @@ public class VersionControlPromotionResponse implements Serializable {
       }
       // validate the required field `file_changes`
       VersionControlFileChanges.validateJsonElement(jsonObj.get("file_changes"));
+      // validate the optional field `pull_request`
+      if (jsonObj.get("pull_request") != null && !jsonObj.get("pull_request").isJsonNull()) {
+        VersionControlPromotePullRequest.validateJsonElement(jsonObj.get("pull_request"));
+      }
+      if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

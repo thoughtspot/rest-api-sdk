@@ -91,6 +91,33 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         }
 
         /// <summary>
+        /// How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum WriteModeEnum
+        {
+            /// <summary>
+            /// Enum DIRECTTOBRANCH for value: DIRECT_TO_BRANCH
+            /// </summary>
+            [EnumMember(Value = "DIRECT_TO_BRANCH")]
+            DIRECTTOBRANCH = 1,
+
+            /// <summary>
+            /// Enum PULLREQUEST for value: PULL_REQUEST
+            /// </summary>
+            [EnumMember(Value = "PULL_REQUEST")]
+            PULLREQUEST = 2
+        }
+
+
+        /// <summary>
+        /// How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later </value>
+        [DataMember(Name = "write_mode", EmitDefaultValue = false)]
+        public WriteModeEnum? WriteMode { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="CreateVersionControlConfigRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -107,7 +134,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="rootDir">Repository-relative directory that every write must resolve under, for example analytics/prod. The path must be relative, and each segment must begin with a letter, digit, underscore or hyphen, which keeps writes inside the directory..</param>
         /// <param name="credential">Credential ThoughtSpot uses to reach the repository. (required).</param>
         /// <param name="disabledOperations">Operations to turn off for this Org. COMMIT stops the commit endpoint and DEPLOY stops the deploy endpoint; restore performs both, so disabling either one also stops a restore. Send an empty array to disable nothing..</param>
-        public CreateVersionControlConfigRequest(ProviderEnum provider = default, string repositoryUrl = default, string commitBranch = default, string rootDir = default, VersionControlCredentialInput credential = default, List<DisabledOperationsEnum> disabledOperations = default)
+        /// <param name="writeMode">How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later  (default to WriteModeEnum.DIRECTTOBRANCH).</param>
+        public CreateVersionControlConfigRequest(ProviderEnum provider = default, string repositoryUrl = default, string commitBranch = default, string rootDir = default, VersionControlCredentialInput credential = default, List<DisabledOperationsEnum> disabledOperations = default, WriteModeEnum? writeMode = WriteModeEnum.DIRECTTOBRANCH)
         {
             this.Provider = provider;
             // to ensure "repositoryUrl" is required (not null)
@@ -130,6 +158,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.Credential = credential;
             this.RootDir = rootDir;
             this.DisabledOperations = disabledOperations;
+            this.WriteMode = writeMode;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -188,6 +217,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  RootDir: ").Append(RootDir).Append("\n");
             sb.Append("  Credential: ").Append(Credential).Append("\n");
             sb.Append("  DisabledOperations: ").Append(DisabledOperations).Append("\n");
+            sb.Append("  WriteMode: ").Append(WriteMode).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

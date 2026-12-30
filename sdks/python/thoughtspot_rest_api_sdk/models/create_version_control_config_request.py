@@ -32,8 +32,9 @@ class CreateVersionControlConfigRequest(BaseModel):
     root_dir: Optional[StrictStr] = Field(default=None, description="Repository-relative directory that every write must resolve under, for example analytics/prod. The path must be relative, and each segment must begin with a letter, digit, underscore or hyphen, which keeps writes inside the directory.")
     credential: VersionControlCredentialInput = Field(description="Credential ThoughtSpot uses to reach the repository.")
     disabled_operations: Optional[List[StrictStr]] = Field(default=None, description="Operations to turn off for this Org. COMMIT stops the commit endpoint and DEPLOY stops the deploy endpoint; restore performs both, so disabling either one also stops a restore. Send an empty array to disable nothing.")
+    write_mode: Optional[StrictStr] = Field(default='DIRECT_TO_BRANCH', description="How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["provider", "repository_url", "commit_branch", "root_dir", "credential", "disabled_operations"]
+    __properties: ClassVar[List[str]] = ["provider", "repository_url", "commit_branch", "root_dir", "credential", "disabled_operations", "write_mode"]
 
     @field_validator('provider')
     def provider_validate_enum(cls, value):
@@ -51,6 +52,16 @@ class CreateVersionControlConfigRequest(BaseModel):
         for i in value:
             if i not in set(['COMMIT', 'DEPLOY']):
                 raise ValueError("each list item must be one of ('COMMIT', 'DEPLOY')")
+        return value
+
+    @field_validator('write_mode')
+    def write_mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['DIRECT_TO_BRANCH', 'PULL_REQUEST']):
+            raise ValueError("must be one of enum values ('DIRECT_TO_BRANCH', 'PULL_REQUEST')")
         return value
 
     model_config = ConfigDict(
@@ -119,7 +130,8 @@ class CreateVersionControlConfigRequest(BaseModel):
             "commit_branch": obj.get("commit_branch"),
             "root_dir": obj.get("root_dir"),
             "credential": VersionControlCredentialInput.from_dict(obj["credential"]) if obj.get("credential") is not None else None,
-            "disabled_operations": obj.get("disabled_operations")
+            "disabled_operations": obj.get("disabled_operations"),
+            "write_mode": obj.get("write_mode") if obj.get("write_mode") is not None else 'DIRECT_TO_BRANCH'
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

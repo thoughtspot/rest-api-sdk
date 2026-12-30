@@ -79,4 +79,12 @@ public class CreateVersionControlConfigRequestTest {
         // TODO: test disabledOperations
     }
 
+    /**
+     * Test the property 'writeMode'
+     */
+    @Test
+    public void writeModeTest() {
+        // TODO: test writeMode
+    }
+
 }

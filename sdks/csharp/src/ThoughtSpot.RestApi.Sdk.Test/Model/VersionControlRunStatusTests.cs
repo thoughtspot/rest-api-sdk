@@ -152,5 +152,14 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Model
         {
             // TODO unit test for the property 'BrokenReferences'
         }
+
+        /// <summary>
+        /// Test the property 'PullRequest'
+        /// </summary>
+        [Fact]
+        public void PullRequestTest()
+        {
+            // TODO unit test for the property 'PullRequest'
+        }
     }
 }

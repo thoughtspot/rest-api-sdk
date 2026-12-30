@@ -35,12 +35,13 @@ class VersionControlConfig(BaseModel):
     root_dir: Optional[StrictStr] = Field(default=None, description="Repository-relative directory that every write resolves under. Empty when writes go to the repository root.")
     credential: VersionControlCredentialStatus
     disabled_operations: List[StrictStr] = Field(description="Operations turned off for this Org. Empty when none are.")
+    write_mode: Optional[StrictStr] = Field(default=None, description="How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later ")
     created_by: VersionControlPrincipal
     creation_time_in_millis: Union[StrictFloat, StrictInt] = Field(description="Creation time, in milliseconds since the Unix epoch.")
     last_modified_by: VersionControlPrincipal
     modification_time_in_millis: Union[StrictFloat, StrictInt] = Field(description="Last write time, in milliseconds since the Unix epoch.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["org", "provider", "repository_url", "commit_branch", "root_dir", "credential", "disabled_operations", "created_by", "creation_time_in_millis", "last_modified_by", "modification_time_in_millis"]
+    __properties: ClassVar[List[str]] = ["org", "provider", "repository_url", "commit_branch", "root_dir", "credential", "disabled_operations", "write_mode", "created_by", "creation_time_in_millis", "last_modified_by", "modification_time_in_millis"]
 
     @field_validator('provider')
     def provider_validate_enum(cls, value):
@@ -55,6 +56,16 @@ class VersionControlConfig(BaseModel):
         for i in value:
             if i not in set(['COMMIT', 'DEPLOY']):
                 raise ValueError("each list item must be one of ('COMMIT', 'DEPLOY')")
+        return value
+
+    @field_validator('write_mode')
+    def write_mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['DIRECT_TO_BRANCH', 'PULL_REQUEST']):
+            raise ValueError("must be one of enum values ('DIRECT_TO_BRANCH', 'PULL_REQUEST')")
         return value
 
     model_config = ConfigDict(
@@ -120,6 +131,11 @@ class VersionControlConfig(BaseModel):
         if self.root_dir is None and "root_dir" in self.model_fields_set:
             _dict['root_dir'] = None
 
+        # set to None if write_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.write_mode is None and "write_mode" in self.model_fields_set:
+            _dict['write_mode'] = None
+
         return _dict
 
     @classmethod
@@ -139,6 +155,7 @@ class VersionControlConfig(BaseModel):
             "root_dir": obj.get("root_dir"),
             "credential": VersionControlCredentialStatus.from_dict(obj["credential"]) if obj.get("credential") is not None else None,
             "disabled_operations": obj.get("disabled_operations"),
+            "write_mode": obj.get("write_mode"),
             "created_by": VersionControlPrincipal.from_dict(obj["created_by"]) if obj.get("created_by") is not None else None,
             "creation_time_in_millis": obj.get("creation_time_in_millis"),
             "last_modified_by": VersionControlPrincipal.from_dict(obj["last_modified_by"]) if obj.get("last_modified_by") is not None else None,

@@ -27,7 +27,7 @@ class VersionControlCredentialInput(BaseModel):
     """ # noqa: E501
     type: StrictStr = Field(description="How the credential is held.")
     username: Optional[StrictStr] = Field(default=None, description="Username presented with the token over HTTPS, for example svc-version-control.")
-    access_token: Optional[StrictStr] = Field(default=None, description="Access token granting repository contents read and write, and metadata read. Add the provider's repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN.")
+    access_token: Optional[StrictStr] = Field(default=None, description="Access token granting repository contents read and write, and metadata read. Add the provider's repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN. PULL_REQUEST needs pull request write too.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "username", "access_token"]
 

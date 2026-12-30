@@ -91,6 +91,33 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         }
 
         /// <summary>
+        /// How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum WriteModeEnum
+        {
+            /// <summary>
+            /// Enum DIRECTTOBRANCH for value: DIRECT_TO_BRANCH
+            /// </summary>
+            [EnumMember(Value = "DIRECT_TO_BRANCH")]
+            DIRECTTOBRANCH = 1,
+
+            /// <summary>
+            /// Enum PULLREQUEST for value: PULL_REQUEST
+            /// </summary>
+            [EnumMember(Value = "PULL_REQUEST")]
+            PULLREQUEST = 2
+        }
+
+
+        /// <summary>
+        /// How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later </value>
+        [DataMember(Name = "write_mode", EmitDefaultValue = true)]
+        public WriteModeEnum? WriteMode { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="VersionControlConfig" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -108,11 +135,12 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="rootDir">Repository-relative directory that every write resolves under. Empty when writes go to the repository root..</param>
         /// <param name="credential">credential (required).</param>
         /// <param name="disabledOperations">Operations turned off for this Org. Empty when none are. (required).</param>
+        /// <param name="writeMode">How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later .</param>
         /// <param name="createdBy">createdBy (required).</param>
         /// <param name="creationTimeInMillis">Creation time, in milliseconds since the Unix epoch. (required).</param>
         /// <param name="lastModifiedBy">lastModifiedBy (required).</param>
         /// <param name="modificationTimeInMillis">Last write time, in milliseconds since the Unix epoch. (required).</param>
-        public VersionControlConfig(Org org = default, ProviderEnum provider = default, string repositoryUrl = default, string commitBranch = default, string rootDir = default, VersionControlCredentialStatus credential = default, List<DisabledOperationsEnum> disabledOperations = default, VersionControlPrincipal createdBy = default, float creationTimeInMillis = default, VersionControlPrincipal lastModifiedBy = default, float modificationTimeInMillis = default)
+        public VersionControlConfig(Org org = default, ProviderEnum provider = default, string repositoryUrl = default, string commitBranch = default, string rootDir = default, VersionControlCredentialStatus credential = default, List<DisabledOperationsEnum> disabledOperations = default, WriteModeEnum? writeMode = default, VersionControlPrincipal createdBy = default, float creationTimeInMillis = default, VersionControlPrincipal lastModifiedBy = default, float modificationTimeInMillis = default)
         {
             // to ensure "org" is required (not null)
             if (org == null)
@@ -160,6 +188,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.LastModifiedBy = lastModifiedBy;
             this.ModificationTimeInMillis = modificationTimeInMillis;
             this.RootDir = rootDir;
+            this.WriteMode = writeMode;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -250,6 +279,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  RootDir: ").Append(RootDir).Append("\n");
             sb.Append("  Credential: ").Append(Credential).Append("\n");
             sb.Append("  DisabledOperations: ").Append(DisabledOperations).Append("\n");
+            sb.Append("  WriteMode: ").Append(WriteMode).Append("\n");
             sb.Append("  CreatedBy: ").Append(CreatedBy).Append("\n");
             sb.Append("  CreationTimeInMillis: ").Append(CreationTimeInMillis).Append("\n");
             sb.Append("  LastModifiedBy: ").Append(LastModifiedBy).Append("\n");

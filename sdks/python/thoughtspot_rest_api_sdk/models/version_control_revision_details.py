@@ -24,7 +24,7 @@ from pydantic_core import to_jsonable_python
 
 class VersionControlRevisionDetails(BaseModel):
     """
-    The revision the target branch points at after a promotion. Absent on a dry run, since nothing was written.
+    The revision the target branch points at after a promotion. Absent on a dry run, since nothing was written. Also absent when the promotion went to a pull request, since the target branch has not moved.
     """ # noqa: E501
     revision: StrictStr = Field(description="Identifier of the revision. For a Git-backed repository this is the commit SHA.")
     message: Optional[StrictStr] = Field(default=None, description="Commit message used.")

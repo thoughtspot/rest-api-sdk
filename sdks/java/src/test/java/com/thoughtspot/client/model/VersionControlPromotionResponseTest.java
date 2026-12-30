@@ -12,6 +12,7 @@ import com.google.gson.stream.JsonWriter;
 import com.thoughtspot.client.model.VersionControlBranchDivergence;
 import com.thoughtspot.client.model.VersionControlFileChanges;
 import com.thoughtspot.client.model.VersionControlOrgBranch;
+import com.thoughtspot.client.model.VersionControlPromotePullRequest;
 import com.thoughtspot.client.model.VersionControlRevisionDetails;
 import java.io.IOException;
 import java.util.Arrays;
@@ -70,6 +71,22 @@ public class VersionControlPromotionResponseTest {
     @Test
     public void fileChangesTest() {
         // TODO: test fileChanges
+    }
+
+    /**
+     * Test the property 'pullRequest'
+     */
+    @Test
+    public void pullRequestTest() {
+        // TODO: test pullRequest
+    }
+
+    /**
+     * Test the property 'message'
+     */
+    @Test
+    public void messageTest() {
+        // TODO: test message
     }
 
 }

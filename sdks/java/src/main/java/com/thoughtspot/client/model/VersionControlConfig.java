@@ -192,6 +192,63 @@ public class VersionControlConfig implements Serializable {
   @javax.annotation.Nonnull
   private List<DisabledOperationsEnum> disabledOperations;
 
+  /**
+   * How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later 
+   */
+  @JsonAdapter(WriteModeEnum.Adapter.class)
+  public enum WriteModeEnum {
+    DIRECT_TO_BRANCH("DIRECT_TO_BRANCH"),
+    
+    PULL_REQUEST("PULL_REQUEST");
+
+    private String value;
+
+    WriteModeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static WriteModeEnum fromValue(String value) {
+      for (WriteModeEnum b : WriteModeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<WriteModeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final WriteModeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public WriteModeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return WriteModeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      WriteModeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_WRITE_MODE = "write_mode";
+  @SerializedName(SERIALIZED_NAME_WRITE_MODE)
+  @javax.annotation.Nullable
+  private WriteModeEnum writeMode;
+
   public static final String SERIALIZED_NAME_CREATED_BY = "created_by";
   @SerializedName(SERIALIZED_NAME_CREATED_BY)
   @javax.annotation.Nonnull
@@ -356,6 +413,25 @@ public class VersionControlConfig implements Serializable {
   }
 
 
+  public VersionControlConfig writeMode(@javax.annotation.Nullable WriteModeEnum writeMode) {
+    this.writeMode = writeMode;
+    return this;
+  }
+
+  /**
+   * How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later 
+   * @return writeMode
+   */
+  @javax.annotation.Nullable
+  public WriteModeEnum getWriteMode() {
+    return writeMode;
+  }
+
+  public void setWriteMode(@javax.annotation.Nullable WriteModeEnum writeMode) {
+    this.writeMode = writeMode;
+  }
+
+
   public VersionControlConfig createdBy(@javax.annotation.Nonnull VersionControlPrincipal createdBy) {
     this.createdBy = createdBy;
     return this;
@@ -493,6 +569,7 @@ public class VersionControlConfig implements Serializable {
         Objects.equals(this.rootDir, versionControlConfig.rootDir) &&
         Objects.equals(this.credential, versionControlConfig.credential) &&
         Objects.equals(this.disabledOperations, versionControlConfig.disabledOperations) &&
+        Objects.equals(this.writeMode, versionControlConfig.writeMode) &&
         Objects.equals(this.createdBy, versionControlConfig.createdBy) &&
         Objects.equals(this.creationTimeInMillis, versionControlConfig.creationTimeInMillis) &&
         Objects.equals(this.lastModifiedBy, versionControlConfig.lastModifiedBy) &&
@@ -502,7 +579,7 @@ public class VersionControlConfig implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(org, provider, repositoryUrl, commitBranch, rootDir, credential, disabledOperations, createdBy, creationTimeInMillis, lastModifiedBy, modificationTimeInMillis, additionalProperties);
+    return Objects.hash(org, provider, repositoryUrl, commitBranch, rootDir, credential, disabledOperations, writeMode, createdBy, creationTimeInMillis, lastModifiedBy, modificationTimeInMillis, additionalProperties);
   }
 
   @Override
@@ -516,6 +593,7 @@ public class VersionControlConfig implements Serializable {
     sb.append("    rootDir: ").append(toIndentedString(rootDir)).append("\n");
     sb.append("    credential: ").append(toIndentedString(credential)).append("\n");
     sb.append("    disabledOperations: ").append(toIndentedString(disabledOperations)).append("\n");
+    sb.append("    writeMode: ").append(toIndentedString(writeMode)).append("\n");
     sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
     sb.append("    creationTimeInMillis: ").append(toIndentedString(creationTimeInMillis)).append("\n");
     sb.append("    lastModifiedBy: ").append(toIndentedString(lastModifiedBy)).append("\n");
@@ -550,6 +628,7 @@ public class VersionControlConfig implements Serializable {
     openapiFields.add("root_dir");
     openapiFields.add("credential");
     openapiFields.add("disabled_operations");
+    openapiFields.add("write_mode");
     openapiFields.add("created_by");
     openapiFields.add("creation_time_in_millis");
     openapiFields.add("last_modified_by");
@@ -612,6 +691,13 @@ public class VersionControlConfig implements Serializable {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("disabled_operations").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `disabled_operations` to be an array in the JSON string but got `%s`", jsonObj.get("disabled_operations").toString()));
+      }
+      if ((jsonObj.get("write_mode") != null && !jsonObj.get("write_mode").isJsonNull()) && !jsonObj.get("write_mode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `write_mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("write_mode").toString()));
+      }
+      // validate the optional field `write_mode`
+      if (jsonObj.get("write_mode") != null && !jsonObj.get("write_mode").isJsonNull()) {
+        WriteModeEnum.validateJsonElement(jsonObj.get("write_mode"));
       }
       // validate the required field `created_by`
       VersionControlPrincipal.validateJsonElement(jsonObj.get("created_by"));

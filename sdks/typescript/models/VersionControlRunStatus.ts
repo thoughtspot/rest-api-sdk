@@ -13,6 +13,7 @@
 import { VersionControlBrokenReferences } from '../models/VersionControlBrokenReferences';
 import { VersionControlObjectResult } from '../models/VersionControlObjectResult';
 import { VersionControlPrincipal } from '../models/VersionControlPrincipal';
+import { VersionControlPullRequest } from '../models/VersionControlPullRequest';
 import { HttpFile } from '../http/http';
 
 /**
@@ -49,7 +50,7 @@ export class VersionControlRunStatus {
     */
     'branch': string;
     /**
-    * On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held.
+    * On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held. On a pull request, absent until it merges.
     */
     'revision'?: string | null;
     /**
@@ -57,6 +58,7 @@ export class VersionControlRunStatus {
     */
     'objects': Array<VersionControlObjectResult>;
     'broken_references'?: VersionControlBrokenReferences;
+    'pull_request'?: VersionControlPullRequest;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -127,6 +129,12 @@ export class VersionControlRunStatus {
             "name": "broken_references",
             "baseName": "broken_references",
             "type": "VersionControlBrokenReferences",
+            "format": ""
+        },
+        {
+            "name": "pull_request",
+            "baseName": "pull_request",
+            "type": "VersionControlPullRequest",
             "format": ""
         }    ];
 

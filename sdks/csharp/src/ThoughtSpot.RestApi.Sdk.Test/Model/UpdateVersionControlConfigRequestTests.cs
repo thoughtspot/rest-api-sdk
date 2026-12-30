@@ -107,5 +107,14 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Model
         {
             // TODO unit test for the property 'DisabledOperations'
         }
+
+        /// <summary>
+        /// Test the property 'WriteMode'
+        /// </summary>
+        [Fact]
+        public void WriteModeTest()
+        {
+            // TODO unit test for the property 'WriteMode'
+        }
     }
 }

@@ -38,6 +38,10 @@ export class UpdateVersionControlConfigRequest {
     * Operations to turn off for this Org, replacing whatever is stored. Send an empty array to disable nothing. Omit this to leave the stored set unchanged.
     */
     'disabled_operations'?: Array<UpdateVersionControlConfigRequestDisabledOperationsEnum>;
+    /**
+    * How commits and promotions reach commit_branch. The token must be able to write that way. If a pull request is in progress, a new mode applies once it is merged or closed. Omit this to leave the stored mode unchanged.    Version: 27.3.0.cl or later 
+    */
+    'write_mode'?: UpdateVersionControlConfigRequestWriteModeEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -79,6 +83,12 @@ export class UpdateVersionControlConfigRequest {
             "baseName": "disabled_operations",
             "type": "Array<UpdateVersionControlConfigRequestDisabledOperationsEnum>",
             "format": ""
+        },
+        {
+            "name": "write_mode",
+            "baseName": "write_mode",
+            "type": "UpdateVersionControlConfigRequestWriteModeEnum",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -91,4 +101,5 @@ export class UpdateVersionControlConfigRequest {
 
     export type UpdateVersionControlConfigRequestProviderEnum = "GITHUB" | "GITLAB" | "BITBUCKET" | "AZURE_DEVOPS" ;
     export type UpdateVersionControlConfigRequestDisabledOperationsEnum = "COMMIT" | "DEPLOY" ;
+    export type UpdateVersionControlConfigRequestWriteModeEnum = "DIRECT_TO_BRANCH" | "PULL_REQUEST" ;
 

@@ -90,6 +90,14 @@ public class VersionControlConfigTest {
     }
 
     /**
+     * Test the property 'writeMode'
+     */
+    @Test
+    public void writeModeTest() {
+        // TODO: test writeMode
+    }
+
+    /**
      * Test the property 'createdBy'
      */
     @Test

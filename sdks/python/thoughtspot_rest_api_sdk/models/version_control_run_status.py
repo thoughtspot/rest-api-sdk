@@ -20,6 +20,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from thoughtspot_rest_api_sdk.models.version_control_broken_references import VersionControlBrokenReferences
 from thoughtspot_rest_api_sdk.models.version_control_object_result import VersionControlObjectResult
 from thoughtspot_rest_api_sdk.models.version_control_principal import VersionControlPrincipal
+from thoughtspot_rest_api_sdk.models.version_control_pull_request import VersionControlPullRequest
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,11 +37,12 @@ class VersionControlRunStatus(BaseModel):
     end_time_in_millis: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Time the run reached a terminal state, in milliseconds since the Unix epoch. Absent while state is RUNNING.")
     author: VersionControlPrincipal
     branch: StrictStr = Field(description="Branch the run used, which is the Org's configured branch at admission. A later edit to the Org's configuration does not change it.")
-    revision: Optional[StrictStr] = Field(default=None, description="On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held.")
+    revision: Optional[StrictStr] = Field(default=None, description="On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held. On a pull request, absent until it merges.")
     objects: List[VersionControlObjectResult] = Field(description="Per-object outcomes. While state is RUNNING, an object the run has not reached yet is PENDING, and the list can still grow as a COMMIT run exports dependencies; once the run is terminal, it is complete and no object is PENDING.")
     broken_references: Optional[VersionControlBrokenReferences] = None
+    pull_request: Optional[VersionControlPullRequest] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "type", "state", "message", "accepted_time_in_millis", "end_time_in_millis", "author", "branch", "revision", "objects", "broken_references"]
+    __properties: ClassVar[List[str]] = ["id", "type", "state", "message", "accepted_time_in_millis", "end_time_in_millis", "author", "branch", "revision", "objects", "broken_references", "pull_request"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -110,6 +112,9 @@ class VersionControlRunStatus(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of broken_references
         if self.broken_references:
             _dict['broken_references'] = self.broken_references.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of pull_request
+        if self.pull_request:
+            _dict['pull_request'] = self.pull_request.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -152,7 +157,8 @@ class VersionControlRunStatus(BaseModel):
             "branch": obj.get("branch"),
             "revision": obj.get("revision"),
             "objects": [VersionControlObjectResult.from_dict(_item) for _item in obj["objects"]] if obj.get("objects") is not None else None,
-            "broken_references": VersionControlBrokenReferences.from_dict(obj["broken_references"]) if obj.get("broken_references") is not None else None
+            "broken_references": VersionControlBrokenReferences.from_dict(obj["broken_references"]) if obj.get("broken_references") is not None else None,
+            "pull_request": VersionControlPullRequest.from_dict(obj["pull_request"]) if obj.get("pull_request") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

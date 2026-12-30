@@ -32,8 +32,9 @@ class UpdateVersionControlConfigRequest(BaseModel):
     root_dir: Optional[StrictStr] = Field(default=None, description="Repository-relative directory that every write must resolve under. Send an empty string to use the repository root. Omit this to leave the stored directory unchanged.")
     credential: Optional[VersionControlCredentialInput] = Field(default=None, description="Credential ThoughtSpot uses to reach the repository. Omit this to keep the stored credential, unless the provider, host or repository owner changed, in which case a new credential is required.")
     disabled_operations: Optional[List[StrictStr]] = Field(default=None, description="Operations to turn off for this Org, replacing whatever is stored. Send an empty array to disable nothing. Omit this to leave the stored set unchanged.")
+    write_mode: Optional[StrictStr] = Field(default=None, description="How commits and promotions reach commit_branch. The token must be able to write that way. If a pull request is in progress, a new mode applies once it is merged or closed. Omit this to leave the stored mode unchanged.    Version: 27.3.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["provider", "repository_url", "commit_branch", "root_dir", "credential", "disabled_operations"]
+    __properties: ClassVar[List[str]] = ["provider", "repository_url", "commit_branch", "root_dir", "credential", "disabled_operations", "write_mode"]
 
     @field_validator('provider')
     def provider_validate_enum(cls, value):
@@ -54,6 +55,16 @@ class UpdateVersionControlConfigRequest(BaseModel):
         for i in value:
             if i not in set(['COMMIT', 'DEPLOY']):
                 raise ValueError("each list item must be one of ('COMMIT', 'DEPLOY')")
+        return value
+
+    @field_validator('write_mode')
+    def write_mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['DIRECT_TO_BRANCH', 'PULL_REQUEST']):
+            raise ValueError("must be one of enum values ('DIRECT_TO_BRANCH', 'PULL_REQUEST')")
         return value
 
     model_config = ConfigDict(
@@ -122,7 +133,8 @@ class UpdateVersionControlConfigRequest(BaseModel):
             "commit_branch": obj.get("commit_branch"),
             "root_dir": obj.get("root_dir"),
             "credential": VersionControlCredentialInput.from_dict(obj["credential"]) if obj.get("credential") is not None else None,
-            "disabled_operations": obj.get("disabled_operations")
+            "disabled_operations": obj.get("disabled_operations"),
+            "write_mode": obj.get("write_mode")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

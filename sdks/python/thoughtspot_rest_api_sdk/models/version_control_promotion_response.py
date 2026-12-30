@@ -15,11 +15,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from thoughtspot_rest_api_sdk.models.version_control_branch_divergence import VersionControlBranchDivergence
 from thoughtspot_rest_api_sdk.models.version_control_file_changes import VersionControlFileChanges
 from thoughtspot_rest_api_sdk.models.version_control_org_branch import VersionControlOrgBranch
+from thoughtspot_rest_api_sdk.models.version_control_promote_pull_request import VersionControlPromotePullRequest
 from thoughtspot_rest_api_sdk.models.version_control_revision_details import VersionControlRevisionDetails
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,8 +35,10 @@ class VersionControlPromotionResponse(BaseModel):
     branch_divergence: Optional[VersionControlBranchDivergence] = None
     revision_details: Optional[VersionControlRevisionDetails] = None
     file_changes: VersionControlFileChanges
+    pull_request: Optional[VersionControlPromotePullRequest] = None
+    message: Optional[StrictStr] = Field(default=None, description="What the promotion did, or on a dry run would do, in prose. If the source Org has newer changes waiting in a pull request of its own, this says that they are not included and links to it.    Version: 27.3.0.cl or later ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["source", "target", "branch_divergence", "revision_details", "file_changes"]
+    __properties: ClassVar[List[str]] = ["source", "target", "branch_divergence", "revision_details", "file_changes", "pull_request", "message"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,10 +96,18 @@ class VersionControlPromotionResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of file_changes
         if self.file_changes:
             _dict['file_changes'] = self.file_changes.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of pull_request
+        if self.pull_request:
+            _dict['pull_request'] = self.pull_request.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
+
+        # set to None if message (nullable) is None
+        # and model_fields_set contains the field
+        if self.message is None and "message" in self.model_fields_set:
+            _dict['message'] = None
 
         return _dict
 
@@ -114,7 +125,9 @@ class VersionControlPromotionResponse(BaseModel):
             "target": VersionControlOrgBranch.from_dict(obj["target"]) if obj.get("target") is not None else None,
             "branch_divergence": VersionControlBranchDivergence.from_dict(obj["branch_divergence"]) if obj.get("branch_divergence") is not None else None,
             "revision_details": VersionControlRevisionDetails.from_dict(obj["revision_details"]) if obj.get("revision_details") is not None else None,
-            "file_changes": VersionControlFileChanges.from_dict(obj["file_changes"]) if obj.get("file_changes") is not None else None
+            "file_changes": VersionControlFileChanges.from_dict(obj["file_changes"]) if obj.get("file_changes") is not None else None,
+            "pull_request": VersionControlPromotePullRequest.from_dict(obj["pull_request"]) if obj.get("pull_request") is not None else None,
+            "message": obj.get("message")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

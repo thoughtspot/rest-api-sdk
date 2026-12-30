@@ -595,9 +595,11 @@ export * from '../models/VersionControlObjectInput';
 export * from '../models/VersionControlObjectResult';
 export * from '../models/VersionControlOrgBranch';
 export * from '../models/VersionControlPrincipal';
+export * from '../models/VersionControlPromotePullRequest';
 export * from '../models/VersionControlPromoteSourceInput';
 export * from '../models/VersionControlPromoteStrategyInput';
 export * from '../models/VersionControlPromotionResponse';
+export * from '../models/VersionControlPullRequest';
 export * from '../models/VersionControlRestoreResponse';
 export * from '../models/VersionControlRevisionDetails';
 export * from '../models/VersionControlRunList';
@@ -781,7 +783,7 @@ import { CreateTagRequest } from '../models/CreateTagRequest';
 import { CreateUserGroupRequest    , CreateUserGroupRequestPrivilegesEnum   , CreateUserGroupRequestTypeEnum   , CreateUserGroupRequestVisibilityEnum    } from '../models/CreateUserGroupRequest';
 import { CreateUserRequest    , CreateUserRequestAccountTypeEnum  , CreateUserRequestAccountStatusEnum    , CreateUserRequestVisibilityEnum       , CreateUserRequestPreferredLocaleEnum        } from '../models/CreateUserRequest';
 import { CreateVariableRequest, CreateVariableRequestTypeEnum    , CreateVariableRequestDataTypeEnum   } from '../models/CreateVariableRequest';
-import { CreateVersionControlConfigRequest, CreateVersionControlConfigRequestProviderEnum      , CreateVersionControlConfigRequestDisabledOperationsEnum   } from '../models/CreateVersionControlConfigRequest';
+import { CreateVersionControlConfigRequest, CreateVersionControlConfigRequestProviderEnum      , CreateVersionControlConfigRequestDisabledOperationsEnum  , CreateVersionControlConfigRequestWriteModeEnum   } from '../models/CreateVersionControlConfigRequest';
 import { CreateWebhookConfigurationRequest    , CreateWebhookConfigurationRequestEventsEnum      , CreateWebhookConfigurationRequestStatusEnum   } from '../models/CreateWebhookConfigurationRequest';
 import { CronExpression } from '../models/CronExpression';
 import { CronExpressionInput } from '../models/CronExpressionInput';
@@ -1188,7 +1190,7 @@ import { UpdateUserGroupRequest    , UpdateUserGroupRequestPrivilegesEnum   , Up
 import { UpdateUserRequest  , UpdateUserRequestVisibilityEnum   , UpdateUserRequestAccountStatusEnum     , UpdateUserRequestAccountTypeEnum      , UpdateUserRequestOperationEnum  , UpdateUserRequestPreferredLocaleEnum      } from '../models/UpdateUserRequest';
 import { UpdateVariableRequest } from '../models/UpdateVariableRequest';
 import { UpdateVariableValuesRequest } from '../models/UpdateVariableValuesRequest';
-import { UpdateVersionControlConfigRequest, UpdateVersionControlConfigRequestProviderEnum      , UpdateVersionControlConfigRequestDisabledOperationsEnum   } from '../models/UpdateVersionControlConfigRequest';
+import { UpdateVersionControlConfigRequest, UpdateVersionControlConfigRequestProviderEnum      , UpdateVersionControlConfigRequestDisabledOperationsEnum  , UpdateVersionControlConfigRequestWriteModeEnum   } from '../models/UpdateVersionControlConfigRequest';
 import { UpdateWebhookConfigurationRequest    , UpdateWebhookConfigurationRequestEventsEnum      , UpdateWebhookConfigurationRequestStatusEnum  , UpdateWebhookConfigurationRequestOperationEnum  , UpdateWebhookConfigurationRequestResetOptionsEnum   } from '../models/UpdateWebhookConfigurationRequest';
 import { UsageData } from '../models/UsageData';
 import { UsageDataForUserResponse } from '../models/UsageDataForUserResponse';
@@ -1224,7 +1226,7 @@ import { VersionControlBrokenReferenceTarget , VersionControlBrokenReferenceTarg
 import { VersionControlBrokenReferences, VersionControlBrokenReferencesPolicyEnum  , VersionControlBrokenReferencesStatusEnum       } from '../models/VersionControlBrokenReferences';
 import { VersionControlCommitObjectInput , VersionControlCommitObjectInputTypeEnum   } from '../models/VersionControlCommitObjectInput';
 import { VersionControlCommitResponse } from '../models/VersionControlCommitResponse';
-import { VersionControlConfig , VersionControlConfigProviderEnum      , VersionControlConfigDisabledOperationsEnum       } from '../models/VersionControlConfig';
+import { VersionControlConfig , VersionControlConfigProviderEnum      , VersionControlConfigDisabledOperationsEnum  , VersionControlConfigWriteModeEnum       } from '../models/VersionControlConfig';
 import { VersionControlConfigList } from '../models/VersionControlConfigList';
 import { VersionControlCredentialInput, VersionControlCredentialInputTypeEnum     } from '../models/VersionControlCredentialInput';
 import { VersionControlCredentialStatus, VersionControlCredentialStatusTypeEnum    } from '../models/VersionControlCredentialStatus';
@@ -1234,13 +1236,15 @@ import { VersionControlObjectInput , VersionControlObjectInputTypeEnum   } from 
 import { VersionControlObjectResult , VersionControlObjectResultTypeEnum   , VersionControlObjectResultActionEnum  , VersionControlObjectResultStatusEnum     } from '../models/VersionControlObjectResult';
 import { VersionControlOrgBranch } from '../models/VersionControlOrgBranch';
 import { VersionControlPrincipal } from '../models/VersionControlPrincipal';
+import { VersionControlPromotePullRequest, VersionControlPromotePullRequestStateEnum        } from '../models/VersionControlPromotePullRequest';
 import { VersionControlPromoteSourceInput } from '../models/VersionControlPromoteSourceInput';
 import { VersionControlPromoteStrategyInput, VersionControlPromoteStrategyInputTypeEnum  , VersionControlPromoteStrategyInputConflictPolicyEnum   } from '../models/VersionControlPromoteStrategyInput';
 import { VersionControlPromotionResponse } from '../models/VersionControlPromotionResponse';
+import { VersionControlPullRequest, VersionControlPullRequestStateEnum        } from '../models/VersionControlPullRequest';
 import { VersionControlRestoreResponse } from '../models/VersionControlRestoreResponse';
 import { VersionControlRevisionDetails } from '../models/VersionControlRevisionDetails';
 import { VersionControlRunList } from '../models/VersionControlRunList';
-import { VersionControlRunStatus , VersionControlRunStatusTypeEnum  , VersionControlRunStatusStateEnum           } from '../models/VersionControlRunStatus';
+import { VersionControlRunStatus , VersionControlRunStatusTypeEnum  , VersionControlRunStatusStateEnum            } from '../models/VersionControlRunStatus';
 import { VisualizationFontsInput } from '../models/VisualizationFontsInput';
 import { WebhookAuthApiKey } from '../models/WebhookAuthApiKey';
 import { WebhookAuthApiKeyInput } from '../models/WebhookAuthApiKeyInput';
@@ -1354,6 +1358,7 @@ let enumsMap: Set<string> = new Set<string>([
     "CreateVariableRequestDataTypeEnum",
     "CreateVersionControlConfigRequestProviderEnum",
     "CreateVersionControlConfigRequestDisabledOperationsEnum",
+    "CreateVersionControlConfigRequestWriteModeEnum",
     "CreateWebhookConfigurationRequestEventsEnum",
     "CreateWebhookConfigurationRequestStatusEnum",
     "CustomActionMetadataTypeInputTypeEnum",
@@ -1594,6 +1599,7 @@ let enumsMap: Set<string> = new Set<string>([
     "UpdateUserRequestPreferredLocaleEnum",
     "UpdateVersionControlConfigRequestProviderEnum",
     "UpdateVersionControlConfigRequestDisabledOperationsEnum",
+    "UpdateVersionControlConfigRequestWriteModeEnum",
     "UpdateWebhookConfigurationRequestEventsEnum",
     "UpdateWebhookConfigurationRequestStatusEnum",
     "UpdateWebhookConfigurationRequestOperationEnum",
@@ -1625,14 +1631,17 @@ let enumsMap: Set<string> = new Set<string>([
     "VersionControlCommitObjectInputTypeEnum",
     "VersionControlConfigProviderEnum",
     "VersionControlConfigDisabledOperationsEnum",
+    "VersionControlConfigWriteModeEnum",
     "VersionControlCredentialInputTypeEnum",
     "VersionControlCredentialStatusTypeEnum",
     "VersionControlObjectInputTypeEnum",
     "VersionControlObjectResultTypeEnum",
     "VersionControlObjectResultActionEnum",
     "VersionControlObjectResultStatusEnum",
+    "VersionControlPromotePullRequestStateEnum",
     "VersionControlPromoteStrategyInputTypeEnum",
     "VersionControlPromoteStrategyInputConflictPolicyEnum",
+    "VersionControlPullRequestStateEnum",
     "VersionControlRunStatusTypeEnum",
     "VersionControlRunStatusStateEnum",
     "WebhookEventActorActorTypeEnum",
@@ -2251,9 +2260,11 @@ let typeMap: {[index: string]: any} = {
     "VersionControlObjectResult": VersionControlObjectResult,
     "VersionControlOrgBranch": VersionControlOrgBranch,
     "VersionControlPrincipal": VersionControlPrincipal,
+    "VersionControlPromotePullRequest": VersionControlPromotePullRequest,
     "VersionControlPromoteSourceInput": VersionControlPromoteSourceInput,
     "VersionControlPromoteStrategyInput": VersionControlPromoteStrategyInput,
     "VersionControlPromotionResponse": VersionControlPromotionResponse,
+    "VersionControlPullRequest": VersionControlPullRequest,
     "VersionControlRestoreResponse": VersionControlRestoreResponse,
     "VersionControlRevisionDetails": VersionControlRevisionDetails,
     "VersionControlRunList": VersionControlRunList,

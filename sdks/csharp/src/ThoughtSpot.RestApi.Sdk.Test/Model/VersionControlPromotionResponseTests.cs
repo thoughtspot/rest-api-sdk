@@ -98,5 +98,23 @@ namespace ThoughtSpot.RestApi.Sdk.Test.Model
         {
             // TODO unit test for the property 'FileChanges'
         }
+
+        /// <summary>
+        /// Test the property 'PullRequest'
+        /// </summary>
+        [Fact]
+        public void PullRequestTest()
+        {
+            // TODO unit test for the property 'PullRequest'
+        }
+
+        /// <summary>
+        /// Test the property 'Message'
+        /// </summary>
+        [Fact]
+        public void MessageTest()
+        {
+            // TODO unit test for the property 'Message'
+        }
     }
 }

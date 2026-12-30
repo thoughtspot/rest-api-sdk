@@ -39,7 +39,7 @@ import java.util.Set;
 import com.thoughtspot.client.JSON;
 
 /**
- * The revision the target branch points at after a promotion. Absent on a dry run, since nothing was written.
+ * The revision the target branch points at after a promotion. Absent on a dry run, since nothing was written. Also absent when the promotion went to a pull request, since the target branch has not moved.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
 public class VersionControlRevisionDetails implements Serializable {

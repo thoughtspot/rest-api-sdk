@@ -669,9 +669,11 @@ __all__ = [
     "VersionControlObjectResult",
     "VersionControlOrgBranch",
     "VersionControlPrincipal",
+    "VersionControlPromotePullRequest",
     "VersionControlPromoteSourceInput",
     "VersionControlPromoteStrategyInput",
     "VersionControlPromotionResponse",
+    "VersionControlPullRequest",
     "VersionControlRestoreResponse",
     "VersionControlRevisionDetails",
     "VersionControlRunList",
@@ -1362,9 +1364,11 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.version_control_object_result import VersionControlObjectResult as VersionControlObjectResult
     from thoughtspot_rest_api_sdk.models.version_control_org_branch import VersionControlOrgBranch as VersionControlOrgBranch
     from thoughtspot_rest_api_sdk.models.version_control_principal import VersionControlPrincipal as VersionControlPrincipal
+    from thoughtspot_rest_api_sdk.models.version_control_promote_pull_request import VersionControlPromotePullRequest as VersionControlPromotePullRequest
     from thoughtspot_rest_api_sdk.models.version_control_promote_source_input import VersionControlPromoteSourceInput as VersionControlPromoteSourceInput
     from thoughtspot_rest_api_sdk.models.version_control_promote_strategy_input import VersionControlPromoteStrategyInput as VersionControlPromoteStrategyInput
     from thoughtspot_rest_api_sdk.models.version_control_promotion_response import VersionControlPromotionResponse as VersionControlPromotionResponse
+    from thoughtspot_rest_api_sdk.models.version_control_pull_request import VersionControlPullRequest as VersionControlPullRequest
     from thoughtspot_rest_api_sdk.models.version_control_restore_response import VersionControlRestoreResponse as VersionControlRestoreResponse
     from thoughtspot_rest_api_sdk.models.version_control_revision_details import VersionControlRevisionDetails as VersionControlRevisionDetails
     from thoughtspot_rest_api_sdk.models.version_control_run_list import VersionControlRunList as VersionControlRunList
@@ -2061,9 +2065,11 @@ from thoughtspot_rest_api_sdk.models.version_control_object_input import Version
 from thoughtspot_rest_api_sdk.models.version_control_object_result import VersionControlObjectResult as VersionControlObjectResult
 from thoughtspot_rest_api_sdk.models.version_control_org_branch import VersionControlOrgBranch as VersionControlOrgBranch
 from thoughtspot_rest_api_sdk.models.version_control_principal import VersionControlPrincipal as VersionControlPrincipal
+from thoughtspot_rest_api_sdk.models.version_control_promote_pull_request import VersionControlPromotePullRequest as VersionControlPromotePullRequest
 from thoughtspot_rest_api_sdk.models.version_control_promote_source_input import VersionControlPromoteSourceInput as VersionControlPromoteSourceInput
 from thoughtspot_rest_api_sdk.models.version_control_promote_strategy_input import VersionControlPromoteStrategyInput as VersionControlPromoteStrategyInput
 from thoughtspot_rest_api_sdk.models.version_control_promotion_response import VersionControlPromotionResponse as VersionControlPromotionResponse
+from thoughtspot_rest_api_sdk.models.version_control_pull_request import VersionControlPullRequest as VersionControlPullRequest
 from thoughtspot_rest_api_sdk.models.version_control_restore_response import VersionControlRestoreResponse as VersionControlRestoreResponse
 from thoughtspot_rest_api_sdk.models.version_control_revision_details import VersionControlRevisionDetails as VersionControlRevisionDetails
 from thoughtspot_rest_api_sdk.models.version_control_run_list import VersionControlRunList as VersionControlRunList

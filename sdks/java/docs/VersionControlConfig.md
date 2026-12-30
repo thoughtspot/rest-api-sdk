@@ -15,6 +15,7 @@ An Org's stored version control configuration.
 |**rootDir** | **String** | Repository-relative directory that every write resolves under. Empty when writes go to the repository root. |  [optional] |
 |**credential** | [**VersionControlCredentialStatus**](VersionControlCredentialStatus.md) |  |  |
 |**disabledOperations** | [**List&lt;DisabledOperationsEnum&gt;**](#List&lt;DisabledOperationsEnum&gt;) | Operations turned off for this Org. Empty when none are. |  |
+|**writeMode** | [**WriteModeEnum**](#WriteModeEnum) | How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later  |  [optional] |
 |**createdBy** | [**VersionControlPrincipal**](VersionControlPrincipal.md) |  |  |
 |**creationTimeInMillis** | **Float** | Creation time, in milliseconds since the Unix epoch. |  |
 |**lastModifiedBy** | [**VersionControlPrincipal**](VersionControlPrincipal.md) |  |  |
@@ -39,6 +40,15 @@ An Org's stored version control configuration.
 |---- | -----|
 | COMMIT | &quot;COMMIT&quot; |
 | DEPLOY | &quot;DEPLOY&quot; |
+
+
+
+## Enum: WriteModeEnum
+
+| Name | Value |
+|---- | -----|
+| DIRECT_TO_BRANCH | &quot;DIRECT_TO_BRANCH&quot; |
+| PULL_REQUEST | &quot;PULL_REQUEST&quot; |
 
 
 ## Implemented Interfaces

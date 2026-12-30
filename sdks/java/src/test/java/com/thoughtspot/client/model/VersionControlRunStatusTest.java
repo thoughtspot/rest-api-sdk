@@ -12,6 +12,7 @@ import com.google.gson.stream.JsonWriter;
 import com.thoughtspot.client.model.VersionControlBrokenReferences;
 import com.thoughtspot.client.model.VersionControlObjectResult;
 import com.thoughtspot.client.model.VersionControlPrincipal;
+import com.thoughtspot.client.model.VersionControlPullRequest;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -119,6 +120,14 @@ public class VersionControlRunStatusTest {
     @Test
     public void brokenReferencesTest() {
         // TODO: test brokenReferences
+    }
+
+    /**
+     * Test the property 'pullRequest'
+     */
+    @Test
+    public void pullRequestTest() {
+        // TODO: test pullRequest
     }
 
 }

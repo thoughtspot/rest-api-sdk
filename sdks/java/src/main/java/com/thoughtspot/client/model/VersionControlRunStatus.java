@@ -13,6 +13,7 @@ import com.google.gson.stream.JsonWriter;
 import com.thoughtspot.client.model.VersionControlBrokenReferences;
 import com.thoughtspot.client.model.VersionControlObjectResult;
 import com.thoughtspot.client.model.VersionControlPrincipal;
+import com.thoughtspot.client.model.VersionControlPullRequest;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -214,6 +215,11 @@ public class VersionControlRunStatus implements Serializable {
   @javax.annotation.Nullable
   private VersionControlBrokenReferences brokenReferences;
 
+  public static final String SERIALIZED_NAME_PULL_REQUEST = "pull_request";
+  @SerializedName(SERIALIZED_NAME_PULL_REQUEST)
+  @javax.annotation.Nullable
+  private VersionControlPullRequest pullRequest;
+
   public VersionControlRunStatus() {
   }
 
@@ -375,7 +381,7 @@ public class VersionControlRunStatus implements Serializable {
   }
 
   /**
-   * On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held.
+   * On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held. On a pull request, absent until it merges.
    * @return revision
    */
   @javax.annotation.Nullable
@@ -431,6 +437,25 @@ public class VersionControlRunStatus implements Serializable {
 
   public void setBrokenReferences(@javax.annotation.Nullable VersionControlBrokenReferences brokenReferences) {
     this.brokenReferences = brokenReferences;
+  }
+
+
+  public VersionControlRunStatus pullRequest(@javax.annotation.Nullable VersionControlPullRequest pullRequest) {
+    this.pullRequest = pullRequest;
+    return this;
+  }
+
+  /**
+   * Get pullRequest
+   * @return pullRequest
+   */
+  @javax.annotation.Nullable
+  public VersionControlPullRequest getPullRequest() {
+    return pullRequest;
+  }
+
+  public void setPullRequest(@javax.annotation.Nullable VersionControlPullRequest pullRequest) {
+    this.pullRequest = pullRequest;
   }
 
   /**
@@ -498,13 +523,14 @@ public class VersionControlRunStatus implements Serializable {
         Objects.equals(this.branch, versionControlRunStatus.branch) &&
         Objects.equals(this.revision, versionControlRunStatus.revision) &&
         Objects.equals(this.objects, versionControlRunStatus.objects) &&
-        Objects.equals(this.brokenReferences, versionControlRunStatus.brokenReferences)&&
+        Objects.equals(this.brokenReferences, versionControlRunStatus.brokenReferences) &&
+        Objects.equals(this.pullRequest, versionControlRunStatus.pullRequest)&&
         Objects.equals(this.additionalProperties, versionControlRunStatus.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, state, message, acceptedTimeInMillis, endTimeInMillis, author, branch, revision, objects, brokenReferences, additionalProperties);
+    return Objects.hash(id, type, state, message, acceptedTimeInMillis, endTimeInMillis, author, branch, revision, objects, brokenReferences, pullRequest, additionalProperties);
   }
 
   @Override
@@ -522,6 +548,7 @@ public class VersionControlRunStatus implements Serializable {
     sb.append("    revision: ").append(toIndentedString(revision)).append("\n");
     sb.append("    objects: ").append(toIndentedString(objects)).append("\n");
     sb.append("    brokenReferences: ").append(toIndentedString(brokenReferences)).append("\n");
+    sb.append("    pullRequest: ").append(toIndentedString(pullRequest)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -556,6 +583,7 @@ public class VersionControlRunStatus implements Serializable {
     openapiFields.add("revision");
     openapiFields.add("objects");
     openapiFields.add("broken_references");
+    openapiFields.add("pull_request");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -625,6 +653,10 @@ public class VersionControlRunStatus implements Serializable {
       // validate the optional field `broken_references`
       if (jsonObj.get("broken_references") != null && !jsonObj.get("broken_references").isJsonNull()) {
         VersionControlBrokenReferences.validateJsonElement(jsonObj.get("broken_references"));
+      }
+      // validate the optional field `pull_request`
+      if (jsonObj.get("pull_request") != null && !jsonObj.get("pull_request").isJsonNull()) {
+        VersionControlPullRequest.validateJsonElement(jsonObj.get("pull_request"));
       }
   }
 

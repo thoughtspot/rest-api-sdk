@@ -29692,7 +29692,7 @@
     "/api/rest/2.0/version-control/commit": {
       "post": {
         "operationId": "createCommit",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.\n\nThe run also checks the files already on the branch. If this commit renames or removes a column, or deletes a Model or table, that other files on the branch still use, or adds a join, in a table, Model, view or SQL view, to a table that is neither on the branch nor in the commit, `broken_reference_policy` decides what happens: `WARN`, the default, pushes the commit, and `FAIL` fails the run, not the request, so nothing is committed or pushed. Either way the run's `broken_references` in run search names those files, to commit along with this one: it lists at most 100 issues, and `issue_count` holds the total. A file committed before this check existed, from an older cluster, or edited by hand has no record of the columns it uses, so it is counted in `unchecked_count` rather than checked until it is committed again.\n\nA refused commit shows in run search as a `FAILED` run with no `revision`, whose `message` is the refusal, starting with \"Not committed:\". Every object the commit would have written is `FAILED` with that message, while an object that had already failed export or was skipped keeps its own outcome, and `broken_references` has `policy` `FAIL` and `status` `ISSUES_FOUND`. `FAIL` refuses only what the check finds: a check that does not finish (`NOT_CHECKED`) lets the commit through, and files counted in `unchecked_count` are not checked.\n\nAdmission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a versioning run that exports the named objects, such as Liveboards, Answers and Models, and commits them to the branch your Org versions to. Name each object by GUID, object ID, or name with its type; it is resolved in your Org and committed by its cross-Org object ID, so object IDs must be enabled on the cluster. A table, Model, view or SQL view is named with the type `LOGICAL_TABLE` and committed to a file named by its own type, such as `model/<object ID>.model.tml`. An object named more than once is committed once. The run is asynchronous: the response is an admission receipt carrying a `run_id`, and nothing is committed or pushed before it returns.\n\nWhen your Org's `write_mode` is `PULL_REQUEST`, the run commits to a pull request into that branch instead of pushing to the branch. Commits from your Org share one open pull request: each run adds to it until it is merged or closed. The run's `pull_request` in run search links to it.\n\nThe run also checks the files already on the branch. If this commit renames or removes a column, or deletes a Model or table, that other files on the branch still use, or adds a join, in a table, Model, view or SQL view, to a table that is neither on the branch nor in the commit, `broken_reference_policy` decides what happens: `WARN`, the default, pushes the commit, and `FAIL` fails the run, not the request, so nothing is committed or pushed. Either way the run's `broken_references` in run search names those files, to commit along with this one: it lists at most 100 issues, and `issue_count` holds the total. A file committed before this check existed, from an older cluster, or edited by hand has no record of the columns it uses, so it is counted in `unchecked_count` rather than checked until it is committed again.\n\nA refused commit shows in run search as a `FAILED` run with no `revision`, whose `message` is the refusal, starting with \"Not committed:\". Every object the commit would have written is `FAILED` with that message, while an object that had already failed export or was skipped keeps its own outcome, and `broken_references` has `policy` `FAIL` and `status` `ISSUES_FOUND`. `FAIL` refuses only what the check finds: a check that does not finish (`NOT_CHECKED`) lets the commit through, and files counted in `unchecked_count` are not checked.\n\nAdmission is all or nothing, so a 4xx means nothing was admitted and the request is safe to correct and retry. Read the per-object outcomes from the run search endpoint using the returned `run_id`.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -29807,7 +29807,7 @@
     "/api/rest/2.0/version-control/config/create": {
       "post": {
         "operationId": "createVersionControlConfig",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nConfigures version control for your Org, connecting it to a Git repository and the branch that versioning runs commit to.\n\nUse this once per Org before any commit, deploy or restore. To stop versioning without discarding the settings, send `disabled_operations` on the update endpoint instead of deleting the configuration.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nConfigures version control for your Org, connecting it to a Git repository and the branch that versioning runs commit to.\n\nUse this once per Org before any commit, deploy or restore. To stop versioning without discarding the settings, send `disabled_operations` on the update endpoint instead of deleting the configuration.\n\nIf the branch takes changes only through pull requests, set `write_mode` to `PULL_REQUEST`. Commits and promotions then go to a separate branch and a pull request, which people review and merge in the provider. The token also needs permission to read and write pull requests.\n\nThe token must be able to write the way `write_mode` says: push to the branch for `DIRECT_TO_BRANCH`, the default, or open pull requests for `PULL_REQUEST`.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -29848,6 +29848,7 @@
                         "username": "svc-version-control"
                       },
                       "disabled_operations": [],
+                      "write_mode": "DIRECT_TO_BRANCH",
                       "created_by": {
                         "id": "8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b",
                         "name": "svc-version-control"
@@ -29865,7 +29866,7 @@
             }
           },
           "400": {
-            "description": "Invalid request.",
+            "description": "Invalid request. Also returned when write_mode is sent and the token cannot write that way.",
             "content": {
               "application/json": {
                 "schema": {
@@ -29994,7 +29995,7 @@
     "/api/rest/2.0/version-control/deploy": {
       "post": {
         "operationId": "deployRevision",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a run that imports repository content from the branch your Org versions to into the Org itself. The run is asynchronous: the response is an admission receipt carrying a `run_id` and the pinned revision.\n\nUse this to publish changes to the Org, for example after you promote them from development to production.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a run that imports repository content from the branch your Org versions to into the Org itself. The run is asynchronous: the response is an admission receipt carrying a `run_id` and the pinned revision.\n\nUse this to publish changes to the Org, for example after you promote them from development to production.\n\nIf your Org has an open pull request, the deploy still runs. The run's `message` in run search warns that it may replace edits that are waiting there. To keep those edits, merge the pull request before you deploy. If that pull request holds a restore, the deploy is refused instead, until you merge or close the pull request. `VALIDATE_ONLY` still runs.\n\nWhen your Org's `write_mode` is `PULL_REQUEST`, a `target_revision` that is only a commit inside a pull request is refused.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -30033,7 +30034,7 @@
             }
           },
           "400": {
-            "description": "Invalid request, and nothing was admitted. Covers a malformed body, an unknown, ambiguous or unreachable target_revision, a paused repository, and an org whose disabled_operations holds DEPLOY. error.message names the reason.",
+            "description": "Invalid request, and nothing was admitted. Covers a malformed body, an unknown, ambiguous or unreachable target_revision, a paused repository, and an org whose disabled_operations holds DEPLOY. When the org's write_mode is PULL_REQUEST, it also covers a target_revision that is only a commit inside a pull request. Unless deploy_policy is VALIDATE_ONLY, it also covers an org whose open pull request holds a restore. error.message names the reason.",
             "content": {
               "application/json": {
                 "schema": {
@@ -30107,7 +30108,7 @@
     "/api/rest/2.0/version-control/branch/promote": {
       "post": {
         "operationId": "promoteBranch",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nMerges content from another Org's branch, or from a branch named directly, into the branch your Org versions to, and pushes the result. This is a repository-only operation: no Org's live content changes until a deploy.\n\nUse this to move changes from development to production: promote them into the production Org's branch, then deploy them.\n\n`dry_run` defaults to true, so a request that omits it reports what would change and writes nothing. Name the source by Org or by branch; a branch must be the one some Org in your repository versions to, and the source Org must use the same repository as yours. Promoting from any Org other than your own also requires tenant administration privilege, or `ADMINISTRATION` privilege in the source Org.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nMerges content from another Org's branch, or from a branch named directly, into the branch your Org versions to, and pushes the result. This is a repository-only operation: no Org's live content changes until a deploy.\n\nUse this to move changes from development to production: promote them into the production Org's branch, then deploy them.\n\n`dry_run` defaults to true, so a request that omits it reports what would change and writes nothing. Name the source by Org or by branch; a branch must be the one some Org in your repository versions to, and the source Org must use the same repository as yours. Promoting from any Org other than your own also requires tenant administration privilege, or `ADMINISTRATION` privilege in the source Org.\n\nWhen your Org's `write_mode` is `PULL_REQUEST`, the result goes to a pull request into that branch instead, one for each source and target. The response then has `pull_request` and no `revision_details`, since the branch has not moved. Promoting again updates the pull request. If someone else pushed to its branch, the promotion is refused rather than discard their commits. `FAST_FORWARD` is refused in this mode.\n\nIf the source Org has an open pull request of its own, its changes are not on the source branch yet, so they are not promoted. `message` says so, with a link to that pull request, on a dry run too. When the promotion itself goes to a pull request, `pull_request.message` warns you as well.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -30125,7 +30126,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "The promotion was carried out, or with dry_run true would have been. Conflicting content appears here only when conflict_policy resolved it.",
+            "description": "The promotion was carried out, or with dry_run true would have been. Conflicting content appears here only when conflict_policy resolved it. When the org's write_mode is PULL_REQUEST, this means that the pull request is up to date, not that the branch has moved.",
             "content": {
               "application/json": {
                 "schema": {
@@ -30165,7 +30166,8 @@
                           "answers/retired_metric.answer.tml"
                         ],
                         "conflicts": []
-                      }
+                      },
+                      "message": "Would promote dev to prod. Newer changes of org 823630514 are not included: they wait in pull request https://github.com/example-org/example-repo/pull/41"
                     }
                   },
                   "example_2": {
@@ -30210,7 +30212,48 @@
                           "answers/retired_metric.answer.tml"
                         ],
                         "conflicts": []
-                      }
+                      },
+                      "message": "Promoted dev to prod"
+                    }
+                  },
+                  "example_3": {
+                    "description": "Real promotion into an Org whose write_mode is PULL_REQUEST: prod moves once the pull request is merged",
+                    "value": {
+                      "source": {
+                        "org": {
+                          "id": 823630514,
+                          "name": "dev-org"
+                        },
+                        "branch": "dev"
+                      },
+                      "target": {
+                        "org": {
+                          "id": 912847563,
+                          "name": "prod-org"
+                        },
+                        "branch": "prod"
+                      },
+                      "branch_divergence": {
+                        "ahead_by": 3,
+                        "behind_by": 1
+                      },
+                      "file_changes": {
+                        "total_count": 1,
+                        "added": [],
+                        "modified": [
+                          "answers/top_accounts.answer.tml"
+                        ],
+                        "deleted": [],
+                        "conflicts": []
+                      },
+                      "pull_request": {
+                        "state": "OPEN",
+                        "url": "https://github.com/example-org/example-repo/pull/42",
+                        "head_branch": "vcs-912847563-promote-9e41a6d3",
+                        "base_branch": "prod",
+                        "message": "The promoted changes may be out of date. Newer changes of org 823630514 are not included: they wait in pull request https://github.com/example-org/example-repo/pull/41"
+                      },
+                      "message": "Proposed dev to prod. Waiting for review in pull request #42 (https://github.com/example-org/example-repo/pull/42). Newer changes of org 823630514 are not included: they wait in pull request https://github.com/example-org/example-repo/pull/41"
                     }
                   }
                 }
@@ -30218,7 +30261,7 @@
             }
           },
           "400": {
-            "description": "The promotion could not be carried out, and nothing was written. Covers a source that names both or neither of an org and a branch, a cherry-pick with no source_revision, a source org that versions to a different repository, a source_branch that no org in the caller's repository versions to, an unknown branch or commit, content that conflicts while conflict_policy is FAIL_REQUEST, which is equally a 400 on a dry run because the real promotion could not have completed either, branches with unrelated histories, and a target branch the provider protects. error.message names the reason.",
+            "description": "The promotion could not be carried out, and nothing was written. Covers a source that names both or neither of an org and a branch, a cherry-pick with no source_revision, a source org that versions to a different repository, a source_branch that no org in the caller's repository versions to, an unknown branch or commit, content that conflicts while conflict_policy is FAIL_REQUEST, which is equally a 400 on a dry run because the real promotion could not have completed either, branches with unrelated histories, and a target branch the provider protects. When the org's write_mode is PULL_REQUEST, it also covers FAST_FORWARD, and a pull request branch that someone else pushed to. error.message names the reason.",
             "content": {
               "application/json": {
                 "schema": {
@@ -30282,7 +30325,7 @@
     "/api/rest/2.0/version-control/commit/restore": {
       "post": {
         "operationId": "restoreRevision",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a run that restores the objects an earlier revision changed, in your Org and on the branch it versions to. The revision must be reachable from the configured branch and must not be its head. The run is asynchronous and returns an admission receipt carrying a `run_id`.\n\nUse this to bring back an earlier version of specific objects, for example to undo a bad change to a Liveboard. Choose the revision that committed the version you want.\n\nOnly the objects that the target revision itself added or modified are restored, to their content at that revision. Edits made to those objects in your Org since then are overwritten, and an object deleted since then is created again.\n\nThis is not a rollback of the whole Org or branch. Objects changed only by other revisions keep their current content, objects added after the target revision stay in your Org and on the branch, and nothing is deleted.\n\nIf the branch already holds the restored content, the run succeeds without creating a commit.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nStarts a run that restores the objects an earlier revision changed, in your Org and on the branch it versions to. The revision must be reachable from the configured branch and must not be its head. The run is asynchronous and returns an admission receipt carrying a `run_id`.\n\nUse this to bring back an earlier version of specific objects, for example to undo a bad change to a Liveboard. Choose the revision that committed the version you want.\n\nOnly the objects that the target revision itself added or modified are restored, to their content at that revision. Edits made to those objects in your Org since then are overwritten, and an object deleted since then is created again.\n\nThis is not a rollback of the whole Org or branch. Objects changed only by other revisions keep their current content, objects added after the target revision stay in your Org and on the branch, and nothing is deleted.\n\nIf the branch already holds the restored content, the run succeeds without creating a commit.\n\nIf your Org's `write_mode` is `PULL_REQUEST`, or it still has an open pull request, the Org is restored first and the restore commit then goes to that pull request, or to a new one. `SUCCESS` then means the commit is on the pull request, not on the branch yet. Until the pull request is merged or closed, a deploy that would apply anything is refused, because it could undo the restore. If the restore commit fails, the run's `message` says how to recover. While a pull request is open, the head of the branch can be restored too.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -30394,7 +30437,7 @@
     "/api/rest/2.0/version-control/config/search": {
       "post": {
         "operationId": "searchVersionControlConfigs",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nReturns your Org's version control configuration, or an empty list when the Org is not configured. The stored credential is never included; only its type and username are reported.\n\nUse this to confirm which repository and branch an Org versions to before starting a run. The response is a list because the scope will widen to several Orgs in a later release.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nReturns your Org's version control configuration, or an empty list when the Org is not configured. The stored credential is never included; only its type and username are reported.\n\nUse this to confirm which repository and branch an Org versions to before starting a run. The response is a list because the scope will widen to several Orgs in a later release.\n\n`write_mode` says whether the Org's commits go straight to its branch or through pull requests.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -30427,6 +30470,7 @@
                             "username": "svc-version-control"
                           },
                           "disabled_operations": [],
+                          "write_mode": "DIRECT_TO_BRANCH",
                           "created_by": {
                             "id": "8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b",
                             "name": "svc-version-control"
@@ -30500,7 +30544,7 @@
     "/api/rest/2.0/version-control/runs/search": {
       "post": {
         "operationId": "searchVersionControlRuns",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nReturns the commit, deploy and restore runs for your Org, newest first, each with its current state and its per-object outcomes. This is the only place per-object results are reported: a commit, deploy or restore receipt carries only a `run_id`.\n\nUse this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org's commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.\n\nA commit run that checked the branch for broken references also carries `broken_references`: the policy it used, whether the check found any issues, and the files the commit would leave referring to removed columns or missing tables: at most 100 issues, with `issue_count` holding the total. A commit that `broken_reference_policy` `FAIL` refused ends `FAILED` with no `revision`, and its `message` is the refusal, starting with \"Not committed:\".\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nReturns the commit, deploy and restore runs for your Org, newest first, each with its current state and its per-object outcomes. This is the only place per-object results are reported: a commit, deploy or restore receipt carries only a `run_id`.\n\nUse this to follow a run to completion, to explain a `PARTIAL_SUCCESS`, or to read an Org's commit history by filtering on `run_type` `COMMIT`. Filters combine with AND. Filter by object using object IDs; a deleted object can still be named, so its history stays searchable. Page through the results with `record_offset` and `record_size`, which accepts between 1 and 100 runs.\n\nA commit run that checked the branch for broken references also carries `broken_references`: the policy it used, whether the check found any issues, and the files the commit would leave referring to removed columns or missing tables: at most 100 issues, with `issue_count` holding the total. A commit that `broken_reference_policy` `FAIL` refused ends `FAILED` with no `revision`, and its `message` is the refusal, starting with \"Not committed:\".\n\nA commit or restore run whose commit went to a pull request carries `pull_request`. `SUCCESS` then means the commit is on the pull request, not on the branch yet, and `revision` is absent until the pull request is merged. It is then the run's own commit if the branch holds it, or else the commit that brought the pull request in.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -30596,6 +30640,65 @@
                       ],
                       "last_batch": true
                     }
+                  },
+                  "example_2": {
+                    "description": "A commit the branch's rules refused, and the next one, sent to a pull request after write_mode was set to PULL_REQUEST",
+                    "value": {
+                      "runs": [
+                        {
+                          "id": "2b8e4f60-3d17-4c5a-9e21-6f0a7b8c9d10",
+                          "type": "COMMIT",
+                          "state": "SUCCESS",
+                          "message": "1 requested object committed to https://github.com/example-org/example-repo/pull/41",
+                          "accepted_time_in_millis": 1783503662000,
+                          "end_time_in_millis": 1783503664500,
+                          "author": {
+                            "id": "8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b",
+                            "name": "svc-version-control"
+                          },
+                          "branch": "dev",
+                          "objects": [
+                            {
+                              "obj_id": "Revenue-Dashboard-d7f3a1c8",
+                              "type": "LIVEBOARD",
+                              "file_name": "liveboard/Revenue-Dashboard-d7f3a1c8.liveboard.tml",
+                              "action": "UPDATE",
+                              "status": "SUCCESS",
+                              "is_dependency": false
+                            }
+                          ],
+                          "pull_request": {
+                            "state": "OPEN",
+                            "url": "https://github.com/example-org/example-repo/pull/41",
+                            "head_branch": "vcs-823630514-commit-7c5d0b22",
+                            "base_branch": "dev"
+                          }
+                        },
+                        {
+                          "id": "7c5d0b22-9a48-4de3-b0c1-2f8ab6119d07",
+                          "type": "COMMIT",
+                          "state": "FAILED",
+                          "message": "The branch's rules refused the push",
+                          "accepted_time_in_millis": 1783500062000,
+                          "end_time_in_millis": 1783500064500,
+                          "author": {
+                            "id": "8e3f2a7b-9c4d-4e5f-8a1b-7c9d3e6f4a2b",
+                            "name": "svc-version-control"
+                          },
+                          "branch": "dev",
+                          "objects": [
+                            {
+                              "obj_id": "Revenue-Dashboard-d7f3a1c8",
+                              "type": "LIVEBOARD",
+                              "status": "FAILED",
+                              "message": "The branch's rules refused the push",
+                              "is_dependency": false
+                            }
+                          ]
+                        }
+                      ],
+                      "last_batch": true
+                    }
                   }
                 }
               }
@@ -30656,7 +30759,7 @@
     "/api/rest/2.0/version-control/config/update": {
       "post": {
         "operationId": "updateVersionControlConfig",
-        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nChanges your Org's version control configuration. Every field is optional and an omitted field keeps its stored value, so nothing is reset by leaving it out.\n\nUse this to rotate a credential, move to a different branch, or turn individual operations off through `disabled_operations`. Changing the provider, repository, branch, directory or credential fails any versioning run already in flight.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
+        "description": "\n<span class=\"since-beta-tag\">Beta</span> <span class=\"since-beta-tag\">Version: 26.12.0.cl or later</span>\n\nChanges your Org's version control configuration. Every field is optional and an omitted field keeps its stored value, so nothing is reset by leaving it out.\n\nUse this to rotate a credential, move to a different branch, or turn individual operations off through `disabled_operations`. Changing the provider, repository, branch, directory or credential fails any versioning run already in flight.\n\nWhen you send `write_mode`, the token must be able to write that way: push to the branch for `DIRECT_TO_BRANCH`, or open pull requests for `PULL_REQUEST`. The same applies when an Org whose `write_mode` is `PULL_REQUEST` gets a new token, repository or branch.\n\nChanging `write_mode` also fails any versioning run already in flight. If a pull request is in progress, it keeps taking new changes, and the new mode applies once it is merged or closed.\n\nChanging the repository, branch or directory also means that your Org's open pull requests are no longer followed, and their runs never get a `revision`. Merge or close them first, and wait until run search shows it.\n\nRequires `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege.\n\n\n\n\n#### Endpoint URL\n",
         "tags": [
           "Version Control V2",
           "26.12.0.cl"
@@ -46464,6 +46567,15 @@
             },
             "description": "Operations turned off for this Org. Empty when none are."
           },
+          "write_mode": {
+            "type": "string",
+            "enum": [
+              "DIRECT_TO_BRANCH",
+              "PULL_REQUEST"
+            ],
+            "description": "How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it.\nPULL_REQUEST opens a pull request into it. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
+            "nullable": true
+          },
           "created_by": {
             "$ref": "#/components/schemas/VersionControlPrincipal",
             "description": "User who created this configuration."
@@ -46631,7 +46743,7 @@
           },
           "revision": {
             "type": "string",
-            "description": "On a commit, the commit this run produced. On a deploy, the revision being\ndeployed. On a restore, the restore commit. Absent until the commit is pushed,\non a run that failed before pushing, and on a restore whose content the branch\nalready held.",
+            "description": "On a commit, the commit this run produced. On a deploy, the revision being\ndeployed. On a restore, the restore commit. Absent until the commit is pushed,\non a run that failed before pushing, and on a restore whose content the branch\nalready held. On a pull request, absent until it merges.",
             "nullable": true
           },
           "objects": {
@@ -46644,6 +46756,11 @@
           "broken_references": {
             "$ref": "#/components/schemas/VersionControlBrokenReferences",
             "description": "What the commit's broken-reference check found. Commit runs that ran the\ncheck only. <br/>  <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>",
+            "nullable": true
+          },
+          "pull_request": {
+            "$ref": "#/components/schemas/VersionControlPullRequest",
+            "description": "The pull request that a commit or restore run's commit went to, if any. A\nstate of SUCCESS then means the commit is on the pull request, not on branch.\nThe run has no revision until the pull request is merged. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
             "nullable": true
           }
         },
@@ -46855,6 +46972,50 @@
           }
         },
         "description": "The object a broken reference points at: the Model or table the commit changes\nor deletes, or the missing join destination."
+      },
+      "VersionControlPullRequest": {
+        "type": "object",
+        "required": [
+          "state",
+          "head_branch",
+          "base_branch"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "MERGED",
+              "CLOSED",
+              "NOT_CREATED"
+            ],
+            "description": "CLOSED: closed without being merged, or deleted. If someone reopens it within\n14 days it is OPEN again, unless newer changes went elsewhere; then it stays\nCLOSED until it merges. NOT_CREATED: not open yet. Open it from create_url."
+          },
+          "url": {
+            "type": "string",
+            "description": "Page of the pull request in the provider. Absent when state is NOT_CREATED.",
+            "nullable": true
+          },
+          "create_url": {
+            "type": "string",
+            "description": "Page that opens the pull request by hand. Present only when state is\nNOT_CREATED.",
+            "nullable": true
+          },
+          "head_branch": {
+            "type": "string",
+            "description": "Branch that holds the changes."
+          },
+          "base_branch": {
+            "type": "string",
+            "description": "Branch the pull request merges into."
+          },
+          "merge_revision": {
+            "type": "string",
+            "description": "Revision of base_branch that brought the changes in, once merged. Deploy this\nrevision to get them.",
+            "nullable": true
+          }
+        },
+        "description": "A pull request in the provider, as ThoughtSpot last read it: every few minutes,\nand before a run or promotion that depends on it. It is no longer read once the\nOrg's configuration is deleted or points elsewhere."
       },
       "ConnectionInput": {
         "type": "object",
@@ -55274,7 +55435,7 @@
           },
           "access_token": {
             "type": "string",
-            "description": "Access token granting repository contents read and write, and metadata read.\nAdd the provider's repository-rules read permission for rule-aware validation.\nRequired when type is ACCESS_TOKEN.",
+            "description": "Access token granting repository contents read and write, and metadata read.\nAdd the provider's repository-rules read permission for rule-aware validation.\nRequired when type is ACCESS_TOKEN. PULL_REQUEST needs pull request write too.",
             "nullable": true
           }
         },
@@ -55401,12 +55562,22 @@
           },
           "revision_details": {
             "$ref": "#/components/schemas/VersionControlRevisionDetails",
-            "description": "The revision the target branch points at after the promotion. Absent on a dry\nrun.",
+            "description": "The revision the target branch points at after the promotion. Absent on a dry\nrun. Also absent when the promotion went to a pull request.",
             "nullable": true
           },
           "file_changes": {
             "$ref": "#/components/schemas/VersionControlFileChanges",
             "description": "Files changed, or that would be changed, grouped by kind of change."
+          },
+          "pull_request": {
+            "$ref": "#/components/schemas/VersionControlPromotePullRequest",
+            "description": "The pull request this promotion opened or updated, when the target Org's\nwrite_mode is PULL_REQUEST. Absent on a dry run. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "description": "What the promotion did, or on a dry run would do, in prose. If the source Org\nhas newer changes waiting in a pull request of its own, this says that they are\nnot included and links to it. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
+            "nullable": true
           }
         },
         "description": "What a promotion did, or on a dry run what one would do."
@@ -55474,7 +55645,7 @@
             "description": "User who promoted, who becomes the Git author of the commit."
           }
         },
-        "description": "The revision the target branch points at after a promotion. Absent on a dry run,\nsince nothing was written."
+        "description": "The revision the target branch points at after a promotion. Absent on a dry run,\nsince nothing was written. Also absent when the promotion went to a pull\nrequest, since the target branch has not moved."
       },
       "VersionControlFileChanges": {
         "type": "object",
@@ -55521,6 +55692,50 @@
           }
         },
         "description": "Files a promotion changed, or would change on a dry run, one list per kind of\nchange. Every list is present and empty when that kind has none, so total_count\nis the sum of their lengths."
+      },
+      "VersionControlPromotePullRequest": {
+        "type": "object",
+        "required": [
+          "state",
+          "head_branch",
+          "base_branch"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "MERGED",
+              "CLOSED",
+              "NOT_CREATED"
+            ],
+            "description": "Where the pull request stands. NOT_CREATED: the changes are on head_branch,\nbut the pull request is not open yet. Open it from create_url."
+          },
+          "url": {
+            "type": "string",
+            "description": "Page of the pull request in the provider. Absent when state is NOT_CREATED.",
+            "nullable": true
+          },
+          "create_url": {
+            "type": "string",
+            "description": "Page that opens the pull request by hand. Present only when state is\nNOT_CREATED.",
+            "nullable": true
+          },
+          "head_branch": {
+            "type": "string",
+            "description": "Branch that holds the changes."
+          },
+          "base_branch": {
+            "type": "string",
+            "description": "Branch the pull request merges into."
+          },
+          "message": {
+            "type": "string",
+            "description": "A warning that the promoted changes may be out of date: the source Org has\nnewer ones waiting in a pull request of its own, which this links to. Absent\nwhen nothing was left out.",
+            "nullable": true
+          }
+        },
+        "description": "The pull request that a promotion opened or updated."
       },
       "VersionControlDeployResponse": {
         "type": "object",
@@ -68662,7 +68877,7 @@
             "nullable": true
           },
           "broken_reference_policy": {
-            "description": "What the run does when this commit would leave files on the branch referring\nto columns it renames or removes or to Models or tables it deletes, or would\nadd joins to tables missing from the branch. WARN, the default, pushes the\ncommit; FAIL fails the run, not the request, so nothing is committed or\npushed. Either way the run's broken_references in run search names those\nfiles. A refused commit shows there as a FAILED run with no revision, whose\nmessage is the refusal, starting with \"Not committed:\"; every object the\ncommit would have written is FAILED with that message, while an object that\nhad already failed export or was skipped keeps its own outcome; and\nbroken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only\nwhat the check finds: a check that does not finish (NOT_CHECKED) lets the\ncommit through, and files counted in unchecked_count are not checked. <br/>  <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>",
+            "description": "What to do when this commit would leave broken references on the branch,\nsuch as to a column it removes. WARN, the default, pushes the commit; FAIL\nfails the run and pushes nothing. See broken_references in run search. <br/>  <span class=\"since-beta-tag\">Version: 27.2.0.cl or later</span>",
             "default": "WARN",
             "type": "string",
             "enum": [
@@ -68718,6 +68933,15 @@
                 "DEPLOY"
               ]
             }
+          },
+          "write_mode": {
+            "description": "How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the\ndefault, pushes to it. PULL_REQUEST opens a pull request into it. The token\nmust be able to write that way. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
+            "default": "DIRECT_TO_BRANCH",
+            "type": "string",
+            "enum": [
+              "DIRECT_TO_BRANCH",
+              "PULL_REQUEST"
+            ]
           }
         },
         "required": [
@@ -68895,6 +69119,14 @@
                 "DEPLOY"
               ]
             }
+          },
+          "write_mode": {
+            "description": "How commits and promotions reach commit_branch. The token must be able to\nwrite that way. If a pull request is in progress, a new mode applies once it\nis merged or closed. Omit this to leave the stored mode unchanged. <br/>  <span class=\"since-beta-tag\">Version: 27.3.0.cl or later</span>",
+            "type": "string",
+            "enum": [
+              "DIRECT_TO_BRANCH",
+              "PULL_REQUEST"
+            ]
           }
         }
       },

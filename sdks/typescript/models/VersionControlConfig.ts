@@ -41,6 +41,10 @@ export class VersionControlConfig {
     * Operations turned off for this Org. Empty when none are.
     */
     'disabled_operations': Array<VersionControlConfigDisabledOperationsEnum>;
+    /**
+    * How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later 
+    */
+    'write_mode'?: VersionControlConfigWriteModeEnum | null;
     'created_by': VersionControlPrincipal;
     /**
     * Creation time, in milliseconds since the Unix epoch.
@@ -100,6 +104,12 @@ export class VersionControlConfig {
             "format": ""
         },
         {
+            "name": "write_mode",
+            "baseName": "write_mode",
+            "type": "VersionControlConfigWriteModeEnum",
+            "format": ""
+        },
+        {
             "name": "created_by",
             "baseName": "created_by",
             "type": "VersionControlPrincipal",
@@ -134,4 +144,5 @@ export class VersionControlConfig {
 
     export type VersionControlConfigProviderEnum = "GITHUB" | "GITLAB" | "BITBUCKET" | "AZURE_DEVOPS" ;
     export type VersionControlConfigDisabledOperationsEnum = "COMMIT" | "DEPLOY" ;
+    export type VersionControlConfigWriteModeEnum = "DIRECT_TO_BRANCH" | "PULL_REQUEST" ;
 

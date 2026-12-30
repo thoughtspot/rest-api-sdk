@@ -14,7 +14,7 @@ import { VersionControlPrincipal } from '../models/VersionControlPrincipal';
 import { HttpFile } from '../http/http';
 
 /**
-* The revision the target branch points at after a promotion. Absent on a dry run, since nothing was written.
+* The revision the target branch points at after a promotion. Absent on a dry run, since nothing was written. Also absent when the promotion went to a pull request, since the target branch has not moved.
 */
 export class VersionControlRevisionDetails {
     /**

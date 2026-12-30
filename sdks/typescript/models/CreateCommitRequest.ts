@@ -27,7 +27,7 @@ export class CreateCommitRequest {
     */
     'prune_deleted_object_files'?: boolean | null;
     /**
-    * What the run does when this commit would leave files on the branch referring to columns it renames or removes or to Models or tables it deletes, or would add joins to tables missing from the branch. WARN, the default, pushes the commit; FAIL fails the run, not the request, so nothing is committed or pushed. Either way the run\'s broken_references in run search names those files. A refused commit shows there as a FAILED run with no revision, whose message is the refusal, starting with \"Not committed:\"; every object the commit would have written is FAILED with that message, while an object that had already failed export or was skipped keeps its own outcome; and broken_references has policy FAIL and status ISSUES_FOUND. FAIL refuses only what the check finds: a check that does not finish (NOT_CHECKED) lets the commit through, and files counted in unchecked_count are not checked.    Version: 27.2.0.cl or later 
+    * What to do when this commit would leave broken references on the branch, such as to a column it removes. WARN, the default, pushes the commit; FAIL fails the run and pushes nothing. See broken_references in run search.    Version: 27.2.0.cl or later 
     */
     'broken_reference_policy'?: CreateCommitRequestBrokenReferencePolicyEnum;
 

@@ -123,10 +123,11 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="endTimeInMillis">Time the run reached a terminal state, in milliseconds since the Unix epoch. Absent while state is RUNNING..</param>
         /// <param name="author">author (required).</param>
         /// <param name="branch">Branch the run used, which is the Org&#39;s configured branch at admission. A later edit to the Org&#39;s configuration does not change it. (required).</param>
-        /// <param name="revision">On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held..</param>
+        /// <param name="revision">On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held. On a pull request, absent until it merges..</param>
         /// <param name="objects">Per-object outcomes. While state is RUNNING, an object the run has not reached yet is PENDING, and the list can still grow as a COMMIT run exports dependencies; once the run is terminal, it is complete and no object is PENDING. (required).</param>
         /// <param name="brokenReferences">brokenReferences.</param>
-        public VersionControlRunStatus(string id = default, TypeEnum type = default, StateEnum state = default, string message = default, float acceptedTimeInMillis = default, float? endTimeInMillis = default, VersionControlPrincipal author = default, string branch = default, string revision = default, List<VersionControlObjectResult> objects = default, VersionControlBrokenReferences brokenReferences = default)
+        /// <param name="pullRequest">pullRequest.</param>
+        public VersionControlRunStatus(string id = default, TypeEnum type = default, StateEnum state = default, string message = default, float acceptedTimeInMillis = default, float? endTimeInMillis = default, VersionControlPrincipal author = default, string branch = default, string revision = default, List<VersionControlObjectResult> objects = default, VersionControlBrokenReferences brokenReferences = default, VersionControlPullRequest pullRequest = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -159,6 +160,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.EndTimeInMillis = endTimeInMillis;
             this.Revision = revision;
             this.BrokenReferences = brokenReferences;
+            this.PullRequest = pullRequest;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -204,9 +206,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string Branch { get; set; }
 
         /// <summary>
-        /// On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held.
+        /// On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held. On a pull request, absent until it merges.
         /// </summary>
-        /// <value>On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held.</value>
+        /// <value>On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held. On a pull request, absent until it merges.</value>
         [DataMember(Name = "revision", EmitDefaultValue = true)]
         public string Revision { get; set; }
 
@@ -222,6 +224,12 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// </summary>
         [DataMember(Name = "broken_references", EmitDefaultValue = false)]
         public VersionControlBrokenReferences BrokenReferences { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PullRequest
+        /// </summary>
+        [DataMember(Name = "pull_request", EmitDefaultValue = false)]
+        public VersionControlPullRequest PullRequest { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -248,6 +256,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  Revision: ").Append(Revision).Append("\n");
             sb.Append("  Objects: ").Append(Objects).Append("\n");
             sb.Append("  BrokenReferences: ").Append(BrokenReferences).Append("\n");
+            sb.Append("  PullRequest: ").Append(PullRequest).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -91,6 +91,33 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         }
 
         /// <summary>
+        /// How commits and promotions reach commit_branch. The token must be able to write that way. If a pull request is in progress, a new mode applies once it is merged or closed. Omit this to leave the stored mode unchanged.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How commits and promotions reach commit_branch. The token must be able to write that way. If a pull request is in progress, a new mode applies once it is merged or closed. Omit this to leave the stored mode unchanged.    Version: 27.3.0.cl or later </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum WriteModeEnum
+        {
+            /// <summary>
+            /// Enum DIRECTTOBRANCH for value: DIRECT_TO_BRANCH
+            /// </summary>
+            [EnumMember(Value = "DIRECT_TO_BRANCH")]
+            DIRECTTOBRANCH = 1,
+
+            /// <summary>
+            /// Enum PULLREQUEST for value: PULL_REQUEST
+            /// </summary>
+            [EnumMember(Value = "PULL_REQUEST")]
+            PULLREQUEST = 2
+        }
+
+
+        /// <summary>
+        /// How commits and promotions reach commit_branch. The token must be able to write that way. If a pull request is in progress, a new mode applies once it is merged or closed. Omit this to leave the stored mode unchanged.    Version: 27.3.0.cl or later 
+        /// </summary>
+        /// <value>How commits and promotions reach commit_branch. The token must be able to write that way. If a pull request is in progress, a new mode applies once it is merged or closed. Omit this to leave the stored mode unchanged.    Version: 27.3.0.cl or later </value>
+        [DataMember(Name = "write_mode", EmitDefaultValue = false)]
+        public WriteModeEnum? WriteMode { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="UpdateVersionControlConfigRequest" /> class.
         /// </summary>
         /// <param name="provider">Version control provider hosting the repository. Omit this to leave the stored provider unchanged..</param>
@@ -99,7 +126,8 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <param name="rootDir">Repository-relative directory that every write must resolve under. Send an empty string to use the repository root. Omit this to leave the stored directory unchanged..</param>
         /// <param name="credential">Credential ThoughtSpot uses to reach the repository. Omit this to keep the stored credential, unless the provider, host or repository owner changed, in which case a new credential is required..</param>
         /// <param name="disabledOperations">Operations to turn off for this Org, replacing whatever is stored. Send an empty array to disable nothing. Omit this to leave the stored set unchanged..</param>
-        public UpdateVersionControlConfigRequest(ProviderEnum? provider = default, string repositoryUrl = default, string commitBranch = default, string rootDir = default, VersionControlCredentialInput credential = default, List<DisabledOperationsEnum> disabledOperations = default)
+        /// <param name="writeMode">How commits and promotions reach commit_branch. The token must be able to write that way. If a pull request is in progress, a new mode applies once it is merged or closed. Omit this to leave the stored mode unchanged.    Version: 27.3.0.cl or later .</param>
+        public UpdateVersionControlConfigRequest(ProviderEnum? provider = default, string repositoryUrl = default, string commitBranch = default, string rootDir = default, VersionControlCredentialInput credential = default, List<DisabledOperationsEnum> disabledOperations = default, WriteModeEnum? writeMode = default)
         {
             this.Provider = provider;
             this.RepositoryUrl = repositoryUrl;
@@ -107,6 +135,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             this.RootDir = rootDir;
             this.Credential = credential;
             this.DisabledOperations = disabledOperations;
+            this.WriteMode = writeMode;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -165,6 +194,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
             sb.Append("  RootDir: ").Append(RootDir).Append("\n");
             sb.Append("  Credential: ").Append(Credential).Append("\n");
             sb.Append("  DisabledOperations: ").Append(DisabledOperations).Append("\n");
+            sb.Append("  WriteMode: ").Append(WriteMode).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

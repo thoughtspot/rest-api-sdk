@@ -31,6 +31,28 @@
 -  added the optional property `conversion_type` to the response with the `200` status
 
 
+### POST /api/rest/2.0/version-control/branch/promote
+-  added the optional property `message` to the response with the `200` status
+-  added the optional property `pull_request` to the response with the `200` status
+
+
+### POST /api/rest/2.0/version-control/config/create
+-  added the new optional request property `write_mode`
+-  added the optional property `write_mode` to the response with the `200` status
+
+
+### POST /api/rest/2.0/version-control/config/search
+-  added the optional property `configs/items/write_mode` to the response with the `200` status
+
+
+### POST /api/rest/2.0/version-control/config/update
+-  added the new optional request property `write_mode`
+
+
+### POST /api/rest/2.0/version-control/runs/search
+-  added the optional property `runs/items/pull_request` to the response with the `200` status
+
+
 
 
 

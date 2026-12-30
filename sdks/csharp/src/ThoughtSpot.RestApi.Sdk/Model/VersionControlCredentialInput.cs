@@ -66,7 +66,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// </summary>
         /// <param name="type">How the credential is held. (required).</param>
         /// <param name="username">Username presented with the token over HTTPS, for example svc-version-control..</param>
-        /// <param name="accessToken">Access token granting repository contents read and write, and metadata read. Add the provider&#39;s repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN..</param>
+        /// <param name="accessToken">Access token granting repository contents read and write, and metadata read. Add the provider&#39;s repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN. PULL_REQUEST needs pull request write too..</param>
         public VersionControlCredentialInput(TypeEnum type = default, string username = default, string accessToken = default)
         {
             this.Type = type;
@@ -83,9 +83,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         public string Username { get; set; }
 
         /// <summary>
-        /// Access token granting repository contents read and write, and metadata read. Add the provider&#39;s repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN.
+        /// Access token granting repository contents read and write, and metadata read. Add the provider&#39;s repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN. PULL_REQUEST needs pull request write too.
         /// </summary>
-        /// <value>Access token granting repository contents read and write, and metadata read. Add the provider&#39;s repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN.</value>
+        /// <value>Access token granting repository contents read and write, and metadata read. Add the provider&#39;s repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN. PULL_REQUEST needs pull request write too.</value>
         [DataMember(Name = "access_token", EmitDefaultValue = true)]
         public string AccessToken { get; set; }
 

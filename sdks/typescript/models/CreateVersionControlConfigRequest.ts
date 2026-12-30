@@ -38,6 +38,10 @@ export class CreateVersionControlConfigRequest {
     * Operations to turn off for this Org. COMMIT stops the commit endpoint and DEPLOY stops the deploy endpoint; restore performs both, so disabling either one also stops a restore. Send an empty array to disable nothing.
     */
     'disabled_operations'?: Array<CreateVersionControlConfigRequestDisabledOperationsEnum>;
+    /**
+    * How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later 
+    */
+    'write_mode'?: CreateVersionControlConfigRequestWriteModeEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -79,6 +83,12 @@ export class CreateVersionControlConfigRequest {
             "baseName": "disabled_operations",
             "type": "Array<CreateVersionControlConfigRequestDisabledOperationsEnum>",
             "format": ""
+        },
+        {
+            "name": "write_mode",
+            "baseName": "write_mode",
+            "type": "CreateVersionControlConfigRequestWriteModeEnum",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -91,4 +101,5 @@ export class CreateVersionControlConfigRequest {
 
     export type CreateVersionControlConfigRequestProviderEnum = "GITHUB" | "GITLAB" | "BITBUCKET" | "AZURE_DEVOPS" ;
     export type CreateVersionControlConfigRequestDisabledOperationsEnum = "COMMIT" | "DEPLOY" ;
+    export type CreateVersionControlConfigRequestWriteModeEnum = "DIRECT_TO_BRANCH" | "PULL_REQUEST" ;
 

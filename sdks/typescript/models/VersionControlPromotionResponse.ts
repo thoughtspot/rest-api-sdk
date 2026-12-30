@@ -13,6 +13,7 @@
 import { VersionControlBranchDivergence } from '../models/VersionControlBranchDivergence';
 import { VersionControlFileChanges } from '../models/VersionControlFileChanges';
 import { VersionControlOrgBranch } from '../models/VersionControlOrgBranch';
+import { VersionControlPromotePullRequest } from '../models/VersionControlPromotePullRequest';
 import { VersionControlRevisionDetails } from '../models/VersionControlRevisionDetails';
 import { HttpFile } from '../http/http';
 
@@ -25,6 +26,11 @@ export class VersionControlPromotionResponse {
     'branch_divergence'?: VersionControlBranchDivergence;
     'revision_details'?: VersionControlRevisionDetails;
     'file_changes': VersionControlFileChanges;
+    'pull_request'?: VersionControlPromotePullRequest;
+    /**
+    * What the promotion did, or on a dry run would do, in prose. If the source Org has newer changes waiting in a pull request of its own, this says that they are not included and links to it.    Version: 27.3.0.cl or later 
+    */
+    'message'?: string | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -59,6 +65,18 @@ export class VersionControlPromotionResponse {
             "name": "file_changes",
             "baseName": "file_changes",
             "type": "VersionControlFileChanges",
+            "format": ""
+        },
+        {
+            "name": "pull_request",
+            "baseName": "pull_request",
+            "type": "VersionControlPromotePullRequest",
+            "format": ""
+        },
+        {
+            "name": "message",
+            "baseName": "message",
+            "type": "string",
             "format": ""
         }    ];
 

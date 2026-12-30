@@ -13,6 +13,7 @@
 |**rootDir** | **String** | Repository-relative directory that every write must resolve under, for example analytics/prod. The path must be relative, and each segment must begin with a letter, digit, underscore or hyphen, which keeps writes inside the directory. |  [optional] |
 |**credential** | [**VersionControlCredentialInput**](VersionControlCredentialInput.md) | Credential ThoughtSpot uses to reach the repository. |  |
 |**disabledOperations** | [**List&lt;DisabledOperationsEnum&gt;**](#List&lt;DisabledOperationsEnum&gt;) | Operations to turn off for this Org. COMMIT stops the commit endpoint and DEPLOY stops the deploy endpoint; restore performs both, so disabling either one also stops a restore. Send an empty array to disable nothing. |  [optional] |
+|**writeMode** | [**WriteModeEnum**](#WriteModeEnum) | How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later  |  [optional] |
 
 
 
@@ -33,6 +34,15 @@
 |---- | -----|
 | COMMIT | &quot;COMMIT&quot; |
 | DEPLOY | &quot;DEPLOY&quot; |
+
+
+
+## Enum: WriteModeEnum
+
+| Name | Value |
+|---- | -----|
+| DIRECT_TO_BRANCH | &quot;DIRECT_TO_BRANCH&quot; |
+| PULL_REQUEST | &quot;PULL_REQUEST&quot; |
 
 
 ## Implemented Interfaces

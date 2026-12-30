@@ -185,6 +185,63 @@ public class CreateVersionControlConfigRequest implements Serializable {
   @javax.annotation.Nullable
   private List<DisabledOperationsEnum> disabledOperations;
 
+  /**
+   * How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later 
+   */
+  @JsonAdapter(WriteModeEnum.Adapter.class)
+  public enum WriteModeEnum {
+    DIRECT_TO_BRANCH("DIRECT_TO_BRANCH"),
+    
+    PULL_REQUEST("PULL_REQUEST");
+
+    private String value;
+
+    WriteModeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static WriteModeEnum fromValue(String value) {
+      for (WriteModeEnum b : WriteModeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<WriteModeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final WriteModeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public WriteModeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return WriteModeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      WriteModeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_WRITE_MODE = "write_mode";
+  @SerializedName(SERIALIZED_NAME_WRITE_MODE)
+  @javax.annotation.Nullable
+  private WriteModeEnum writeMode = WriteModeEnum.DIRECT_TO_BRANCH;
+
   public CreateVersionControlConfigRequest() {
   }
 
@@ -309,6 +366,25 @@ public class CreateVersionControlConfigRequest implements Serializable {
     this.disabledOperations = disabledOperations;
   }
 
+
+  public CreateVersionControlConfigRequest writeMode(@javax.annotation.Nullable WriteModeEnum writeMode) {
+    this.writeMode = writeMode;
+    return this;
+  }
+
+  /**
+   * How commits and promotions reach commit_branch. DIRECT_TO_BRANCH, the default, pushes to it. PULL_REQUEST opens a pull request into it. The token must be able to write that way.    Version: 27.3.0.cl or later 
+   * @return writeMode
+   */
+  @javax.annotation.Nullable
+  public WriteModeEnum getWriteMode() {
+    return writeMode;
+  }
+
+  public void setWriteMode(@javax.annotation.Nullable WriteModeEnum writeMode) {
+    this.writeMode = writeMode;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -369,13 +445,14 @@ public class CreateVersionControlConfigRequest implements Serializable {
         Objects.equals(this.commitBranch, createVersionControlConfigRequest.commitBranch) &&
         Objects.equals(this.rootDir, createVersionControlConfigRequest.rootDir) &&
         Objects.equals(this.credential, createVersionControlConfigRequest.credential) &&
-        Objects.equals(this.disabledOperations, createVersionControlConfigRequest.disabledOperations)&&
+        Objects.equals(this.disabledOperations, createVersionControlConfigRequest.disabledOperations) &&
+        Objects.equals(this.writeMode, createVersionControlConfigRequest.writeMode)&&
         Objects.equals(this.additionalProperties, createVersionControlConfigRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(provider, repositoryUrl, commitBranch, rootDir, credential, disabledOperations, additionalProperties);
+    return Objects.hash(provider, repositoryUrl, commitBranch, rootDir, credential, disabledOperations, writeMode, additionalProperties);
   }
 
   @Override
@@ -388,6 +465,7 @@ public class CreateVersionControlConfigRequest implements Serializable {
     sb.append("    rootDir: ").append(toIndentedString(rootDir)).append("\n");
     sb.append("    credential: ").append(toIndentedString(credential)).append("\n");
     sb.append("    disabledOperations: ").append(toIndentedString(disabledOperations)).append("\n");
+    sb.append("    writeMode: ").append(toIndentedString(writeMode)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -417,6 +495,7 @@ public class CreateVersionControlConfigRequest implements Serializable {
     openapiFields.add("root_dir");
     openapiFields.add("credential");
     openapiFields.add("disabled_operations");
+    openapiFields.add("write_mode");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -465,6 +544,13 @@ public class CreateVersionControlConfigRequest implements Serializable {
       // ensure the optional json data is an array if present
       if (jsonObj.get("disabled_operations") != null && !jsonObj.get("disabled_operations").isJsonNull() && !jsonObj.get("disabled_operations").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `disabled_operations` to be an array in the JSON string but got `%s`", jsonObj.get("disabled_operations").toString()));
+      }
+      if ((jsonObj.get("write_mode") != null && !jsonObj.get("write_mode").isJsonNull()) && !jsonObj.get("write_mode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `write_mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("write_mode").toString()));
+      }
+      // validate the optional field `write_mode`
+      if (jsonObj.get("write_mode") != null && !jsonObj.get("write_mode").isJsonNull()) {
+        WriteModeEnum.validateJsonElement(jsonObj.get("write_mode"));
       }
   }
 

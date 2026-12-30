@@ -156,7 +156,7 @@ public class VersionControlCredentialInput implements Serializable {
   }
 
   /**
-   * Access token granting repository contents read and write, and metadata read. Add the provider&#39;s repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN.
+   * Access token granting repository contents read and write, and metadata read. Add the provider&#39;s repository-rules read permission for rule-aware validation. Required when type is ACCESS_TOKEN. PULL_REQUEST needs pull request write too.
    * @return accessToken
    */
   @javax.annotation.Nullable

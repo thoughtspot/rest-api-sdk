@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **RootDir** | **string** | Repository-relative directory that every write resolves under. Empty when writes go to the repository root. | [optional] 
 **Credential** | [**VersionControlCredentialStatus**](VersionControlCredentialStatus.md) |  | 
 **DisabledOperations** | **List&lt;VersionControlConfig.DisabledOperationsEnum&gt;** | Operations turned off for this Org. Empty when none are. | 
+**WriteMode** | **string** | How commits and promotions reach commit_branch. DIRECT_TO_BRANCH pushes to it. PULL_REQUEST opens a pull request into it.    Version: 27.3.0.cl or later  | [optional] 
 **CreatedBy** | [**VersionControlPrincipal**](VersionControlPrincipal.md) |  | 
 **CreationTimeInMillis** | **float** | Creation time, in milliseconds since the Unix epoch. | 
 **LastModifiedBy** | [**VersionControlPrincipal**](VersionControlPrincipal.md) |  | 
