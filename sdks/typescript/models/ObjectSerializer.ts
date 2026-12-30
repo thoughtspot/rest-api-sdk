@@ -524,8 +524,19 @@ export * from '../models/WebhookAuthentication';
 export * from '../models/WebhookAuthenticationInput';
 export * from '../models/WebhookDeleteFailure';
 export * from '../models/WebhookDeleteResponse';
+export * from '../models/WebhookEventActor';
+export * from '../models/WebhookEventMetadataObject';
+export * from '../models/WebhookEventSource';
 export * from '../models/WebhookKeyValuePair';
 export * from '../models/WebhookKeyValuePairInput';
+export * from '../models/WebhookLiveboardScheduleData';
+export * from '../models/WebhookLiveboardScheduleDetails';
+export * from '../models/WebhookLiveboardScheduleEvent';
+export * from '../models/WebhookLiveboardScheduleExportRequest';
+export * from '../models/WebhookLiveboardScheduleFileAttachments';
+export * from '../models/WebhookLiveboardScheduleRecipient';
+export * from '../models/WebhookLiveboardScheduleStoredFile';
+export * from '../models/WebhookLiveboardScheduleViewInfo';
 export * from '../models/WebhookOrg';
 export * from '../models/WebhookPagination';
 export * from '../models/WebhookResponse';
@@ -754,7 +765,7 @@ import { GcpGcsConfigInput } from '../models/GcpGcsConfigInput';
 import { GenerateCSVRequest  , GenerateCSVRequestCalendarTypeEnum  , GenerateCSVRequestMonthOffsetEnum  , GenerateCSVRequestStartDayOfWeekEnum     } from '../models/GenerateCSVRequest';
 import { GenericInfo } from '../models/GenericInfo';
 import { GetAsyncImportStatusResponse } from '../models/GetAsyncImportStatusResponse';
-import { GetCustomAccessTokenRequest      , GetCustomAccessTokenRequestPersistOptionEnum           } from '../models/GetCustomAccessTokenRequest';
+import { GetCustomAccessTokenRequest      , GetCustomAccessTokenRequestPersistOptionEnum  , GetCustomAccessTokenRequestResetOptionEnum           } from '../models/GetCustomAccessTokenRequest';
 import { GetDataSourceSuggestionsRequest } from '../models/GetDataSourceSuggestionsRequest';
 import { GetFullAccessTokenRequest } from '../models/GetFullAccessTokenRequest';
 import { GetNLInstructionsRequest } from '../models/GetNLInstructionsRequest';
@@ -1030,7 +1041,7 @@ import { UpdateUserGroupRequest    , UpdateUserGroupRequestPrivilegesEnum   , Up
 import { UpdateUserRequest  , UpdateUserRequestVisibilityEnum   , UpdateUserRequestAccountStatusEnum     , UpdateUserRequestAccountTypeEnum      , UpdateUserRequestOperationEnum  , UpdateUserRequestPreferredLocaleEnum      } from '../models/UpdateUserRequest';
 import { UpdateVariableRequest } from '../models/UpdateVariableRequest';
 import { UpdateVariableValuesRequest } from '../models/UpdateVariableValuesRequest';
-import { UpdateWebhookConfigurationRequest    , UpdateWebhookConfigurationRequestEventsEnum      , UpdateWebhookConfigurationRequestStatusEnum  , UpdateWebhookConfigurationRequestResetOptionsEnum   } from '../models/UpdateWebhookConfigurationRequest';
+import { UpdateWebhookConfigurationRequest    , UpdateWebhookConfigurationRequestEventsEnum      , UpdateWebhookConfigurationRequestStatusEnum   } from '../models/UpdateWebhookConfigurationRequest';
 import { User   , UserVisibilityEnum         , UserAccountTypeEnum  , UserAccountStatusEnum                  , UserParentTypeEnum                    } from '../models/User';
 import { UserGroup } from '../models/UserGroup';
 import { UserGroupResponse                      , UserGroupResponseParentTypeEnum      , UserGroupResponseTypeEnum   , UserGroupResponseVisibilityEnum    } from '../models/UserGroupResponse';
@@ -1063,8 +1074,19 @@ import { WebhookAuthentication } from '../models/WebhookAuthentication';
 import { WebhookAuthenticationInput } from '../models/WebhookAuthenticationInput';
 import { WebhookDeleteFailure } from '../models/WebhookDeleteFailure';
 import { WebhookDeleteResponse } from '../models/WebhookDeleteResponse';
+import { WebhookEventActor, WebhookEventActorActorTypeEnum      } from '../models/WebhookEventActor';
+import { WebhookEventMetadataObject, WebhookEventMetadataObjectObjectTypeEnum      } from '../models/WebhookEventMetadataObject';
+import { WebhookEventSource } from '../models/WebhookEventSource';
 import { WebhookKeyValuePair } from '../models/WebhookKeyValuePair';
 import { WebhookKeyValuePairInput } from '../models/WebhookKeyValuePairInput';
+import { WebhookLiveboardScheduleData } from '../models/WebhookLiveboardScheduleData';
+import { WebhookLiveboardScheduleDetails } from '../models/WebhookLiveboardScheduleDetails';
+import { WebhookLiveboardScheduleEvent  , WebhookLiveboardScheduleEventEventTypeEnum        } from '../models/WebhookLiveboardScheduleEvent';
+import { WebhookLiveboardScheduleExportRequest } from '../models/WebhookLiveboardScheduleExportRequest';
+import { WebhookLiveboardScheduleFileAttachments } from '../models/WebhookLiveboardScheduleFileAttachments';
+import { WebhookLiveboardScheduleRecipient, WebhookLiveboardScheduleRecipientTypeEnum       } from '../models/WebhookLiveboardScheduleRecipient';
+import { WebhookLiveboardScheduleStoredFile       , WebhookLiveboardScheduleStoredFileUploadStatusEnum     } from '../models/WebhookLiveboardScheduleStoredFile';
+import { WebhookLiveboardScheduleViewInfo } from '../models/WebhookLiveboardScheduleViewInfo';
 import { WebhookOrg } from '../models/WebhookOrg';
 import { WebhookPagination } from '../models/WebhookPagination';
 import { WebhookResponse      , WebhookResponseEventsEnum          , WebhookResponseStatusEnum   } from '../models/WebhookResponse';
@@ -1184,6 +1206,7 @@ let enumsMap: Set<string> = new Set<string>([
     "GenerateCSVRequestMonthOffsetEnum",
     "GenerateCSVRequestStartDayOfWeekEnum",
     "GetCustomAccessTokenRequestPersistOptionEnum",
+    "GetCustomAccessTokenRequestResetOptionEnum",
     "GroupsImportListInputPrivilegesEnum",
     "GroupsImportListInputTypeEnum",
     "GroupsImportListInputVisibilityEnum",
@@ -1363,7 +1386,6 @@ let enumsMap: Set<string> = new Set<string>([
     "UpdateUserRequestPreferredLocaleEnum",
     "UpdateWebhookConfigurationRequestEventsEnum",
     "UpdateWebhookConfigurationRequestStatusEnum",
-    "UpdateWebhookConfigurationRequestResetOptionsEnum",
     "UserVisibilityEnum",
     "UserAccountTypeEnum",
     "UserAccountStatusEnum",
@@ -1381,6 +1403,11 @@ let enumsMap: Set<string> = new Set<string>([
     "VariableUpdateAssignmentInputOperationEnum",
     "VariableUpdateScopeInputPrincipalTypeEnum",
     "VariableValuePrincipalTypeEnum",
+    "WebhookEventActorActorTypeEnum",
+    "WebhookEventMetadataObjectObjectTypeEnum",
+    "WebhookLiveboardScheduleEventEventTypeEnum",
+    "WebhookLiveboardScheduleRecipientTypeEnum",
+    "WebhookLiveboardScheduleStoredFileUploadStatusEnum",
     "WebhookResponseEventsEnum",
     "WebhookResponseStatusEnum",
     "WebhookSignatureVerificationTypeEnum",
@@ -1921,8 +1948,19 @@ let typeMap: {[index: string]: any} = {
     "WebhookAuthenticationInput": WebhookAuthenticationInput,
     "WebhookDeleteFailure": WebhookDeleteFailure,
     "WebhookDeleteResponse": WebhookDeleteResponse,
+    "WebhookEventActor": WebhookEventActor,
+    "WebhookEventMetadataObject": WebhookEventMetadataObject,
+    "WebhookEventSource": WebhookEventSource,
     "WebhookKeyValuePair": WebhookKeyValuePair,
     "WebhookKeyValuePairInput": WebhookKeyValuePairInput,
+    "WebhookLiveboardScheduleData": WebhookLiveboardScheduleData,
+    "WebhookLiveboardScheduleDetails": WebhookLiveboardScheduleDetails,
+    "WebhookLiveboardScheduleEvent": WebhookLiveboardScheduleEvent,
+    "WebhookLiveboardScheduleExportRequest": WebhookLiveboardScheduleExportRequest,
+    "WebhookLiveboardScheduleFileAttachments": WebhookLiveboardScheduleFileAttachments,
+    "WebhookLiveboardScheduleRecipient": WebhookLiveboardScheduleRecipient,
+    "WebhookLiveboardScheduleStoredFile": WebhookLiveboardScheduleStoredFile,
+    "WebhookLiveboardScheduleViewInfo": WebhookLiveboardScheduleViewInfo,
     "WebhookOrg": WebhookOrg,
     "WebhookPagination": WebhookPagination,
     "WebhookResponse": WebhookResponse,

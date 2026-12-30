@@ -21,11 +21,12 @@ _ts_warnings.filterwarnings(
 """  # noqa: E501
 
 
-__version__ = "2.29.1"
+__version__ = "2.29.0"
 
 # Define package exports
 __all__ = [
     "ThoughtSpotTokenProvider",
+    "TokenResult",
     "AIApi",
     "AuthenticationApi",
     "CollectionsApi",
@@ -591,8 +592,19 @@ __all__ = [
     "WebhookAuthenticationInput",
     "WebhookDeleteFailure",
     "WebhookDeleteResponse",
+    "WebhookEventActor",
+    "WebhookEventMetadataObject",
+    "WebhookEventSource",
     "WebhookKeyValuePair",
     "WebhookKeyValuePairInput",
+    "WebhookLiveboardScheduleData",
+    "WebhookLiveboardScheduleDetails",
+    "WebhookLiveboardScheduleEvent",
+    "WebhookLiveboardScheduleExportRequest",
+    "WebhookLiveboardScheduleFileAttachments",
+    "WebhookLiveboardScheduleRecipient",
+    "WebhookLiveboardScheduleStoredFile",
+    "WebhookLiveboardScheduleViewInfo",
     "WebhookOrg",
     "WebhookPagination",
     "WebhookResponse",
@@ -608,6 +620,7 @@ __all__ = [
 if __import__("typing").TYPE_CHECKING:
     # import apis into sdk package
     from thoughtspot_rest_api_sdk.token_provider import ThoughtSpotTokenProvider as ThoughtSpotTokenProvider
+    from thoughtspot_rest_api_sdk.token_provider import TokenResult as TokenResult
     from thoughtspot_rest_api_sdk.api.ai_api import AIApi as AIApi
     from thoughtspot_rest_api_sdk.api.authentication_api import AuthenticationApi as AuthenticationApi
     from thoughtspot_rest_api_sdk.api.collections_api import CollectionsApi as CollectionsApi
@@ -1177,8 +1190,19 @@ if __import__("typing").TYPE_CHECKING:
     from thoughtspot_rest_api_sdk.models.webhook_authentication_input import WebhookAuthenticationInput as WebhookAuthenticationInput
     from thoughtspot_rest_api_sdk.models.webhook_delete_failure import WebhookDeleteFailure as WebhookDeleteFailure
     from thoughtspot_rest_api_sdk.models.webhook_delete_response import WebhookDeleteResponse as WebhookDeleteResponse
+    from thoughtspot_rest_api_sdk.models.webhook_event_actor import WebhookEventActor as WebhookEventActor
+    from thoughtspot_rest_api_sdk.models.webhook_event_metadata_object import WebhookEventMetadataObject as WebhookEventMetadataObject
+    from thoughtspot_rest_api_sdk.models.webhook_event_source import WebhookEventSource as WebhookEventSource
     from thoughtspot_rest_api_sdk.models.webhook_key_value_pair import WebhookKeyValuePair as WebhookKeyValuePair
     from thoughtspot_rest_api_sdk.models.webhook_key_value_pair_input import WebhookKeyValuePairInput as WebhookKeyValuePairInput
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_data import WebhookLiveboardScheduleData as WebhookLiveboardScheduleData
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_details import WebhookLiveboardScheduleDetails as WebhookLiveboardScheduleDetails
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_event import WebhookLiveboardScheduleEvent as WebhookLiveboardScheduleEvent
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_export_request import WebhookLiveboardScheduleExportRequest as WebhookLiveboardScheduleExportRequest
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_file_attachments import WebhookLiveboardScheduleFileAttachments as WebhookLiveboardScheduleFileAttachments
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_recipient import WebhookLiveboardScheduleRecipient as WebhookLiveboardScheduleRecipient
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_stored_file import WebhookLiveboardScheduleStoredFile as WebhookLiveboardScheduleStoredFile
+    from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_view_info import WebhookLiveboardScheduleViewInfo as WebhookLiveboardScheduleViewInfo
     from thoughtspot_rest_api_sdk.models.webhook_org import WebhookOrg as WebhookOrg
     from thoughtspot_rest_api_sdk.models.webhook_pagination import WebhookPagination as WebhookPagination
     from thoughtspot_rest_api_sdk.models.webhook_response import WebhookResponse as WebhookResponse
@@ -1200,6 +1224,7 @@ else:
             ("__all__", __all__),
             """# import apis into sdk package
 from thoughtspot_rest_api_sdk.token_provider import ThoughtSpotTokenProvider as ThoughtSpotTokenProvider
+from thoughtspot_rest_api_sdk.token_provider import TokenResult as TokenResult
 from thoughtspot_rest_api_sdk.api.ai_api import AIApi as AIApi
 from thoughtspot_rest_api_sdk.api.authentication_api import AuthenticationApi as AuthenticationApi
 from thoughtspot_rest_api_sdk.api.collections_api import CollectionsApi as CollectionsApi
@@ -1769,8 +1794,19 @@ from thoughtspot_rest_api_sdk.models.webhook_authentication import WebhookAuthen
 from thoughtspot_rest_api_sdk.models.webhook_authentication_input import WebhookAuthenticationInput as WebhookAuthenticationInput
 from thoughtspot_rest_api_sdk.models.webhook_delete_failure import WebhookDeleteFailure as WebhookDeleteFailure
 from thoughtspot_rest_api_sdk.models.webhook_delete_response import WebhookDeleteResponse as WebhookDeleteResponse
+from thoughtspot_rest_api_sdk.models.webhook_event_actor import WebhookEventActor as WebhookEventActor
+from thoughtspot_rest_api_sdk.models.webhook_event_metadata_object import WebhookEventMetadataObject as WebhookEventMetadataObject
+from thoughtspot_rest_api_sdk.models.webhook_event_source import WebhookEventSource as WebhookEventSource
 from thoughtspot_rest_api_sdk.models.webhook_key_value_pair import WebhookKeyValuePair as WebhookKeyValuePair
 from thoughtspot_rest_api_sdk.models.webhook_key_value_pair_input import WebhookKeyValuePairInput as WebhookKeyValuePairInput
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_data import WebhookLiveboardScheduleData as WebhookLiveboardScheduleData
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_details import WebhookLiveboardScheduleDetails as WebhookLiveboardScheduleDetails
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_event import WebhookLiveboardScheduleEvent as WebhookLiveboardScheduleEvent
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_export_request import WebhookLiveboardScheduleExportRequest as WebhookLiveboardScheduleExportRequest
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_file_attachments import WebhookLiveboardScheduleFileAttachments as WebhookLiveboardScheduleFileAttachments
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_recipient import WebhookLiveboardScheduleRecipient as WebhookLiveboardScheduleRecipient
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_stored_file import WebhookLiveboardScheduleStoredFile as WebhookLiveboardScheduleStoredFile
+from thoughtspot_rest_api_sdk.models.webhook_liveboard_schedule_view_info import WebhookLiveboardScheduleViewInfo as WebhookLiveboardScheduleViewInfo
 from thoughtspot_rest_api_sdk.models.webhook_org import WebhookOrg as WebhookOrg
 from thoughtspot_rest_api_sdk.models.webhook_pagination import WebhookPagination as WebhookPagination
 from thoughtspot_rest_api_sdk.models.webhook_response import WebhookResponse as WebhookResponse

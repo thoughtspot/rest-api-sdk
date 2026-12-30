@@ -1,5 +1,6 @@
 export * from "./http/http";
 export * from "./auth/auth";
+export type { TokenResult } from "./auth/tokenManager";
 export * from "./models/all";
 export { createConfiguration } from "./configuration"
 export { Configuration } from "./configuration"
@@ -11,4 +12,5 @@ export { PromiseMiddleware as Middleware } from './middleware';
 export { PromiseAIApi as AIApi,  PromiseAuthenticationApi as AuthenticationApi,  PromiseCollectionsApi as CollectionsApi,  PromiseConnectionConfigurationsApi as ConnectionConfigurationsApi,  PromiseConnectionsApi as ConnectionsApi,  PromiseCustomActionApi as CustomActionApi,  PromiseCustomCalendarsApi as CustomCalendarsApi,  PromiseDBTApi as DBTApi,  PromiseDataApi as DataApi,  PromiseEmailCustomizationApi as EmailCustomizationApi,  PromiseFeatureManagementApi as FeatureManagementApi,  PromiseGroupsApi as GroupsApi,  PromiseJobsApi as JobsApi,  PromiseLogApi as LogApi,  PromiseManualTranslationApi as ManualTranslationApi,  PromiseMetadataApi as MetadataApi,  PromiseOrgsApi as OrgsApi,  PromiseReportsApi as ReportsApi,  PromiseRolesApi as RolesApi,  PromiseSchedulesApi as SchedulesApi,  PromiseSecurityApi as SecurityApi,  PromiseSemanticIntegrationsApi as SemanticIntegrationsApi,  PromiseStyleCustomizationApi as StyleCustomizationApi,  PromiseSystemApi as SystemApi,  PromiseTagsApi as TagsApi,  PromiseThoughtSpotRestApi as ThoughtSpotRestApi,  PromiseUsersApi as UsersApi,  PromiseVariableApi as VariableApi,  PromiseVersionControlApi as VersionControlApi,  PromiseWebhooksApi as WebhooksApi } from './types/PromiseAPI';
 
 export { createBearerAuthenticationConfig, createBasicConfig } from "./utils/config";
+export type { ScopedTokenOrgSelection } from "./utils/config";
 export * from './models/LegacyAliases';
