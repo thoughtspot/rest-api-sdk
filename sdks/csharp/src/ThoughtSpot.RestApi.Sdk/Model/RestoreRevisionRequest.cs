@@ -76,7 +76,7 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RestoreRevisionRequest" /> class.
         /// </summary>
-        /// <param name="targetRevision">Revision whose content the branch and the Org are restored to, for example a Git commit SHA. It must be reachable from your Org&#39;s configured branch, and must not be its head, since restoring the head changes nothing. (required).</param>
+        /// <param name="targetRevision">Revision to restore from, for example a Git commit SHA. Only the objects this revision added or modified are restored, to their content at this revision. It must be reachable from your Org&#39;s configured branch, and must not be its head. (required).</param>
         /// <param name="restorePolicy">How far the run goes and how it settles per-object failures. Same values and meaning as deploy_policy on the deploy endpoint; under VALIDATE_ONLY nothing is committed either. (default to RestorePolicyEnum.ALLORNONE).</param>
         public RestoreRevisionRequest(string targetRevision = default, RestorePolicyEnum? restorePolicy = RestorePolicyEnum.ALLORNONE)
         {
@@ -91,9 +91,9 @@ namespace ThoughtSpot.RestApi.Sdk.Model
         }
 
         /// <summary>
-        /// Revision whose content the branch and the Org are restored to, for example a Git commit SHA. It must be reachable from your Org&#39;s configured branch, and must not be its head, since restoring the head changes nothing.
+        /// Revision to restore from, for example a Git commit SHA. Only the objects this revision added or modified are restored, to their content at this revision. It must be reachable from your Org&#39;s configured branch, and must not be its head.
         /// </summary>
-        /// <value>Revision whose content the branch and the Org are restored to, for example a Git commit SHA. It must be reachable from your Org&#39;s configured branch, and must not be its head, since restoring the head changes nothing.</value>
+        /// <value>Revision to restore from, for example a Git commit SHA. Only the objects this revision added or modified are restored, to their content at this revision. It must be reachable from your Org&#39;s configured branch, and must not be its head.</value>
         [DataMember(Name = "target_revision", IsRequired = true, EmitDefaultValue = true)]
         public string TargetRevision { get; set; }
 

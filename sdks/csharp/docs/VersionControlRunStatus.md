@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **EndTimeInMillis** | **float?** | Time the run reached a terminal state, in milliseconds since the Unix epoch. Absent while state is RUNNING. | [optional] 
 **Author** | [**VersionControlPrincipal**](VersionControlPrincipal.md) |  | 
 **Branch** | **string** | Branch the run used, which is the Org&#39;s configured branch at admission. A later edit to the Org&#39;s configuration does not change it. | 
-**Revision** | **string** | On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, and on a run that failed before pushing. | [optional] 
+**Revision** | **string** | On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held. | [optional] 
 **Objects** | [**List&lt;VersionControlObjectResult&gt;**](VersionControlObjectResult.md) | Per-object outcomes. While state is RUNNING, an object the run has not reached yet is PENDING, and the list can still grow as a COMMIT run exports dependencies; once the run is terminal, it is complete and no object is PENDING. | 
 **BrokenReferences** | [**VersionControlBrokenReferences**](VersionControlBrokenReferences.md) |  | [optional] 
 

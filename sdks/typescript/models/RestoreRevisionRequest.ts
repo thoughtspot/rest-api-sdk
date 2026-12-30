@@ -14,7 +14,7 @@ import { HttpFile } from '../http/http';
 
 export class RestoreRevisionRequest {
     /**
-    * Revision whose content the branch and the Org are restored to, for example a Git commit SHA. It must be reachable from your Org\'s configured branch, and must not be its head, since restoring the head changes nothing.
+    * Revision to restore from, for example a Git commit SHA. Only the objects this revision added or modified are restored, to their content at this revision. It must be reachable from your Org\'s configured branch, and must not be its head.
     */
     'target_revision': string;
     /**

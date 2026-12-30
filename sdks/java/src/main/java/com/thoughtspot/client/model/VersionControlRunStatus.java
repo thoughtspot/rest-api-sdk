@@ -375,7 +375,7 @@ public class VersionControlRunStatus implements Serializable {
   }
 
   /**
-   * On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, and on a run that failed before pushing.
+   * On a commit, the commit this run produced. On a deploy, the revision being deployed. On a restore, the restore commit. Absent until the commit is pushed, on a run that failed before pushing, and on a restore whose content the branch already held.
    * @return revision
    */
   @javax.annotation.Nullable

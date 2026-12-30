@@ -25,7 +25,7 @@ class RestoreRevisionRequest(BaseModel):
     """
     RestoreRevisionRequest
     """ # noqa: E501
-    target_revision: StrictStr = Field(description="Revision whose content the branch and the Org are restored to, for example a Git commit SHA. It must be reachable from your Org's configured branch, and must not be its head, since restoring the head changes nothing.")
+    target_revision: StrictStr = Field(description="Revision to restore from, for example a Git commit SHA. Only the objects this revision added or modified are restored, to their content at this revision. It must be reachable from your Org's configured branch, and must not be its head.")
     restore_policy: Optional[StrictStr] = Field(default='ALL_OR_NONE', description="How far the run goes and how it settles per-object failures. Same values and meaning as deploy_policy on the deploy endpoint; under VALIDATE_ONLY nothing is committed either.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["target_revision", "restore_policy"]
