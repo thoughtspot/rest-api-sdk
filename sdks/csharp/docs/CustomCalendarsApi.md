@@ -35,6 +35,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -91,7 +95,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -135,6 +139,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -187,7 +195,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -231,6 +239,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -287,7 +299,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -298,7 +310,7 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Generate custom calendar data based on specifications, as a CSV file. |  -  |
+| **200** | Generate custom calendar data based on specifications, as a CSV file. |  * Content-Disposition - Indicates that the response is a file attachment. <br>  |
 | **400** | Invalid request. |  -  |
 | **401** | Unauthorized access. |  -  |
 | **403** | Forbidden access. |  -  |
@@ -312,7 +324,7 @@ catch (ApiException e)
 
 
 
-  Version: 10.12.0.cl or later   Gets a list of [custom calendars](https://docs.thoughtspot.com/cloud/latest/connections-cust-cal).  Requires `DATAMANAGEMENT` (**Can manage data**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your ThoughtSpot instance, the `CAN_MANAGE_CUSTOM_CALENDAR` (**Can manage custom calendars**) privilege is required.  #### Usage guidelines  By default, the API returns a list of custom calendars for all connection objects. To retrieve custom calendar details for a particular connection, specify the connection ID. You can also use other search parameters such as `name_pattern` and `sort_options` as search filters.  The `name_pattern` parameter filters and returns only those objects that match the specified pattern. Use `%` as a wildcard for pattern matching.      
+  Version: 10.12.0.cl or later   Gets a list of [custom calendars](https://docs.thoughtspot.com/cloud/latest/connections-cust-cal).  Requires `DATAMANAGEMENT` (**Can manage data**) or `ADMINISTRATION` (**Can administer ThoughtSpot**) privilege. If [Role-Based Access Control (RBAC)](https://developers.thoughtspot.com/docs/rbac) is enabled on your ThoughtSpot instance, the `CAN_MANAGE_CUSTOM_CALENDAR` (**Can manage custom calendars**) privilege is required.  #### Usage guidelines  By default, the API returns a list of custom calendars for all connection objects. To retrieve custom calendar details for a particular connection, specify the connection ID. You can also use other search parameters such as `name_pattern` and `sort_options` as search filters.  The `name_pattern` parameter filters and returns only those objects that match the specified pattern. Use `%` as a wildcard for pattern matching.  **Warning**: Do not set `record_size` to `-1`. On ThoughtSpot instances with a large number of objects or users, this can lead to slow responses, excessive logging, and out-of-memory failures. Specify an explicit `record_size` and iterate through pages programmatically.      
 
 ### Example
 ```csharp
@@ -331,6 +343,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -387,7 +403,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
@@ -431,6 +447,10 @@ namespace Example
         {
             Configuration config = new Configuration();
             config.BasePath = "https://localhost:443";
+            // Configure API key authorization: orgSelector
+            config.AddApiKey("X-Org-Selector", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-Org-Selector", "Bearer");
             // Configure Bearer token for authorization: bearerAuth
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
@@ -485,7 +505,7 @@ void (empty response body)
 
 ### Authorization
 
-[bearerAuth](../README.md#bearerAuth)
+[orgSelector](../README.md#orgSelector), [bearerAuth](../README.md#bearerAuth)
 
 ### HTTP request headers
 
